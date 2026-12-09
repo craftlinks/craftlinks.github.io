@@ -1,35 +1,142 @@
-<!-- CraftLinks 2023-->
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="commonStyle.css">
-    <title>CraftLinks</title>
-    <!--Contains the template HTML snippets -->
-    <script type="text/javascript" src="src/html-snippets.js"></script>
-    <script type="text/javascript" src="src/swissgl.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraftLinks</title>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --ink: #1d2228;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --accent: #1d5b8c;
+      --accent-hover: #b83227;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 4rem;
+    }
+
+    header {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      margin: 0;
+      color: #14181d;
+    }
+
+    h2 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .pub-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .pub-item {
+      padding: 0.25rem 0 1.5rem;
+    }
+
+    .pub-title {
+      display: inline;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid #b8d0e4;
+    }
+
+    .pub-title:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    .pub-desc {
+      margin: 0.5rem 0 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    footer a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    footer a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+  </style>
 </head>
-
 <body>
+  <div class="container">
+    <header>
+      <h1>CraftLinks</h1>
+    </header>
 
-    <!--Craftlinks Header and moto -->
-    <div id="headerSnippet"></div>
-    <script>document.getElementById('headerSnippet').innerHTML = header();</script>
+    <main>
+      <section aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Publications</h2>
+        <ul class="pub-list">
+          <li class="pub-item">
+            <a class="pub-title" href="https://www.craftlinks.art/levin-sorting-audit/">
+              Sorting Out the Hype: A Code-Level Audit of Zhang, Goldstein, &amp; Levin (2024/2025)
+            </a>
+            <p class="pub-desc">
+              A line-by-line code audit and controlled experimental investigation of
+              <em>&ldquo;Classical sorting algorithms as a model of morphogenesis&rdquo;</em>
+              (<em>Adaptive Behavior</em>, 2025).
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
 
-    <!-- Buttons linking to simulations -->
-    <div id="navigationButtons"></div>
-    <script>document.getElementById('navigationButtons').innerHTML = navigationButtons();</script>
-
-    <!-- Favorite Quote -->
-    <div id="prominentQuote">
-        <p><em>"you say the ocean's rising like I give a shit<br>
-                you say the whole world's ending, honey, it already did<br>
-                you're not gonna slow it, heaven knows you tried<br>
-                got it? good, now get inside"<br>
-                -- Bo Burnham</em></p>
-    </div>
+    <footer>
+      <a href="https://github.com/craftlinks">github.com/craftlinks</a>
+    </footer>
+  </div>
 </body>
-
 </html>
