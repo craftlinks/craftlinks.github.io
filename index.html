@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="alabs.svg" />
   <title>CraftLinks</title>
   <style>
     :root {
@@ -37,6 +38,19 @@
       padding-bottom: 1.75rem;
       border-bottom: 1px solid var(--border);
       margin-bottom: 2.5rem;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: block;
+      flex-shrink: 0;
     }
 
     h1 {
@@ -119,7 +133,10 @@
 <body>
   <div class="container">
     <header>
-      <h1>CraftLinks</h1>
+      <div class="brand-lockup">
+        <img src="alabs.svg" alt="CraftLinks" class="brand-mark" width="38" height="38" />
+        <h1>CraftLinks</h1>
+      </div>
     </header>
 
     <main>
