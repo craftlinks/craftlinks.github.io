@@ -3,18 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="icon" type="image/svg+xml" href="alabs.svg" />
-  <title>CraftLinks</title>
+  <title>CraftLinks — Independent Artificial Life Lab</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #fcfbf8;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
       --ink: #1d2228;
+      --ink-strong: #14181d;
       --ink-muted: #525b66;
       --border: #e3ded3;
+      --border-strong: #cfc8b8;
       --accent: #1d5b8c;
+      --accent-underline: #b8d0e4;
       --accent-hover: #b83227;
       --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
     }
 
     * { box-sizing: border-box; }
@@ -26,6 +74,7 @@
       font-family: var(--sans);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
@@ -35,6 +84,10 @@
     }
 
     header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
       padding-bottom: 1.75rem;
       border-bottom: 1px solid var(--border);
       margin-bottom: 2.5rem;
@@ -84,6 +137,41 @@
       color: var(--ink-muted);
     }
 
+    .theme-toggle {
+      appearance: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 0.35rem 0.65rem;
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .theme-toggle svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+
+    :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
     h1 {
       font-family: var(--serif);
       font-size: clamp(2rem, 4vw, 2.5rem);
@@ -91,7 +179,7 @@
       letter-spacing: -0.015em;
       line-height: 1.15;
       margin: 0;
-      color: #14181d;
+      color: var(--ink-strong);
     }
 
     main section + section {
@@ -127,7 +215,7 @@
       font-weight: 600;
       color: var(--accent);
       text-decoration: none;
-      border-bottom: 1px solid #b8d0e4;
+      border-bottom: 1px solid var(--accent-underline);
     }
 
     .pub-title:hover {
@@ -174,6 +262,16 @@
           <p class="brand-tagline">Independent Artificial Life Lab</p>
         </div>
       </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="theme-label" id="theme-label">Theme</span>
+      </button>
     </header>
 
     <main>
@@ -212,5 +310,27 @@
       <a href="https://github.com/craftlinks">github.com/craftlinks</a>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var label = document.getElementById('theme-label');
+      function isDark() {
+        return document.documentElement.getAttribute('data-theme') === 'dark';
+      }
+      function sync() {
+        if (label) label.textContent = isDark() ? 'Light' : 'Dark';
+      }
+      sync();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = isDark() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+          sync();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
