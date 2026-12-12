@@ -229,6 +229,67 @@
       color: var(--ink-muted);
     }
 
+    .pamphlet-card {
+      display: block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 5px;
+      padding: 1.15rem 1.35rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .pamphlet-card:hover {
+      border-color: var(--border-strong);
+      border-left-color: var(--accent-hover);
+    }
+
+    .pamphlet-kicker {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .pamphlet-title {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--accent);
+      transition: color 0.16s ease;
+    }
+
+    .pamphlet-card:hover .pamphlet-title {
+      color: var(--accent-hover);
+    }
+
+    .pamphlet-desc {
+      margin: 0.5rem 0 0.75rem;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .pamphlet-cta {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .pamphlet-card:hover .pamphlet-cta {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
     footer {
       margin-top: 3.5rem;
       padding-top: 1.25rem;
@@ -275,6 +336,20 @@
     </header>
 
     <main>
+      <section aria-labelledby="pamphlets-heading">
+        <h2 id="pamphlets-heading">Pamphlets</h2>
+        <a class="pamphlet-card" href="open-ended-evolution/">
+          <span class="pamphlet-kicker">State of the Field &middot; Pamphlet No. 01 &middot; Dec 2026</span>
+          <span class="pamphlet-title">The Uncrossed Threshold: Open-Ended Evolution in Artificial Life</span>
+          <p class="pamphlet-desc">
+            A short state-of-the-union on why computational Artificial Life has not yet achieved true
+            open-endedness, where classic, continuous, and foundation-model-guided paradigms stall, and
+            the five structural pieces still missing.
+          </p>
+          <span class="pamphlet-cta">Read the pamphlet &rarr;</span>
+        </a>
+      </section>
+
       <section aria-labelledby="publications-heading">
         <h2 id="publications-heading">Publications</h2>
         <ul class="pub-list">

@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="A short state-of-the-union pamphlet on open-ended evolution in computational Artificial Life: why true open-endedness remains unachieved, where current paradigms stall, and the five structural pieces still missing." />
+  <link rel="icon" type="image/svg+xml" href="../alabs.svg" />
+  <title>The Uncrossed Threshold — Open-Ended Evolution in Artificial Life | CraftLinks</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --nav-bg: #f3efe6;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
+      --ink: #1d2228;
+      --ink-strong: #14181d;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1d5b8c;
+      --accent-soft: #f0f6fb;
+      --accent-underline: #b8d0e4;
+      --accent-hover: #b83227;
+      --crimson: #b83227;
+      --crimson-soft: #fdf2f1;
+      --emerald: #1f7a4c;
+      --emerald-soft: #eef8f2;
+      --amber: #b36b00;
+      --amber-soft: #fef8eb;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --nav-bg: #1a1d21;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-soft: #1b2836;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+        --crimson: #e2786f;
+        --crimson-soft: #2e1d1d;
+        --emerald: #52c184;
+        --emerald-soft: #182b22;
+        --amber: #e2a447;
+        --amber-soft: #2d2416;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --nav-bg: #1a1d21;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-soft: #1b2836;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
+      --crimson: #e2786f;
+      --crimson-soft: #2e1d1d;
+      --emerald: #52c184;
+      --emerald-soft: #182b22;
+      --amber: #e2a447;
+      --amber-soft: #2d2416;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16.5px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Navigation Bar */
+    .site-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+    }
+
+    .site-nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .breadcrumbs a.brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-strong);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .breadcrumbs a.brand:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .breadcrumbs .sep {
+      color: var(--border-strong);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 0.32rem 0.65rem;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink-strong);
+      border-color: var(--border-strong);
+    }
+
+    .nav-btn svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* Pamphlet Container */
+    .pamphlet {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4.5rem;
+    }
+
+    /* Pamphlet Header */
+    .pamphlet-header {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.25rem;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.8vw, 2.95rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink-strong);
+      margin: 0 0 0.9rem;
+    }
+
+    .deck {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+    }
+
+    .byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .byline strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .byline .dot {
+      color: var(--border-strong);
+    }
+
+    /* Verdict Callout */
+    .verdict {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--crimson);
+      border-radius: 4px;
+      padding: 1.25rem 1.45rem;
+      margin: 0 0 2.5rem;
+    }
+
+    .verdict-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin: 0 0 0.45rem;
+    }
+
+    .verdict p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .verdict p + p {
+      margin-top: 0.65rem;
+    }
+
+    /* Body Prose */
+    section {
+      margin-top: 2.75rem;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.012em;
+      color: var(--ink-strong);
+      margin: 0 0 1rem;
+      padding-top: 0.25rem;
+    }
+
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-right: 0.5rem;
+      vertical-align: 0.12em;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 1.5rem 0 0.45rem;
+    }
+
+    p {
+      margin: 0 0 1.05rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-underline);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    strong {
+      color: var(--ink-strong);
+      font-weight: 600;
+    }
+
+    em {
+      font-style: italic;
+    }
+
+    /* Two-column contrast box */
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin: 1.4rem 0 1.6rem;
+    }
+
+    .contrast-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1.05rem 1.15rem;
+    }
+
+    .contrast-card.muted-accent {
+      border-top: 2.5px solid var(--amber);
+    }
+
+    .contrast-card.target-accent {
+      border-top: 2.5px solid var(--emerald);
+    }
+
+    .contrast-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .muted-accent .contrast-kicker { color: var(--amber); }
+    .target-accent .contrast-kicker { color: var(--emerald); }
+
+    .contrast-card h4 {
+      font-family: var(--serif);
+      font-size: 1.04rem;
+      margin: 0 0 0.45rem;
+      color: var(--ink-strong);
+    }
+
+    .contrast-card p {
+      font-size: 0.89rem;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Editorial Figures */
+    figure.diagram {
+      margin: 1.85rem 0 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem 1.25rem 1rem;
+    }
+
+    figure.diagram svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-axis {
+      fill: var(--ink-muted);
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+
+    .svg-mono {
+      font-family: var(--mono);
+      font-size: 9.5px;
+    }
+
+    .svg-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .svg-sub {
+      fill: var(--ink-muted);
+      font-family: var(--sans);
+      font-size: 9.5px;
+    }
+
+    figcaption {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    figcaption strong {
+      color: var(--ink);
+    }
+
+    /* Paradigm Cards (Section II) */
+    .paradigm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .paradigm {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1.05rem 1.25rem;
+    }
+
+    .paradigm-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .paradigm-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .paradigm-examples {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
+    .paradigm p {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .paradigm .stall-note {
+      margin-top: 0.5rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .paradigm .stall-note strong {
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    /* The Five Missing Pieces */
+    .gap-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.4rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .gap-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem 1.35rem;
+    }
+
+    .gap-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.7rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .gap-num {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-underline);
+      border-radius: 4px;
+      padding: 0.1rem 0.42rem;
+      flex-shrink: 0;
+    }
+
+    .gap-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0;
+    }
+
+    .gap-item p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin: 0 0 0.8rem;
+    }
+
+    .gap-shift {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+
+    .shift-col span {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .shift-now span { color: var(--ink-muted); }
+    .shift-now { color: var(--ink-muted); }
+
+    .shift-need span { color: var(--emerald); }
+    .shift-need { color: var(--ink); }
+
+    /* Pull Quote / Epigraph */
+    blockquote.pull {
+      margin: 1.75rem 0;
+      padding: 0.2rem 0 0.2rem 1.25rem;
+      border-left: 2.5px solid var(--accent);
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-style: italic;
+      line-height: 1.58;
+      color: var(--ink-strong);
+    }
+
+    /* Wildcard Callout */
+    .wildcard-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1.2rem 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .wildcard-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Reading List */
+    .refs {
+      margin-top: 2.75rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .refs h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .ref-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3.25rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    footer a {
+      color: var(--ink-muted);
+      border-bottom-color: var(--border);
+    }
+
+    footer a:hover {
+      color: var(--ink-strong);
+      border-bottom-color: var(--ink-strong);
+    }
+
+    @media (max-width: 620px) {
+      .pamphlet { padding: 2.25rem 1.15rem 3.5rem; }
+      .contrast-grid, .gap-shift { grid-template-columns: 1fr; }
+      .nav-btn .btn-text-hide { display: none; }
+    }
+
+    @media print {
+      .site-nav, .nav-actions { display: none !important; }
+      body { background: #ffffff; color: #111111; font-size: 10.5pt; }
+      .pamphlet { max-width: 100%; padding: 0; }
+      .gap-item, .paradigm, figure.diagram, .verdict { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Breadcrumb">
+  <div class="site-nav-inner">
+    <div class="breadcrumbs">
+      <a href="../" class="brand">
+        <img src="../alabs.svg" alt="" class="brand-mark" width="22" height="22" />
+        <span>CraftLinks</span>
+      </a>
+      <span class="sep">/</span>
+      <span>Pamphlets</span>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="nav-btn" id="print-btn" title="Print or save as PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span class="btn-text-hide">Print</span>
+      </button>
+      <button type="button" class="nav-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="theme-label">Theme</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<article class="pamphlet">
+  <header class="pamphlet-header">
+    <span class="kicker">State of the Field &middot; Pamphlet No. 01</span>
+    <h1>The Uncrossed Threshold</h1>
+    <p class="deck">
+      A short state-of-the-union on open-ended evolution in computational Artificial Life: why every digital
+      biosphere still hits a ceiling, what foundation models do and do not solve, and the five structural
+      pieces still missing.
+    </p>
+    <div class="byline">
+      <span><strong>CraftLinks / CraftLife</strong> &mdash; Independent Artificial Life Lab</span>
+      <span class="dot">&middot;</span>
+      <span>December 2026</span>
+      <span class="dot">&middot;</span>
+      <span>6 min read</span>
+    </div>
+  </header>
+
+  <div class="verdict" role="region" aria-label="State of the Union Verdict">
+    <div class="verdict-label">Verdict at a Glance</div>
+    <p>
+      <strong>Has true open-endedness been achieved in computational Artificial Life? No.</strong>
+      After more than three decades of digital organisms, cellular automata, coevolutionary worlds, and
+      AI-guided search, no autonomous computational system has demonstrated indefinite, Earth-like
+      cumulative innovation.
+    </p>
+    <p>
+      What we <em>have</em> achieved is <strong>bounded open-endedness</strong>: rich early bursts of
+      adaptation, emergent parasitism, lifelike morphogenesis, and impressive behavioral diversity—all of
+      which eventually plateau, cycle, or depend on human-trained priors to keep moving.
+    </p>
+  </div>
+
+  <section id="what-it-means">
+    <h2><span class="sec-num">01</span>What Open-Endedness Actually Demands</h2>
+    <p>
+      The phrase &ldquo;open-ended evolution&rdquo; (OEE) is easy to cheapen. If it only meant producing
+      patterns that never repeat, a random number generator or a drifting hash table would qualify.
+      Biologists and Artificial Life researchers mean something far more demanding.
+    </p>
+    <p>
+      Over roughly four billion years, terrestrial evolution has not merely explored variations inside a
+      pre-existing catalog of traits. It has repeatedly <strong>invented new levels of organization</strong>&mdash;from
+      replicating molecules to protocells, eukaryotes, multicellular bodies, nervous systems, eusocial
+      colonies, and symbolic culture&mdash;while organisms simultaneously rewrote the physical and chemical
+      environment around them. Evolution did not just find better answers; it kept changing the questions.
+    </p>
+
+    <div class="contrast-grid">
+      <div class="contrast-card muted-accent">
+        <div class="contrast-kicker">Achieved</div>
+        <h4>Bounded Novelty &amp; Local Arms Races</h4>
+        <p>
+          Sustained variation inside a fixed representation and fixed physics: new genomes, new glider
+          morphologies, host&ndash;parasite cycles, and diverse policies discovered within a bounded design space.
+        </p>
+      </div>
+      <div class="contrast-card target-accent">
+        <div class="contrast-kicker">Still Unachieved</div>
+        <h4>Unbounded Major Transitions</h4>
+        <p>
+          Autonomous, self-sustaining invention of new units of individuality, new inheritance channels,
+          and new environmental affordances&mdash;climbing upward in complexity without hitting a structural wall.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="where-we-stand">
+    <h2><span class="sec-num">02</span>Where the Field Stands Today</h2>
+    <p>
+      Computational ALife has attacked open-endedness from three distinct directions. Each has produced
+      genuine breakthroughs—and each runs into its own characteristic wall.
+    </p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 660 260" role="img" aria-labelledby="fig1-title fig1-desc">
+        <title id="fig1-title">Three Regimes of Evolutionary Complexity Over Time</title>
+        <desc id="fig1-desc">A conceptual diagram comparing Earth's biosphere climbing through major evolutionary transitions against classic ALife plateauing at a substrate ceiling and foundation-model-guided search starting higher but remaining bounded by human priors.</desc>
+
+        <!-- Axes -->
+        <line x1="58" y1="216" x2="628" y2="216" stroke="var(--border-strong)" stroke-width="1.4" />
+        <line x1="58" y1="22" x2="58" y2="216" stroke="var(--border-strong)" stroke-width="1.4" />
+
+        <!-- Subtle grid lines -->
+        <line x1="58" y1="168" x2="628" y2="168" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" />
+        <line x1="58" y1="120" x2="628" y2="120" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" />
+        <line x1="58" y1="72" x2="628" y2="72" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" />
+
+        <!-- Axis labels -->
+        <text x="343" y="246" text-anchor="middle" class="svg-axis">EVOLUTIONARY TIME &rarr;</text>
+        <text x="20" y="120" text-anchor="middle" class="svg-axis" transform="rotate(-90 20 120)">ORGANIZATIONAL COMPLEXITY</text>
+
+        <!-- Ceiling markers -->
+        <line x1="360" y1="158" x2="622" y2="158" stroke="var(--crimson)" stroke-width="1" stroke-dasharray="4 4" opacity="0.55" />
+        <text x="622" y="152" text-anchor="end" fill="var(--crimson)" class="svg-mono">fixed substrate ceiling</text>
+
+        <line x1="360" y1="106" x2="622" y2="106" stroke="var(--amber)" stroke-width="1" stroke-dasharray="4 4" opacity="0.55" />
+        <text x="622" y="100" text-anchor="end" fill="var(--amber)" class="svg-mono">prior / sandbox ceiling</text>
+
+        <!-- Curve 1: Biological OEE (stepwise major transitions) -->
+        <path d="M 62 208 C 110 205, 145 190, 175 186 C 195 183, 210 156, 240 152 C 275 148, 295 145, 320 142 C 345 138, 360 106, 395 100 C 430 94, 455 92, 480 86 C 505 80, 520 50, 560 40 C 585 34, 606 28, 624 22"
+              fill="none" stroke="var(--emerald)" stroke-width="2.6" stroke-linecap="round" />
+        <!-- Transition dots -->
+        <circle cx="205" cy="169" r="3.5" fill="var(--emerald)" />
+        <circle cx="356" cy="121" r="3.5" fill="var(--emerald)" />
+        <circle cx="518" cy="63" r="3.5" fill="var(--emerald)" />
+        <text x="515" y="34" text-anchor="end" fill="var(--emerald)" class="svg-label">Biological OEE</text>
+        <text x="515" y="47" text-anchor="end" class="svg-sub">major transitions raise the ceiling</text>
+
+        <!-- Curve 2: Foundation-Model Guided Search -->
+        <path d="M 62 150 C 125 134, 215 119, 315 113 C 415 109, 520 112, 622 110"
+              fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round" />
+        <text x="74" y="96" fill="var(--amber)" class="svg-label">FM-Guided ALife</text>
+        <text x="74" y="109" class="svg-sub">higher launchpad (borrowed human prior)</text>
+
+        <!-- Curve 3: Classic & Continuous ALife -->
+        <path d="M 62 211 C 110 194, 165 170, 235 166 C 300 163, 350 168, 405 164 C 460 161, 510 168, 565 164 C 590 162, 610 165, 622 164"
+              fill="none" stroke="var(--crimson)" stroke-width="2.2" stroke-linecap="round" />
+        <text x="235" y="185" fill="var(--crimson)" class="svg-label">Classic &amp; Continuous ALife</text>
+        <text x="235" y="198" class="svg-sub">initial burst &rarr; plateau or cyclic equilibrium</text>
+      </svg>
+      <figcaption>
+        <strong>Figure 1 &mdash; The Ceiling Problem.</strong> Computational systems reliably generate
+        early bursts of adaptation and novelty, but plateau once the expressivity of their fixed
+        interpreter, environment, or evaluation prior is exhausted. Earth&rsquo;s biosphere repeatedly
+        broke through ceilings by inventing new levels of individuality and rewriting its own physical
+        environment.
+      </figcaption>
+    </figure>
+
+    <div class="paradigm-list">
+      <div class="paradigm">
+        <div class="paradigm-head">
+          <span class="paradigm-title">Classic Digital Evolution</span>
+          <span class="paradigm-examples">Tierra &middot; Avida &middot; Geb &middot; Stringmol</span>
+        </div>
+        <p>
+          Self-replicating programs competing for CPU cycles and memory inside a virtual machine.
+          These worlds proved that parasites, immunity, hyperparasitism, and primitive division of
+          labor can emerge spontaneously from simple code.
+        </p>
+        <p class="stall-note">
+          <strong>Where it stalls:</strong> The instruction set and resource rules are fixed. Once
+          organisms saturate the available ecological tricks of the virtual CPU, macroevolution flattens
+          into neutral drift or repetitive arms races.
+        </p>
+      </div>
+
+      <div class="paradigm">
+        <div class="paradigm-head">
+          <span class="paradigm-title">Continuous &amp; Prebiotic Substrates</span>
+          <span class="paradigm-examples">Lenia &middot; Flow-Lenia &middot; Particle Life &middot; Code Soups</span>
+        </div>
+        <p>
+          Smooth spatial fields, particle chemistries, and self-constructing tapes replace discrete
+          agents with physics-like worlds. They exhibit astonishing morphogenesis, lifelike gliders,
+          localized computation, and even spontaneous emergence of self-replicators from random states.
+        </p>
+        <p class="stall-note">
+          <strong>Where it stalls:</strong> Sustained hereditary accumulation across scales remains
+          fragile. Patterns persist or diversify locally, yet rarely bootstrap higher-order
+          developmental hierarchies or multi-scale ecosystems on their own.
+        </p>
+      </div>
+
+      <div class="paradigm">
+        <div class="paradigm-head">
+          <span class="paradigm-title">AI- &amp; Foundation-Model-Guided Open-Endedness</span>
+          <span class="paradigm-examples">Novelty Search &middot; MAP-Elites &middot; POET &middot; OMNI &middot; ASAL</span>
+        </div>
+        <p>
+          Quality-diversity algorithms, agent&ndash;environment coevolution, and more recently
+          vision-language and large language models acting as automated judges of &ldquo;interestingness&rdquo;
+          have dramatically broadened what simulations can discover without hand-crafted fitness functions.
+        </p>
+        <p class="stall-note">
+          <strong>Where it stalls:</strong> Foundation models act as an external cultural compass, not
+          an internal evolutionary engine. They <em>borrow</em> open-endedness from a frozen snapshot of
+          human civilization rather than bootstrapping genuinely new meaning from first principles.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="missing-pieces">
+    <h2><span class="sec-num">03</span>The Five Missing Pieces</h2>
+    <p>
+      If brute-force compute alone hasn&rsquo;t unlocked open-endedness, what is structurally absent?
+      Across the OEE workshops and theoretical biology, five interlocking gaps stand out. None of them
+      is a minor tuning knob; each cuts directly into how we architect artificial worlds.
+    </p>
+
+    <ol class="gap-list">
+      <li class="gap-item">
+        <div class="gap-header">
+          <span class="gap-num">01</span>
+          <h3 class="gap-title">An Evolvable Interpreter (Semantic Closure)</h3>
+        </div>
+        <p>
+          In almost every computational simulation, the machinery that reads a genome and executes a
+          body&mdash;the virtual CPU, opcode table, or neural architecture&mdash;sits safely outside the
+          world, immutable. Organisms can only search inside the space that fixed interpreter permits.
+          In biology, ribosomes, polymerases, and gene regulatory networks are <em>made of the same
+          matter as the organism and co-evolve alongside it</em>.
+        </p>
+        <div class="gap-shift">
+          <div class="shift-col shift-now">
+            <span>Current simulations</span>
+            External, fixed genotype&ndash;phenotype map and immutable execution rules.
+          </div>
+          <div class="shift-col shift-need">
+            <span>Missing mechanism</span>
+            Endogenous decoding and construction: organisms capable of evolving new representations,
+            developmental pipelines, and inheritance channels.
+          </div>
+        </div>
+      </li>
+
+      <li class="gap-item">
+        <div class="gap-header">
+          <span class="gap-num">02</span>
+          <h3 class="gap-title">Unprestatable Affordances &amp; Deep Niche Construction</h3>
+        </div>
+        <p>
+          Most virtual worlds enumerate their mechanics up front: three resource types, five sensor
+          channels, a fixed reward loop. Physical matter does not work like a game menu. Molecules can
+          serve simultaneously as fuel, structural scaffolding, catalysts, membranes, or signals depending
+          on how life assembles them. When cyanobacteria invented oxygenic photosynthesis, they didn&rsquo;t
+          merely optimize an objective&mdash;they rewrote planetary chemistry and created wholly new
+          selection pressures.
+        </p>
+        <div class="gap-shift">
+          <div class="shift-col shift-now">
+            <span>Current simulations</span>
+            Pre-stated state spaces where agents act inside a passive, memoryless arena.
+          </div>
+          <div class="shift-col shift-need">
+            <span>Missing mechanism</span>
+            Compositional, conservation-law-governed substrates where agents build persistent external
+            artifacts that rewrite the physics of survival for descendants.
+          </div>
+        </div>
+      </li>
+
+      <li class="gap-item">
+        <div class="gap-header">
+          <span class="gap-num">03</span>
+          <h3 class="gap-title">Dynamic Individuality (Support for Major Transitions)</h3>
+        </div>
+        <p>
+          Standard evolutionary algorithms hard-code what counts as an &ldquo;individual&rdquo;: one
+          genome equals one organism, updated by a central birth&ndash;death loop. Yet life repeatedly
+          escapes complexity ceilings by inventing <em>new levels of individuality</em>&mdash;binding
+          independent replicators into cells, cells into bodies, bodies into colonies&mdash;suppressing
+          lower-level cheating so higher-level structure can accumulate.
+        </p>
+        <div class="gap-shift">
+          <div class="shift-col shift-now">
+            <span>Current simulations</span>
+            Fixed unit of selection with pre-defined agent boundaries and reproduction loops.
+          </div>
+          <div class="shift-col shift-need">
+            <span>Missing mechanism</span>
+            Emergent compartments, symbioses, and collective reproduction that let selection climb
+            recursively across nested scales without designer intervention.
+          </div>
+        </div>
+      </li>
+
+      <li class="gap-item">
+        <div class="gap-header">
+          <span class="gap-num">04</span>
+          <h3 class="gap-title">Non-Brittle, Hierarchically Modular Evolvability</h3>
+        </div>
+        <p>
+          Discrete instruction sets are notoriously fragile: flip a single opcode and the organism dies,
+          stranding evolution on jagged, disconnected peaks. Continuous neural weights, by contrast,
+          deform smoothly under perturbation but lack the clean combinatorial modularity of genes,
+          proteins, and developmental sub-circuits that can be duplicated, rewired, and reused intact.
+        </p>
+        <div class="gap-shift">
+          <div class="shift-col shift-now">
+            <span>Current simulations</span>
+            Either brittle discrete code or smooth, monolithic parameter vectors.
+          </div>
+          <div class="shift-col shift-need">
+            <span>Missing mechanism</span>
+            Rich neutral networks paired with compositional modularity&mdash;letting lineages drift
+            safely while recombining whole functional subsystems.
+          </div>
+        </div>
+      </li>
+
+      <li class="gap-item">
+        <div class="gap-header">
+          <span class="gap-num">05</span>
+          <h3 class="gap-title">Endogenous, Resource-Driven Ecological Necessity</h3>
+        </div>
+        <p>
+          Static fitness functions produce convergence; unconstrained novelty search drifts into
+          meaningless noise; LLM-scored interestingness imports a static cultural taste. In nature,
+          complexity is energetically expensive and never pursued for its own sake. Organisms build
+          elaborate sensors, immune systems, and societies because scarcity, parasites, predators, and
+          competitors relentlessly invalidate yesterday&rsquo;s solutions.
+        </p>
+        <div class="gap-shift">
+          <div class="shift-col shift-now">
+            <span>Current simulations</span>
+            External fitness objectives, aimless diversity bonuses, or human-trained judges.
+          </div>
+          <div class="shift-col shift-need">
+            <span>Missing mechanism</span>
+            Thermodynamic scarcity and dense coevolutionary ecology where increasing functional
+            complexity is continuously forced by survival itself.
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="wildcard">
+    <h2><span class="sec-num">04</span>The Wildcard: Principle vs. Scale</h2>
+    <p>
+      Even if we agree on these five ingredients, an honest fault line remains inside the field:
+      <strong>are we missing a single deep mathematical principle, or are we also starving our
+      simulations of scale?</strong>
+    </p>
+    <div class="wildcard-box">
+      <p>
+        Brute-force scaling a fixed, impoverished world only reaches its ceiling faster&mdash;a lesson
+        already learned from decades of larger grids and faster CPUs. Yet terrestrial major transitions
+        were extraordinarily rare events that unfolded across planetary spatial heterogeneity, trillions
+        of parallel lineages, and hundreds of millions of generations.
+      </p>
+      <p>
+        Even a substrate with the right compositional physics may require enough spatial room and
+        ecological isolation for fragile, history-changing innovations to survive, diversify, and
+        eventually collide instead of being immediately swept away by dominant replicators.
+      </p>
+    </div>
+
+    <blockquote class="pull">
+      Scaling an impoverished sandbox just hits the ceiling faster; starving a rich substrate of space
+      and time may kill major transitions in the cradle. Crossing the threshold likely requires both.
+    </blockquote>
+  </section>
+
+  <section id="compass">
+    <h2><span class="sec-num">05</span>A Working Compass</h2>
+    <p>
+      Why does an unsolved problem from theoretical Artificial Life matter right now? Two reasons.
+    </p>
+    <p>
+      First, it keeps us intellectually honest. Whenever a new simulation produces mesmerizing
+      animations, or an LLM-driven loop generates thousands of clever programs, the right question is
+      still the hard one: <em>did the system invent a new level of organization, or is it remixing
+      affordances we quietly built in?</em>
+    </p>
+    <p>
+      Second, the question is no longer confined to academic sandboxes. As autonomous software agents,
+      self-modifying codebases, and evolutionary AI ecosystems begin operating on open networks,
+      understanding what separates bounded optimization from genuine open-ended dynamics stops being
+      merely philosophical&mdash;it becomes essential engineering and safety science.
+    </p>
+    <p>
+      The path forward runs through humble, testable ground: minimal self-constructing substrates,
+      conservation-law physics, measurable multi-scale diagnostics, and honest code-level audits of
+      what our systems actually do when nobody is steering them. The threshold is still ahead of us&mdash;which
+      is precisely what makes this the most interesting frontier in computation.
+    </p>
+  </section>
+
+  <section class="refs" aria-labelledby="refs-heading">
+    <h2 id="refs-heading">Selected Touchstones</h2>
+    <ul class="ref-list">
+      <li><strong>J. von Neumann (1966)</strong> &mdash; <em>Theory of Self-Reproducing Automata</em>. The foundational distinction between mere copying and universal construction.</li>
+      <li><strong>T. S. Ray (1991)</strong> &mdash; <em>An Approach to the Synthesis of Life (Tierra)</em>. Emergent parasitism and ecological dynamics in self-replicating machine code.</li>
+      <li><strong>H. H. Pattee (1995)</strong> &mdash; <em>Evolving Self-Reference: Matter, Symbols, and Semantic Closure</em>. Why open-endedness requires coupling symbolic descriptions to the physical machinery that interprets them.</li>
+      <li><strong>J. Maynard Smith &amp; E. Szathm&aacute;ry (1995)</strong> &mdash; <em>The Major Transitions in Evolution</em>. How life climbs scales by inventing new units of individuality and inheritance.</li>
+      <li><strong>S. A. Kauffman (2000)</strong> &mdash; <em>Investigations</em>. Unprestatable phase spaces and the &ldquo;adjacent possible&rdquo; in biosphere evolution.</li>
+      <li><strong>K. O. Stanley &amp; J. Lehman (2015)</strong> &mdash; <em>Why Greatness Cannot Be Planned</em>. The limits of static objectives and the case for novelty and stepping stones.</li>
+      <li><strong>T. Taylor, M. Bedau, A. Channon, D. Ackley, W. Banzhaf, et al. (2016)</strong> &mdash; <em>Open-Ended Evolution: Perspectives from the OEE Workshop in York</em> (<em>Artificial Life</em>, 22(3)). The field&rsquo;s canonical taxonomy of OEE hallmarks and bottlenecks.</li>
+      <li><strong>B. W.-C. Chan (2019)</strong> &mdash; <em>Lenia: Biology of Artificial Life</em>. Continuous cellular automata exhibiting rich lifelike morphogenesis.</li>
+      <li><strong>A. Kumar, C. Lu, L. Kirsch, Y. Tang, K. O. Stanley, P. Isola, D. Ha (2024)</strong> &mdash; <em>Automating the Search for Artificial Life with Foundation Models (ASAL)</em>. Using vision-language priors to search ALife substrates automatically.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span><strong>CraftLinks / CraftLife</strong> &mdash; Independent Artificial Life Lab</span>
+    <span>
+      <a href="../">&larr; Home</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/craftlinks">github.com/craftlinks</a>
+    </span>
+  </footer>
+</article>
+
+<script>
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    var label = document.getElementById('theme-label');
+    var printBtn = document.getElementById('print-btn');
+
+    function isDark() {
+      return document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+    function sync() {
+      if (label) label.textContent = isDark() ? 'Light' : 'Dark';
+    }
+    sync();
+
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+        sync();
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+    }
+  })();
+</script>
+</body>
+</html>
