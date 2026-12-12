@@ -591,6 +591,109 @@
       color: var(--ink-strong);
     }
 
+    /* Life-Like Hierarchy Ladder */
+    .ladder {
+      margin: 1.5rem 0 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .ladder-row {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 0.5rem 1.15rem;
+      padding: 0.95rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .ladder-row:last-child {
+      border-bottom: none;
+    }
+
+    .ladder-row.is-biology {
+      background: var(--emerald-soft);
+    }
+
+    .ladder-tier {
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      line-height: 1.3;
+    }
+
+    .ladder-sub {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-top: 0.2rem;
+    }
+
+    .ladder-body {
+      font-size: 0.89rem;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .ladder-divider {
+      background: var(--crimson-soft);
+      border-top: 1px dashed var(--crimson);
+      border-bottom: 1px dashed var(--crimson);
+      padding: 0.36rem 1.2rem;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      text-align: center;
+    }
+
+    /* Compact prose lists */
+    .prose-list {
+      margin: 0.85rem 0 1.35rem;
+      padding-left: 1.25rem;
+    }
+
+    .prose-list li {
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .prose-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .mirage-callout {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      border-radius: 4px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.4rem 0 1.6rem;
+    }
+
+    .mirage-callout-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.4rem;
+    }
+
+    .mirage-callout p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.62;
+    }
+
     /* Wildcard Callout */
     .wildcard-box {
       background: var(--surface-alt);
@@ -659,7 +762,7 @@
 
     @media (max-width: 620px) {
       .pamphlet { padding: 2.25rem 1.15rem 3.5rem; }
-      .contrast-grid, .gap-shift { grid-template-columns: 1fr; }
+      .contrast-grid, .gap-shift, .ladder-row { grid-template-columns: 1fr; }
       .nav-btn .btn-text-hide { display: none; }
     }
 
@@ -667,7 +770,7 @@
       .site-nav, .nav-actions { display: none !important; }
       body { background: #ffffff; color: #111111; font-size: 10.5pt; }
       .pamphlet { max-width: 100%; padding: 0; }
-      .gap-item, .paradigm, figure.diagram, .verdict { break-inside: avoid; }
+      .gap-item, .paradigm, figure.diagram, .verdict, .ladder, .mirage-callout { break-inside: avoid; }
     }
   </style>
 </head>
@@ -712,15 +815,15 @@
     <h1>The Uncrossed Threshold</h1>
     <p class="deck">
       A short state-of-the-union on open-ended evolution in computational Artificial Life: why every digital
-      biosphere still hits a ceiling, what foundation models do and do not solve, and the five structural
-      pieces still missing.
+      biosphere still hits a ceiling, why &ldquo;life-like&rdquo; dynamics are not yet life, and the five
+      structural pieces still missing.
     </p>
     <div class="byline">
       <span><strong>CraftLinks / CraftLife</strong> &mdash; Independent Artificial Life Lab</span>
       <span class="dot">&middot;</span>
       <span>December 2026</span>
       <span class="dot">&middot;</span>
-      <span>6 min read</span>
+      <span>8 min read</span>
     </div>
   </header>
 
@@ -891,8 +994,115 @@
     </div>
   </section>
 
+  <section id="lifelike-mirage">
+    <h2><span class="sec-num">03</span>The &ldquo;Life-Like&rdquo; Mirage: From Brownian Motion to Lenia</h2>
+    <p>
+      Before diagnosing what is missing, we have to confront visual Artificial Life&rsquo;s oldest blind
+      spot: <strong>our primate animacy detector is ridiculously easy to fool.</strong> In 1944, Fritz
+      Heider and Marianne Simmel showed that two moving triangles and a circle are enough for human
+      observers to spin rich stories of pursuit, fear, and intent. A century earlier, Robert Brown
+      initially wondered whether jittering pollen grains under his microscope were alive.
+    </p>
+    <p>
+      Modern continuous simulations like <strong>Lenia</strong>, Particle Life, and neural cellular
+      automata trigger that exact same perceptual reflex at much higher visual fidelity. Smooth,
+      squirming, self-propelled gliders look unmistakably microbial. Yet skepticism here is not too
+      harsh&mdash;it is essential. To see what systems like Lenia actually achieve, we have to place them
+      honestly on the dynamical hierarchy between random walks and living cells.
+    </p>
+
+    <div class="ladder" role="region" aria-label="From life-like illusions to Darwinian organisms">
+      <div class="ladder-row">
+        <div class="ladder-tier">
+          1. Stochastic Motion
+          <span class="ladder-sub">Brownian motion &middot; random walks</span>
+        </div>
+        <div class="ladder-body">
+          Pure external thermal or random agitation. Zero internal organization, zero boundary, zero
+          recovery from perturbation. Any &ldquo;life-like&rdquo; impression sits 100% in the observer.
+        </div>
+      </div>
+
+      <div class="ladder-row">
+        <div class="ladder-tier">
+          2. Collective Motion
+          <span class="ladder-sub">Boids &middot; Vicsek &middot; swarmalators</span>
+        </div>
+        <div class="ladder-body">
+          Convincing &ldquo;agentic&rdquo; swarms emerge from local alignment rules, but the
+          <em>individual</em> is cheated in by the programmer: each particle is already a hard-coded
+          object with persistence and state. What emerges is collective geometry, not the organism.
+        </div>
+      </div>
+
+      <div class="ladder-row">
+        <div class="ladder-tier">
+          3. Dissipative Solitons
+          <span class="ladder-sub">Lenia &middot; reaction&ndash;diffusion &middot; flames</span>
+        </div>
+        <div class="ladder-body">
+          <strong>A genuine step forward:</strong> there is no hard-coded agent struct. A Lenia
+          <em>Orbium</em> is a localized, self-maintaining attractor in a continuous field whose
+          boundary is emergent and actively heals small perturbations. Yet the same is true of a
+          <strong>candle flame, a smoke ring, or a hurricane</strong>&mdash;physics, not yet biology.
+        </div>
+      </div>
+
+      <div class="ladder-divider">The Uncrossed Chasm &mdash; Physics That Looks Alive vs. Life That Evolves</div>
+
+      <div class="ladder-row is-biology">
+        <div class="ladder-tier">
+          4. Darwinian Organisms
+          <span class="ladder-sub">living cells &middot; target ALife</span>
+        </div>
+        <div class="ladder-body">
+          Self-maintaining dissipative systems <em>coupled to decoupled, mutable heredity</em>, driven
+          by thermodynamic work cycles harvesting scarce free energy, capable of cumulative adaptation
+          and major evolutionary transitions across generations.
+        </div>
+      </div>
+    </div>
+
+    <h3>Why Classic Lenia Belongs With Candle Flames, Not Cells</h3>
+    <ul class="prose-list">
+      <li>
+        <strong>No decoupled heredity:</strong> A vanilla Lenia glider carries no mutable, heritable
+        internal description that specifies how to build itself across generations. Tellingly, to get
+        anything resembling evolution in <em>Flow-Lenia</em>, researchers had to explicitly add mass
+        conservation and localized, advected parameter fields&mdash;injecting a rudimentary genome by hand.
+      </li>
+      <li>
+        <strong>No thermodynamic work cycle:</strong> Living systems harvest free energy from
+        environmental gradients to construct and repair themselves against entropy. In standard Lenia,
+        the update rule injects &ldquo;energy&rdquo; uniformly at every pixel; the glider never has to
+        metabolize a scarce world.
+      </li>
+      <li>
+        <strong>Curated fragility:</strong> Most striking Lenia &ldquo;species&rdquo; live on razor-thin
+        islands in kernel-parameter space, located via human curation or search algorithms like ASAL.
+        Drop them into a noisy, heterogeneous environment or collide unfamiliar species, and the
+        creature usually collapses into extinction or uniform static.
+      </li>
+    </ul>
+
+    <div class="mirage-callout">
+      <div class="mirage-callout-label">What &ldquo;Life-Like&rdquo; Actually Teaches Us</div>
+      <p>
+        The deepest scientific value of Lenia, flocking, and reaction&ndash;diffusion is paradoxically
+        <strong>deflationary</strong>. Just as Alan Turing&rsquo;s 1952 morphogenesis equations showed
+        that nature does not need a genetic blueprint for every stripe on a zebra, these systems show how
+        much of <em>shape, symmetry, locomotion, self-repair, and apparent purpose</em> comes
+        <strong>&ldquo;for free&rdquo; from generic local physics</strong>&mdash;without brains, goals,
+        or natural selection. They sharpen our view of real biology by stripping away what life did
+        <em>not</em> have to invent, inoculating us against the &ldquo;agency mirage,&rdquo; and giving
+        us a clean prebiotic testbed for asking how a mere dissipative soliton (a flame) might acquire
+        heritable memory and cross into a Darwinian individual (a protocell).
+      </p>
+    </div>
+  </section>
+
   <section id="missing-pieces">
-    <h2><span class="sec-num">03</span>The Five Missing Pieces</h2>
+    <h2><span class="sec-num">04</span>The Five Missing Pieces</h2>
     <p>
       If brute-force compute alone hasn&rsquo;t unlocked open-endedness, what is structurally absent?
       Across the OEE workshops and theoretical biology, five interlocking gaps stand out. None of them
@@ -1028,7 +1238,7 @@
   </section>
 
   <section id="wildcard">
-    <h2><span class="sec-num">04</span>The Wildcard: Principle vs. Scale</h2>
+    <h2><span class="sec-num">05</span>The Wildcard: Principle vs. Scale</h2>
     <p>
       Even if we agree on these five ingredients, an honest fault line remains inside the field:
       <strong>are we missing a single deep mathematical principle, or are we also starving our
@@ -1055,7 +1265,7 @@
   </section>
 
   <section id="compass">
-    <h2><span class="sec-num">05</span>A Working Compass</h2>
+    <h2><span class="sec-num">06</span>A Working Compass</h2>
     <p>
       Why does an unsolved problem from theoretical Artificial Life matter right now? Two reasons.
     </p>
@@ -1082,6 +1292,8 @@
   <section class="refs" aria-labelledby="refs-heading">
     <h2 id="refs-heading">Selected Touchstones</h2>
     <ul class="ref-list">
+      <li><strong>F. Heider &amp; M. Simmel (1944)</strong> &mdash; <em>An Experimental Study of Apparent Behavior</em>. Classic demonstration of how easily human observers attribute agency and intent to simple moving geometry.</li>
+      <li><strong>A. M. Turing (1952)</strong> &mdash; <em>The Chemical Basis of Morphogenesis</em>. How biological form and pattern arise &ldquo;for free&rdquo; from local reaction&ndash;diffusion physics.</li>
       <li><strong>J. von Neumann (1966)</strong> &mdash; <em>Theory of Self-Reproducing Automata</em>. The foundational distinction between mere copying and universal construction.</li>
       <li><strong>T. S. Ray (1991)</strong> &mdash; <em>An Approach to the Synthesis of Life (Tierra)</em>. Emergent parasitism and ecological dynamics in self-replicating machine code.</li>
       <li><strong>H. H. Pattee (1995)</strong> &mdash; <em>Evolving Self-Reference: Matter, Symbols, and Semantic Closure</em>. Why open-endedness requires coupling symbolic descriptions to the physical machinery that interprets them.</li>
