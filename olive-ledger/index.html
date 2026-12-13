@@ -252,7 +252,7 @@
             <td><strong>Resonant Morse-Network Chemistry</strong><br /><em>&ldquo;Phonon-Matter&rdquo;</em></td>
             <td><span class="badge badge-round">R2</span></td>
             <td class="score-cell">3.5 / 10<span class="score-bar"><span class="score-fill low" style="width:35%"></span></span></td>
-            <td><span class="badge badge-ext">MVP Tested</span></td>
+            <td><span class="badge badge-ext">MVP Tested</span><br /><a href="phonon-matter/" class="score-report-link" onclick="event.stopPropagation()">Full Report &rarr;</a></td>
             <td>Pure Morse atoms collapse into solid crystals (<strong>confirmed: 99.1% z &ge; 6</strong>); local drag kills phonons; acoustic band surprisingly mutation-tolerant.</td>
           </tr>
           <tr class="clickable-row" data-round="r3" data-target="prop-g">
@@ -841,6 +841,10 @@
             <li><strong>P3 Softening Confirmed + Surprise:</strong> Dimer frequency softened by &gt;60% near dissociation (&omega;/&omega;<sub>0</sub> = 0.391 at 90% depth). <em>Surprise:</em> under broad acoustic-band driving (0.85&omega;<sub>0</sub>), a 2.8&times; single-atom mass mutation still transmitted <strong>93.5%</strong> of wildtype energy!</li>
             <li><strong>P4 Confirmed:</strong> Max accurate &Delta;t &approx; 0.005; single-core Zig hits <strong>24.2M pairs/s</strong> (317 steps/s at N = 10,000 &rArr; ~36.5 CPU-days per 10<sup>9</sup> steps).</li>
           </ul>
+          <div class="report-cta-row">
+            <a href="phonon-matter/" class="report-cta-btn">Read full experimental report &rarr;</a>
+            <span style="font-size:0.8rem;color:var(--ink-muted);">Full methods, visuals, implementation walkthrough &amp; failure exposition</span>
+          </div>
         </div>
       </div>
 
@@ -868,7 +872,7 @@
           <li><strong>CoM Drag vs. Light Internal Damping Is Physically Impossible Locally <span class="c-tag">C01</span> <span class="c-tag">C03</span>:</strong> Lab-frame Stokes drag (-&gamma;<strong>v</strong><sub>i</sub>) damps CoM and internal bond vibrations at the exact same rate; pairwise DPD friction damps internal vibrations while leaving CoM undamped (the exact opposite!). Separating them requires illegal connected-component clustering every step.</li>
           <li><strong>Anharmonic Detuning, IVR Scrambling &amp; High-Q Brittleness <span class="c-tag">C07</span> <span class="c-tag">C09</span> <span class="c-tag">C13</span>:</strong> Near dissociation, Morse frequency softens (&omega;(E) &rarr; 0), detuning bonds out of resonance while O(1) anharmonicity scrambles modes via IVR in 3&ndash;10 periods. High-Q modes (Q&#8819; 20–50) prevent collisional capture and shatter under a single mass mutation (&delta;&omega;/&omega;~ 1/L).</li>
           <li><strong>Cleavage&ndash;Synthesis Asymmetry <span class="c-tag">C07</span> <span class="c-tag">C08</span> <span class="c-tag">C13</span>:</strong> Focusing kinetic energy into a bond is local heating&mdash;it breaks bonds, never reduces entropy to selectively align and template-polymerize daughter chains.</li>
-          <li><strong>Zero Compartments &amp; Symplectic Stiffness Wall <span class="c-tag">C06</span> <span class="c-tag">C14</span>:</strong> Four isotropic species cannot form selective bilayers, and resolving stiff Morse vibrations requires &Delta;t &le;sssim 0.02–0.05&thinsp;&omega;<sub>max</sub><sup>&minus;1</sup> &rArr; 10<sup>14</sup>–10<sup>15</sup> <code>exp()</code> ops for 10<sup>3</sup> generations (100&ndash;1,000&times; slower than overdamped models).</li>
+          <li><strong>Zero Compartments &amp; Symplectic Stiffness Wall <span class="c-tag">C06</span> <span class="c-tag">C14</span>:</strong> Four isotropic species cannot form selective bilayers, and resolving stiff Morse vibrations requires &Delta;t &lesssim; 0.02&ndash;0.05&thinsp;&omega;<sub>max</sub><sup>&minus;1</sup> &rArr; 10<sup>14</sup>&ndash;10<sup>15</sup> <code>exp()</code> ops for 10<sup>3</sup> generations (100&ndash;1,000&times; slower than overdamped models).</li>
         </ol>
         <h3>Prior Art &amp; Novelty (3.5 / 10)</h3>
         <div class="prior-wrap">
