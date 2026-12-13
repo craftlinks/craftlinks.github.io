@@ -246,6 +246,10 @@
       border-left-color: var(--accent-hover);
     }
 
+    .pamphlet-card + .pamphlet-card {
+      margin-top: 0.9rem;
+    }
+
     .pamphlet-kicker {
       display: block;
       font-size: 0.72rem;
@@ -337,7 +341,7 @@
 
     <main>
       <section aria-labelledby="pamphlets-heading">
-        <h2 id="pamphlets-heading">Pamphlets</h2>
+        <h2 id="pamphlets-heading">Pamphlets &amp; Ledgers</h2>
         <a class="pamphlet-card" href="open-ended-evolution/">
           <span class="pamphlet-kicker">State of the Field &middot; Pamphlet No. 01 &middot; Dec 2026</span>
           <span class="pamphlet-title">The Uncrossed Threshold: Open-Ended Evolution in Artificial Life</span>
@@ -347,6 +351,17 @@
             than living cells, and the five structural pieces still missing.
           </p>
           <span class="pamphlet-cta">Read the pamphlet &rarr;</span>
+        </a>
+        <a class="pamphlet-card" href="olive-ledger/">
+          <span class="pamphlet-kicker">Project Olive &middot; Adversarial Ledger &middot; Rounds 1&ndash;4</span>
+          <span class="pamphlet-title">The Olive Substrate Ledger: 13 Proposals &amp; Adversarial Audits</span>
+          <p class="pamphlet-desc">
+            Complete design-by-elimination record of thirteen candidate open-ended Artificial Life
+            substrates (A&ndash;L plus external <code>PROPOSAL-G.md</code>) audited against hard
+            constraints <code>C01</code>&ndash;<code>C14</code>, prior-art novelty checks, and the
+            reusable primitives salvaged from the wreckage.
+          </p>
+          <span class="pamphlet-cta">Open the ledger &rarr;</span>
         </a>
       </section>
 

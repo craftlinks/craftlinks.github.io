@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Complete adversarial design-by-elimination ledger for Project Olive: 13 open-ended Artificial Life substrate proposals across 4 rounds, audited against hard physical and informational constraints C01–C14." />
+  <link rel="icon" type="image/svg+xml" href="../alabs.svg" />
+  <title>The Olive Substrate Ledger — 13 Proposals &amp; Adversarial Audits | CraftLinks</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Breadcrumb">
+  <div class="site-nav-inner">
+    <div class="breadcrumbs">
+      <a href="../" class="brand">
+        <img src="../alabs.svg" alt="" class="brand-mark" width="22" height="22" />
+        <span>CraftLinks</span>
+      </a>
+      <span class="sep">/</span>
+      <span>Olive Substrate Ledger</span>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="nav-btn" id="toggle-all-btn" title="Expand or collapse all proposal dossiers">
+        <span id="toggle-all-label">Collapse All</span>
+      </button>
+      <button type="button" class="nav-btn" id="print-btn" title="Print or save as PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span class="btn-hide">Print</span>
+      </button>
+      <button type="button" class="nav-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="theme-label">Theme</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+  <header class="hero">
+    <span class="kicker">Project Olive &middot; Design-by-Elimination Ledger &middot; Rounds 1&ndash;4</span>
+    <h1>The Olive Substrate Ledger</h1>
+    <p class="deck">
+      Thirteen candidate Artificial Life substrates proposed and systematically killed against a
+      hardening constitution of physical, informational, and computational constraints&mdash;before
+      writing a single line of simulation code.
+    </p>
+    <div class="byline">
+      <span><strong>CraftLinks / CraftLife</strong> &mdash; Independent Artificial Life Lab</span>
+      <span class="dot">&middot;</span>
+      <span>December 2026</span>
+      <span class="dot">&middot;</span>
+      <span>Companion to <a href="../open-ended-evolution/">The Uncrossed Threshold</a></span>
+    </div>
+  </header>
+
+  <section class="stats-grid" aria-label="Ledger summary statistics">
+    <div class="stat-card">
+      <div class="stat-val accent">13</div>
+      <div class="stat-label">Proposals Audited</div>
+      <div class="stat-sub">A&ndash;L + External <code>PROPOSAL-G.md</code></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val crimson">0 / 13</div>
+      <div class="stat-label">Survivors So Far</div>
+      <div class="stat-sub">13 killed as written across 4 rounds</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val emerald">6.5 / 10</div>
+      <div class="stat-label">Peak Novelty</div>
+      <div class="stat-sub">Proposals D, H, J, and G-Ext</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">C01&ndash;C14</div>
+      <div class="stat-label">Hard Constraints</div>
+      <div class="stat-sub">Tightened after every audit round</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="scorecard-heading">
+    <h2 id="scorecard-heading"><span class="sec-tag">00</span>Master Scorecard</h2>
+    <p>
+      Every proposal was audited by an independent adversarial reviewer tasked with checking
+      <code>C01</code>&ndash;<code>C14</code>, searching the Artificial Life and condensed-matter
+      prior-art literature for novelty, and surfacing new loopholes in the constraint constitution.
+      Click any row to jump directly to its full dossier.
+    </p>
+
+    <div class="filter-bar" role="group" aria-label="Filter proposals by round">
+      <button type="button" class="filter-pill active" data-filter="all">All (13)</button>
+      <button type="button" class="filter-pill" data-filter="r1">Round 1 &middot; A&ndash;C</button>
+      <button type="button" class="filter-pill" data-filter="r2">Round 2 &middot; D&ndash;F</button>
+      <button type="button" class="filter-pill" data-filter="r3">Round 3 &middot; G&ndash;I</button>
+      <button type="button" class="filter-pill" data-filter="r4">Round 4 &middot; J&ndash;L &amp; G-Ext</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Proposal</th>
+            <th>Round</th>
+            <th>Novelty</th>
+            <th>Verdict</th>
+            <th>Primary Fatal Collisions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="clickable-row" data-round="r1" data-target="prop-a">
+            <td><strong>A</strong></td>
+            <td><strong>Folded Polymer Lattice</strong><br /><em>&ldquo;Bead-World&rdquo;</em></td>
+            <td><span class="badge badge-round">R1</span></td>
+            <td class="score-cell">2.5 / 10<span class="score-bar"><span class="score-fill low" style="width:25%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>2D hex steric paralysis (<code>C14</code>), 1-hop trimer bypass (<code>C13</code>), duplex bricks &amp; tar (<code>C05</code>/<code>C10</code>).</td>
+          </tr>
+          <tr class="clickable-row" data-round="r1" data-target="prop-b">
+            <td><strong>B</strong></td>
+            <td><strong>Spatial Interaction Nets</strong><br /><em>&ldquo;Alchemical Nets&rdquo;</em></td>
+            <td><span class="badge badge-round">R1</span></td>
+            <td class="score-cell">4.0 / 10<span class="score-bar"><span class="score-fill mid" style="width:40%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>Planarity vs. ghost-wire paradox (<code>C03</code>/<code>C06</code>), <code>clone-node</code> grey goo / hidden VM (<code>C08</code>/<code>C10</code>), principal-port slag (<code>C09</code>).</td>
+          </tr>
+          <tr class="clickable-row" data-round="r1" data-target="prop-c">
+            <td><strong>C</strong></td>
+            <td><strong>Signal-Bearing Particles</strong><br /><em>&ldquo;Circuit-Matter&rdquo;</em></td>
+            <td><span class="badge badge-round">R1</span></td>
+            <td class="score-cell">4.0 / 10<span class="score-bar"><span class="score-fill mid" style="width:40%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>Writable <code>u16</code> 1-particle prions &amp; Maxwell demons (<code>C05</code>/<code>C10</code>), micro-VM vs. timing cliff (<code>C08</code>/<code>C09</code>), JohnnyVon 2D tangling (<code>C14</code>).</td>
+          </tr>
+          <tr class="clickable-row" data-round="r2" data-target="prop-d">
+            <td><strong>D</strong></td>
+            <td><strong>2.5D Bell&ndash;Evans Tensegrity</strong><br /><em>&ldquo;Tensegrity Chemistry&rdquo;</em></td>
+            <td><span class="badge badge-round">R2</span></td>
+            <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>2.5D membrane&ndash;crossing paradox (<code>C06</code>/<code>D02</code>), unbonded fuel energy-bank debit (<code>C05</code>), collision-spike tar, stiff MD wall (<code>C14</code>).</td>
+          </tr>
+          <tr class="clickable-row" data-round="r2" data-target="prop-e">
+            <td><strong>E</strong></td>
+            <td><strong>Screened-Field Cavity</strong><br /><em>&ldquo;Electro-Loom&rdquo;</em></td>
+            <td><span class="badge badge-round">R2</span></td>
+            <td class="score-cell">5.5 / 10<span class="score-bar"><span class="score-fill mid" style="width:55%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>Retarded-wake perpetual motion (<code>C05</code>), Maximum-Principle dumb-blob bypass (<code>C13</code>), salt crystals, monopole pore paradox (<code>C06</code>), PM FFT wall.</td>
+          </tr>
+          <tr class="clickable-row" data-round="r2" data-target="prop-f">
+            <td><strong>F</strong></td>
+            <td><strong>Resonant Morse Networks</strong><br /><em>&ldquo;Phonon-Matter&rdquo;</em></td>
+            <td><span class="badge badge-round">R2</span></td>
+            <td class="score-cell">3.5 / 10<span class="score-bar"><span class="score-fill low" style="width:35%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>Zero barrier &amp; unbounded valence crystal collapse (<code>C05</code>/<code>C07</code>), local CoM-vs-internal drag impossibility (<code>C01</code>/<code>C03</code>), anharmonic IVR &amp; MD stiffness.</td>
+          </tr>
+          <tr class="clickable-row" data-round="r3" data-target="prop-g">
+            <td><strong>G</strong></td>
+            <td><strong>Active-Condensate Voxel Loom</strong><br /><em>&ldquo;Coacervate Loom&rdquo;</em></td>
+            <td><span class="badge badge-round">R3</span></td>
+            <td class="score-cell">3.5 / 10<span class="score-bar"><span class="score-fill low" style="width:35%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>Inverted Zwicker fission sign (Ostwald ripening, <code>C06</code>), hidden RNA folding oracle (<code>C01</code>/<code>C08</code>), sticker-tail parasites (<code>C10</code>/<code>C13</code>), KMC chatter &amp; <code>free_slots &lt; L</code> freeze.</td>
+          </tr>
+          <tr class="clickable-row" data-round="r3" data-target="prop-h">
+            <td><strong>H</strong></td>
+            <td><strong>3D BFM Allosteric Origami</strong><br /><em>&ldquo;Voxel-Fold&rdquo;</em></td>
+            <td><span class="badge badge-round">R3</span></td>
+            <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>3-vesicle 64<sup>3</sup> box &amp; 25&ndash;50 CPU-day budget (<code>C14</code>), 3-bead hinge trimer bypass (<code>C13</code>), Astumian sign error, non-dividing implicit vesicles, <code>P(2,2,1)</code> bond piercing.</td>
+          </tr>
+          <tr class="clickable-row" data-round="r3" data-target="prop-i">
+            <td><strong>I</strong></td>
+            <td><strong>Directional Patch-Origami</strong><br /><em>&ldquo;Patch-Origami&rdquo;</em></td>
+            <td><span class="badge badge-round">R3</span></td>
+            <td class="score-cell">3.5 / 10<span class="score-bar"><span class="score-fill low" style="width:35%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>2D interior-copying geometric paradox (<code>C07</code>), exponential plate freezing (<code>C14</code>), hidden ~560-param STAM tensor (<code>C08</code>/<code>C12</code>), un-dividable masonry corrals (<code>C06</code>).</td>
+          </tr>
+          <tr class="clickable-row" data-round="r4" data-target="prop-j">
+            <td><strong>J</strong></td>
+            <td><strong>Ballistic Flux-Cavity LGA</strong><br /><em>&ldquo;Photon-Loom&rdquo; (Path 1)</em></td>
+            <td><span class="badge badge-round">R4</span></td>
+            <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>Liouville&rsquo;s theorem / &eacute;tendue limit inverts cavity concentration (<code>C05</code>/<code>C13</code>), 1-atom retroreflector bypass, Margolus cross-block bond breakage, uncopyable <code>R</code>/<code>T</code> species.</td>
+          </tr>
+          <tr class="clickable-row" data-round="r4" data-target="prop-k">
+            <td><strong>K</strong></td>
+            <td><strong>Active-Emulsion + 3D Chains</strong><br /><em>&ldquo;Emulsion-Fold&rdquo; (Path 2)</em></td>
+            <td><span class="badge badge-round">R4</span></td>
+            <td class="score-cell">4.0 / 10<span class="score-bar"><span class="score-fill mid" style="width:40%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>Sub-&xi; micro-pocket impossibility (d<sub>poly</sub> &lt; &xi;<sub>CH</sub>, <code>C13</code>), Zwicker suicide-droplet cliff (<code>C06</code>), 4th-order &nabla;<sup>4</sup>&psi; stiffness &amp; 2-voxel halo (<code>C14</code>), Anti-Scalar-Blob fail.</td>
+          </tr>
+          <tr class="clickable-row" data-round="r4" data-target="prop-l">
+            <td><strong>L</strong></td>
+            <td><strong>Explicit-Solvent 3D Protocells</strong><br /><em>&ldquo;Dry-Cleft 3D&rdquo; (Path 3)</em></td>
+            <td><span class="badge badge-round">R4</span></td>
+            <td class="score-cell">4.5 / 10<span class="score-bar"><span class="score-fill mid" style="width:45%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>Membrane-core / Deamer desolvation bypass (<code>C13</code>), 94% bulk-water GPU tax (12&ndash;145 GPU-days, <code>C14a</code>), osmotic lysis &ne; fission (<code>C06</code>), DPD phantom crossing (<code>C03</code>).</td>
+          </tr>
+          <tr class="clickable-row" data-round="r4" data-target="prop-gext">
+            <td><strong>G-Ext</strong></td>
+            <td><strong>Chiral Ring 3D Lattice Gas</strong><br /><em>External <code>PROPOSAL-G.md</code></em></td>
+            <td><span class="badge badge-ext">R4 &middot; EXT</span></td>
+            <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
+            <td><span class="badge badge-kill">KILL</span></td>
+            <td>0-bit R<sub>16</sub> &amp; self-extruding pitch-5 corkscrew helix (<code>C10</code>/<code>C13</code>), disguised 1-to-1 copy kernel (<code>C08</code>), 170&times; over-cooled T&rarr; 0 freeze (<code>C05</code>), 1/384 search-vs-decay &amp; 9-layer masonry box (<code>C06</code>/<code>C14</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="constitution-drawer">
+      <summary>
+        <span>Reference: The Living Constraint Constitution (<code>C01</code>&ndash;<code>C14</code> + Round 4 Refinements)</span>
+        <span class="drawer-hint">Click to expand / collapse</span>
+      </summary>
+      <div class="constitution-grid">
+        <div class="c-item"><strong>C01</strong> <b>No Privileged Organism Struct or Folding Oracle.</b> Zero lifecycle tables, connected-component entity lookups, or hardcoded polymer/base-pair folding oracles inside the physics kernel.</div>
+        <div class="c-item"><strong>C02</strong> <b>No External Fitness or Cultural Judge.</b> Zero global objectives, novelty bonuses, or LLM/VLM scoring inside the step function.</div>
+        <div class="c-item"><strong>C03</strong> <b>Strictly Local, Homogeneous, Symmetric Laws.</b> Bounded metric neighborhoods, bounded bond lengths (r&le; r<sub>max</sub>), non-crossing on both motion &amp; bond creation, no soft-core phantom crossing, local-only dissipation, permutation-symmetric contention, zero grid pinning.</div>
+        <div class="c-item"><strong>C04</strong> <b>Strict Conservation &amp; Steric Consistency of Matter.</b> Total matter bit-identical every step; material leaving groups <code>F</code> keep consistent excluded volume bound and free (pure conformational port energy excitation allowed).</div>
+        <div class="c-item"><strong>C05</strong> <b>Closed-Loop Non-Equilibrium Thermodynamics.</b> Monotonic energy decay with sources off (zero Maxwell demons, retarded wakes, or hybrid drift); mechanistic energy transduction (no virtual energy banks); microscopic reversibility; passive thermal decay; finite-T discrimination window; anti-tar/crystal/duplex/salt freeze; Liouville &eacute;tendue limit.</div>
+        <div class="c-item"><strong>C06</strong> <b>Persistent Geometric Niche Construction, Differential Permeability &amp; Fission.</b> No scalar-blob-only worlds; selective monomer/fuel transport without airtight coffins, leaky 2.5D ribbons, monopole traps, or dimer-trapping; dynamically deformable fissionable compartments passing anti-coalescence &amp; anti-suicide audits.</div>
+        <div class="c-item"><strong>C07</strong> <b>Decoupled, Composite, Accessible, Mutable Heredity.</b> Exponentially many comparably stable multi-unit configurations (no candle flames, 1-unit RAM prions, uncopyable 2D solid interiors, or uncopyable functional species).</div>
+        <div class="c-item"><strong>C08</strong> <b>Evolvable Interpretation (Semantic Closure).</b> Bans atomic copy primitives, disguised opcode bitfields, spatial/RNA motif tables, dense STAM tensors, scalar heat-lamp catalysis, and un-evolvable smooth 1-to-1 parallel-copy kernels.</div>
+        <div class="c-item"><strong>C09</strong> <b>Non-Brittle, Modular Perturbation Landscape.</b> Substantial neutral plateaus and composable substructures; bans assembly cliffs, port deadlocks, timing-fragile coincidence gates, high-Q mass resonators, and 1-block wires.</div>
+        <div class="c-item"><strong>C10</strong> <b>Anti-Grey-Goo &amp; Anti-Prion Tension.</b> Structured lineages must hold territory against 1-particle prions, 2&ndash;3 unit viruses, sticker-tail hijackers, and 0-bit periodic repeats (R<sub>16</sub>/helices).</div>
+        <div class="c-item"><strong>C11</strong> <b>Bit-Exact Determinism &amp; Reproducibility.</b> Identical initial state + seed produces bit-identical trajectories across runs (deterministic reduction / fixed-point / integer arithmetic).</div>
+        <div class="c-item"><strong>C12</strong> <b>Minimalism &amp; Interaction-Tensor Budget.</b> Every constant justifies a constraint; compact physical laws (~ O(10–20) constants), banning dense 500-parameter interaction tensors or bolted-on <code>propel</code>/<code>divide</code> ops.</div>
+        <div class="c-item"><strong>C13</strong> <b>Constructive Multi-Site Structural Leverage.</b> Sequence-heterogeneous composites (&ge; 6–10 units) must yield constructive capability and net reproductive advantage over trimers, 3-bead hinges, dumb blobs, 0-bit periodic repeats, and membrane-interface/micelle bypasses.</div>
+        <div class="c-item"><strong>C14</strong> <b>Two-Tier Mobility &amp; Scaling (<code>C14a</code> + <code>C14b</code>).</b> <code>C14a</code>: Polynomial CoM diffusion &amp; single-machine micro-ecology audit (&ge; 30–50 compartments or &ge; 200 composites, &ge; 10<sup>2</sup>–10<sup>3</sup> gens). <code>C14b</code>: Zero global sync bottlenecks; thin bounded halo for linear multi-GPU/cluster scale-out.</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== ROUND 1 ==================== -->
+  <section class="round-section" id="round-1" data-round-section="r1">
+    <h2><span class="sec-tag">ROUND 01</span>First-Principles Substrates (Proposals A, B, C)</h2>
+    <div class="round-banner amber">
+      <div class="round-banner-kicker">Round 1 Context &amp; Cross-Cutting Discovery</div>
+      <p>
+        Audited against the initial constitution (<code>C01</code>&ndash;<code>C12</code>). All three
+        first drafts scored <strong>2.5&ndash;4.0/10</strong> on novelty and were killed as written,
+        exposing four universal failure laws: <strong>(1)</strong> banning atomic state-copying /
+        1-particle prions, <strong>(2)</strong> the 2D planar trap (steric paralysis, airtight coffins,
+        JohnnyVon tangling), <strong>(3)</strong> the <em>Anti-Trimer Bypass</em> (giving birth to
+        <code>C13</code>), and <strong>(4)</strong> mandatory passive thermal decay + closed-loop
+        &Delta; V<sub>pot</sub> accounting (giving birth to tightened <code>C05</code> and
+        <code>C14</code>).
+      </p>
+    </div>
+
+    <!-- PROPOSAL A -->
+    <details class="dossier" id="prop-a" data-round="r1" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">A</span>
+          <span class="dossier-name">Folded Polymer Lattice</span>
+          <span class="dossier-nick">&ldquo;Bead-World&rdquo;</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 2.5/10</span>
+          <span class="badge badge-kill">KILL AS WRITTEN</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> 2D hex lattice holding empty space, energy quanta, or a conserved monomer bead from 4&ndash;6 physical types (hydrophobic, polar, <code>+</code>, <code>&minus;</code>, reactive/catalytic) linked by covalent bonds into 1D chains or branched polymers.</li>
+            <li><strong>Mechanics:</strong> Chains jiggle and fold under local affinity energies. No opcode table: local 2D folded pockets lower activation energy for bond formation, cleavage, energy transfer, or transport. Simple complementary pairing enables slow &ldquo;RNA-world&rdquo; template copying.</li>
+            <li><strong>Goal:</strong> Emergent amphiphilic membranes, neutral folding networks, and spatial energy-vent competition.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL AS WRITTEN.</strong> Three fatal bottlenecks collide immediately in Zig: the pocket-catalysis fork (2D opcode table vs. useless folding), rigid 2D hex steric paralysis/glassy arrest, and the product-inhibition vs. unfolded-grey-goo vice.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>The Catalytic Pocket Dilemma <span class="c-tag">C08</span> <span class="c-tag">C12</span> <span class="c-tag">C10</span>:</strong> On a 2D hex grid, a reaction edge has only 2 shared neighbors. A discrete motif&rarr;reaction table merely swaps a 1D opcode table for a 2D hex opcode table (and &ldquo;transport&rdquo; cannot emerge from barrier lowering alone). A smooth 1-hop energetic law makes tertiary folding physically useless: a free 3-bead clump creates the exact same 1-hop neighborhood as a 30-bead enzyme at 1/10th the cost (<em>Anti-Trimer Bypass</em>).</li>
+          <li><strong>2D Hex Lattice Steric Paralysis &amp; Glassy Arrest <span class="c-tag">C03</span> <span class="c-tag">C09</span> <span class="c-tag">D02</span>:</strong> With bond length 1 on a 1-cell-per-bead hex grid, straight (180<sup>&deg;</sup>) and 120<sup>&deg;</sup> chain segments have <em>zero</em> legal single-bead moves (only 60<sup>&deg;</sup> hairpins can move). Reptation fails completely at branch points, freezing dense soups into percolated glass. In 2D Jordan-curve topology, folded pockets become dead-end cul-de-sacs and conformational degeneracy is extreme (even 3D 3<sup>3</sup> HP has only 4.75% uniquely folding sequences; Li et al., <em>Science</em> 1996).</li>
+          <li><strong>Template-vs.-Folding Catch-22: Product Inhibition vs. Grey Goo <span class="c-tag">C05</span> <span class="c-tag">C07</span> <span class="c-tag">C10</span>:</strong> Completed daughter strands stick to templates by L pairing bonds (&prop; e<sup>L&Delta; E/kT</sup>), freezing into dead double-stranded bricks without a denaturing cycle. Tightly folded catalysts bury their own sequence and cannot be copied, so selection strips away folding into unfolded shortmers; generic energy quanta cook monomers into randomly crosslinked tar.</li>
+          <li><strong>Zig Diffusion Clock &amp; Chromatic Parallelism <span class="c-tag">C03</span> <span class="c-tag">C11</span>:</strong> Radius-2 energy/bond checks demand 7- to 19-color hex partitioning, while chain CoM diffusion scales as D ~ L<sup>-2</sup> to L<sup>-3</sup>, requiring 10<sup>5</sup>–10<sup>7</sup> full-grid sweeps per turnover&mdash;minutes to hours per single generation.</li>
+          <li><strong>2D Membrane Permeability Trap <span class="c-tag">C06</span> <span class="c-tag">C10</span>:</strong> Single hydrophobic beads form solid oily droplets; a 1-bead-thick closed amphiphilic wall on a 2D hex grid is 100% impermeable (airtight coffin) unless holes wide enough for parasites are left open.</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (2.5 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>System</th><th>Authors &amp; Year</th><th>Overlap &amp; Historical Stall Point</th></tr></thead>
+            <tbody>
+              <tr><td><strong>LMA / LPA</strong></td><td>Mayer &amp; Rasmussen (1998&ndash;2003)</td><td>2D hex lattice hydrophobic/polar monomers &amp; protocells (&ldquo;Los Alamos Bug&rdquo;); stalled on lattice artifacts, diffusion timescales, and lack of emergent folded catalysis.</td></tr>
+              <tr><td><strong>Squirm3 / Organic Builder</strong></td><td>Tim Hutton (2002&ndash;2009)</td><td>2D lattice covalent beads, template chains &amp; membrane cells; needed hand-crafted reaction tables, hit product inhibition and fast-copier ceiling.</td></tr>
+              <tr><td><strong>Lattice Protocell AChem</strong></td><td>Ono &amp; Ikegami (1999&ndash;2002)</td><td>2D/3D lattice-gas protocells; single-atom fixed catalyst menu, zero combinatorial folded polymers.</td></tr>
+              <tr><td><strong>toyLIFE &amp; Foldcats</strong></td><td>Arias et al. (2014); Guseva, Zuckermann &amp; Dill (<em>PNAS</em> 2017)</td><td>HP folded lattice surfaces; relied on precomputed equilibrium folds / mean-field reactors without dynamic spatial folding or evolvable interpreters.</td></tr>
+              <tr><td><strong>2D Spatial RNA Replicators</strong></td><td>Boerlijst &amp; Hogeweg (1991); Takeuchi &amp; Hogeweg (2008&ndash;12)</td><td>Showed spatial waves restrain parasites, but abstracted each entire polymer as a single grid cell.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Close 2D spatial motif lookup-table backdoor (<code>C08</code>).</li>
+              <li>Add Structural Leverage / Anti-Trimer Bypass (<code>C13</code>).</li>
+              <li>Add Anti-Tar productive turnover audit (<code>C05</code>).</li>
+              <li>Add Kinetic Mobility &amp; Generation-Budget gate (<code>C14</code>).</li>
+            </ul>
+          </div>
+          <div class="sub-box salvage">
+            <div class="sub-box-title">Pivot Seeded Into Later Rounds</div>
+            <ul>
+              <li>Drop rigid 1-cell 2D hex lattices; explore continuous/3D strain &amp; multi-site spanning (led to Proposals D &amp; H) and hydrothermal gradients for duplex melting.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- PROPOSAL B -->
+    <details class="dossier" id="prop-b" data-round="r1" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">B</span>
+          <span class="dossier-name">Spatial, Energy-Gated Interaction Nets</span>
+          <span class="dossier-nick">&ldquo;Alchemical Nets&rdquo;</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 4.0/10</span>
+          <span class="badge badge-kill">KILL AS WRITTEN</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> Fixed pool of conserved nodes in 2D space/lattice, each with 1 principal port + 2&ndash;3 auxiliary ports and an 8&ndash;16 bit chemical tag rather than an opcode enum.</li>
+            <li><strong>Mechanics:</strong> Adjacent port-linked nodes with local energy react with Hamming-weighted probability via 5 local graph rewrites (<code>bind</code>, <code>cleave</code>, <code>splice</code>, <code>clone-using-free-node</code>, <code>propel</code>) in parallel. Dense planar meshes act as diffusion-blocking bodies and compartments.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL AS WRITTEN.</strong> Bolts two antagonistic formalisms together: non-planar interaction nets and metric 2D bodies. Silently cheats <code>C08</code>/<code>C10</code> via <code>clone-using-free-node</code>, breaks down geometrically on <code>C03</code>/<code>C06</code>, and deadlocks into plastic slag on <code>C05</code>/<code>C09</code>.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>The Planar Embedding &amp; Edge-Crossing Paradox <span class="c-tag">C03</span> <span class="c-tag">C06</span> <span class="c-tag">D02</span>:</strong> Interaction-net <code>splice</code> and <code>clone</code> are inherently non-planar (K<sub>3,3</sub>/K<sub>5</sub>). On a 2D lattice, nearest-neighbor links make <code>splice</code> impossible while stretched links create <em>ghost wires</em> teleporting across membranes. In continuous 2D, forbidding crossings deadlocks crowded subgraphs; allowing them slices straight through walls. Closed planar loops block monomers equally with polymers (airtight starvation coffins).</li>
+          <li><strong><code>clone-using-free-node</code> = Instant Grey Goo OR Smuggled VM <span class="c-tag">C08</span> <span class="c-tag">C10</span> <span class="c-tag">C12</span>:</strong> A kernel node-cloning primitive lowers self-replication to a 2&ndash;3 node viral dimer (instant grey goo). Meanwhile, dispatching 5 fixed rewrites from tag bitfields disguises a 3-bit opcode enum + atomic copy primitive inside a bitstring, and <code>propel</code> is a bolted-on motility cheat.</li>
+          <li><strong>Principal-Port Deadlocks &amp; Buliga Confluence Paradox <span class="c-tag">C09</span> <span class="c-tag">C07</span>:</strong> Hamming weights soften binding, not topology: one stray <code>cleave</code> leaves auxiliary-to-auxiliary bonds permanently inert and dangling principal ports firing promiscuously. Non-conflicting nets collapse to static normal forms; stochastic conflicting rewrites shred templates mid-copy.</li>
+          <li><strong>Thermodynamic Plastic-Slag Heat Death <span class="c-tag">C04</span> <span class="c-tag">C05</span>:</strong> Irreversible interaction-net reductions without continuous passive thermal decay permanently lock conserved matter inside deadlocked waste graphs.</li>
+          <li><strong>Bootstrap Cliff Without Cheats <span class="c-tag">D01</span> <span class="c-tag">C07</span>:</strong> Strip out <code>clone-using-free-node</code> and unseeded graph chemistries equilibrate into dimers or crosslink into gels; even with built-in duplicators, chemlambda never spontaneously evolved quines from a random soup.</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (4.0 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>System</th><th>Authors &amp; Year</th><th>Overlap &amp; Historical Stall Point</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Interaction Nets &amp; Combinators</strong></td><td>Yves Lafont (1989, 1997)</td><td>1 principal + 2 aux ports, local parallel rewrites; non-spatial, no conservation, strong confluence kills metabolism.</td></tr>
+              <tr><td><strong>Chemlambda</strong></td><td>Marius Buliga (2013&ndash;2020)</td><td>Asynchronous local port-graph ALife quines; no space/matter/energy, hand-compiled quines, noted local rules cannot enforce planarity.</td></tr>
+              <tr><td><strong>Graph Automata &amp; NAC</strong></td><td>Tomita et al. (2002&ndash;07); H. Suzuki (2004&ndash;08)</td><td>Local planar graph rewriting &amp; conserved network chemistries; brittle state tables, external GA search, or active opcode VMs.</td></tr>
+              <tr><td><strong>AlChemy, Kappa, MGS, ToyChem</strong></td><td>Fontana &amp; Buss (1992); Danos et al. (2004); Giavitto (2001); Dittrich (2003)</td><td>Constructive/port-graph/spatial chemistries; AlChemy stalled on syntactic brittleness &amp; bloat; Kappa/MGS are human modeling languages.</td></tr>
+              <tr><td><strong>Stringmol &amp; MFM</strong></td><td>Hickinbotham &amp; Stepney (2010); D. Ackley (2011&ndash;24)</td><td>Soft Hamming matching (Stringmol still had opcode VM, no physical bodies); strictly local 2D spatial rewriting (MFM requires hand-authored element protocols).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Ban atomic copy primitives &amp; disguised tag opcode bitfields (<code>C08</code>).</li>
+              <li>Enforce bounded bond length r&le; r<sub>max</sub> &amp; no ghost wires (<code>C03</code>/<code>C06</code>).</li>
+              <li>Promote mandatory passive thermal decay / anti-slag into <code>C05</code>.</li>
+              <li>Require differential compartment permeability, not airtight cages (<code>C06</code>).</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">Key Takeaway</div>
+            <ul>
+              <li>Drop non-planar port-graph rewrites entirely in spatial worlds; copying must recruit distinct immutable monomers rather than cloning state bits.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- PROPOSAL C -->
+    <details class="dossier" id="prop-c" data-round="r1" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">C</span>
+          <span class="dossier-name">Signal-Bearing Metabolic Particles</span>
+          <span class="dossier-nick">&ldquo;Circuit-Matter&rdquo;</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 4.0/10</span>
+          <span class="badge badge-kill">KILL AS WRITTEN</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> N conserved particles in continuous 2D space with (x,y,v<sub>x</sub>,v<sub>y</sub>), local energy e, a passive state word (<code>u8</code>/<code>u16</code>), and up to 4 spring bonds.</li>
+            <li><strong>Mechanics:</strong> Smooth state-dependent forces give soft bodies and locomotion; bonded networks propagate excitation/state signals along bonds so coincidence at a boundary particle triggers bond-make, bond-break, or state-imprinting onto adjacent free particles&mdash;letting one cluster walk along a tape and assemble copies.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL AS WRITTEN.</strong> Falls straight into the dead zone between ALIEN v2/v3 (whose bond-propagating tokens proved un-evolvable and were deleted in v4) and JohnnyVon (continuous-2D spring strand tangling).
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>The Signal-to-Construction Fork: Hidden Micro-VM vs. Timing Cliff <span class="c-tag">C08</span> <span class="c-tag">C09</span> <span class="c-tag">C07</span>:</strong> Semantic coincidence rules (<code>READ_PORT</code>, <code>IMPRINT</code>, <code>LINK_NEXT</code>) smuggle an immutable distributed VM. Generic threshold coincidence lacks ordered port addressing on an isotropic 4-bond particle and suffers a 1-mutation-lethal asynchronous timing cliff.</li>
+          <li><strong>Continuous-2D Kinematic Walking &amp; JohnnyVon Tangling <span class="c-tag">C07</span> <span class="c-tag">C09</span> <span class="c-tag">D02</span>:</strong> Floppy 1D spring chains have no polarity or bending rigidity; hand-over-hand walkers either detach to 2D diffusion or covalently deadlock, while planar chains wall off monomers and tangle/snap under fluid drag (exact JohnnyVon 2003 failure).</li>
+          <li><strong>Writable State-Imprinting &rarr; 1-Particle Prion Grey Goo &amp; Maxwell Demons <span class="c-tag">C10</span> <span class="c-tag">C05</span>:</strong> Contact overwriting of <code>u16</code> words lets a 1-particle prion stamp its state onto every passing particle at diffusion speed. Flipping state words instantaneously shifts pairwise mechanical potential V(r,s<sub>1</sub>,s<sub>2</sub>), pumping free kinetic energy unless every flip pays exact &Delta; V<sub>mech</sub>.</li>
+          <li><strong>Candle-Flame Relapse <span class="c-tag">C07</span> <span class="c-tag">C10</span>:</strong> Excitable pulsing spring droplets harvest energy and pinch-divide immediately with zero combinatorial heredity, outcompeting passive linear tapes before a decoder can evolve.</li>
+          <li><strong>Determinism, Contention Bias &amp; 30-Knob Parameter Explosion <span class="c-tag">C03</span> <span class="c-tag">C11</span> <span class="c-tag">C12</span>:</strong> Naive loop-order bond contention privileges low particle indices, float sums drift across SIMD/threads, and coupled spring + excitable-circuit physics balloons to 25&ndash;40 tuning constants.</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (4.0 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>System</th><th>Authors &amp; Year</th><th>Overlap &amp; Historical Stall Point</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ALIEN (v2/v3 &rarr; v4)</strong></td><td>Christian Heinemann (2018&ndash;)</td><td><strong>Direct ancestor:</strong> continuous 2D spring particles + bond-propagating tokens in v2/v3; tokens were too brittle to evolve, so v4 scrapped them for hardcoded organism genomes &amp; cell types.</td></tr>
+              <tr><td><strong>JohnnyVon</strong></td><td>Smith, Turney &amp; Ewaschuk (2002&ndash;03)</td><td>Continuous 2D Brownian spring chains + bond FSM signaling; choked on strand tangling, steric deadlocks, tearing, and compute cost.</td></tr>
+              <tr><td><strong>Particle Lenia, Flow-Lenia, Swarm Chem, PPS, Cell Lab</strong></td><td>Mordvintsev (2022); Plantec (2023); Sayama (2009); Schmickl (2016); S&auml;terskog (2014)</td><td>Soft-body particle dynamics; either stuck in the candle-flame chasm (no decoupled heredity) or cheated <code>C01</code>/<code>C08</code> via explicit organism genomes.</td></tr>
+              <tr><td><strong>EvoGrid &amp; MD Protocells</strong></td><td>Bruce Damer (2009&ndash;12); Madina, Ono &amp; Ikegami (2003)</td><td>Hit astronomical MD compute walls and external tree-search hill-climbing without crossing into symbolic heredity.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Ban 1-particle writable-RAM prions as fake replication (<code>C07</code>/<code>C10</code>).</li>
+              <li>Require closed-loop E<sub>kin</sub>+E<sub>pot</sub>+E<sub>int</sub> accounting (<code>C05</code>).</li>
+              <li>Ban distributed local micro-opcodes (<code>C08</code>).</li>
+              <li>Require permutation-symmetric contention resolution (<code>C03</code>/<code>C11</code>).</li>
+            </ul>
+          </div>
+          <div class="sub-box salvage">
+            <div class="sub-box-title">Pivot Seeded Into Round 2</div>
+            <ul>
+              <li>Replace writable RAM words with immutable monomer species + mechanochemical allostery and bending rigidity (led to Proposal D).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== ROUND 2 ==================== -->
+  <section class="round-section" id="round-2" data-round-section="r2">
+    <h2><span class="sec-tag">ROUND 02</span>Physical Structural Leverage in 2.5D (Proposals D, E, F)</h2>
+    <div class="round-banner amber">
+      <div class="round-banner-kicker">Round 2 Context &amp; Discovery: The Continuous-MD Timescale Wall</div>
+      <p>
+        Audited against tightened <code>C01</code>&ndash;<code>C14</code>. Each proposal tested a distinct
+        physical answer to <strong><code>C13</code> (Structural Leverage)</strong> in thin-slab 2.5D:
+        mechanical strain (D), screened-field cavities (E), and vibrational normal modes (F). Novelty
+        climbed to <strong>6.5/10</strong>, yet all three died on the <strong>EvoGrid MD timescale
+        wall (<code>C14</code>)</strong>, the <strong>2.5D membrane&ndash;crossing paradox
+        (<code>D02</code>)</strong>, and subtle statistical-mechanics traps (retarded-wake perpetual
+        motion, Maximum-Principle blob bypasses, and local-damping impossibilities).
+      </p>
+    </div>
+
+    <!-- PROPOSAL D -->
+    <details class="dossier" id="prop-d" data-round="r2" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">D</span>
+          <span class="dossier-name">2.5D Bell&ndash;Evans Mechanochemical Polymers</span>
+          <span class="dossier-nick">&ldquo;Tensegrity Chemistry&rdquo;</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 6.5/10</span>
+          <span class="badge badge-kill">KILL AS WRITTEN</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> N conserved beads of 4&ndash;6 immutable species (complementary pairs A&harr; B, C&harr; D, hydrophobic H, fuel F) in a soft-harmonic thin-slab 2.5D space with bounded covalent bonds (r&le; r<sub>max</sub>) and angular bending stiffness.</li>
+            <li><strong>Unified Law:</strong> Bell&ndash;Evans mechanochemistry (&Delta; E<sup>&ddagger;</sup><sub>eff</sub> = &Delta; E<sup>&ddagger;</sup><sub>0</sub> - <strong>F</strong><sub>local</sub>&middot;&Delta;<strong>x</strong><sup>&ddagger;</sup>). Tensile shear accelerates duplex unzipping; compressive clamping accelerates ligation, paid by cleaving an adjacent F-F dimer. A spatial hydrothermal gradient T(x) melts duplexes in the hot zone and permits folding/templating in the cool zone.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL AS WRITTEN (6.5/10 Novelty).</strong> Philosophically closest yet to <code>C08</code>/<code>C13</code>, but fails four independent ways: 2.5D slab leaks membranes, unbonded F-F payment is an uncoupled energy bank, Langevin collision spikes weld tar, and fixed-point 2.5D MD blows the Zig generation budget by 10–100&times;.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>The 2.5D Membrane vs. Tangling Paradox <span class="c-tag">C06</span> <span class="c-tag">C14</span> <span class="c-tag">D02</span>:</strong> Soft z-confinement lets strands cross without JohnnyVon tangling, <em>but</em> a 2.5D membrane is only a 1D ribbon with no roof or floor&mdash;polymers hop over/under the wall for the exact same &Delta; E<sub>cross</sub>. Stiff k<sub>z</sub> restores both 2D tangling and airtight coffins.</li>
+          <li><strong>Fuel-to-Strain Fallacy (Virtual Energy Bank &amp; Astumian Deadlock) <span class="c-tag">C05</span> <span class="c-tag">C08</span>:</strong> Cleaving an unbonded adjacent F-F dimer dumps isotropic heat, not directed clamping work; a 4-body kernel debit card violates <code>C05</code>/<code>C08</code>. Moreover, by detailed balance (Astumian&rsquo;s kinetic-asymmetry theorem), a static scaffold with immutable beads cannot perform cyclic mechanical work without a fuel-gated conformational switch.</li>
+          <li><strong>Compressive Collision-Spike Tar &amp; Euler&ndash;Bernoulli Reversal <span class="c-tag">C05</span> <span class="c-tag">C10</span> <span class="c-tag">C13</span>:</strong> Langevin thermal kicks and hard-core collision spikes dwarf gentle polymer clamping, welding random contacts into tar. Beam stiffness scales as F<sub>clamp</sub> ~ &kappa;/L<sup>2</sup>, so short 4&ndash;6 bead hairpins out-clamp floppy 25-bead loops, while thermal cycling selects short naked templates (Tkachenko&ndash;Maslov regime) over folded scaffolds.</li>
+          <li><strong>Hot-Zone Fold-Destruction Paradox <span class="c-tag">C05</span> <span class="c-tag">C07</span> <span class="c-tag">C09</span>:</strong> Both duplexes and enzyme folds rely on the same non-covalent energy scale&mdash;visiting the hot zone denatures evolved folds and penalizes long chains L&times; harder via thermal backbone cleavage.</li>
+          <li><strong>Fixed-Point 2.5D MD Compute Wall <span class="c-tag">C11</span> <span class="c-tag">C14</span>:</strong> Stiff springs + 3-body angular forces require &Delta; t &le;sssim 0.005&tau;<sub>0</sub> and 2&times; 10<sup>5</sup>–5&times; 10<sup>6</sup> steps/generation &rArr; <strong>2 to 25+ wall-clock CPU-days</strong> for 10<sup>3</sup> generations at N~ 10<sup>4</sup>.</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (6.5 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>Prior Art</th><th>Overlap &amp; Why It Stalled</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Yan, Ravasio, Brito &amp; Wyart (<em>PNAS</em> 2017); Rocks et al. (2017); Tlusty et al. (<em>PRX</em> 2017)</strong></td><td>Allosteric elastic spring networks; static topologies requiring external fitness functions (<code>C02</code>) and 50&ndash;200 pruned nodes.</td></tr>
+              <tr><td><strong>Braun, Mast &amp; Kreysing (<em>PNAS</em> 2013; <em>Nat. Chem.</em> 2015); Tkachenko &amp; Maslov (2015, 2018)</strong></td><td>Hydrothermal pore cycling &amp; heteropolymer replication; passive cycling alone favors short naked templates over folded catalysts.</td></tr>
+              <tr><td><strong>Astumian (<em>Nat. Commun.</em> 2016&ndash;19); Fellermann et al. (2007); EvoGrid; JohnnyVon</strong></td><td>Proved cyclic molecular work needs kinetic asymmetry; continuous MD protocells hit the timescale wall.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Ban virtual energy-bank debits; require direct leaving groups or conformational switching (<code>C05</code>).</li>
+              <li>Name the 2.5D membrane&ndash;crossing scale-separation requirement (<code>D02</code>).</li>
+              <li>Require <code>C13</code> net reproductive advantage over unfolded short mutants, not just static force leverage.</li>
+            </ul>
+          </div>
+          <div class="sub-box salvage">
+            <div class="sub-box-title">Pivot Seeded Into Round 3</div>
+            <ul>
+              <li>Switch to direct leaving-group condensation (<code>...Y + X-F &rarr; ...Y-X + F</code>) + explicit Astumian switches in true 3D (led to Proposals H &amp; L).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- PROPOSAL E -->
+    <details class="dossier" id="prop-e" data-round="r2" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">E</span>
+          <span class="dossier-name">Screened-Field Cavity Chemistry</span>
+          <span class="dossier-nick">&ldquo;Electro-Loom&rdquo;</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 5.5/10</span>
+          <span class="badge badge-kill">KILL AS WRITTEN</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> Conserved immutable monomers in thin-slab 2.5D with reversible bonds, coupled to 2&ndash;3 fast damped local scalar fields &phi;<sub>k</sub>(<strong>x</strong>) (&lambda;&approx; 4–6&sigma;) solved on a coarse particle-mesh grid.</li>
+            <li><strong>Mechanics:</strong> Monomers act as multipole/charge sources feeling -q&nabla;&phi;; local field magnitude |&phi;| or gradient |&nabla;&phi;| lowers bond barriers, paid from a driven fuel field. Charged rings act as electrostatic selective pores and folded cavities focus reaction hotspots.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL AS WRITTEN (5.5/10 Novelty).</strong> Imports Warshel&rsquo;s electrostatic preorganization intuition but strips out low-dielectric exclusion and vectorial dipole coupling, failing simultaneously on electrostatics, thermodynamics, permeability, and FFT compute.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>Retarded-Wake Perpetual Motion &amp; PM Self-Forces <span class="c-tag">C05</span> <span class="c-tag">C03</span> <span class="c-tag">C11</span>:</strong> Electrostatic energy is a saddle point. Evolving repulsive &phi;<sub>k</sub> via finite-time damped relaxation makes a moving +q bead leave a lagging +&phi; wake behind it that <strong>repels it forward indefinitely</strong> (pumping kinetic energy with all sources off!). Exact PM grids cannot simultaneously conserve energy and eliminate grid-pinning self-forces.</li>
+          <li><strong>Maximum-Principle Anti-Blob Bypass &amp; Ionic Salt Collapse <span class="c-tag">C13</span> <span class="c-tag">C05</span> <span class="c-tag">C07</span>:</strong> Because the screened Green&rsquo;s function decays monotonically, peak |&phi;| occurs inside a <strong>dumb homopolymer ball</strong>, while |&nabla;&phi;| = 0 at the center of a symmetric concave cavity (peaking instead on a dumb 2&ndash;4 bead dipole brick!). Strong opposite charges freeze into neutral Bjerrum dimers and alternating ionic salt crystals; weak charges kill templating and pores.</li>
+          <li><strong>Scalar Heat-Lamp Self-Melting &amp; Zero Semantic Closure <span class="c-tag">C05</span> <span class="c-tag">C08</span>:</strong> A 1-number scalar |&phi;| throttle has zero substrate specificity. Under microscopic reversibility, peak |&phi;| sits right on the cavity&rsquo;s own charged walls, <strong>melting its own strained backbone first</strong>; biased toward ligation, it crosslinks arbitrary passersby into tar.</li>
+          <li><strong>The Electrostatic Pore Paradox &amp; Counter-Ion Fouling <span class="c-tag">C06</span> <span class="c-tag">C10</span>:</strong> A +Q ring starves its interior of +q monomers (blocking +/&minus; replication), gets rapidly neutralized/clogged by a Debye/Stern layer of -q counter-ions, and pulls bulky -Lq polymers <strong>L&times; harder</strong> than single -q monomers (inverted size selectivity!).</li>
+          <li><strong>Particle-Mesh FFT Compute Wall <span class="c-tag">C14</span>:</strong> 512<sup>2</sup> grids &times; 3 fields + deterministic scatter/gather run ~5&ndash;10 ms/step &rArr; <strong>0.6 to 12 wall-clock days</strong> per run for 10<sup>3</sup> generations.</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (5.5 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>Prior Art</th><th>Overlap &amp; Key Lesson</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Warshel (1978&ndash;2013); Shaik (OEEFs); Boxer (VSE)</strong></td><td>Proved real electrostatic catalysis needs vectorial -&Delta;<strong>&mu;</strong><sup>&ddagger;</sup>&middot;<strong>E</strong> + low-dielectric exclusion, not scalar |&phi;|.</td></tr>
+              <tr><td><strong>Particle Lenia (2022); Flow-Lenia (2023); Ono &amp; Ikegami (1999&ndash;2003)</strong></td><td>Field-coupled particle/lattice self-organization; lacked decoupled combinatorial heredity or evolvable enzymes.</td></tr>
+              <tr><td><strong>Fellermann &amp; Rasmussen (2004&ndash;08); Zeravcic &amp; Brenner (2014, 2017); Active Colloids</strong></td><td>Yukawa/phoretic patchy colloids document salt crystallization, kinetic traps, and DPD compute walls.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Expand <code>C13</code> from Anti-Trimer to <strong>Anti-Trimer &amp; Anti-Blob</strong>.</li>
+              <li>Add isolated moving-particle &amp; 2-body drift/self-force audit (<code>C03</code>/<code>C05</code>).</li>
+              <li>Add ionic salt crystals, Bjerrum dimers, and coacervates to <code>C05</code> condensation traps.</li>
+              <li>Add microscopic reversibility &amp; catalytic self-preservation (<code>C05</code>/<code>C08</code>).</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">Key Takeaway</div>
+            <ul>
+              <li>Never use damped repulsive scalar fields, coarse PM grids, or monopole charge pores; any field catalysis must break the Maximum Principle.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- PROPOSAL F -->
+    <details class="dossier" id="prop-f" data-round="r2" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">F</span>
+          <span class="dossier-name">Resonant Morse-Network Chemistry</span>
+          <span class="dossier-nick">&ldquo;Phonon-Matter&rdquo;</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 3.5/10</span>
+          <span class="badge badge-kill">KILL</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> Ultra-minimal kernel: N conserved immutable atoms in thin-slab 2.5D, 4 species differing only in mass m<sub>s</sub>, pair affinity, and Morse bond stiffness k<sub>s<sub>1</sub>s<sub>2</sub></sub>. Pure classical symplectic mechanics + Morse potentials + spatial driving/cooling (light internal damping, strong CoM drag).</li>
+            <li><strong>Claimed Leverage:</strong> Multi-atom networks possess sequence-dependent vibrational normal modes acting as phonon waveguides that focus resonant kinetic energy onto specific target bonds.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL (3.5/10 Novelty).</strong> Fails 7+ hard constraints due to fundamental condensed-matter contradictions: literal Morse minimalism and coherent phonon catalysis destroy each other.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>Morse Potentials Have Zero Activation Barrier &amp; Zero Valence Saturation <span class="c-tag">C05</span> <span class="c-tag">C07</span> <span class="c-tag">C12</span>:</strong> Pairwise Morse is strictly attractive for all r &gt; r<sub>0</sub> with zero barrier and unbounded coordination (z&approx; 6–12). Atoms collapse immediately into close-packed solid droplets/crystals (3–5&thinsp;D<sub>e</sub> more stable than 1D chains). Adding Tersoff/Brenner/ReaxFF bond-order terms destroys minimalism and compute speed.</li>
+          <li><strong>CoM Drag vs. Light Internal Damping Is Physically Impossible Locally <span class="c-tag">C01</span> <span class="c-tag">C03</span>:</strong> Lab-frame Stokes drag (-&gamma;<strong>v</strong><sub>i</sub>) damps CoM and internal bond vibrations at the exact same rate; pairwise DPD friction damps internal vibrations while leaving CoM undamped (the exact opposite!). Separating them requires illegal connected-component clustering every step.</li>
+          <li><strong>Anharmonic Detuning, IVR Scrambling &amp; High-Q Brittleness <span class="c-tag">C07</span> <span class="c-tag">C09</span> <span class="c-tag">C13</span>:</strong> Near dissociation, Morse frequency softens (&omega;(E)&rarr; 0), detuning bonds out of resonance while O(1) anharmonicity scrambles modes via IVR in 3&ndash;10 periods. High-Q modes (Q&#8819; 20–50) prevent collisional capture and shatter under a single mass mutation (&delta;&omega;/&omega;~ 1/L).</li>
+          <li><strong>Cleavage&ndash;Synthesis Asymmetry <span class="c-tag">C07</span> <span class="c-tag">C08</span> <span class="c-tag">C13</span>:</strong> Focusing kinetic energy into a bond is local heating&mdash;it breaks bonds, never reduces entropy to selectively align and template-polymerize daughter chains.</li>
+          <li><strong>Zero Compartments &amp; Symplectic Stiffness Wall <span class="c-tag">C06</span> <span class="c-tag">C14</span>:</strong> Four isotropic species cannot form selective bilayers, and resolving stiff Morse vibrations requires &Delta; t &le;sssim 0.02–0.05&thinsp;&omega;<sub>max</sub><sup>-1</sup> &rArr; 10<sup>14</sup>–10<sup>15</sup> <code>exp()</code> ops for 10<sup>3</sup> generations (100&ndash;1,000&times; slower than overdamped models).</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (3.5 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>Prior Art</th><th>Overlap &amp; Key Lesson</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Kachman, Owen &amp; England (<em>PRL</em> 119, 2017)</strong></td><td><strong>Closest direct hit:</strong> <em>Self-Organized Resonance</em> in driven bond-forming chemical networks; stalled at non-heritable candle-flame tuning to an external clock.</td></tr>
+              <tr><td><strong>Peyrard &amp; Bishop (1989); Piazza, Sanejouand &amp; Leitner (2007&ndash;08)</strong></td><td>Morse DNA breathers &amp; protein vibrational energy transfer; fixed topologies, melting/cleavage only, rapid IVR competition.</td></tr>
+              <tr><td><strong>Tersoff (1988); Brenner (1990); EvoGrid (2011)</strong></td><td>Proved pairwise potentials cannot form open covalent chains and stiff MD fails evolutionary timescales.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Require local-only dissipation (ban cluster CoM drag, <code>C03</code>).</li>
+              <li>Require valence saturation so 1D chains beat close-packed droplets (<code>C05</code>/<code>C07</code>).</li>
+              <li>Ban destructive-only leverage in <code>C13</code> (must be constructive).</li>
+              <li>Name the stiff fast-mode / EvoGrid MD timescale trap in <code>C14</code>.</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">Key Takeaway</div>
+            <ul>
+              <li>Abandon underdamped coherent vibrations; step directly at the overdamped / mesoscopic diffusion&ndash;reaction timescale.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== ROUND 3 ==================== -->
+  <section class="round-section" id="round-3" data-round-section="r3">
+    <h2><span class="sec-tag">ROUND 03</span>Mesoscopic &amp; 3D Integer-Lattice Corridor (Proposals G, H, I)</h2>
+    <div class="round-banner crimson">
+      <div class="round-banner-kicker">Round 3 Context &amp; Discovery: The Biomimetic Single-CPU Trilemma</div>
+      <p>
+        Audited against Round 2&rsquo;s tightened <code>C01</code>&ndash;<code>C14</code>. All three
+        dropped stiff continuous MD and soft-harmonic 2.5D slabs, standardizing on direct covalent
+        leaving-group energy transduction (<code>X + F &rarr; X*</code>; <code>...Y + X* &rarr; ...Y-X + F</code>).
+        Yet all three were killed, exposing the <strong>Biomimetic Single-CPU Trilemma</strong>: explicit
+        monomer-resolution 3D vesicles (H) starve population scale to 2&ndash;5 cells on a CPU,
+        coordinate-free voxels (G) smuggle RNA folding oracles and lose geometry, and rigid directional
+        2D plates (I) freeze exponentially and cannot copy their interiors.
+      </p>
+    </div>
+
+    <!-- PROPOSAL G -->
+    <details class="dossier" id="prop-g" data-round="r3" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">G</span>
+          <span class="dossier-name">Active-Condensate Sticker&ndash;Spacer Reactor</span>
+          <span class="dossier-nick">&ldquo;Coacervate Loom&rdquo;</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 3.5/10</span>
+          <span class="badge badge-kill">KILL AS WRITTEN</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> 3D grid of mesoscopic well-mixed voxels (32&times; 32&times; 16, capacity V<sub>max</sub>) stepped by deterministic KMC; 4 immutable valence-2 complementary monomer species with sticker affinities + conserved leaving-group fuel <code>F</code>.</li>
+            <li><strong>Mechanics:</strong> Local neighbor-voxel solvation bias forms membraneless liquid&ndash;liquid droplets trapping long chains (&prop; e<sup>&alpha; L</sup>) while small <code>X*</code>/<code>F</code> stream freely and short parasites leak out. Chains fold into stem-loops that bridge two binding arms and use toehold strand displacement (TMSD) to peel duplexes isothermally.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL AS WRITTEN (3.5/10 Novelty).</strong> Amputates sub-voxel geometry, smuggles RNA/DNA-origami semantics into a coordinate-free KMC kernel, and gets the sign of Zwicker active-droplet fission backwards.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>Inverted Zwicker Physics: Coalescence, Not Fission <span class="c-tag">C05</span> <span class="c-tag">C06</span>:</strong> Per Zwicker et al. (<em>Nat. Phys.</em> 2017), active droplet fission requires <em>externally maintained</em> droplets (droplet material degraded <em>inside</em> the droplet). Polymerizing soluble <code>X*</code> into trapped droplet polymers <em>inside</em> droplets is internally maintained&mdash;which stabilizes spheres and <strong>accelerates Ostwald ripening &amp; coalescence</strong> into one jammed blob.</li>
+          <li><strong>Hidden Polymer Table, Folding Oracle &amp; Motif Rules <span class="c-tag">C01</span> <span class="c-tag">C03</span> <span class="c-tag">C08</span>:</strong> Coordinate-free voxels force a privileged heap of 1D polymer/base-pair structs, non-local O(L<sup>3</sup>) or Kinfold topological nesting checks, and hardcoded <code>if stem_bridges(arm1, arm2): boost_ligation()</code> rules (explicitly banned by <code>C08</code>). Unconstrained TMSD cross-hybridizes into polydisperse nucleic-acid hydrogel tar.</li>
+          <li><strong>Dumb Sticker-Tail Parasite Hijacking <span class="c-tag">C13</span> <span class="c-tag">C10</span>:</strong> Folding into a stem sequesters stickers intramolecularly, <em>lowering</em> droplet affinity. A minimal template fused to a long <code>CCCC...</code> sticker tail (or slipped-strand <code>CDCD...</code>) hits maximum e<sup>&alpha;<sub>max</sub>L</sup> retention, fills V<sub>max</sub>, and crowds catalytic stem-loops out into the dilute bulk.</li>
+          <li><strong>Permanent Niche-Construction Deficit <span class="c-tag">C06</span>:</strong> With zero sub-voxel geometry, lineages can only ever produce coarse scalar concentration blobs under one global solvation exponent&mdash;never anisotropic walls, pores, or mechanical scaffolds.</li>
+          <li><strong>KMC Event-Chatter Wall &amp; <code>free_slots &lt; L</code> Exclusion Freeze <span class="c-tag">C14</span> <span class="c-tag">C05</span>:</strong> An L=20 polymer hopping into a crowded voxel needs 20 simultaneous free slots (freezing droplet interiors solid). Mixing fast monomer diffusion/1-bp flickering with slow ligation on one exact KMC clock burns 1.6&times; 10<sup>10</sup> serial events/generation &rArr; <strong>~17 days</strong> for 10<sup>3</sup> gens in single-threaded Zig.</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (3.5 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>Prior Art</th><th>Overlap &amp; Historical Stall Point</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Zwicker, Hyman &amp; J&uuml;licher (<em>PRE</em> 2015; <em>Nat. Phys.</em> 2017); Weber et al. (2019)</strong></td><td>Proved exact sign condition for active droplet fission vs. Ostwald ripening.</td></tr>
+              <tr><td><strong>Bartolucci, Weber et al. (<em>PNAS</em> 2023; 2025); Pappu LASSI (2019)</strong></td><td>Fuel-driven active coacervates &amp; sticker&ndash;spacer LLPS; documented homopolymer dominance and gelation arrest.</td></tr>
+              <tr><td><strong>Fontana &amp; Schuster (1998); Takeuchi &amp; Hogeweg (2008&ndash;12); Winfree TMSD; Elf &amp; Ehrenberg NSM (2004)</strong></td><td>RNA secondary-structure landscapes, spatial replicators, toehold displacement, and Next-Subvolume KMC (fails under S~ 4<sup>20</sup> species explosion).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Ban privileged high-level molecule/folding oracles in <code>C01</code>.</li>
+              <li>Add Anti-Scalar-Blob geometric construction clause &amp; anti-Ostwald fission audit to <code>C06</code>.</li>
+              <li>Name KMC event-chatter &amp; <code>free_slots &lt; L</code> arrest traps in <code>C14</code>.</li>
+            </ul>
+          </div>
+          <div class="sub-box salvage">
+            <div class="sub-box-title">Pivot Seeded Into Round 4</div>
+            <ul>
+              <li>Fix the Zwicker sign (separate continuum droplet phase from discrete chains) while restoring explicit 3D polymer geometry (led to Proposal K).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- PROPOSAL H -->
+    <details class="dossier" id="prop-h" data-round="r3" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">H</span>
+          <span class="dossier-name">3D Bond-Fluctuation Allosteric Origami</span>
+          <span class="dossier-nick">&ldquo;Voxel-Fold&rdquo;</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 6.5/10</span>
+          <span class="badge badge-kill">KILL AS WRITTEN</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> Bitpacked 64<sup>3</sup> 3D integer cubic lattice running the Carmesin&ndash;Kremer 3D Bond-Fluctuation Model (2<sup>3</sup> excluded-volume beads, 108 bond vectors &#8467;<sup>2</sup>&isin;{4,5,6,9,10}); 4&ndash;6 immutable monomer species + leaving-group fuel <code>F</code>.</li>
+            <li><strong>Mechanics:</strong> <code>H-P</code> amphiphiles assemble into closed 3D fluid vesicles; non-covalent docking of activated <code>X*</code> shifts a backbone bead&rsquo;s preferred bending angle E<sub>bend</sub>(<strong>b</strong><sub>1</sub>,<strong>b</strong><sub>2</sub>) (Astumian switch) so 3D folded scaffolds hold substrates into valid BFM vectors, release elastic strain on condensation, and eject product when <code>F</code> leaves.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL AS WRITTEN (6.5/10 Novelty).</strong> Cures MD stiffness and 2.5D ribbon leaks, but exact 3D BFM volume arithmetic exposes a 3-vesicle universe, 25&ndash;50 CPU-day scaling, a 3-bead hinge trimer bypass, an Astumian sign error, and a bond-creation piercing bug.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>The &ldquo;3-Vesicle Universe&rdquo; &amp; 25&ndash;50 CPU-Day Wall <span class="c-tag">C14</span> <span class="c-tag">C06</span> <span class="c-tag">C10</span>:</strong> On 64<sup>3</sup> (2<sup>3</sup> beads), fluid &phi;&isin;[0.20,0.35] holds only 6,554&ndash;11,469 beads. A single <code>P-H|H-P</code> bilayer vesicle holding 3&ndash;4 L=20 chains has outer diameter ~30&ndash;38 voxels and consumes ~800&ndash;1,530 beads &rArr; <strong>at most 2&ndash;5 vesicles fit in the whole universe</strong>! An ecologically viable 30&ndash;50 vesicle box (192<sup>3</sup>, 220k beads) with 512-color deterministic sublattice stride and 5&times; 10<sup>5</sup> MCS/gen takes <strong>25&ndash;50+ CPU-days</strong> for 10<sup>3</sup> generations.</li>
+          <li><strong>Airtight Dimer &amp; 3-Bead Hinge Trimer Bypass <span class="c-tag">C13</span> <span class="c-tag">C10</span>:</strong> The dense 108-vector bond shell lets a dumb 2-bead linear dimer align substrates automatically into valid ligation vectors. Because E<sub>bend</sub>(<strong>b</strong><sub>1</sub>,<strong>b</strong><sub>2</sub>) is a local 3-bead angle potential, a <strong>3-bead hinge trimer</strong> captures 100% of the Astumian fuel-gated release cycle at 1/7th the mass.</li>
+          <li><strong>Astumian Detailed-Balance Sign Error &amp; <code>X*</code> Steric Paradox <span class="c-tag">C05</span> <span class="c-tag">C04</span> <span class="c-tag">C06</span>:</strong> If ligation <em>releases</em> bending strain, the post-ligation scaffold sits in a lower-energy state with zero force to eject product; if it re-strains the scaffold to snap open, ligation pays +&Delta; E<sub>snap</sub> and slows down relative to unstrained templates. Meanwhile, <code>X*</code> as a 2-bead <code>X-F</code> dimer destroys 1-bead permeability; as a 1-bead hidden flag it forces <code>F</code> to materialize a 2<sup>3</sup> cube out of crowded pockets.</li>
+          <li><strong>Implicit-Solvent 2-Bead <code>H-P</code> Dimers Don&rsquo;t Vesiculate or Divide <span class="c-tag">C06</span> <span class="c-tag">C03</span>:</strong> Symmetric 1:1 dimers lack splay asymmetry and form micelles or {100}-pinned slabs (real BFM vesicles need H<sub>1</sub>T<sub>3</sub>&ndash;H<sub>1</sub>T<sub>6</sub>, blowing diameter to ~48 voxels). Implicit solvent has no incompressible lumen volume, so vesicles coalesce (16&pi;&kappa;&rarr; 8&pi;&kappa;) rather than divide.</li>
+          <li><strong>108-Vector Degeneracy &amp; <code>P(2,2,1)</code> Bond-Piercing Counterexample <span class="c-tag">C09</span> <span class="c-tag">C03</span>:</strong> 108 vectors add &approx; 55&thinsp;k<sub>B</sub> conformational entropy per L=20 chain (molten globules). Worse, BFM non-crossing holds only for <em>hops</em>, not bond creation: ligating <code>(2,0,0)&ndash;(0,1,2)</code> (&#8467;<sup>2</sup>=9) pierces existing bond <code>(0,0,0)&ndash;(2,1,2)</code> at exact midpoint <code>(1.5,1.0,1.5)</code>!</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (6.5 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>Prior Art</th><th>Overlap &amp; Key Lesson</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Carmesin &amp; Kremer (1988); Paul, Binder, Heermann &amp; Kremer (1991)</strong></td><td>Canonical 3D BFM &amp; exact Rouse scaling (&tau;<sub>R</sub>(20)&approx; 2,800–6,000 athermal MCS).</td></tr>
+              <tr><td><strong>Larson (1988); Bernardes (1996); M&uuml;ller &amp; Schick (1996, 2002)</strong></td><td>BFM bilayers/vesicles; required longer tails (H<sub>1</sub>T<sub>3</sub>–N=32) and 10<sup>5</sup>–10<sup>6</sup> MCS per vesicle event; coarsen/fuse.</td></tr>
+              <tr><td><strong>Werner, Lang &amp; Sommer (<code>LeMonADE</code>); Ono &amp; Ikegami (2000); Fellermann et al. (2007); Astumian (2019)</strong></td><td>Reactive/parallel BFM, lattice protocells, and macromolecular chemical ratchets; none solved 3D ecological evolution.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Add ecological population floor (&ge; 30–50 compartments / &ge; 200 composites) to <code>C14</code>.</li>
+              <li>Require compartment fission / anti-coalescence in <code>C06</code>.</li>
+              <li>Ban local 3-bead hinge switches in <code>C13</code> (require &ge; 6–10 unit spanning).</li>
+              <li>Extend non-crossing to bond creation (<code>C03</code>) &amp; require sterically explicit leaving groups (<code>C04</code>).</li>
+            </ul>
+          </div>
+          <div class="sub-box salvage">
+            <div class="sub-box-title">Pivot Seeded Into Round 4</div>
+            <ul>
+              <li>Drop explicit 800-bead vesicles on CPU (led to Path 2 Proposal K) or move explicit 3D solvent + 4-bead vesicles to GPU/cluster scale (led to Path 3 Proposal L).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- PROPOSAL I -->
+    <details class="dossier" id="prop-i" data-round="r3" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">I</span>
+          <span class="dossier-name">Directional Allosteric Patch-Matter</span>
+          <span class="dossier-nick">&ldquo;Patch-Origami&rdquo;</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 3.5/10</span>
+          <span class="badge badge-kill">KILL</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> Hard-walled thin 3D integer lattice (H=4–6 layers). 4 immutable oriented block species with 4 directional binding faces and 1 transient mechanical strain bit &sigma;&isin;{0,1} coupled via local Ising strain J<sub>ab</sub>(&sigma;<sub>i</sub>,&sigma;<sub>j</sub>).</li>
+            <li><strong>Claimed Decoupling:</strong> 2D ribbons/plates expose a copyable 1D outer edge while their interior routes an Astumian strain wave from a fuel dock to a distant catalytic cleft; hydrophobic faces build floor-to-ceiling porous corrals.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL (3.5/10 Novelty).</strong> Fails on four mutually reinforcing structural impossibilities: uncopyable 2D solid interiors, exponential plate freezing under local moves, a hidden 560-parameter STAM tensor, and un-dividable floor-pinned masonry walls.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>The 2D Interior-Copying Geometric Paradox <span class="c-tag">C07</span> <span class="c-tag">C08</span> <span class="c-tag">C13</span>:</strong> A 1D perimeter (O(&radic;<em>N</em>)) cannot copy an arbitrary mutating 2D interior circuit (O(N)). Any backfilled interior is fixed by the glue table (a deterministic Winfree crystal, zero interior mutability). Orthogonal z-stacking lacks faces and creates area-scaling (E&prop; A) irreversible 2D duplex bricks.</li>
+          <li><strong>Exponential Rigid-Plate Freezing vs. BFM Geometry Destruction <span class="c-tag">C03</span> <span class="c-tag">C14</span>:</strong> Under local single-block moves (no illegal VMMC cluster moves), a 4&times; 5 bonded plate has z=2–4 bonds per block and freezes with D(N)~ D<sub>0</sub> e<sup>-c&radic;<em>N</em>&varepsilon;<sub>b</sub>/k<sub>B</sub>T</sup>. Adding BFM bond slack still cages 2D sheets while shearing away crisp directional alignment and 1-voxel pores.</li>
+          <li><strong>560-Parameter STAM Lookup Tensor vs. 1-Bit Ising Collapse <span class="c-tag">C08</span> <span class="c-tag">C12</span> <span class="c-tag">C09</span>:</strong> 4 oriented species &times; 4 faces = 16 face types &rArr; C(17,2) + 3C(17,2) &approx; <strong>560</strong> pairwise affinity &amp; strain parameters (a disguised STAM signal-passing table, brittle to 1 rotated block). Keep J<sub>ab</sub> minimal and an Ising sheet either dies in 1&ndash;2 hops (trimer bypass) or flips uniformly in a hysteretic avalanche (zero specificity, breaks cycle reset).</li>
+          <li><strong>Un-Dividable Masonry Corrals &amp; Orientation Failure <span class="c-tag">C06</span> <span class="c-tag">C10</span> <span class="c-tag">D02</span>:</strong> 4-face blocks minimize energy lying flat in horizontal sheets, not vertical floor-to-ceiling fences. 1-voxel pores either self-plug into airtight coffins or let width-1 1D parasites reptate end-on, and floor-pinned masonry walls cannot deform or divide.</li>
+          <li><strong>Runaway Crystal Parquet &amp; Chimeric Tar <span class="c-tag">C05</span> <span class="c-tag">C07</span>:</strong> With only 4 species, open edges accrete into infinite crystals; Murugan&ndash;Zou&ndash;Brenner (2015) and Sartori&ndash;Leibler (2020) proved small shared-face species pools suffer runaway undesired usage and chimeric polymerization.</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (3.5 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>Prior Art</th><th>Overlap &amp; Historical Stall Point</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Winfree aTAM/kTAM (1998); Schulman &amp; Winfree (<em>PNAS</em> 2007, 2012)</strong></td><td>Self-replicating tile ribbons only copy a 1D cross-sectional bitstring along a fixed crystal tiling and need external scission.</td></tr>
+              <tr><td><strong>STAM Signal-Passing Tiles (Padilla, Patitz, Woods et al., 2012&ndash;19)</strong></td><td>Massive hand-engineered lookup tables, one-shot irreversible signals, immobile lattices, brittle to single-tile errors.</td></tr>
+              <tr><td><strong>Zeravcic &amp; Brenner (2014, 2017); Whitelam &amp; Geissler VMMC (2007); Murugan et al. (2015); Sartori &amp; Leibler (2020)</strong></td><td>Proved single-particle KMC freezes clusters exponentially (requiring non-local VMMC) and small patchy species pools hit chimeric crystal tar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Add <strong>Accessible Heredity</strong> (ban uncopyable solid 2D/3D interiors, <code>C07</code>).</li>
+              <li>Add ~ O(10–20) interaction-tensor parameter budget (<code>C12</code>/<code>C08</code>).</li>
+              <li>Require compartment plasticity &amp; fission (<code>C06</code>/<code>D02</code>) and polynomial CoM diffusion for actual functional topologies (<code>C14</code>).</li>
+              <li>Add multi-hop energy-relay reversibility check (<code>C05</code>).</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">Key Takeaway</div>
+            <ul>
+              <li>Biology&rsquo;s 1D-sequence &rarr; 3D-phenotype split is not an accident; rigid in-situ 2D circuits cannot mutate and copy their own interiors.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== ROUND 4 ==================== -->
+  <section class="round-section" id="round-4" data-round-section="r4">
+    <h2><span class="sec-tag">ROUND 04</span>Three Trilemma Paths + External <code>PROPOSAL-G.md</code> (J, K, L &amp; G-Ext)</h2>
+    <div class="round-banner emerald">
+      <div class="round-banner-kicker">Round 4 Context: Two-Tier Cluster Scaling (C14a / C14b) &amp; External Benchmark</div>
+      <p>
+        Recognizing that open-ended evolution may require multi-GPU / cluster scale (much like LLM
+        capabilities), Round 4 evaluated one proposal from each strategic escape path&mdash;<strong>Path 1
+        Non-Biomimetic (J)</strong>, <strong>Path 2 Hybrid Continuum+Discrete (K)</strong>, and
+        <strong>Path 3 GPU Explicit-Solvent 3D (L)</strong>&mdash;alongside an externally authored
+        specification in <code>PROPOSAL-G.md</code> (<strong>G-Ext</strong>). All four were killed as
+        written, but <code>G-Ext</code> delivered <strong>four airtight, reusable building blocks</strong>
+        for future rounds.
+      </p>
+    </div>
+
+    <!-- PROPOSAL J -->
+    <details class="dossier" id="prop-j" data-round="r4" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">J</span>
+          <span class="dossier-name">Ballistic Flux-Cavity Lattice Gas</span>
+          <span class="dossier-nick">&ldquo;Photon-Loom&rdquo; &middot; Path 1 (Non-Biomimetic)</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 6.5/10</span>
+          <span class="badge badge-kill">KILL AS WRITTEN</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> Pure integer 3D Block CA / Lattice Gas (pitched as 1&ndash;2 bytes/cell, Margolus partitioned, 1-voxel halo for multi-GPU scaling). 4 immutable species (reflector <code>R</code>, transparent <code>T</code>, complementary pair <code>A</code>/<code>B</code>) forming valence-2 chains + conserved ballistic fuel quanta <code>F</code> bouncing specularly off <code>R</code> and decaying to waste <code>W</code>.</li>
+            <li><strong>Claimed Leverage:</strong> Two-flux coincidence (<code>F + F</code>) drives aligned template bonding; hollow 10&ndash;30 atom pinhole mirrors trap and focus ballistic <code>F</code> into interior hotspots while solid blobs stay pitch dark inside.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL AS WRITTEN (6.5/10 Novelty).</strong> Genuinely imaginative non-biomimetic concept, but its core optical-focusing pitch violates <strong>Liouville&rsquo;s theorem / conservation of &eacute;tendue</strong> (the Optical Second Law), flipping <code>C13</code> in favor of a 1-atom retroreflector.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>Liouville&rsquo;s Theorem / &Eacute;tendue Limit Inverts Cavity Concentration <span class="c-tag">C05</span> <span class="c-tag">C13</span>:</strong> Specular reflection is a phase-space-volume-preserving bijection. Tracing any interior ray backward: either it exits the pinhole after k steps (attenuated by decay (1-&gamma;)<sup>k</sup> &le; 1, so every extra bounce makes the interior <em>darker</em>), or it lies on a closed trapped orbit that external rays can never enter (f = 0, pitch dark). Under isotropic flux, passive cavities are strictly darker than the open soup; under collimated beams, total density gain is capped at N<sub>dir</sub> and degraded by (1-&gamma;)<sup>k</sup>.</li>
+          <li><strong>1&ndash;3 Atom Retroreflector Bypass &amp; Extreme Optical Brittleness <span class="c-tag">C13</span> <span class="c-tag">C09</span> <span class="c-tag">C03</span>:</strong> Under collimated +z flux, a <strong>single <code>R</code> atom</strong> behind a template retroreflects +z&rarr; -z at k=1 (minimal decay, zero shadowing), beating a 30-atom pinhole cavity! On curved/multi-angle grids, a 1-voxel thermal hop deflects rays by &Delta; x ~ R, missing focal sites completely.</li>
+          <li><strong>Virtual Energy-Bank Debit, Heat-Lamp Tar &amp; Uncopyable <code>R</code>/<code>T</code> Species <span class="c-tag">C05</span> <span class="c-tag">C08</span> <span class="c-tag">C07</span>:</strong> Debiting passing unbonded <code>F + F</code> violates <code>C05</code>; indiscriminate ligation is a scalar heat-lamp (tar) while template-gated ligation is a motif oracle; duplex product inhibition is unsolved; and <code>R</code>/<code>T</code> have no complementary pairing partners, making mirror genes uncopyable.</li>
+          <li><strong>Bit-Width Collapse &amp; Margolus-vs-Bond Contradiction <span class="c-tag">C03</span> <span class="c-tag">C12</span> <span class="c-tag">C14b</span>:</strong> Matter (3 b) + valence-2 bonds (5&ndash;14 b) + &ge; 2 ballistic <code>F</code> channels (6&ndash;12 b) + <code>W</code> (3&ndash;6 b) + mirror normals (3&ndash;4 b) = <strong>20&ndash;35 bits/cell (4&ndash;8 B aligned)</strong>, not 1&ndash;2 B. Non-overlapping 2<sup>3</sup> Margolus blocks cannot move bonded atoms across block boundaries or update reciprocal bond pointers (forcing 27-color radius-2 sublattices).</li>
+          <li><strong>3D Cavity Geometry, Floppiness &amp; Pinhole Reptation <span class="c-tag">C06</span> <span class="c-tag">C14a</span>:</strong> Even a 2<sup>3</sup> lumen takes 4<sup>3</sup>-2<sup>3</sup>=56 voxels (3<sup>3</sup> takes 98). Uncrosslinked 10&ndash;30 atom chains collapse into Rouse coils; stiffening <code>R-R</code> causes solid crystal clumps or frozen un-dividable boxes; 1-voxel pinholes let 1D parasites reptate end-on straight inside.</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (6.5 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>Prior Art</th><th>Overlap &amp; Key Lesson</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fredkin &amp; Toffoli BBM (1982); Margolus (1984); <em>Critters</em>; Morita &amp; Imai (1996)</strong></td><td>Ballistic quanta bouncing off mirrors in block CAs; engineered timing circuits hyper-brittle to 1-cell perturbations.</td></tr>
+              <tr><td><strong>HPP / FHP / RLGA (1973&ndash;1991); Adamatzky Collision-Based Computing (2002)</strong></td><td>GPU-friendly ballistic lattice gases with reactions; obey macroscopic diffusion/maximum-principle bounds &amp; severe cubic anisotropy.</td></tr>
+              <tr><td><strong>Winston Nonimaging Optics (1970); Markvart (2008)</strong></td><td>Exact thermodynamic brightness limit proving passive mirrors cannot concentrate flux above source radiance.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Add <strong>Liouville / &eacute;tendue passive flux-concentration limit</strong> to <code>C05</code>/<code>C13</code>.</li>
+              <li>Require <strong>heritable coverage of all functional monomer species</strong> (<code>C07</code>).</li>
+              <li>Document Margolus-vs-persistent-bond boundary trap (<code>C03</code>) &amp; note <code>C14b</code> never excuses <code>C14a</code>.</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">Cluster Scaling Verdict</div>
+            <ul>
+              <li><code>C14b</code>: Conditional pass (with 27-color radius-2 sublattice). <code>C14a</code>: Hard fail (generation rate collapses via pinhole attenuation &amp; chain freezing).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- PROPOSAL K -->
+    <details class="dossier" id="prop-k" data-round="r4" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">K</span>
+          <span class="dossier-name">Active-Emulsion + Compact 3D Chains</span>
+          <span class="dossier-nick">&ldquo;Emulsion-Fold&rdquo; &middot; Path 2 (Hybrid Continuum + Discrete)</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 4.0/10</span>
+          <span class="badge badge-kill">KILL AS WRITTEN</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> Two local 3D layers: (1) conserved incompressible Cahn&ndash;Hilliard (&psi;&isin;[-1,+1]) + D3Q19 Lattice-Boltzmann active binary fluid (128<sup>3</sup> pitched for 100&ndash;300 droplets); (2) 4 immutable valence-2 monomer species + sterically explicit <code>X-F</code> dimers on a 1-voxel Shaffer 3D lattice with face-only ligation.</li>
+            <li><strong>Mechanics:</strong> Correct-sign Zwicker chemistry (exterior precursor forms &psi;; polymer catalysis degrades &psi; inside droplets) drives droplet fission; backbone links experience interface confinement while free monomers pass freely; folded 10&ndash;15 bead polymers enclose &psi;-excluded micro-pockets.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL AS WRITTEN (4.0/10 Novelty).</strong> Fixes G&rsquo;s Zwicker sign and H&rsquo;s <code>P(2,2,1)</code> piercing, but fails on basic length-scale physics (d<sub>poly</sub> &lt; &xi;<sub>CH</sub>), the Zwicker suicide-droplet cliff, 4th-order &nabla;<sup>4</sup>&psi; stiffness + 2-voxel halo, hybrid energy leaks, and <code>C06</code>&rsquo;s Anti-Scalar-Blob rule.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>The Sub-&xi; Micro-Pocket Impossibility &amp; Droplet Overclaim <span class="c-tag">C13</span> <span class="c-tag">C06</span> <span class="c-tag">C14a</span>:</strong> Smooth 3D Cahn&ndash;Hilliard needs interface thickness &xi; &ge; 3–4 voxels to avoid lattice pinning. A folded 10&ndash;15 bead 1-voxel chain has outer diameter d<sub>poly</sub> &approx; 3.0–3.1 voxels &le; &xi;—it is <strong>smaller than the PDE interface thickness</strong> and physically cannot exclude &psi;! Meanwhile, droplets need R&ge; 3&xi;&approx; 10–12 vox + exterior buffer &rArr; 128<sup>3</sup> holds only <strong>30&ndash;45 droplets</strong>, not 100&ndash;300.</li>
+          <li><strong>4th-Order &nabla;<sup>4</sup>&psi; Stiffness, False 1-Voxel Halo &amp; D3Q19 Bandwidth Wall <span class="c-tag">C14a</span> <span class="c-tag">C14b</span> <span class="c-tag">C05</span>:</strong> Cahn&ndash;Hilliard&rsquo;s -&kappa; M&nabla;<sup>4</sup>&psi; reaches i&plusmn; 2 (requiring a <strong>2-voxel halo</strong> or double sync/step, falsifying the 1-voxel halo claim) and obeys explicit stability &Delta; t &le; &Delta; x<sup>4</sup> / 72 M&kappa;. Coupled to 19-pop D3Q19 LB (~360&ndash;700 MB at 128<sup>3</sup>, DRAM-bound), fluid ticks alone take <strong>1&ndash;10 CPU-days</strong> for 10<sup>3</sup> gens. Discrete-hop coupling to LB breaks exact energy/momentum conservation and creates interfacial spurious currents.</li>
+          <li><strong>Zwicker Suicide-Droplet Knife-Edge &amp; Public-Good Freeloading <span class="c-tag">C06</span> <span class="c-tag">C09</span> <span class="c-tag">C10</span> <span class="c-tag">C08</span>:</strong> Zwicker division lives in a narrow window of k<sub>deg</sub>: when a lineage succeeds and <strong>doubles its internal catalyst count, it dissolves its own host droplet</strong>! Worse, &psi;-degradation is an intra-droplet public good hijacked by short unfolded replicators, and no <code>C08</code>-legal law lets folded heteropolymers degrade continuum &psi; while inert blobs do not.</li>
+          <li><strong>Backbone-Only Confinement &rarr; Exothermic Tar &amp; 2-Bead Dimer Trapping <span class="c-tag">C05</span> <span class="c-tag">C10</span>:</strong> Giving links lower bulk energy inside &psi;=+1 creates a hidden exothermic bonus driving uncatalyzed droplet-interior tar; giving links an interfacial barrier traps 2-bead dimers identically to 15-bead polymers while letting long chains reptate link-by-link. Duplex product inhibition remains unsolved.</li>
+          <li><strong>Direct Violation of <code>C06</code> Anti-Scalar-Blob Clause <span class="c-tag">C06</span>:</strong> Compartments are literally scalar &psi; blobs under one global partitioning law&mdash;lineages can never build anisotropic walls, pores, or mechanical structures.</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (4.0 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>Prior Art</th><th>Overlap &amp; Key Lesson</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Zwicker et al. (<em>Nat. Phys.</em> 2017); Bartolucci et al. (<em>PNAS</em> 2023)</strong></td><td>Exact active-droplet division window bounded by Ostwald coarsening below and complete host dissolution above.</td></tr>
+              <tr><td><strong>Tiribocchi, Marenduzzo &amp; Cates (<em>PRL</em> 2015, Active Model H); <em>Ludwig</em> LB&ndash;CH; Ahlrichs &amp; D&uuml;nweg (1999)</strong></td><td>Standard 3D LB&ndash;CH + discrete particles; documents 2-voxel halo cost, spurious currents, and fluctuation&ndash;dissipation subtleties.</td></tr>
+              <tr><td><strong>Shaffer (1994, 1995)</strong></td><td>1-voxel 3D cubic polymer lattice (&#8467;<sup>2</sup>&isin;{1,2,3}); diagonal &#8467;<sup>2</sup>=2 hops still cross without a (2N)<sup>3</sup> midpoint table.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Ban sub-&xi; field-exclusion micro-pockets (d<sub>composite</sub> &gg; &xi;<sub>interface</sub>, <code>C13</code>).</li>
+              <li>Add active-compartment &ge; 4–10&times; load dynamic-range / anti-suicide audit (<code>C06</code>).</li>
+              <li>Add two-way hybrid energy conservation &amp; 4th-order &nabla;<sup>4</sup> stiffness traps (<code>C05</code>/<code>C14</code>).</li>
+              <li>Require dimer-vs-polymer retention separation (<code>C06</code>/<code>C10</code>).</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">Key Takeaway</div>
+            <ul>
+              <li>Diffuse PDE droplets (&xi; &approx; 4) and tiny lattice chains (d &approx; 3) live on incompatible length scales; bridging them breaks either <code>C13</code> or <code>C14a</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- PROPOSAL L -->
+    <details class="dossier" id="prop-l" data-round="r4" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">L</span>
+          <span class="dossier-name">Explicit-Solvent 3D Dry-Cleft Protocells</span>
+          <span class="dossier-nick">&ldquo;Dry-Cleft 3D&rdquo; &middot; Path 3 (GPU / Cluster Explicit 3D)</span>
+        </div>
+        <div class="dossier-meta">
+          <span class="score-cell">Novelty 4.5/10</span>
+          <span class="badge badge-kill">KILL AS WRITTEN</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">Proposal Specification</div>
+          <ul>
+            <li><strong>State:</strong> Full 3D overdamped Brownian dynamics (fixed-point, 8-color 3D cell-list tiling, 1-cell halo for GPU/cluster scale). Explicit soft-core DPD-like solvent beads (<code>W</code>) + 4-bead amphiphiles (<code>P-H-H-H</code>) + 4 immutable template/scaffold species + sterically explicit 2-bead activated monomers (<code>X-F</code>).</li>
+            <li><strong>Dual Payoff of Explicit <code>W</code>:</strong> (1) Incompressible fluid 3D bilayer vesicles for physical budding/fission; (2) bulk <code>W</code> rapidly hydrolyzes <code>X-F</code>, so only a sequence-specific 12&ndash;20 bead amphiphilic 3D cavity excluding <code>W</code> extends <code>X-F</code> lifetime 100&times; for template ligation.</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL AS WRITTEN (4.5/10 Novelty).</strong> Elegant dual-payoff unification self-destructs: the bilayer membranes needed for <code>C06</code> create a giant pre-built <code>W</code>-free zone handing free catalysis to short membrane-adsorbed parasites, while 94% passive water burns 12&ndash;145 single-GPU days for 10<sup>3</sup> gens.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>The Membrane-Core / Deamer Bypass &amp; Sphere-Packing Impossibility <span class="c-tag">C13</span> <span class="c-tag">C06</span> <span class="c-tag">C10</span>:</strong> Every <code>P-H-H-H</code> vesicle is lined by a huge, pre-built <code>W</code>-free hydrophobic core&mdash;and for <code>X-F</code> to permeate into the lumen, it <em>must</em> partition into that core! Short 3&ndash;5 bead unfolded templates adsorbed to the inner leaflet (or inside free amphiphile micelles) get the exact 100&times; desolvation boost with zero folding cost. Meanwhile, enclosing a cavity wide enough for a template + 2-bead <code>X-F</code> (D<sub>cav</sub>&approx; 3.5&thinsp;r<sub>c</sub>) takes <strong>50&ndash;80 beads</strong>, not 12&ndash;20, and any mouth admitting 2-bead <code>X-F</code> admits smaller 1-bead <code>W</code> faster.</li>
+          <li><strong>94% Explicit Bulk-Water GPU Tax Breaks <code>C14a</code> <span class="c-tag">C14a</span> <span class="c-tag">C14b</span>:</strong> Standard DPD <code>HT3</code> vesicles (h&approx; 4–5&thinsp;r<sub>c</sub>, D<sub>out</sub>&approx; 22–25&thinsp;r<sub>c</sub>) take 6,250&ndash;9,360 lipid beads each. Fifty non-colliding vesicles at &rho;=3 require <strong>~5.9M beads</strong> (5.5M passive <code>W</code>!). Even at Mirheo-class GPU throughput (~200 steps/s with bonds, reactions, and 8-color passes), 2&times; 10<sup>5</sup>–10<sup>6</sup> steps/gen gives <strong>11.6&ndash;57.9 single-GPU days</strong> (soft-core) or <strong>29&ndash;145 GPU-days</strong> (hard-core WCA)&mdash;plus 8 sequential halo syncs per step under 8-color tiling.</li>
+          <li><strong>Inverted Vesicle Division Physics: Osmotic Lysis &ne; Fission <span class="c-tag">C06</span> <span class="c-tag">C08</span> <span class="c-tag">C12</span>:</strong> Osmotic inflation pulls <code>W</code> into a sphere (v=1), raising membrane tension until transient pore rupture (lysis), never fission. Fission strictly requires excess surface-area growth (v &le; 0.707) coupled to internal heredity&mdash;yet Proposal L defines zero pathway for polymers to synthesize <code>P-H-H-H</code> lipids!</li>
+          <li><strong>Isothermal Duplex Lockup, Folding-vs-Template &amp; Freeloaders <span class="c-tag">C05</span> <span class="c-tag">C07</span> <span class="c-tag">C10</span>:</strong> Dropping a thermal gradient leaves zero mechanism to release completed 60&ndash;120 k<sub>B</sub>T duplex bricks isothermally; tightly folded dry clefts cannot be copied as templates; and short unfolded parasites hijack any nonspecific desolvation pocket inside the same vesicle.</li>
+          <li><strong>Soft-Core DPD Phantom Crossing vs. Hard-Core Stiffness <span class="c-tag">C03</span> <span class="c-tag">C11</span>:</strong> Finite-V(0) DPD beads pass straight through each other (Nikunen et al., <em>PRE</em> 2007), violating <code>C03</code> non-crossing and letting <code>W</code> tunnel through 1-bead cleft walls; switching to hard-core WCA cuts overdamped &Delta; t by 10&times; and risks fixed-point overflow.</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (4.5 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>Prior Art</th><th>Overlap &amp; Key Lesson</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fellermann, Rasmussen, Ziock &amp; Sol&eacute; (<em>ALife</em> 2007); Shillcock &amp; Lipowsky (2002)</strong></td><td>3D explicit-solvent DPD protocells (<code>HT3</code> bilayers); proved fission needs metabolic lipid synthesis and high step counts per cell.</td></tr>
+              <tr><td><strong>Yamamoto &amp; Hyodo (2002); Laradji &amp; Kumar (2004); Ruiz-Herrero et al. (<em>PRL</em> 2019)</strong></td><td>Single DPD vesicle box already hits 1.5M beads; osmotic inflation causes lysis while fission requires v &lt; 0.71.</td></tr>
+              <tr><td><strong>Deamer &amp; Rajamani (<em>OLEB</em> 2008); Nikunen et al. (<em>PRE</em> 2007); Mirheo GPU DPD (2020)</strong></td><td>Proved lipid bilayers already catalyze desolvation polymerization, soft-core DPD chains cross phantom-like, and GPU DPD pair rates bound 50-vesicle throughput.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Add <strong>Compartment-Interface &amp; Micelle Bypass</strong> clause to <code>C13</code>.</li>
+              <li>Ban hand-waving &ldquo;osmotic pressure drives fission&rdquo;; require heredity-coupled area growth (v&lt;0.71, <code>C06</code>).</li>
+              <li>Explicitly ban soft-core DPD phantom crossing (<code>C03</code>).</li>
+              <li>Name the 90%+ explicit bulk-water tax &amp; full-scale GPU arithmetic rule in <code>C14a</code>/<code>C14b</code>.</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">Key Takeaway</div>
+            <ul>
+              <li>Even on a modern GPU, 94% passive explicit water kills single-machine R&amp;D iteration&mdash;and water-exclusion catalysis is trivially hijacked by any hydrophobic membrane.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- EXTERNAL PROPOSAL G-EXT -->
+    <details class="dossier ext-highlight" id="prop-gext" data-round="r4" open>
+      <summary>
+        <div class="dossier-title-group">
+          <span class="dossier-id">G-Ext</span>
+          <span class="dossier-name">Chiral Ring Templates in a 3D Lattice Gas</span>
+          <span class="dossier-nick">External <code>PROPOSAL-G.md</code></span>
+        </div>
+        <div class="dossier-meta">
+          <span class="badge badge-ext">EXTERNAL SPEC</span>
+          <span class="score-cell">Novelty 6.5/10</span>
+          <span class="badge badge-kill">KILL AS WRITTEN</span>
+        </div>
+      </summary>
+      <div class="dossier-body">
+        <div class="spec-box">
+          <div class="spec-label">External Specification Summary (<code>PROPOSAL-G.md</code>)</div>
+          <ul>
+            <li><strong>Material &amp; Geometry:</strong> Periodic cubic 3D lattice (112<sup>3</sup>, N=2048); each cube occupies 4<sup>3</sup> sites with 24 proper cube rotations, 16 permanent groove headings &theta;<sub>k</sub>=2&pi; k/16, valence-2 bonds with radius-7 planar vectors + &plusmn; 1 slack, and exact integer swept-cube / segment-triangle non-crossing predicates. Separate 6-port structural cubes build a 9-layer dogleg molecular-sieve pore witness (&sect;5).</li>
+            <li><strong>Thermodynamics &amp; Release:</strong> Purely conformational end-excitations (n<sub>i</sub>&isin;{0,1,2}) with exact integer Creutz-demon microcanonical ledger E = &Sigma;<sub>i</sub>[q<sub>i</sub> + n<sub>i</sub>(A - B w<sub>i</sub>)] + J N<sub>links</sub>, (A,B,J)=(24,16,8). Docking contact is a <em>discount on positive excitation cost</em> (w(s,i)=[(1+cos&thinsp;&Delta;&theta;)/2]<sup>32</sup>), so completed closed rings have zero excited ends and zero residual adhesion to parents (Juritz&ndash;Poulton&ndash;Ouldridge isothermal release!).</li>
+            <li><strong>Chiral Bracing:</strong> Directed lower spring s&rarr; t gives g<sub>ij</sub>&isin;{0,1/2,1} (left-handed turns score 1, straights 1/2, right-handed 0), amplifying excited-join rate 4096&times; (2<sup>-12</sup> &rarr; 1) and proving an algebraic bound beating trimers (&le; 2/3) and homopolymers (&le; 1/2) vs. closed rings (0.90–1.00).</li>
+          </ul>
+        </div>
+        <div class="verdict-strip">
+          <strong>Verdict: KILL AS WRITTEN (6.5/10 Novelty &mdash; Highest Rigor Audited So Far).</strong> Exceptionally disciplined microcanonical physics and honest falsification protocol, but defeated by <strong>five fatal failures</strong>&mdash;including three major physics bugs missed by the author: a self-extruding pitch-5 corkscrew helix, uncopyable <code>-1</code> turns inside its own combinatorial heredity blocks, and a 170&times; over-cooled heat sink quenching the pool to T&rarr; 0.
+        </div>
+        <h3>Sharpest Adversarial Holes</h3>
+        <ol class="holes-list">
+          <li><strong>0-Bit Periodic Grey Goo (R<sub>16</sub> + Hidden Self-Extruding Corkscrew Helix) &amp; Uncopyable Heredity Blocks <span class="c-tag">C07</span> <span class="c-tag">C10</span> <span class="c-tag">C13</span>:</strong>
+            <ul>
+              <li><em>R<sub>16</sub> total dominance:</em> The 0-bit regular 16-ring (<code>0..15</code>) strictly beats heterogeneous 20-rings (<code>P</code>, <code>R</code>) on all 5 axes simultaneously: higher score (1.00 vs 0.90), 20% cheaper, zero slow straight junctions, 20% lower cut hazard, and zero stoichiometric bottlenecks.</li>
+              <li><em>Uncopyable combinatorial blocks (missed by author):</em> The proposed information blocks <code>(0,1,0,15,0)</code> contain <strong>two right-handed <code>-1</code> turns where g<sub>ij</sub>=0</strong> (4096&times; slower, equal to exposed-end cleavage 2<sup>-12</sup>!), stalling and killing every information-bearing daughter arc.</li>
+              <li><em>Self-extruding pitch-5 corkscrew helix (missed by author):</em> Putting &Delta; z=+1 on 5 of every 16 bonds in <code>0..15,0..15,...</code> gives p<sub>i+16</sub>-p<sub>i</sub> = (0,0,5) for <em>every</em> i&mdash;clearing excluded volume (5&ge; 4) while placing turn n+1 in the exact (0,0,5) docking center atop turn n! The helix <strong>autocatalytically 3D-prints itself indefinitely at g=1.00</strong> with zero ring-closure bottleneck and zero daughter-release barrier.</li>
+            </ul>
+          </li>
+          <li><strong>Disguised 1-to-1 Parallel-Copy Kernel <span class="c-tag">C08</span>:</strong> Identical-frame <code>(0,0,5)</code> docking + ultra-sharp identity matcher w<sup>32</sup> (1.00&rarr; 0.29&rarr; 0.006) + 4096&times; parallel cross-term g<sub>ij</sub> hardwires 1-to-1 parallel self-copying in the kernel. In &sect;3&rsquo;s strain-reversal defense, unpinning the upper cube lets it hop 1 unit in -y (zero energy cost!) restoring heading <code>0</code> by 22 quanta and 3.4&times; higher g. No ring can ever evolve to catalyze a wall weld (g=0), cleave a rival, or invent a new genetic code.</li>
+          <li><strong>Hidden 170&times; Over-Cooling T&rarr; 0 Freeze Bug <span class="c-tag">C05</span>:</strong> The integer microcanonical ledger is exact (and moving s while debiting q<sub>s</sub> for upper &Delta; U IS a valid bijection). <em>However</em>, 1 sink draw/sweep drains heat <strong>100&ndash;170&times; faster</strong> than vents inject it (0.00586 quanta/cube/sweep via end relaxation), pinning nearly every cube to q<sub>i</sub>=0 (T&rarr; 0). At T&rarr; 0, &Delta; k=&plusmn; 1 mismatches (10-quantum discount) freeze onto templates for 8,192 sweeps (clogging 67% of sites!) and free cubes freeze into vertical columnar stacks. Reducing cooling 100&times; to warm q&approx; 4–5 triggers severe 8-quantum reverse recrossing.</li>
+          <li><strong>1/384 Orientation/Variant Search Wall, 24 Frame Sectors &amp; Cluster Scaling Fail <span class="c-tag">C14a</span> <span class="c-tag">C14b</span>:</strong> In 112<sup>3</sup>, exact match arrival takes &tau;<sub>arrive</sub>&approx; 9,000 sweeps/site while flanking open tips fail at 3&times; 2<sup>-11</sup>&approx; 1/683 sweeps<sup>-1</sup> &rArr; single-gap survival ~ e<sup>-9000/683</sup>&approx; <strong>2&times;10<sup>&minus;6</sup></strong> (S &gg; 10<sup>5</sup>–10<sup>7</sup> sweeps/gen!). Scaling to 200 rings (N&ge; 8,000) requires 444M attempts/s while swept cube/triangle checks + r&le; 8 thermal scans cost 200&ndash;1,000 ns/attempt (10<sup>2</sup>–10<sup>3</sup>&times; too slow). Bonded strands cannot rotate frames (24 disconnected sectors), and serial reference order + radius-16&ndash;18 conflict halo breaks GPU/cluster scaling (<code>C14b</code>).</li>
+          <li><strong>Un-Dividable 9-Layer Masonry Box &amp; 68-Sweep Pore Collapse <span class="c-tag">C06</span> <span class="c-tag">C12</span>:</strong> Structural cubes have g=0 (manually placed scenery, ~1,500&ndash;2,000 cubes per cell for a 46-unit diameter ring, zero self-assembly or fission). Worse, ~60 pore-lining welds have exposed inner faces decaying at 2<sup>-12</sup>/sweep &rArr; <strong>first pore collapse hits in ~68 sweeps</strong>, nearly 100&times; faster than a monomer can diffuse through the 44-unit single-file dogleg (&tau;<sub>transit</sub>&approx; 5,808 sweeps, during which &gt;75% lose excitation!).</li>
+        </ol>
+        <h3>Prior Art &amp; Novelty (6.5 / 10)</h3>
+        <div class="prior-wrap">
+          <table>
+            <thead><tr><th>Prior Art</th><th>Overlap &amp; Key Distinction</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Juritz, Poulton &amp; Ouldridge (<em>arXiv:2111.04164</em> / 2022); Ouldridge &amp; ten Wolde (2017&ndash;21)</strong></td><td>Direct predecessor for spending polymerization free energy to weaken template contacts; G-Ext adds a clean 3D ring-closure final release.</td></tr>
+              <tr><td><strong>Creutz (<em>PRL</em> 50, 1983)</strong></td><td>Exact integer local multi-demon microcanonical lattice gas (q<sub>i</sub>&ge; 0, bijective updates).</td></tr>
+              <tr><td><strong>Carmesin &amp; Kremer 3D BFM (1988); Kim et al. (<em>Nat. Nanotech.</em> 2015); Zeravcic &amp; Brenner (2014/17)</strong></td><td>4<sup>3</sup> lattice polymer steric volume (upgraded with exact integer swept-triangle checks) &amp; cyclic/ring template self-replication.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sub-grid">
+          <div class="sub-box salvage">
+            <div class="sub-box-title">Genuinely Worth Salvaging for Future Rounds</div>
+            <ul>
+              <li><strong>Activation-Discount Binding (<code>n_i(A - B w_i)</code>):</strong> Gold-standard isothermal cure for duplex product inhibition&mdash;cold/finished products have zero residual adhesion!</li>
+              <li><strong>Exact Integer Creutz-Demon Ledger (<code>E+Q = E0+I</code>):</strong> Zero-float, bit-exact <code>C05</code> + <code>C11</code> accounting (pair with finite-T bath + r=1 local heat exchange for <code>C14b</code>).</li>
+              <li><strong>Purely Conformational End-Excitation (<code>n_i</code>):</strong> Legally avoids <code>C04</code> leaving-group materialization bugs.</li>
+              <li><strong>&sect;6 Falsification &amp; <code>D05</code> Protocol:</strong> Supply-conditioned MI, recrossing vs. unique-edge turnover, and banning pre-assembled daughters from free-feed claims.</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">Loopholes Exposed in CONSTRAINTS.md</div>
+            <ul>
+              <li>Ban 0-bit periodic repeats (R<sub>16</sub>, self-extruding helices) dominating heterogeneous sequences (<code>C10</code>/<code>C13</code>).</li>
+              <li>Ban smooth analytic 1-to-1 parallel-copy kernels (w<sup>32</sup>&middot; g<sub>ij</sub>, <code>C08</code>).</li>
+              <li>Add steady-state k<sub>B</sub>T discrimination-window audit (<code>C05</code>).</li>
+              <li>Formalize two-tier <code>C14a</code>/<code>C14b</code> &amp; clarify conformational excitation under <code>C04</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ==================== SYNTHESIS ==================== -->
+  <section class="round-section" id="synthesis">
+    <h2><span class="sec-tag">SYNTHESIS</span>What Survived the Wreckage</h2>
+    <p>
+      Thirteen dead proposals across four rounds is not wasted effort&mdash;it is an empirical map of
+      where every naive shortcut in Artificial Life breaks, plus four genuinely reusable primitives we
+      no longer have to reinvent:
+    </p>
+
+    <div class="gems-grid">
+      <div class="gem-card">
+        <h4>1. Activation-Discount Binding</h4>
+        <p>
+          Encoding affinity as a discount on a <em>positive</em> excitation cost (<code>n_i(A - B w_i)</code>,
+          from <code>PROPOSAL-G.md</code> / Juritz&ndash;Ouldridge) gives finished, cold products
+          <strong>zero residual binding energy</strong>&mdash;solving duplex product inhibition
+          isothermally without fold-destroying hot zones.
+        </p>
+      </div>
+      <div class="gem-card">
+        <h4>2. Exact Integer Creutz-Demon Accounting</h4>
+        <p>
+          Tracking local integer thermal quanta <code>q_i &ge; 0</code> with exact bijective updates
+          guarantees airtight closed-loop energy (<code>C05</code>) and bit-exact determinism
+          (<code>C11</code>) with zero floating-point drift&mdash;once paired with a calibrated finite-T
+          sink and r=1 local heat exchange for cluster scaling (<code>C14b</code>).
+        </p>
+      </div>
+      <div class="gem-card">
+        <h4>3. Purely Conformational Port Excitation</h4>
+        <p>
+          Storing chemical drive as a metastable conformational state on the reacting port itself
+          satisfies strict matter conservation (<code>C04</code>) without off-grid leaving-group
+          materialization paradoxes or bulky 2-bead fuel permeation bottlenecks.
+        </p>
+      </div>
+      <div class="gem-card">
+        <h4>4. Adversarial Falsification Discipline</h4>
+        <p>
+          Combining <code>CONSTRAINTS.md</code>&rsquo;s elimination rubric with <code>PROPOSAL-G.md</code>&rsquo;s
+          <code>D05</code> protocol (supply-conditioned parent&ndash;descendant mutual information,
+          unique-edge turnover vs. recrossing, and banning pre-assembled daughters) prevents visual
+          self-deception before a single GPU hour is spent.
+        </p>
+      </div>
+    </div>
+
+    <div class="puzzle-box">
+      <div class="round-banner-kicker">The Unsolved Core Puzzle Entering Round 5</div>
+      <p>
+        Thermodynamics (<code>C05</code>), determinism (<code>C11</code>), and horizontal cluster
+        scalability (<code>C14b</code>) are now largely solved engineering patterns. What remains
+        unsolved across all 13 proposals is the single beating heart of open-endedness:
+      </p>
+      <p>
+        <strong>How does a compact, low-parameter local law (<code>C12</code>)&mdash;with zero
+        hardcoded 1-to-1 parallel-copy kernel (<code>G-Ext</code>), zero opcode/STAM tensor
+        (<code>B</code>/<code>C</code>/<code>I</code>), and zero motif catalog
+        (<code>A</code>/<code>G</code>)&mdash;let sequence-heterogeneous composites simultaneously
+        copy arbitrary heritable sequences (beating trimers, blobs, membrane interfaces, and 0-bit
+        periodic repeats like R<sub>16</sub>/helices), act constructively on <em>heterogeneous</em> targets
+        including their own deformable, fissioning boundaries (<code>C06</code>/<code>C08</code>/<code>C13</code>),
+        and clear the single-machine micro-ecology bar (<code>C14a</code>)?</strong>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Substrate Ledger (Rounds 1&ndash;4)</span>
+    <span>
+      <a href="../">&larr; Home</a>
+      &nbsp;&middot;&nbsp;
+      <a href="../open-ended-evolution/">OEE Pamphlet</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/craftlinks">github.com/craftlinks</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeLabel = document.getElementById('theme-label');
+    var printBtn = document.getElementById('print-btn');
+    var toggleAllBtn = document.getElementById('toggle-all-btn');
+    var toggleAllLabel = document.getElementById('toggle-all-label');
+    var pills = document.querySelectorAll('.filter-pill');
+    var rows = document.querySelectorAll('tbody tr.clickable-row');
+    var roundSections = document.querySelectorAll('[data-round-section]');
+    var dossiers = document.querySelectorAll('details.dossier');
+
+    function isDark() {
+      return document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+    function syncTheme() {
+      if (themeLabel) themeLabel.textContent = isDark() ? 'Light' : 'Dark';
+    }
+    syncTheme();
+
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+        syncTheme();
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener('click', function () { window.print(); });
+    }
+
+    function syncToggleLabel() {
+      var anyOpen = false;
+      dossiers.forEach(function (d) { if (d.open) anyOpen = true; });
+      if (toggleAllLabel) toggleAllLabel.textContent = anyOpen ? 'Collapse All' : 'Expand All';
+    }
+    syncToggleLabel();
+
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', function () {
+        var anyOpen = false;
+        dossiers.forEach(function (d) { if (d.open) anyOpen = true; });
+        var target = !anyOpen;
+        dossiers.forEach(function (d) { d.open = target; });
+        syncToggleLabel();
+      });
+    }
+
+    dossiers.forEach(function (d) {
+      d.addEventListener('toggle', syncToggleLabel);
+    });
+
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        var f = pill.getAttribute('data-filter');
+        pills.forEach(function (p) { p.classList.toggle('active', p === pill); });
+        rows.forEach(function (r) {
+          var show = f === 'all' || r.getAttribute('data-round') === f;
+          r.classList.toggle('hidden-by-filter', !show);
+        });
+        roundSections.forEach(function (s) {
+          var show = f === 'all' || s.getAttribute('data-round-section') === f;
+          s.classList.toggle('hidden-by-filter', !show);
+        });
+      });
+    });
+
+    rows.forEach(function (r) {
+      r.addEventListener('click', function () {
+        var id = r.getAttribute('data-target');
+        var el = document.getElementById(id);
+        if (!el) return;
+        // Ensure filter doesn't hide target
+        var round = r.getAttribute('data-round');
+        var sec = document.querySelector('[data-round-section="' + round + '"]');
+        if (sec && sec.classList.contains('hidden-by-filter')) {
+          pills[0].click();
+        }
+        el.open = true;
+        syncToggleLabel();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
