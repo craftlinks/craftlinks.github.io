@@ -635,6 +635,54 @@ article.proposal-card.ext-highlight {
   color: var(--ink-muted);
 }
 
+/* Empirical MVP Results Strip */
+.empirical-box {
+  margin: 0 1.35rem 1.15rem;
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald);
+  border-radius: 6px;
+  padding: 0.95rem 1.1rem;
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 0.9rem 1.15rem;
+  align-items: center;
+}
+
+.empirical-img {
+  width: 168px;
+  height: 168px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  display: block;
+  object-fit: cover;
+}
+
+.empirical-kicker {
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 0.35rem;
+}
+
+.empirical-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: var(--ink);
+}
+
+.empirical-list li { margin-bottom: 0.28rem; }
+.empirical-list li:last-child { margin-bottom: 0; }
+
+@media (max-width: 620px) {
+  .empirical-box { grid-template-columns: 1fr; }
+  .empirical-img { width: 100%; height: auto; max-width: 240px; }
+}
+
 /* Layer 2: Collapsible Technical Audit Drawer */
 details.audit-drawer {
   border-top: 1px solid var(--border);
