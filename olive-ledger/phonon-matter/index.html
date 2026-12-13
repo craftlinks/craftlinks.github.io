@@ -563,6 +563,35 @@
       gap: 0.95rem;
     }
 
+    .img-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 7px;
+      padding: 0.45rem 0.9rem;
+      text-decoration: none;
+      margin-top: 0.55rem;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
     .img-panel {
       display: flex;
       flex-direction: column;
@@ -752,6 +781,10 @@
       border-left-color: var(--amber);
     }
 
+    .fail-item.solved {
+      border-left-color: var(--emerald);
+    }
+
     .fail-head {
       display: flex;
       flex-wrap: wrap;
@@ -824,7 +857,7 @@
     }
 
     @media (max-width: 680px) {
-      .verdict-grid, .img-pair { grid-template-columns: 1fr; }
+      .verdict-grid, .img-pair, .img-trio { grid-template-columns: 1fr; }
       .waterfall-wrap { grid-template-columns: 1fr; }
       .waterfall-labels { flex-direction: row; gap: 0.4rem; }
       .wf-row-lbl { flex: 1; }
@@ -884,79 +917,86 @@
 
   <main class="report">
     <header class="report-header">
-      <div class="kicker">Olive Lab Report 01 &middot; Proposal F</div>
+      <div class="kicker">Olive Lab Report 01 (v2 &middot; Revised With Follow-Up Controls) &middot; Proposal F</div>
       <h1>Phonon-Matter Under the Microscope</h1>
       <p class="deck">
-        Can pure Newtonian physics and Morse springs support open-ended artificial chemistry? We built a zero-dependency Zig simulation to test our armchair predictions&mdash;and document every failure mode, surprise, and boundary of the experiment.
+        Can classical Newtonian atoms and smooth short-range springs support open-ended artificial chemistry? We built a zero-dependency Zig simulation, had an independent peer audit catch two real experimental bugs, and ran a second wave of stress tests that overturned two of our original conclusions.
       </p>
       <div class="byline">
         <span><strong>Substrate:</strong> Resonant Morse-Network Chemistry (Proposal F)</span>
-        <span><strong>Engine:</strong> Zig 0.17.1 (single-core CPU, <code>ReleaseFast</code>)</span>
+        <span><strong>Status:</strong> Reopened &middot; Active Experimental Branch</span>
+        <span><strong>Engine:</strong> Zig 0.17.1 (<code>ReleaseFast</code>)</span>
         <span><strong>Replay Hash:</strong> <code>0x81d94ab48f9487d2</code></span>
       </div>
       <nav class="toc-strip" aria-label="Report sections">
         <a href="#sec-1">01 &middot; The Idea</a>
         <a href="#sec-2">02 &middot; Implementation</a>
-        <a href="#sec-3">03 &middot; P1: Crystal Collapse</a>
-        <a href="#sec-4">04 &middot; P2: Damping Paradox</a>
-        <a href="#sec-5">05 &middot; P3: Softening &amp; Surprise</a>
+        <a href="#sec-3">03 &middot; P1: Collapse &amp; Valence-2 Fix</a>
+        <a href="#sec-4">04 &middot; P2: Memory Drag &amp; Crowding</a>
+        <a href="#sec-5">05 &middot; P3: Softening &amp; Erratum</a>
         <a href="#sec-6">06 &middot; P4: Compute Wall</a>
-        <a href="#sec-7">07 &middot; All Shortcomings</a>
+        <a href="#sec-7">07 &middot; Revised Ledger</a>
         <a href="#sec-8">08 &middot; Reproducibility</a>
+        <a href="phonons.html">Interactive Replay &rarr;</a>
       </nav>
     </header>
 
+    <div class="callout emerald">
+      <div class="callout-label">v2 Revision Note &amp; Live Interactive Viewer</div>
+      <p>
+        After publishing v1 of this report, an independent follow-up audit of our Zig code uncovered <strong>two real preparation bugs</strong> in our original P2 and P3B tests (under-relaxed initial chains that polluted both measurements, retracting our v1 &ldquo;93.5% mutation-tolerance surprise&rdquo;), introduced a strictly local <strong>viscoelastic velocity-memory friction</strong> that outperforms Stokes drag 7&times;&ndash;150&times; on chain pulses, and built a standalone interactive replay directly from Zig trajectories. We then ran a second stress-test suite (<code>lab2</code>) testing memory drag in crowded colliding soups and testing <strong>two-pass <em>O</em>(<em>N</em>) local-density valence saturation</strong>&mdash;which completely eliminated bulk crystal collapse and grew 71&ndash;80 stable open polymer chains! Every correction is preserved transparently below.
+      </p>
+      <a href="phonons.html" class="cta-btn">Launch Interactive Zig Trajectory Replay (phonons.html) &rarr;</a>
+    </div>
+
     <!-- EXECUTIVE SUMMARY -->
     <p>
-      Why spend time coding up a simulated universe that our own adversarial review already predicted would fail?
-      In Artificial Life research, armchair arguments are cheap and easy to overstate. Until you turn a physics proposal into running code, you do not truly know which failure mode strikes first, how severe the numbers actually are, or where your theoretical intuition quietly cut a corner.
+      Why spend time coding up a simulated universe that an adversarial review already predicted would fail?
+      In Artificial Life research, armchair arguments are cheap and easy to overstate. Turning a physics proposal into running code&mdash;and then auditing that code with zero-input silent controls&mdash;forces vague objections into exact numbers and exposes where our intuition quietly cut a corner.
     </p>
     <p>
-      This report documents the first full experimental test in the <a href="../" class="inline-link">Olive Substrate Ledger</a>: <strong>Proposal F (&ldquo;Phonon-Matter&rdquo;)</strong>. We chose Proposal F to implement first because it has the cleanest, smallest physical kernel of all thirteen proposals&mdash;pure classical mechanics with four immutable atom types connected by smooth Morse springs, and nothing else.
-    </p>
-    <p>
-      The result is a textbook demonstration of why running the code pays off: <strong>three of our four a-priori failure predictions held decisively</strong> (one even more violently than expected), while the fourth turned up a genuine <strong>empirical surprise</strong> that forced us to sharpen our understanding of vibrational catalysis.
+      This report documents the full experimental arc of <strong>Proposal F (&ldquo;Phonon-Matter&rdquo;)</strong> in the <a href="../" class="inline-link">Olive Substrate Ledger</a>: the original pure-Morse benchmark (<code>f_phonon_matter</code>), the silent-control peer audit (<code>lab</code>), and our follow-up stress tests on crowded memory drag and two-pass valence saturation (<code>lab2</code>).
     </p>
 
     <div class="verdict-grid" aria-label="Summary of experimental verdicts">
-      <div class="verdict-card confirmed">
+      <div class="verdict-card surprise">
         <div class="verdict-head">
           <span class="verdict-id">Experiment P1</span>
-          <span class="pill pill-crimson">Confirmed &middot; Stronger</span>
+          <span class="pill pill-emerald">Pure Fails &middot; 2-Pass Solved</span>
         </div>
-        <div class="verdict-title">Zero-Barrier Crystal Collapse</div>
+        <div class="verdict-title">Crystal Collapse vs. 2-Pass Valence-2</div>
         <p class="verdict-stat">
-          <strong>99.1%</strong> of 1,000 atoms collapsed into 7 dense crystal blobs (mean neighbors <strong>3.49 &rarr; 13.80</strong>). Even an isolated straight 20-atom chain in vacuum folded itself into a ball (<strong>1.90 &rarr; 6.90</strong>).
+          Pure Morse (<strong>99.1%</strong> at <em>z</em> &ge; 6) and monotonic EAM (<strong>75.5%</strong>) both collapse. Adding a strict 2-pass <em>O</em>(<em>N</em>) valence-2 penalty drops collapse to <strong>0.0%</strong> and sustains <strong>71&ndash;80 open polymer chains</strong> through 16,000 steps.
         </p>
       </div>
-      <div class="verdict-card confirmed">
+      <div class="verdict-card surprise">
         <div class="verdict-head">
           <span class="verdict-id">Experiment P2</span>
-          <span class="pill pill-crimson">Confirmed</span>
+          <span class="pill pill-amber">Refuted Locally &middot; Catch</span>
         </div>
-        <div class="verdict-title">The Local-Damping Paradox</div>
+        <div class="verdict-title">Local Memory Drag &amp; Thermal Tradeoff</div>
         <p class="verdict-stat">
-          Lab drag killed whole-chain drift (<strong>67% &rarr; 0%</strong>) and internal wave transmission (<strong>75% &rarr; 13%</strong>) together. Pairwise friction spared drift (<strong>100.0%</strong> kept) while damping waves (<strong>84% &rarr; 82%</strong>).
+          Settled silent control = <strong>0.0000%</strong>. Local velocity memory beats Stokes <strong>48.2% vs. 6.9%</strong> (<em>L</em>=20) and <strong>7.5% vs. 0.05%</strong> (<em>L</em>=80), but runs <strong>3.4&ndash;6.3&times; hotter</strong> in crowded colliding soups and damps slow collective modes by ~89%.
         </p>
       </div>
       <div class="verdict-card surprise">
         <div class="verdict-head">
           <span class="verdict-id">Experiment P3</span>
-          <span class="pill pill-amber">Split + Surprise</span>
+          <span class="pill pill-amber">3A Holds &middot; 3B Corrected</span>
         </div>
-        <div class="verdict-title">Anharmonic Detuning vs. Mutation</div>
+        <div class="verdict-title">Anharmonic Softening &amp; True Selectivity</div>
         <p class="verdict-stat">
-          Stretched bonds softened by <strong>&gt;60%</strong> (&omega;/&omega;<sub>0</sub> = <strong>0.391</strong>), confirming detuning. <em>Surprise:</em> a 2.8&times; single-atom mass mutation still passed <strong>93.5%</strong> of broadband acoustic energy.
+          Dimer softening (&gt;60%, &omega;/&omega;<sub>0</sub> = <strong>0.391</strong>) holds. v1&rsquo;s 93.5% mutation surprise is <strong>retracted</strong> (silent ratio was 93.8%); corrected sweep shows real frequency sensitivity: <strong>117.8%</strong> (0.40&thinsp;&omega;<sub>0</sub>) down to <strong>42.2%</strong> (1.00&thinsp;&omega;<sub>0</sub>).
         </p>
       </div>
       <div class="verdict-card confirmed">
         <div class="verdict-head">
           <span class="verdict-id">Experiment P4</span>
-          <span class="pill pill-crimson">Confirmed</span>
+          <span class="pill pill-crimson">Confirmed &middot; Faster 2-Pass</span>
         </div>
         <div class="verdict-title">Symplectic Timestep Wall</div>
         <p class="verdict-stat">
-          Safe timestep caps near <strong>&Delta;t = 0.005</strong> (explodes at 0.080). Single-core Zig hits <strong>24.2M pairs/s</strong> (317 steps/s at N = 10,000), meaning <strong>~36.5 CPU-days</strong> for 10<sup>9</sup> steps.
+          Safe &Delta;<em>t</em> still caps near <strong>0.005</strong>. Shorter-reach 2-pass Valence-2 actually runs <strong>12% faster</strong> than original Morse (<strong>355 vs. 317 steps/s</strong> at <em>N</em> = 10,000), yet 10<sup>9</sup> steps still takes <strong>~32.6 CPU-days</strong> on 1 core.
         </p>
       </div>
     </div>
@@ -1379,191 +1419,241 @@
       </figcaption>
     </figure>
 
-    <!-- ==================== SECTION 04 ==================== -->
-    <h2 id="sec-4"><span class="sec-num">Section 04</span>Experiment P2: The Local-Damping Paradox</h2>
-
+    <h3>Test 1C (Follow-Up): Can We Stop Bulk Collapse Without Expensive Triplet Loops?</h3>
     <p>
-      Suppose we temporarily freeze chains straight (by clamping them to a strict 1D line) so we can test Proposal F&rsquo;s second core claim: <em>can a chain carry coherent vibrational pulses across its length while still sitting in a dissipative, draggy medium?</em>
+      In our peer follow-up (<code>lab</code>), shortening the attractive tail with a smooth quintic window fading to zero between <em>r</em> = 1.15 and 1.75 removed the second-neighbor pull at <em>r</em> = 2.0 and kept the isolated 20-atom chain completely straight (mean <em>z</em> = <strong>1.90</strong> after 8,000 steps; watch both side by side in <a href="phonons.html" class="inline-link">phonons.html</a>). Yet in the crowded 1,000-atom soup, passing neighbors still collided within 1.75 units, and <strong>99.0%</strong> of atoms still collapsed to <em>z</em> &ge; 6 (mean <em>z</em> = 11.57).
     </p>
     <p>
-      Proposal F originally asked for <strong>strong center-of-mass (CoM) drag</strong>&mdash;so whole molecules don&rsquo;t rocket across the box uncontrollably&mdash;paired with <strong>light internal damping</strong> so phonons can ring like a bell along a molecule&rsquo;s backbone. Our adversarial review noted a fundamental physical catch: under strictly local physics (Constraint <code>C03</code>), a single atom cannot query which molecule it belongs to or compute its molecule&rsquo;s center of mass. It only knows its own velocity and its immediate neighbors&rsquo; velocities.
-    </p>
-    <p>
-      That leaves exactly two legal local friction laws:
+      To test whether cheap, strictly local physics can stop <em>bulk</em> collapse without expensive three-body angle loops (like Tersoff/Brenner), we built a <strong>two-pass <em>O</em>(<em>N</em>) local-density saturation</strong> kernel in <code>lab2.zig</code> (exact conservative gradient verified via central finite differences to &lt; 10<sup>&minus;6</sup>). We split the potential into a purely repulsive WCA-Morse core for <em>r</em> &lt; <em>r</em><sub>0</sub> = 1.0 plus a per-atom embedding energy <em>E</em><sub>emb</sub>(&rho;<sub><em>i</em></sub>), where &rho;<sub><em>i</em></sub> = &sum;<sub><em>j</em></sub>&thinsp;&phi;(<em>r<sub>ij</sub></em>) smoothly counts close neighbors out to <em>r</em><sub>cut</sub> = 1.75:
     </p>
     <ul>
-      <li><strong>Lab-frame Stokes drag (<code>lab_stokes</code>):</strong> slows every atom&rsquo;s velocity relative to the background fluid (&minus;&gamma;<strong>v</strong><sub><em>i</em></sub>). Because the fluid cannot tell whether an atom is moving due to whole-chain drift or due to an internal sound wave, it damps both at the exact same rate.</li>
-      <li><strong>Pairwise DPD friction (<code>dpd_pair</code>):</strong> damps only the <em>relative</em> velocity between two neighboring atoms along the bond connecting them. By Newton&rsquo;s third law, equal-and-opposite friction impulses cancel out on the molecule as a whole&mdash;so it damps internal vibrations while leaving center-of-mass drift completely untouched!</li>
+      <li><strong>Pass 1 (Density):</strong> Sum &rho;<sub><em>i</em></sub> over all cell-list pairs within 1.75 units and evaluate <em>E</em><sub>emb</sub>&prime;(&rho;<sub><em>i</em></sub>) for every atom.</li>
+      <li><strong>Pass 2 (Forces):</strong> Apply pairwise repulsion plus exact central embedding forces &minus;(<em>E</em><sub>emb</sub>&prime;(&rho;<sub><em>i</em></sub>) + <em>E</em><sub>emb</sub>&prime;(&rho;<sub><em>j</em></sub>))&thinsp;&phi;&prime;(<em>r<sub>ij</sub></em>). Zero triplet searches!</li>
     </ul>
-
-    <h3>Experimental Setup</h3>
     <p>
-      We built a 20-atom uniform chain (Species 0), first relaxed it for 1,500 heavily damped steps so every bond sat at its true multi-neighbor equilibrium spacing, and then gave the entire chain a uniform forward drift velocity <strong><em>v</em><sub>CoM</sub> = 0.20</strong> plus a sharp pluck <strong>&Delta;<em>v</em> = +0.25</strong> on atom 0. For each damping mode and friction strength &gamma;, we ran 4,000 steps (&Delta;<em>t</em> = 0.002) and measured two percentages:
+      We tested three choices of <em>E</em><sub>emb</sub>(&rho;) on the exact same vent-driven 1,000-atom soup (seed <code>2026</code>), revealing a sharp physical boundary between <em>diminishing returns</em> and an <em>actual over-coordination penalty</em>:
     </p>
-    <ol>
-      <li><strong>Far-End Phonon Transmission:</strong> peak internal kinetic energy reaching the last three atoms (atoms 17&ndash;19, minus CoM drift) as a percentage of the initial pluck energy.</li>
-      <li><strong>CoM Drift Retained:</strong> how much of the chain&rsquo;s bulk drift speed survived by step 4,000.</li>
-    </ol>
-
-    <figure>
-      <div class="waterfall-wrap">
-        <div class="waterfall-labels" aria-hidden="true">
-          <div class="wf-row-lbl">
-            <strong>1. Undamped</strong>
-            <span>&gamma; = 0.00<br />97.2% wave<br />100% CoM drift</span>
-          </div>
-          <div class="wf-row-lbl">
-            <strong>2. Lab Stokes</strong>
-            <span>&gamma; = 0.50<br />27.0% wave<br />1.8% CoM drift</span>
-          </div>
-          <div class="wf-row-lbl">
-            <strong>3. Pairwise DPD</strong>
-            <span>&gamma; = 0.50<br />82.9% wave<br />100% CoM drift</span>
-          </div>
-        </div>
-        <div class="waterfall-img-col">
-          <img src="img/p2_phonon_spacetime.png" alt="Three-panel space-time kinetic-energy waterfall comparing phonon wave propagation down a 20-atom Morse chain under undamped, lab Stokes drag, and pairwise DPD friction" width="600" height="260" />
-          <div class="wf-axis-row">
-            <span>t = 0.0 (pluck atom 0)</span>
-            <span>Time t &rarr;</span>
-            <span>t = 7.2</span>
-          </div>
-        </div>
-      </div>
-      <div class="heat-scale">
-        <span>Internal KE:</span>
-        <span>0</span>
-        <span class="heat-bar" aria-hidden="true"></span>
-        <span>High pulse</span>
-        <span>&nbsp;&middot;&nbsp; Vertical axis per panel: atom 0 (top) &rarr; atom 19 (bottom)</span>
-      </div>
-      <figcaption>
-        <strong>Figure 6 &mdash; Space-Time Phonon Propagation Waterfall (Experiment P2).</strong>
-        Each horizontal strip tracks internal kinetic energy across all 20 atoms over time. <strong>Top (Undamped):</strong> the diagonal bright stripe travels cleanly from atom 0 to atom 19 and reflects back and forth repeatedly. <strong>Middle (Lab Stokes, &gamma; = 0.50):</strong> the pulse fades rapidly into darkness before completing even a single round trip. <strong>Bottom (Pairwise DPD, &gamma; = 0.50):</strong> the wave survives nicely, yet bulk chain drift never slows down at all (100.0% retained).
-      </figcaption>
-    </figure>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Damping Mode</th>
-            <th class="num">Strength &gamma;</th>
-            <th class="num">Far-End Transmission</th>
-            <th class="num">CoM Drift Retained</th>
-            <th>Outcome</th>
+            <th>Potential Variant (<em>N</em> = 1,000 Soup)</th>
+            <th class="num">Mean <em>z</em></th>
+            <th class="num">Polymer Zone (<em>z</em> = 1..2)</th>
+            <th class="num">Dense Clumps (<em>z</em> &ge; 6)</th>
+            <th class="num">Open Chains (&ge; 4 atoms)</th>
+            <th class="num">Closed Rings</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><code>undamped</code></td>
-            <td class="num">0.00</td>
-            <td class="num">97.2%</td>
-            <td class="num">100.0%</td>
-            <td>Ideal baseline: coherent wave, runaway drift</td>
-          </tr>
-          <tr>
-            <td><code>lab_stokes</code></td>
-            <td class="num">0.05</td>
-            <td class="num">74.6%</td>
-            <td class="num">67.0%</td>
-            <td>Mild drag already trims a quarter of pulse energy</td>
-          </tr>
-          <tr>
-            <td><code>lab_stokes</code></td>
-            <td class="num">0.20</td>
-            <td class="num">50.2%</td>
-            <td class="num">20.2%</td>
-            <td>Half the signal gone in a single 20-atom pass</td>
-          </tr>
           <tr class="row-highlight">
-            <td><code>lab_stokes</code></td>
-            <td class="num">0.50</td>
-            <td class="num">27.0%</td>
-            <td class="num">1.8%</td>
-            <td>Drift finally tamed, but phonon wave mostly dead</td>
-          </tr>
-          <tr class="row-highlight">
-            <td><code>lab_stokes</code></td>
-            <td class="num">1.00</td>
-            <td class="num">12.6%</td>
+            <td>Original Morse (<em>r</em><sub>cut</sub> = 2.50, 4k steps)</td>
+            <td class="num">13.80</td>
             <td class="num">0.0%</td>
-            <td>Overdamped: wave smothered before reaching far end</td>
+            <td class="num">99.1%</td>
+            <td class="num">0 (0 atoms)</td>
+            <td class="num">&mdash;</td>
           </tr>
-          <tr>
-            <td><code>dpd_pair</code></td>
-            <td class="num">0.10</td>
-            <td class="num">84.0%</td>
-            <td class="num">100.0%</td>
-            <td>Wave attenuated; zero CoM braking</td>
+          <tr class="row-highlight">
+            <td>Short-Tail Morse (<em>r</em><sub>cut</sub> = 1.75, 4k steps)</td>
+            <td class="num">11.57</td>
+            <td class="num">&mdash;</td>
+            <td class="num">99.0%</td>
+            <td class="num">0 (0 atoms)</td>
+            <td class="num">&mdash;</td>
           </tr>
-          <tr>
-            <td><code>dpd_pair</code></td>
-            <td class="num">0.50</td>
-            <td class="num">82.9%</td>
-            <td class="num">100.0%</td>
-            <td>Wave attenuated; zero CoM braking</td>
+          <tr class="row-amber">
+            <td><strong>Model A:</strong> Monotonic EAM (&minus;2<em>D</em>&rho; / (2+&rho;), 4k)</td>
+            <td class="num">6.28</td>
+            <td class="num">2.3%</td>
+            <td class="num">75.5%</td>
+            <td class="num">0 (0 atoms)</td>
+            <td class="num">0 (993-atom blob)</td>
           </tr>
-          <tr>
-            <td><code>dpd_pair</code></td>
-            <td class="num">1.00</td>
-            <td class="num">81.5%</td>
-            <td class="num">100.0%</td>
-            <td>Wave attenuated; zero CoM braking</td>
+          <tr class="row-emerald">
+            <td><strong>Model B:</strong> Valence-2 Penalty (min at &rho; = 2, 4k)</td>
+            <td class="num">1.56</td>
+            <td class="num">87.0%</td>
+            <td class="num"><strong>0.0%</strong></td>
+            <td class="num"><strong>59 (342 atoms)</strong></td>
+            <td class="num">4 (12 atoms)</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>Model B (Long Horizon):</strong> 16,000 steps (4&times;)</td>
+            <td class="num">1.61</td>
+            <td class="num"><strong>91.7%</strong></td>
+            <td class="num"><strong>0.0%</strong></td>
+            <td class="num"><strong>71 (543 atoms)</strong></td>
+            <td class="num">3 (10 atoms)</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>Model C:</strong> Steep Valence-2 Wall (<em>k</em><sub>over</sub> = 1.5, 16k)</td>
+            <td class="num">1.29</td>
+            <td class="num"><strong>92.6%</strong></td>
+            <td class="num"><strong>0.0%</strong></td>
+            <td class="num"><strong>80 (418 atoms)</strong></td>
+            <td class="num">6 (18 atoms)</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <figure>
-      <svg viewBox="0 0 680 264" role="img" aria-label="Tradeoff chart plotting CoM drift retained on the x-axis versus far-end phonon transmission on the y-axis, showing the empty target corner in the upper left">
+      <div class="img-trio">
+        <div class="img-panel">
+          <div class="img-panel-label">
+            <span>Model A &middot; Monotonic EAM</span>
+            <span>z &ge; 6: 75.5%</span>
+          </div>
+          <img src="img/p1_sat_eam_soup.png" alt="Monotonic EAM saturation soup collapsed into one 993-atom dense continent with zero open chains" width="512" height="512" />
+          <div class="img-panel-sub">993 atoms welded into one solid continent; 0 open chains.</div>
+        </div>
+        <div class="img-panel">
+          <div class="img-panel-label">
+            <span>Model B &middot; Valence-2 Min</span>
+            <span>z &ge; 6: 0.0%</span>
+          </div>
+          <img src="img/p1_sat_val2_soup.png" alt="Valence-2 over-coordination penalized soup forming open linear chains across the box with zero crystal clumps" width="512" height="512" />
+          <div class="img-panel-sub">0.0% clumps; grows to <strong>71 open chains (543 atoms)</strong> by 16k steps!</div>
+        </div>
+        <div class="img-panel">
+          <div class="img-panel-label">
+            <span>Model C &middot; Steep Wall</span>
+            <span>z &ge; 6: 0.0%</span>
+          </div>
+          <img src="img/p1_sat_val2_steep_soup.png" alt="Steep valence-2 wall soup forming crisp non-overlapping linear filaments everywhere with zero atoms above coordination 3" width="512" height="512" />
+          <div class="img-panel-sub">92.6% in z = 1..2; <strong>80 open chains (418 atoms)</strong>; 0 atoms at z &ge; 4.</div>
+        </div>
+      </div>
+      <figcaption>
+        <strong>Figure 5B &mdash; Two-Pass <em>O</em>(<em>N</em>) Saturation Comparison on the 1,000-Atom Driven Soup (Experiment 2B, grey lines mark contacts <em>r</em> &lt; 1.32).</strong>
+        Merely letting marginal attraction diminish (Model A, like metallic EAM potentials) still condenses 993 atoms into a single solid continent. Giving the embedding function a <strong>strict minimum at &rho; = 2</strong> so a third neighbor pays an active repulsive penalty (Models B &amp; C) abolishes crystal collapse completely and spontaneously grows long open polymer filaments&mdash;without collapsing into 3-atom triangles and without any triplet loops!
+      </figcaption>
+    </figure>
+
+    <!-- ==================== SECTION 04 ==================== -->
+    <h2 id="sec-4"><span class="sec-num">Section 04</span>Experiment P2: The Local-Damping Paradox, Memory Drag &amp; Crowded Soups</h2>
+
+    <p>
+      Suppose chains stay intact so we can test Proposal F&rsquo;s second claim: <em>can a molecule carry coherent vibrational pulses across its length while sitting in a draggy medium that stops whole molecules from drifting wildly across the box?</em>
+    </p>
+    <p>
+      In v1 of this report, we considered only two strictly local friction laws&mdash;instantaneous lab-frame Stokes drag (<code>lab_stokes</code>, which slows bulk drift and internal vibrations equally) and pairwise DPD friction (<code>dpd_pair</code>, which conserves total momentum and therefore cannot brake bulk drift at all)&mdash;and concluded that separating bulk drag from internal wave transmission was physically impossible under local rules.
+    </p>
+
+    <div class="callout crimson">
+      <div class="callout-label">v2 Erratum &amp; Counterexample (Peer Audit + lab2)</div>
+      <p>
+        Two major corrections emerged from the follow-up audit (<code>lab.zig</code>):
+      </p>
+      <ol>
+        <li><strong>Our v1 chain was still vibrating before we plucked it:</strong> Relaxing the 20-atom chain for only 1,500 steps left a residual multi-neighbor contraction force of <code>7.09 &times; 10<sup>&minus;2</sup></code>. Running our original P2 test <em>without plucking atom 0 at all</em> (a zero-input silent control) still threw <strong>68.7%</strong> of the reference pluck energy into the far-end detector! Settling for 60,000 steps cuts residual force to <code>6.38 &times; 10<sup>&minus;9</sup></code> and drops every silent control cleanly to <strong>0.0000%</strong>.</li>
+        <li><strong>A strictly local third friction law refutes the absolute impossibility claim:</strong> Giving each atom 3 private auxiliary velocity-memory floats (<em>u<sub>x</sub></em>, <em>u<sub>y</sub></em>, <em>u<sub>z</sub></em>) creates a passive viscoelastic medium (a local low-pass mechanical filter) that resists steady drift while letting rapid bond oscillations pass through&mdash;yielding <strong>7&times; stronger pulse transmission</strong> at matched final drift!</li>
+      </ol>
+    </div>
+
+    <h3>How Local Velocity-Memory Drag Works</h3>
+    <p>
+      During friction alone, each velocity component <em>v</em> couples only to its own private lagging coordinate <em>u</em> (no neighbor queries, no molecule clustering, strictly local under <code>C03</code>):
+    </p>
+    <div class="eq-block">
+      <em>dv</em> / <em>dt</em> = &minus;<em>s</em>&thinsp;<em>u</em>, &nbsp;&nbsp;&nbsp; <em>du</em> / <em>dt</em> = <em>s</em>(<em>v</em> &minus; 2<em>u</em>)
+      <span class="eq-note">Including stored auxiliary energy &frac12;&thinsp;<em>m</em>&thinsp;<em>u</em><sup>2</sup>, total energy strictly decays: <em>d</em>/<em>dt</em>[&frac12;&thinsp;<em>m</em>(<em>v</em><sup>2</sup> + <em>u</em><sup>2</sup>)] = &minus;2<em>m</em><em>s</em><em>u</em><sup>2</sup> &le; 0. Steady drift (&omega; = 0) feels damping rate <em>s</em>/2, while fast vibrations (&omega; &gg; 2<em>s</em>) feel damping suppressed as ~2<em>s</em><sup>3</sup>/&omega;<sup>2</sup>.</span>
+    </div>
+    <p>
+      Imagine moving your hand steadily through a thick viscoelastic gel versus vibrating it rapidly in place: sustained motion gives the memory variable <em>u</em> time to build up resistance, whereas rapid reversals cancel out before drag can catch up. Watch all four friction modes animate live in the <a href="phonons.html" class="inline-link">interactive Zig trajectory viewer (phonons.html)</a>.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Friction Mode (20-Atom Chain, <em>t</em> = 8)</th>
+            <th class="num">v1 Unsettled Silent</th>
+            <th class="num">v1 Unsettled Plucked</th>
+            <th class="num">Settled Silent (60k)</th>
+            <th class="num">Settled Plucked Peak</th>
+            <th class="num">Drift Remaining</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>free</code> (undamped)</td>
+            <td class="num">68.7%</td>
+            <td class="num">97.2%</td>
+            <td class="num">0.0000%</td>
+            <td class="num">85.8%</td>
+            <td class="num">100.0%</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><code>lab_stokes</code> (&gamma; = 0.50)</td>
+            <td class="num">23.9%</td>
+            <td class="num">27.0%</td>
+            <td class="num">0.0000%</td>
+            <td class="num"><strong>6.94%</strong></td>
+            <td class="num">1.83%</td>
+          </tr>
+          <tr>
+            <td><code>dpd_pair</code> (&gamma; = 0.50)</td>
+            <td class="num">67.5%</td>
+            <td class="num">82.9%</td>
+            <td class="num">0.0000%</td>
+            <td class="num">40.7%</td>
+            <td class="num">100.0%</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong><code>local_memory</code> (<em>s</em> = 0.75)</strong></td>
+            <td class="num">38.0%</td>
+            <td class="num">57.8%</td>
+            <td class="num">0.0000%</td>
+            <td class="num"><strong>48.2%</strong> (6.9&times; Stokes!)</td>
+            <td class="num"><strong>1.74%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 264" role="img" aria-label="Updated settled 60,000-step local damping tradeoff chart showing Local Memory Drag reaching 48.2% peak far-end kinetic energy at 1.74% remaining drift, nearly 7 times higher than Lab Stokes">
         <rect x="0" y="0" width="680" height="264" class="svg-bg" />
         <rect x="72" y="24" width="548" height="192" rx="4" class="svg-plot-bg" />
 
-        <!-- Target corner (low CoM drift, high transmission) -->
-        <rect x="76" y="28" width="165" height="68" rx="6" class="svg-zone-target" />
-        <text x="158" y="52" text-anchor="middle" class="svg-label-emerald">Proposal F Target Corner</text>
-        <text x="158" y="68" text-anchor="middle" class="svg-label">Low drift + high wave</text>
-        <text x="158" y="84" text-anchor="middle" class="svg-label-crimson">(Empty &mdash; unreachable locally)</text>
+        <!-- Target corner -->
+        <rect x="76" y="28" width="188" height="106" rx="6" class="svg-zone-target" />
+        <text x="170" y="48" text-anchor="middle" class="svg-label-emerald">Proposal F Target Corner</text>
+        <text x="170" y="64" text-anchor="middle" class="svg-label">Low drift + coherent pulse</text>
+        <text x="170" y="80" text-anchor="middle" class="svg-label-emerald">(Reached by Local Memory!)</text>
 
         <!-- Grid lines -->
-        <line x1="72" y1="72" x2="620" y2="72" class="svg-grid" />   <!-- 75% -->
-        <line x1="72" y1="120" x2="620" y2="120" class="svg-grid" /> <!-- 50% -->
-        <line x1="72" y1="168" x2="620" y2="168" class="svg-grid" /> <!-- 25% -->
-        <line x1="209" y1="24" x2="209" y2="216" class="svg-grid" /> <!-- 25% -->
-        <line x1="346" y1="24" x2="346" y2="216" class="svg-grid" /> <!-- 50% -->
-        <line x1="483" y1="24" x2="483" y2="216" class="svg-grid" /> <!-- 75% -->
+        <line x1="72" y1="72" x2="620" y2="72" class="svg-grid" />
+        <line x1="72" y1="120" x2="620" y2="120" class="svg-grid" />
+        <line x1="72" y1="168" x2="620" y2="168" class="svg-grid" />
+        <line x1="209" y1="24" x2="209" y2="216" class="svg-grid" />
+        <line x1="346" y1="24" x2="346" y2="216" class="svg-grid" />
+        <line x1="483" y1="24" x2="483" y2="216" class="svg-grid" />
 
         <!-- Axes -->
         <line x1="72" y1="24" x2="72" y2="216" class="svg-axis" />
         <line x1="72" y1="216" x2="620" y2="216" class="svg-axis" />
 
-        <!-- Lab Stokes trajectory -->
-        <polyline class="svg-curve-crimson" points="620.0,29.4 439.2,72.8 182.7,119.6 81.9,164.2 72.0,191.8" />
-        <!-- DPD trajectory -->
-        <polyline class="svg-curve-accent" points="620.0,29.4 620.0,54.7 620.0,56.8 620.0,59.5" />
+        <!-- Vertical jump arrow from Stokes to Memory -->
+        <line x1="81.8" y1="196" x2="81.8" y2="132" class="svg-curve-emerald" />
+        <text x="95" y="167" class="svg-label-emerald">6.9&times; stronger pulse</text>
+        <text x="95" y="181" class="svg-label">at matched final drift</text>
 
-        <!-- Lab Stokes points -->
-        <circle cx="439.2" cy="72.8" r="5" class="svg-dot-crimson" />
-        <text x="430" y="64" text-anchor="end" class="svg-label-crimson">&gamma;=0.05</text>
+        <!-- Settled points -->
+        <circle cx="620.0" cy="51.4" r="5.5" class="svg-dot-accent" />
+        <text x="608" y="55" text-anchor="end" class="svg-label-accent">Free: 85.8% / 100% drift</text>
 
-        <circle cx="182.7" cy="119.6" r="5" class="svg-dot-crimson" />
-        <text x="195" y="124" class="svg-label-crimson">&gamma;=0.20 (Lab Stokes)</text>
+        <circle cx="620.0" cy="137.8" r="5" class="svg-dot-amber" />
+        <text x="608" y="142" text-anchor="end" class="svg-label-amber">Pairwise DPD (&gamma;=0.5): 40.7% / 100%</text>
 
-        <circle cx="81.9" cy="164.2" r="5" class="svg-dot-crimson" />
-        <text x="93" y="168" class="svg-label-crimson">&gamma;=0.50</text>
+        <circle cx="82.0" cy="202.7" r="5.5" class="svg-dot-crimson" />
+        <text x="94" y="206" class="svg-label-crimson">Lab Stokes (&gamma;=0.5): 6.94% / 1.83% drift</text>
 
-        <circle cx="72.0" cy="191.8" r="5" class="svg-dot-crimson" />
-        <text x="84" y="196" class="svg-label-crimson">&gamma;=1.00</text>
-
-        <!-- DPD points -->
-        <circle cx="620.0" cy="54.7" r="4.5" class="svg-dot-accent" />
-        <circle cx="620.0" cy="59.5" r="4.5" class="svg-dot-accent" />
-        <text x="608" y="66" text-anchor="end" class="svg-label-accent">Pairwise DPD (&gamma;=0.1&ndash;1.0)</text>
-
-        <!-- Undamped origin -->
-        <circle cx="620.0" cy="29.4" r="5.5" class="svg-dot-emerald" />
-        <text x="608" y="34" text-anchor="end" class="svg-label-emerald">Undamped (&gamma;=0)</text>
+        <circle cx="81.5" cy="123.6" r="6" class="svg-dot-emerald" />
+        <text x="95" y="127" class="svg-label-emerald">Local Memory (s=0.75): 48.2% / 1.74% drift</text>
 
         <!-- Axis labels -->
         <text x="63" y="28" text-anchor="end" class="svg-label-mono">100%</text>
@@ -1571,20 +1661,135 @@
         <text x="63" y="124" text-anchor="end" class="svg-label-mono">50%</text>
         <text x="63" y="172" text-anchor="end" class="svg-label-mono">25%</text>
         <text x="63" y="220" text-anchor="end" class="svg-label-mono">0%</text>
-        <text x="20" y="120" text-anchor="middle" transform="rotate(-90 20 120)" class="svg-label-strong">Far-End Phonon Transmission</text>
+        <text x="20" y="120" text-anchor="middle" transform="rotate(-90 20 120)" class="svg-label-strong">Settled Peak Far-End KE (%)</text>
 
         <text x="72" y="234" text-anchor="middle" class="svg-label-mono">0%</text>
         <text x="209" y="234" text-anchor="middle" class="svg-label-mono">25%</text>
         <text x="346" y="234" text-anchor="middle" class="svg-label-mono">50%</text>
         <text x="483" y="234" text-anchor="middle" class="svg-label-mono">75%</text>
         <text x="620" y="234" text-anchor="middle" class="svg-label-mono">100%</text>
-        <text x="346" y="255" text-anchor="middle" class="svg-label-strong">Center-of-Mass Drift Retained After 4,000 Steps</text>
+        <text x="346" y="255" text-anchor="middle" class="svg-label-strong">Center-of-Mass Drift Retained at t = 8 (Silent Control = 0.0000%)</text>
       </svg>
       <figcaption>
-        <strong>Figure 7 &mdash; The Local-Damping Tradeoff Frontier.</strong>
-        Proposal F needed the green upper-left corner (molecules damped in space, yet ringing freely inside). Lab-frame drag slides straight down the diagonal; pairwise DPD drops down the right-hand wall. Neither local law can reach the upper-left corner without cheating via illegal connected-component clustering.
+        <strong>Figure 7 (Updated v2) &mdash; Settled Local-Damping Frontier (60,000-Step Preparation, 0.0000% Silent Baseline).</strong>
+        Removing residual starting strain drops Lab Stokes to 6.94%, while Local Memory Drag jumps vertically to 48.2% at matching final drift (1.74%), refuting our v1 claim that the left-hand column was locally unreachable.
       </figcaption>
     </figure>
+
+    <h3>Stress-Testing Memory Drag (<code>lab2</code>): Long Chains &amp; Crowded Colliding Soups</h3>
+    <p>
+      Because velocity memory discriminates by <strong>frequency</strong> rather than by molecular identity, it comes with two testable physical catches: (1) very slow collective modes on long polymers should drop into its damped band, and (2) in a <strong>crowded colliding soup</strong>, rapid particle-particle collisions reverse velocities just as fast as phonons do&mdash;meaning memory drag might act as a poor thermal sink! We tested both directly in <code>lab2.zig</code> (every chain settled to |<em>f<sub>x</sub></em>| &lt; 9 &times; 10<sup>&minus;9</sup>, every silent control verified at <code>0.0000%</code>):
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Chain Length <em>L</em></th>
+            <th class="num">Pluck Peak: Stokes</th>
+            <th class="num">Pluck Peak: Memory</th>
+            <th class="num">Memory Advantage</th>
+            <th class="num">Slow Mode-1 Surviving (Stokes / Memory)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><em>L</em> = 20</strong> (<em>t</em><sub>end</sub> = 8)</td>
+            <td class="num">6.94%</td>
+            <td class="num"><strong>48.15%</strong></td>
+            <td class="num">6.9&times;</td>
+            <td class="num">2.48% / 10.16%</td>
+          </tr>
+          <tr>
+            <td><strong><em>L</em> = 40</strong> (<em>t</em><sub>end</sub> = 16)</td>
+            <td class="num">0.58%</td>
+            <td class="num"><strong>23.19%</strong></td>
+            <td class="num">40&times;</td>
+            <td class="num">7.54% / 11.92%</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong><em>L</em> = 80</strong> (<em>t</em><sub>end</sub> = 32)</td>
+            <td class="num">0.05%</td>
+            <td class="num"><strong>7.54%</strong></td>
+            <td class="num"><strong>150&times;</strong></td>
+            <td class="num">6.59% / 11.50%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      On sharp high-frequency pulses, memory drag&rsquo;s lead actually <em>widens dramatically</em> with chain length (up to <strong>150&times;</strong> stronger than Stokes at <em>L</em> = 80), while slow collective fundamental standing waves (<code>mode-1</code>) lose ~88&ndash;90% of their energy in <em>t</em> = 8 under both. Now look at what happened when we put memory drag inside a <strong>crowded, colliding soup</strong>:
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Crowded Soup Regime (<code>lab2</code>)</th>
+            <th>Drag Mode</th>
+            <th class="num">Steady / Final KE per Atom</th>
+            <th class="num">Unwrapped MSD</th>
+            <th class="num">Mean <em>z</em> (<em>z</em> &ge; 6)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Unpowered cooling (<em>N</em>=300, 2k steps, <em>E</em><sub>0</sub>=1.012)</td>
+            <td><code>stokes</code> (&gamma; = 0.50)</td>
+            <td class="num">0.233</td>
+            <td class="num">7.53</td>
+            <td class="num">&mdash;</td>
+          </tr>
+          <tr class="row-amber">
+            <td>Unpowered cooling (<em>N</em>=300, matched <em>t</em>=8)</td>
+            <td><code>memory</code> (<em>s</em> = 0.75)</td>
+            <td class="num"><strong>1.462 (6.3&times; hotter!)</strong></td>
+            <td class="num">10.90</td>
+            <td class="num">&mdash;</td>
+          </tr>
+          <tr class="row-amber">
+            <td>Unpowered cooling (<em>N</em>=300, matched DC)</td>
+            <td><code>memory</code> (<em>s</em> = 1.00)</td>
+            <td class="num"><strong>0.978 (4.2&times; hotter)</strong></td>
+            <td class="num">8.65</td>
+            <td class="num">&mdash;</td>
+          </tr>
+          <tr>
+            <td>Vent-driven soup (<em>N</em>=1,000, 4k steps)</td>
+            <td><code>stokes</code> (&gamma; = 0.15)</td>
+            <td class="num">0.767</td>
+            <td class="num">42.69</td>
+            <td class="num">13.80 (99.1%)</td>
+          </tr>
+          <tr class="row-amber">
+            <td>Vent-driven soup (<em>N</em>=1,000, 1.5&times; &gamma;)</td>
+            <td><code>memory</code> (<em>s</em> = 0.225)</td>
+            <td class="num"><strong>3.032 (4.0&times; hotter)</strong></td>
+            <td class="num"><strong>76.76</strong></td>
+            <td class="num">8.89 (73.7%)</td>
+          </tr>
+          <tr class="row-amber">
+            <td>Vent-driven soup (<em>N</em>=1,000, matched DC)</td>
+            <td><code>memory</code> (<em>s</em> = 0.30)</td>
+            <td class="num"><strong>2.578 (3.4&times; hotter)</strong></td>
+            <td class="num">49.83</td>
+            <td class="num">9.18 (78.9%)</td>
+          </tr>
+          <tr>
+            <td>Vent-driven soup (<em>N</em>=1,000, 2.5&times; DC drag)</td>
+            <td><code>memory</code> (<em>s</em> = 0.75)</td>
+            <td class="num">1.410 (1.8&times; hotter)</td>
+            <td class="num">30.15</td>
+            <td class="num">12.19 (94.2%)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Our thermal-sink prediction hit the mark: in an unpowered cooling soup, Stokes cools condensation heat down to 0.233 KE/atom, whereas matched-drift memory drag actually <em>rises</em> to 1.462 KE/atom (<strong>6.3&times; hotter</strong>) because fast collisional bounces sit inside its transparent passband. In the vent-driven 1,000-atom soup, matched-DC memory drag runs <strong>3.4&ndash;4.0&times; hotter</strong> with higher early wandering (MSD 49.8&ndash;76.8 vs. 42.7). Local memory drag genuinely breaks the two-law damping paradox, but turns the fluid into a leaky thermostat that needs careful calibration in dense soups.
+    </p>
 
     <!-- ==================== SECTION 05 ==================== -->
     <h2 id="sec-5"><span class="sec-num">Section 05</span>Experiment P3: Anharmonic Detuning &amp; The Surprise That Refined Our Theory</h2>
@@ -1674,28 +1879,74 @@
       Why is this fatal to Proposal F&rsquo;s &ldquo;tuning-fork catalysis&rdquo;? Imagine pushing a child on a swing whose natural rhythm suddenly slows to 40% speed the higher they go. If your push stays at the original resonant rhythm, you end up pushing <em>against</em> the swing half the time, dumping the energy right back out before the bond ever reaches its breaking point.
     </p>
 
-    <h3>Part 3B (The Surprise): Acoustic Passband Transmission Barely Noticed a 2.8&times; Mutation</h3>
-    <p>
-      Next, we tested our prediction that mutating a single atom&rsquo;s mass inside a 20-atom waveguide would shatter its vibrational behavior. We held a 20-atom chain straight, drove atom 0 with a continuous sine-wave force at <strong>0.85&thinsp;&omega;<sub>0</sub></strong> (right inside the chain&rsquo;s natural acoustic band) for 6,000 steps, and compared two chains:
-    </p>
-    <ul>
-      <li><strong>Wildtype chain (all 20 atoms Species 0, <em>m</em> = 1.0):</strong> mean far-end (atom 19) kinetic energy = <strong>0.00741</strong> (100.0% baseline).</li>
-      <li><strong>Single-atom mutant (atom 10 mutated to Species 3, <em>m</em> = 2.8, a 2.8&times; mass jump + deeper well):</strong> mean far-end kinetic energy = <strong>0.00693</strong>&mdash;still <strong>93.5%</strong> of wildtype!</li>
-    </ul>
-
-    <div class="callout amber">
-      <div class="callout-label">What Our Surprise Actually Proved</div>
+    <h3>Part 3B (v2 Erratum &amp; Corrected Sweep): Our v1 &ldquo;Mutation Surprise&rdquo; Was an Artifact</h3>
+    <div class="callout crimson">
+      <div class="callout-label">Retraction of v1 Finding &mdash; Why Silent Controls Are Mandatory</div>
       <p>
-        Our armchair audit had over-generalized! We assumed <em>all</em> phonon transmission along a mass chain would be brittle to single-atom mutations. Running the code showed why that was sloppy: inside a broad acoustic passband (like 0.85&thinsp;&omega;<sub>0</sub>), sound waves have wavelengths spanning several atoms and simply diffract right around a single heavy bead, keeping 93.5% of their energy.
+        In v1 of this report, we highlighted a striking &ldquo;surprise&rdquo;: mutating atom 10 from Species 0 to Species 3 still gave <strong>93.5%</strong> of wildtype far-end energy (<code>0.00693</code> vs. <code>0.00741</code>) under a 0.85&thinsp;&omega;<sub>0</sub> drive. The peer audit switched the driver <strong>completely off</strong> on those exact initial states and measured <code>0.006883</code> vs. <code>0.007341</code>&mdash;a ratio of <strong>93.8% in total silence!</strong>
       </p>
       <p>
-        Yet this rescue turns out to be a <strong>worse trap</strong> for Proposal F, sharpening our understanding into a clean two-sided vise:
+        Three bugs had stacked together in our v1 P3B loop: (1) we never settled the chains before driving them, so ~99% of the measured kinetic energy was raw multi-neighbor contraction noise; (2) adding the sine force to <code>atoms[0].fx</code> before <code>step()</code> got overwritten by <code>computeForces()</code> before the second Verlet half-kick; and (3) we measured lab-frame velocity without subtracting bulk chain momentum.
       </p>
-      <ul>
-        <li><strong>Broad acoustic band (low <em>Q</em>):</strong> robust to mutations <em>precisely because it is blind to sequence</em>&mdash;almost any chain conducts almost as well as any other, giving zero selective catalysis.</li>
-        <li><strong>Razor-sharp standing eigenmodes (high <em>Q</em>):</strong> sequence-selective in principle, yet immediately wrecked by the anharmonic detuning measured in P3A and the local damping measured in P2.</li>
-      </ul>
     </div>
+
+    <p>
+      After fixing all three bugs in <code>lab.zig</code> (60,000-step settling, symmetric force kicks on both halves of each step, and mass-weighted bulk velocity subtracted), the silent baseline drops to <code>~10<sup>&minus;17</sup></code> and a five-frequency sweep reveals genuine, frequency-dependent sequence sensitivity (note that switching atom 10 from Species 0 to Species 3 changes mass, well depth, and stiffness together, and these finite-time <em>t</em> = 12 responses include reflections and unequal work done by the driver):
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">Drive Frequency (&omega; / &omega;<sub>0</sub>)</th>
+            <th class="num">Uniform Chain End KE</th>
+            <th class="num">Substituted (Atom 10 &rarr; Sp. 3)</th>
+            <th class="num">Changed / Uniform</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">0.00 (silent control)</td>
+            <td class="num">2.45 &times; 10<sup>&minus;17</sup></td>
+            <td class="num">5.95 &times; 10<sup>&minus;19</sup></td>
+            <td class="num">Clean zero baseline</td>
+          </tr>
+          <tr class="row-emerald">
+            <td class="num">0.40</td>
+            <td class="num">8.06 &times; 10<sup>&minus;4</sup></td>
+            <td class="num">9.50 &times; 10<sup>&minus;4</sup></td>
+            <td class="num"><strong>117.8%</strong> (amplified!)</td>
+          </tr>
+          <tr>
+            <td class="num">0.65</td>
+            <td class="num">6.10 &times; 10<sup>&minus;4</sup></td>
+            <td class="num">4.43 &times; 10<sup>&minus;4</sup></td>
+            <td class="num">72.7%</td>
+          </tr>
+          <tr>
+            <td class="num">0.85</td>
+            <td class="num">4.65 &times; 10<sup>&minus;4</sup></td>
+            <td class="num">2.75 &times; 10<sup>&minus;4</sup></td>
+            <td class="num"><strong>59.1%</strong> (was 93.5% artifact)</td>
+          </tr>
+          <tr class="row-amber">
+            <td class="num">1.00</td>
+            <td class="num">3.11 &times; 10<sup>&minus;4</sup></td>
+            <td class="num">1.31 &times; 10<sup>&minus;4</sup></td>
+            <td class="num"><strong>42.2%</strong></td>
+          </tr>
+          <tr class="row-amber">
+            <td class="num">1.15</td>
+            <td class="num">1.69 &times; 10<sup>&minus;4</sup></td>
+            <td class="num">7.42 &times; 10<sup>&minus;5</sup></td>
+            <td class="num">44.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Sequence sensitivity looks substantially more interesting now: substituting a single bead shifts far-end response from +18% down to &minus;58% depending on frequency. Even so, Part 3A&rsquo;s anharmonic softening (&gt;60% frequency drop near bond breaking) remains untouched and still detunes any single stretched bond out of fixed-frequency lock before cleavage.
+    </p>
 
     <!-- ==================== SECTION 06 ==================== -->
     <h2 id="sec-6"><span class="sec-num">Section 06</span>Experiment P4: The Symplectic Timestep &amp; Compute Wall</h2>
@@ -1778,11 +2029,18 @@
             <td class="num">~7.8 CPU-days</td>
           </tr>
           <tr class="row-amber">
-            <td class="num">10,000</td>
+            <td class="num">10,000 (Morse, <em>r</em><sub>c</sub>=2.5)</td>
             <td class="num">112 &times; 112</td>
             <td class="num">317</td>
             <td class="num">24.2M</td>
             <td class="num">~36.5 CPU-days</td>
+          </tr>
+          <tr class="row-emerald">
+            <td class="num">10,000 (2-Pass Val-2, <em>r</em><sub>c</sub>=1.75)</td>
+            <td class="num">112 &times; 112</td>
+            <td class="num"><strong>355</strong></td>
+            <td class="num">&mdash;</td>
+            <td class="num">~32.6 CPU-days</td>
           </tr>
         </tbody>
       </table>
@@ -1793,144 +2051,123 @@
     </p>
 
     <!-- ==================== SECTION 07 ==================== -->
-    <h2 id="sec-7"><span class="sec-num">Section 07</span>Full Exposition of Shortcomings (&ldquo;The Fails&rdquo;)</h2>
+    <h2 id="sec-7"><span class="sec-num">Section 07</span>Revised Ledger of Shortcomings (What Got Solved vs. What Still Blocks Us)</h2>
 
     <p>
-      A clean negative result is only genuinely educational if we separate two completely different kinds of shortcomings: <strong>(A) what fundamentally broke in Proposal F&rsquo;s physics</strong>, and <strong>(B) what was limited or incomplete in our own MVP experiment</strong>. Here is the full ledger of both.
+      Running both the peer follow-up (<code>lab</code>) and our second stress-test suite (<code>lab2</code>) reshaped the failure ledger significantly. Two obstacles we originally called fundamental turned out to have clean, local physical remedies&mdash;while four deeper obstacles remain firmly in place.
     </p>
 
-    <h3>Part A &mdash; Five Fundamental Fails of Proposal F (The Substrate)</h3>
+    <h3>Part A &mdash; What We Solved or Substantially Weakened in v2</h3>
     <div class="fail-list">
-      <div class="fail-item">
+      <div class="fail-item solved">
         <div class="fail-head">
-          <span class="fail-title">1. Zero Valence Saturation &amp; Zero Barrier &rarr; Inevitable Solid Collapse</span>
-          <span class="pill pill-crimson">Confirmed by P1</span>
+          <span class="fail-title">1. Bulk Crystal Collapse &rarr; Solved by 2-Pass Valence-2 Saturation (No Triplets!)</span>
+          <span class="pill pill-emerald">Solved by 2B</span>
         </div>
         <p>
-          Real carbon chemistry builds long chains, rings, and folded proteins because quantum mechanics enforces <strong>valence saturation</strong> (carbon forms at most four directional bonds, leaving no free attraction for a fifth atom to crash in). Pure pairwise Morse forces pull isotropically from every direction with no limit. As P1 proved, not only does a 1,000-atom soup collapse 99.1% into crystal blobs, even a hand-built 1D chain in empty vacuum folds into a globule under its own second-neighbor pull. Fixing this requires three-body bond-order potentials (like Tersoff or Brenner), which immediately destroy both Proposal F&rsquo;s minimalism and its speed.
+          Pure pairwise Morse (99.1% clumps) and monotonic EAM saturation (75.5% clumps) both fail. Yet replacing additive attraction with a <strong>two-pass <em>O</em>(<em>N</em>) over-coordination penalty</strong> (exact minimum at &rho; = 2, repulsive for &rho; &gt; 2) eliminates clumps completely (<strong>0.0%</strong> at <em>z</em> &ge; 6), grows <strong>71&ndash;80 stable open linear polymer chains</strong> across 16,000 steps, and runs <strong>12% faster</strong> than original Morse thanks to the shorter 1.75 cutoff.
         </p>
       </div>
 
-      <div class="fail-item">
+      <div class="fail-item limitation">
         <div class="fail-head">
-          <span class="fail-title">2. The Local-Damping Impossibility</span>
-          <span class="pill pill-crimson">Confirmed by P2</span>
+          <span class="fail-title">2. Local-Damping Impossibility &rarr; Weakened by Memory Drag (With a Crowded-Soup Catch)</span>
+          <span class="pill pill-amber">Weakened + Refined</span>
         </div>
         <p>
-          Proposal F&rsquo;s original specification wanted molecules to stay damped in space while ringing coherently on the inside. P2 mapped both legal local friction laws and showed why the target corner is physically empty: lab-frame drag cannot distinguish translation from vibration, while pairwise friction conserves momentum and therefore cannot brake translation. Any rule that separates the two has to know which atoms belong to the same connected molecule&mdash;an illegal non-local global graph query.
+          Passive local velocity memory (3 auxiliary floats per atom) refutes our v1 absolute impossibility claim, boosting pulse reception <strong>6.9&times; to 150&times;</strong> over Stokes at matched final drift. However, <code>lab2</code> revealed its real physical cost: fast particle-particle collisions sit in the memory filter&rsquo;s passband, leaving crowded colliding soups <strong>3.4&ndash;6.3&times; hotter</strong> than Stokes while slow collective modes still lose ~89% of their energy.
         </p>
       </div>
 
-      <div class="fail-item">
+      <div class="fail-item limitation">
         <div class="fail-head">
-          <span class="fail-title">3. Anharmonic Detuning + The Selectivity/Brittleness Vise</span>
-          <span class="pill pill-amber">Refined by P3A &amp; P3B</span>
+          <span class="fail-title">3. Mutation Insensitivity &rarr; Retracted Artifact; True Frequency Sensitivity Restored</span>
+          <span class="pill pill-amber">v1 Erratum</span>
         </div>
         <p>
-          P3A proved that pumping a Morse bond toward breaking lowers its natural frequency by more than 60%, sliding it out of lock with any fixed resonant wave. Meanwhile, P3B&rsquo;s surprise showed that broadband acoustic waves pass right past a 2.8&times; mass mutation (93.5% retained), leaving Proposal F pinned between two dead ends: broad acoustic bands are too insensitive to recognize sequences, while narrow high-<em>Q</em> resonances detune and damp out before doing work.
-        </p>
-      </div>
-
-      <div class="fail-item">
-        <div class="fail-head">
-          <span class="fail-title">4. Cleavage&ndash;Synthesis Asymmetry (Heat Breaks; It Does Not Build)</span>
-          <span class="pill pill-crimson">Structural Thermodynamic Fail</span>
-        </div>
-        <p>
-          Even in an idealized world where chains stayed linear and phonons stayed coherent, focusing kinetic energy onto a target bond is simply <strong>localized heating</strong>. Localized heating can accelerate bond breaking (cleavage), but template replication requires the opposite: reducing entropy by capturing free monomers in sequence order and stitching them into a daughter chain without melting the parent. Pure vibrational resonance has no constructive synthesis pathway. (In our runs, P1 collapsed all matter into droplets long before any replication cycle could even be attempted.)
-        </p>
-      </div>
-
-      <div class="fail-item">
-        <div class="fail-head">
-          <span class="fail-title">5. No Compartments &amp; The Fast-Oscillation Compute Penalty</span>
-          <span class="pill pill-crimson">Confirmed by P1 &amp; P4</span>
-        </div>
-        <p>
-          Four isotropic attractive spheres minimize surface area into solid droplets, never hollow semi-permeable membranes that can enclose a local chemical environment and divide. Compounding that, simulating stiff sub-bond oscillations caps &Delta;<em>t</em> near 0.005 (P4), burning two to three orders of magnitude of compute budget just to watch atoms jitter in place before they ever diffuse across a cell diameter.
+          Once silent controls and proper Verlet driving were restored, single-species substitution shifted far-end energy from <strong>117.8%</strong> (0.40&thinsp;&omega;<sub>0</sub>) down to <strong>42.2%</strong> (1.00&thinsp;&omega;<sub>0</sub>). Whether sequences of ordinary beads can encode selective vibrational filtering is once again an open, testable question.
         </p>
       </div>
     </div>
 
-    <h3>Part B &mdash; Five Honest Limitations of Our Own MVP Experiment (The Test)</h3>
-    <p>
-      Good experimental reports also admit where the test rig itself cut corners. None of the five limitations below can rescue Proposal F from the structural walls in Part A, but readers should know exactly what we did and did not measure:
-    </p>
+    <h3>Part B &mdash; Four Formidable Hurdles That Still Stand Unsolved</h3>
     <div class="fail-list">
-      <div class="fail-item limitation">
+      <div class="fail-item">
         <div class="fail-head">
-          <span class="fail-title">1. Short 4,000-Step Bulk Horizon &amp; Single Density/Temperature Point</span>
-          <span class="pill pill-amber">Scope Limit</span>
+          <span class="fail-title">1. Anharmonic Frequency Detuning Near Bond Breaking</span>
+          <span class="pill pill-crimson">Confirmed by P3A</span>
         </div>
         <p>
-          Our P1A bulk run simulated 4,000 steps (<em>T</em> = 20.0) at one packing density (1,000 atoms in 36&times;36) and one vent kick strength (0.20). We did not sweep the full phase diagram of temperature vs. density. Turning heat far up would vaporize the droplets into a hot monatomic gas (avoiding crystals), yet in a pairwise Morse fluid there is no intermediate &ldquo;stable linear polymer phase&rdquo; sitting between the gas and the close-packed liquid/solid&mdash;which P1B confirmed directly by watching an isolated chain fold in vacuum.
+          Unaffected by the P2/P3B preparation bugs: pumping any realistic bond toward dissociation still drops its natural frequency by &gt;60% (&omega;/&omega;<sub>0</sub> = 0.391 at 90% depth), sliding it out of lock with any fixed-frequency resonant wave.
         </p>
       </div>
 
-      <div class="fail-item limitation">
+      <div class="fail-item">
         <div class="fail-head">
-          <span class="fail-title">2. Single Drive Frequency in P3B Instead of a Full Frequency Sweep</span>
-          <span class="pill pill-amber">Measurement Limit</span>
+          <span class="fail-title">2. Cleavage&ndash;Synthesis Asymmetry (Heat Breaks; It Does Not Build Copies)</span>
+          <span class="pill pill-crimson">Core Thermodynamic Hurdle</span>
         </div>
         <p>
-          In P3B, we drove the chain at one fixed frequency inside the acoustic passband (0.85&thinsp;&omega;<sub>0</sub>) rather than sweeping across the entire spectrum (0 to 2&thinsp;&omega;<sub>0</sub>) to map every narrow standing-wave eigenmode peak. Doing a full spectrum sweep would visibly show sharp localized impurity modes and peak shifts where single-mass mutations <em>do</em> strongly alter narrowband transmission&mdash;providing a complete map of both halves of the selectivity/brittleness vise.
+          Even now that 2-pass Valence-2 saturation gives us 71&ndash;80 living open polymer chains in a soup, channeling vibrational energy onto a bond is still localized heating. No experiment yet demonstrates how vibrational selectivity can reduce entropy to align free monomers and template-polymerize a complementary daughter chain.
         </p>
       </div>
 
-      <div class="fail-item limitation">
+      <div class="fail-item">
         <div class="fail-head">
-          <span class="fail-title">3. Proximity Distance Proxy (<em>r</em> &lt; 1.32) Instead of Explicit Chemical Bonds</span>
-          <span class="pill pill-amber">Metric Limit</span>
+          <span class="fail-title">3. No Compartments or Ecological Boundaries</span>
+          <span class="pill pill-crimson">Unresolved (C06)</span>
         </div>
         <p>
-          Because pure Morse has no separate &ldquo;bonded&rdquo; boolean state, our coordination and turnover metrics counted any pair within distance 1.32. That metric cleanly separates open chains (<em>z</em> &approx; 2) from solid blobs (<em>z</em> &ge; 6), but on the warm rim of a droplet it conflates genuine structural rearrangements with harmless thermal vibration across the 1.32 threshold (contributing to the 63.0% recrossing ratio).
+          Valence-2 filaments float freely through an open soup with no enclosing semi-permeable membrane to keep catalyzed products near their parent sequence.
         </p>
       </div>
 
-      <div class="fail-item limitation">
+      <div class="fail-item">
         <div class="fail-head">
-          <span class="fail-title">4. Unvectorized Single-Core CPU Benchmark (No SIMD / GPU Yet)</span>
-          <span class="pill pill-amber">Hardware Limit</span>
+          <span class="fail-title">4. Fast-Oscillation Timestep Ceiling &amp; Compute Scaling</span>
+          <span class="pill pill-crimson">Confirmed by P4</span>
         </div>
         <p>
-          Our 24.2M pairs/s number comes from a clean scalar Zig loop on one CPU core. Explicit SIMD vectorization, multi-threading, or a WebGPU compute shader could easily push absolute throughput 50&ndash;200&times; higher. We intentionally kept the MVP scalar for crystal-clear readability and bit-exact determinism; the real takeaway of P4 is the <em>relative</em> 100&ndash;1,000&times; timestep tax paid by any underdamped bond-oscillation model compared to overdamped or mesoscopic chemistry on the exact same hardware.
-        </p>
-      </div>
-
-      <div class="fail-item limitation">
-        <div class="fail-head">
-          <span class="fail-title">5. One Minimal Four-Species Parameter Table</span>
-          <span class="pill pill-amber">Design Boundary</span>
-        </div>
-        <p>
-          All four species shared the same equilibrium length <em>r</em><sub>0</sub> = 1.0 and purely attractive Morse wells. We did not search for exotic mixed attractive/repulsive radii or directional patchy sites, because introducing repulsive shells or anisotropic patches leaves Proposal F&rsquo;s premise (&ldquo;pure isotropic Morse springs&rdquo;) and becomes a fundamentally different physics substrate.
+          Even at 355 steps/s on one CPU core (<code>N = 10,000</code>), tracking sub-bond vibrations at &Delta;<em>t</em> = 0.005 consumes ~32.6 CPU-days per 10<sup>9</sup> steps. GPU shaders can shrink wall-clock time substantially, yet the 100&ndash;1,000&times; timestep tax relative to overdamped substrates remains.
         </p>
       </div>
     </div>
+
+    <h3>Part C &mdash; Honest Methodology Limits Still Open</h3>
+    <p>
+      Remaining measurement caveats to keep in mind: (1) our P3B five-frequency sweep changes mass, well depth, and stiffness together and includes reflections and unequal driver work (isolating true transmitted-energy fraction vs. input work is next); (2) our proximity contact metric (<em>r</em> &lt; 1.32) measures temporary spatial contacts rather than explicit covalent bonds or long-range crystalline order; (3) memory drag has not yet been combined simultaneously with the 2-pass Valence-2 polymer soup in one common regime (<code>Section V.5</code>); and (4) benchmarks remain scalar single-core CPU runs.
+    </p>
 
     <!-- ==================== SECTION 08 ==================== -->
-    <h2 id="sec-8"><span class="sec-num">Section 08</span>What We Carry Forward &amp; How to Reproduce Every Number</h2>
+    <h2 id="sec-8"><span class="sec-num">Section 08</span>What We Carry Forward &amp; How to Reproduce Everything</h2>
 
     <p>
-      Even though Proposal F confirmed its &ldquo;predicted fail&rdquo; label, building and measuring it paid three concrete dividends for the remaining twelve proposals in the Olive Ledger:
+      Reopening Proposal F as an active experimental branch already paid four lasting dividends for the entire Olive lab:
     </p>
     <ol>
-      <li><strong>No valence cap, no polymers:</strong> Every future continuous-space substrate in this lab must include explicit bounded valence, directional bonding, or discrete topological slots if it expects open chains to outlast solid blobs.</li>
-      <li><strong>Skip sub-bond oscillations:</strong> Underdamped vibrational coherence costs 100&ndash;1,000&times; in timestep overhead while fighting local friction and anharmonic detuning at every turn. Stepping directly at the overdamped diffusion&ndash;reaction timescale is far more fertile ground.</li>
-      <li><strong>A calibrated Zig baseline:</strong> We now have a tested, zero-dependency, bit-exact Zig <code>0.17.1</code> harness (shared PRNG, state hasher, turnover ledger, PPM visualizer, and 24.2M pairs/s cell-list kernel) ready to benchmark every subsequent proposal apples-to-apples.</li>
+      <li><strong>Mandatory zero-input silent controls (promoted into <code>CONSTRAINTS.md</code> Section V.2):</strong> Never trust a plucked, driven, or mutation-response readout until the identical prepared initial state with input turned off reads zero.</li>
+      <li><strong>Cheap, triplet-free bulk polymers exist:</strong> A two-pass <em>O</em>(<em>N</em>) embedding potential with a strict minimum at &rho; = 2 turns solid crystal continents into dozens of stable open polymer chains&mdash;faster than pairwise Morse!</li>
+      <li><strong>Local frequency filtering is real, with a thermostat catch:</strong> Passive velocity memory separates slow drift from fast waves locally without clustering, at the price of poor collisional cooling in dense soups.</li>
+      <li><strong>The hardest open question is now crisp:</strong> With bulk polymers and local pulse transport in hand, the next test for Phonon-Matter is whether sequence-dependent vibrations on a 2-pass Valence-2 polymer can drive any <em>constructive</em> selective reaction at all.</li>
     </ol>
 
-    <h3>Reproduce Every Number &amp; Image Locally</h3>
+    <h3>Reproduce Every Number, Image &amp; Interactive Replay Locally</h3>
     <p>
       From the root of the <code>olive</code> repository (Zig <code>0.17.1</code>):
     </p>
-    <pre><code># 1. Run all unit tests (including Proposal F's replay determinism &amp; energy decay check)
+    <pre><code># 1. Run all unit tests (replay determinism, energy passivity &amp; exact F == -grad U check)
 zig build test
 
-# 2. Run the full Proposal F experimental suite (P1-P4 + Section V controls + PPM snapshots)
-zig build run -Doptimize=ReleaseFast -- run f_phonon_matter</code></pre>
+# 2. Original v1 historical suite (Section V controls, P1-P4, PPM snapshots)
+zig build run -Doptimize=ReleaseFast -- run f_phonon_matter
+
+# 3. Peer follow-up audit (settled silent controls, local memory drag, 5-freq sweep &amp; phonons.html)
+zig build run -Doptimize=ReleaseFast -- run f_phonon_matter lab
+
+# 4. Stress-test suite (L=20/40/80 memory drag, crowded soup cooling, 2-pass Valence-2 soups)
+zig build run -Doptimize=ReleaseFast -- run f_phonon_matter lab2</code></pre>
     <p>
-      The command prints every table reported above in under two seconds and writes all five headless snapshots (<code>p1_initial_soup.ppm</code>, <code>p1_crystal_collapse.ppm</code>, <code>p1_chain_start.ppm</code>, <code>p1_chain_collapsed.ppm</code>, and <code>p2_phonon_spacetime.ppm</code>) to <code>proposals/f_phonon_matter/out/</code>.
+      You can also explore the recorded Zig trajectories directly in your browser right here: <a href="phonons.html" class="inline-link"><strong>Open Interactive Replay (phonons.html) &rarr;</strong></a>
     </p>
 
     <footer class="report-footer">
