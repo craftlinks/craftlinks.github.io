@@ -252,8 +252,8 @@
             <td><strong>Resonant Morse-Network Chemistry</strong><br /><em>&ldquo;Phonon-Matter&rdquo;</em></td>
             <td><span class="badge badge-round">R2</span></td>
             <td class="score-cell">3.5 / 10<span class="score-bar"><span class="score-fill low" style="width:35%"></span></span></td>
-            <td><span class="badge badge-ext">Reopened</span><br /><a href="phonon-matter/" class="score-report-link" onclick="event.stopPropagation()">Read Guide &rarr;</a></td>
-            <td>Pure sticky beads clump (99.1%), <strong>but</strong> a &ldquo;two-hands&rdquo; neighbor limit grows 71&ndash;80 open chains (0.0% clumps), sluggish memory fluid preserves pulses 7&ndash;150&times; better (running hotter in dense soups), and one bead change shifts response 42%&ndash;118%.</td>
+            <td><span class="badge badge-kill">Set Aside (Labs 1&ndash;5)</span><br /><a href="phonon-matter/" class="score-report-link" onclick="event.stopPropagation()">Final Report &rarr;</a></td>
+            <td>Long chains self-assembled (624/1,000 atoms) and helped tightly aimed collisions (79/101), <strong>yet</strong> under random arrivals the chain got coated 84% of the time and yielded fewer products than an empty chamber at all 3 temperatures.</td>
           </tr>
           <tr class="clickable-row" data-round="r3" data-target="prop-g">
             <td><strong>G</strong></td>
@@ -812,9 +812,9 @@
           <span class="card-nick">&ldquo;Phonon-Matter&rdquo;</span>
         </div>
         <div class="card-meta">
-          <span class="badge badge-ext">MVP Tested</span>
+          <span class="badge badge-ext">Labs 1&ndash;5 Complete</span>
           <span class="score-cell">Novelty 3.5 / 10</span>
-          <span class="badge badge-mvp">REOPENED BRANCH</span>
+          <span class="badge badge-kill">SET ASIDE (DEAD END)</span>
         </div>
       </div>
 
@@ -822,35 +822,34 @@
         <div class="plain-grid">
           <div class="plain-col">
             <div class="plain-col-label idea">The Idea in Plain English</div>
-            <p>Strip the physics to pure Newtonian mechanics and Morse springs across 4 immutable atom masses. The bet is that 20-atom networks act like sequence-tuned tuning forks, channeling vibrational waves to selectively snap target bonds with almost zero kernel rules.</p>
+            <p>Strip chemistry down to four types of round beads linked by spring-like forces. The bet is that different sequences of light and heavy beads act like mechanical rhythm filters&mdash;channeling vibrations to help passing molecules react without any hardcoded rules.</p>
           </div>
           <div class="plain-col">
-            <div class="plain-col-label break">Why We Predict It Breaks</div>
-            <p>Literal pairwise Morse forces have no activation barrier and no valence limit, so atoms immediately collapse into close-packed solid crystals instead of 1D chains. Strictly local drag kills internal vibrations just as fast as drift, strong vibrations scramble chaotically before breaking bonds, and phonons only heat/break bonds rather than building sequences.</p>
+            <div class="plain-col-label break">Why We Set It Aside (Labs 1&ndash;5)</div>
+            <p>A two-hands crowding penalty plus mild stretch stiffness solved polymer assembly (62% of the soup formed long chains), and one pulse even catalyzed two tightly aimed reactions in Lab 4. Yet once we stopped hand-aiming in Lab 5, the vibrating chain got coated in traffic 84% of the time and made <em>fewer</em> free products than an empty chamber at all three temperatures.</p>
           </div>
         </div>
       </div>
 
       <div class="empirical-box">
-        <img src="phonon-matter/img/p1_sat_val2_soup.png" alt="Proposal F snapshot: 1,000 beads under a smooth two-hands neighbor limit spontaneously forming open linear polymer chains with zero crystal blobs" class="empirical-img" width="168" height="168" />
+        <img src="phonon-matter/img/p1_sat_val2_steep_soup.png" alt="Open winding polymer chains formed under Model C crowding penalty" class="empirical-img" width="168" height="168" />
         <div>
-          <div class="empirical-kicker">Live Zig 0.17.1 Experiment Summary &mdash; Open Chains, Local Memory Drag &amp; Frequency Filtering</div>
+          <div class="empirical-kicker">Final Campaign Summary &mdash; Labs 1 through 5 (Zig 0.17.1)</div>
           <ul class="empirical-list">
-            <li><strong>Chains From a Soup:</strong> Ordinary sticky beads collapse 99.1% into blobs, <strong>yet</strong> a simple two-pass &ldquo;two-hands&rdquo; neighbor limit drops clumps to <strong>0.0%</strong> and sustains <strong>71&ndash;80 open polymer chains</strong> through 16,000 steps.</li>
-            <li><strong>Ringing Under Friction:</strong> Local velocity-memory fluid beats ordinary drag <strong>48.2% vs. 6.9%</strong> (20 beads) and <strong>7.5% vs. 0.05%</strong> (80 beads) at matched drift, while running <strong>3.4&ndash;6.3&times; hotter</strong> in crowded colliding soups.</li>
-            <li><strong>Sequence Filtering vs. Bond Breaking:</strong> Swapping one middle bead shifts far-end energy from <strong>117.8%</strong> (slow rhythm) to <strong>42.2%</strong> (fast rhythm), while stretching a bond near breaking slows its beat by <strong>&gt;60%</strong>.</li>
-            <li><strong>Compute Wall Remains:</strong> The two-hands world runs at <strong>355 steps/s</strong> (10,000 beads, 1 CPU core)&mdash;faster than original Morse, yet still ~32.6 CPU-days per 10<sup>9</sup> steps.</li>
+            <li><strong>Assembly Solved (Labs 2&ndash;3):</strong> A local crowding penalty + half stretch stiffness turned <strong>624 of 1,000 atoms</strong> into unbranched chains 15+ atoms long (up to 128 atoms in a 10k-atom run at 514 steps/s).</li>
+            <li><strong>Aimed Catalysis Works, Too Narrowly (Lab 4):</strong> One inward pulse catalyzed two releases in <strong>79/101</strong> tight trials (<strong>0/101</strong> when motion was reversed), yet plain uniform &amp; shorter chains scored 128/128 on single launches.</li>
+            <li><strong>Free Arrivals Close the Case (Lab 5):</strong> Across 48 matched-supply chamber pairs per temperature receiving identical dimers, the pulsed chain trailed the empty chamber at all three baths (<strong>156 vs. 186</strong> cool, <strong>151 vs. 164</strong> mid, <strong>142 vs. 149</strong> warm).</li>
           </ul>
           <div class="report-cta-row">
-            <a href="phonon-matter/" class="report-cta-btn">Read illustrated tutorial &amp; report &rarr;</a>
-            <a href="phonon-matter/phonons.html" class="report-cta-btn" style="background:var(--emerald);border-color:var(--emerald);">Launch interactive replay &rarr;</a>
+            <a href="phonon-matter/" class="report-cta-btn">Read final illustrated report &rarr;</a>
+            <a href="phonon-matter/lab5.html" class="report-cta-btn" style="background:var(--emerald);border-color:var(--emerald);">Watch Lab 5 replay &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="card-footer-strip">
-        <span>Zig MVP folder: <code>olive/proposals/f_phonon_matter/</code> (<code>sim.zig</code>, <code>lab.zig</code>, <code>lab2.zig</code>)</span>
-        <span>Empirical status: <strong>Reopened &mdash; 2 walls cracked, synthesis &amp; compute remain open</strong></span>
+        <span>Experiment code: <code>olive/proposals/f_phonon_matter/</code> (Labs 1&ndash;5 + CUDA prototype)</span>
+        <span><strong>Final Verdict:</strong> Set aside &mdash; reusable polymer recipe &amp; controls salvaged</span>
       </div>
 
       <details class="audit-drawer">

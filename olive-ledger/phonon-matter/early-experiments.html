@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="An approachable, ground-up guide to Experiment F (Phonon-Matter): can chains of simple vibrating atoms act like tiny musical filters and do useful chemistry without hardcoded rules?" />
+  <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
+  <title>Archive · Phonon-Matter Explained — Can Vibrating Beads Act Like Chemistry? | CraftLinks</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --nav-bg: #f3efe6;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
+      --ink: #1d2228;
+      --ink-strong: #14181d;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1d5b8c;
+      --accent-soft: #f0f6fb;
+      --accent-underline: #b8d0e4;
+      --accent-hover: #b83227;
+      --crimson: #b83227;
+      --crimson-soft: #fdf2f1;
+      --emerald: #1f7a4c;
+      --emerald-soft: #eef8f2;
+      --amber: #b36b00;
+      --amber-soft: #fef8eb;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --nav-bg: #1a1d21;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-soft: #1b2836;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+        --crimson: #e2786f;
+        --crimson-soft: #2e1d1d;
+        --emerald: #52c184;
+        --emerald-soft: #182b22;
+        --amber: #e2a447;
+        --amber-soft: #2d2416;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --nav-bg: #1a1d21;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-soft: #1b2836;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
+      --crimson: #e2786f;
+      --crimson-soft: #2e1d1d;
+      --emerald: #52c184;
+      --emerald-soft: #182b22;
+      --amber: #e2a447;
+      --amber-soft: #2d2416;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16.5px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.76;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Navigation */
+    .site-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .site-nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .breadcrumbs a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    .breadcrumbs a.brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-strong);
+    }
+
+    .brand-mark { width: 22px; height: 22px; display: block; flex-shrink: 0; }
+    .breadcrumbs .sep { color: var(--border-strong); }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+
+    .nav-btn {
+      appearance: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 0.32rem 0.68rem;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover { color: var(--ink-strong); border-color: var(--border-strong); }
+    .nav-btn svg { width: 13px; height: 13px; display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* Main Column */
+    .report {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3.1rem 1.5rem 5rem;
+    }
+
+    /* Header */
+    .report-header {
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.1rem;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.05rem, 4.6vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.13;
+      letter-spacing: -0.02em;
+      color: var(--ink-strong);
+      margin: 0 0 0.85rem;
+    }
+
+    .deck {
+      font-family: var(--serif);
+      font-size: 1.17rem;
+      font-style: italic;
+      line-height: 1.56;
+      color: var(--ink-muted);
+      margin: 0 0 1.35rem;
+    }
+
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .toc-strip a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-decoration: none;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.62rem;
+      border-radius: 6px;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toc-strip a:hover {
+      color: var(--accent);
+      border-color: var(--accent-underline);
+      background: var(--accent-soft);
+    }
+
+    /* Typography */
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.62rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.012em;
+      color: var(--ink-strong);
+      margin: 3.1rem 0 0.95rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+
+    h2 .sec-num {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.28rem;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 1.85rem 0 0.6rem;
+    }
+
+    p { margin: 0 0 1.05rem; }
+    ul, ol { margin: 0 0 1.15rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.5rem; }
+
+    a.inline-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-underline);
+    }
+
+    a.inline-link:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.08rem 0.34rem;
+      border-radius: 4px;
+      color: var(--ink-strong);
+    }
+
+    pre {
+      font-family: var(--mono);
+      font-size: 0.81rem;
+      line-height: 1.6;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      margin: 1.1rem 0 1.35rem;
+      color: var(--ink-strong);
+    }
+
+    pre code { background: none; border: none; padding: 0; font-size: inherit; }
+
+    /* Callouts & Interactive Banner */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      margin: 1.45rem 0;
+    }
+
+    .callout.emerald { background: var(--emerald-soft); border-left-color: var(--emerald); }
+    .callout.amber { background: var(--amber-soft); border-left-color: var(--amber); }
+    .callout.crimson { background: var(--crimson-soft); border-left-color: var(--crimson); }
+
+    .callout-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.42rem;
+    }
+
+    .callout.emerald .callout-label { color: var(--emerald); }
+    .callout.amber .callout-label { color: var(--amber); }
+    .callout.crimson .callout-label { color: var(--crimson); }
+    .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 7px;
+      padding: 0.46rem 0.92rem;
+      text-decoration: none;
+      margin-top: 0.55rem;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    /* Four-Question Overview Grid */
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin: 1.4rem 0 1.8rem;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .q-card.good { border-top-color: var(--emerald); }
+    .q-card.mixed { border-top-color: var(--amber); }
+    .q-card.hard { border-top-color: var(--crimson); }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .q-num {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.48rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: color-mix(in srgb, var(--emerald) 30%, transparent); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 35%, transparent); }
+    .pill-crimson { background: var(--crimson-soft); color: var(--crimson); border-color: color-mix(in srgb, var(--crimson) 30%, transparent); }
+
+    .q-title {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin-bottom: 0.35rem;
+    }
+
+    .q-body {
+      font-size: 0.87rem;
+      line-height: 1.56;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Figures & Image Grids */
+    figure {
+      margin: 1.65rem 0 1.95rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    figure svg { width: 100%; height: auto; display: block; }
+
+    figcaption {
+      margin-top: 0.8rem;
+      font-size: 0.86rem;
+      line-height: 1.56;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+    }
+
+    figcaption strong { color: var(--ink-strong); }
+
+    .img-pair {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.95rem;
+    }
+
+    .img-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+
+    .img-panel { display: flex; flex-direction: column; gap: 0.42rem; }
+
+    .img-panel img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #15171a;
+    }
+
+    .img-panel-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .img-panel-sub { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.45; }
+
+    .species-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.15rem;
+      margin-top: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .species-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 0.35rem;
+      vertical-align: -1px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.2rem 0 1.55rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; text-align: left; }
+    thead { background: var(--surface-alt); border-bottom: 1px solid var(--border-strong); }
+
+    th {
+      padding: 0.62rem 0.8rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    td { padding: 0.58rem 0.8rem; border-top: 1px solid var(--border); vertical-align: top; }
+    tbody tr:first-child td { border-top: none; }
+    td.num, th.num { text-align: right; font-family: var(--mono); font-size: 0.82rem; }
+    tr.row-highlight { background: var(--crimson-soft); }
+    tr.row-amber { background: var(--amber-soft); }
+    tr.row-emerald { background: var(--emerald-soft); }
+
+    /* Takeaway Cards */
+    .card-stack { display: grid; gap: 0.85rem; margin: 1.2rem 0 1.7rem; }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--crimson);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+    }
+
+    .note-card.good { border-left-color: var(--emerald); }
+    .note-card.mixed { border-left-color: var(--amber); }
+
+    .note-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .note-card-title {
+      font-family: var(--serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .note-card p:last-child { margin-bottom: 0; }
+
+    /* Optional Deep-Dive Accordion */
+    details.deep-dive {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1.15rem;
+      margin: 1.25rem 0 1.55rem;
+    }
+
+    details.deep-dive summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      list-style: none;
+    }
+
+    details.deep-dive summary::-webkit-details-marker { display: none; }
+    details.deep-dive[open] summary { margin-bottom: 0.75rem; }
+    details.deep-dive p:last-child { margin-bottom: 0; }
+
+    /* SVG Theme Styling */
+    .svg-bg { fill: var(--surface); }
+    .svg-plot-bg { fill: var(--surface-alt); }
+    .svg-axis { stroke: var(--border-strong); stroke-width: 1.3; fill: none; }
+    .svg-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+    .svg-zero { stroke: var(--ink-muted); stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; }
+    .svg-curve-accent { stroke: var(--accent); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-curve-crimson { stroke: var(--crimson); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-curve-emerald { stroke: var(--emerald); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-curve-amber { stroke: var(--amber); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+    .svg-curve-muted { stroke: var(--ink-muted); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+    .svg-spring { stroke: var(--border-strong); stroke-width: 2; fill: none; stroke-linecap: round; }
+    .svg-dot-accent { fill: var(--accent); stroke: var(--surface); stroke-width: 1.6; }
+    .svg-dot-crimson { fill: var(--crimson); stroke: var(--surface); stroke-width: 1.6; }
+    .svg-dot-emerald { fill: var(--emerald); stroke: var(--surface); stroke-width: 1.6; }
+    .svg-dot-amber { fill: var(--amber); stroke: var(--surface); stroke-width: 1.6; }
+    .svg-bar-accent { fill: var(--accent); opacity: 0.86; }
+    .svg-bar-emerald { fill: var(--emerald); opacity: 0.86; }
+    .svg-bar-crimson { fill: var(--crimson); opacity: 0.86; }
+    .svg-zone-target { fill: var(--emerald-soft); stroke: var(--emerald); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .svg-label { font-family: var(--sans); font-size: 11.5px; fill: var(--ink-muted); }
+    .svg-label-strong { font-family: var(--sans); font-size: 12px; font-weight: 700; fill: var(--ink-strong); }
+    .svg-label-mono { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-muted); }
+    .svg-label-accent { font-family: var(--mono); font-size: 10.5px; font-weight: 700; fill: var(--accent); }
+    .svg-label-crimson { font-family: var(--mono); font-size: 10.5px; font-weight: 700; fill: var(--crimson); }
+    .svg-label-emerald { font-family: var(--mono); font-size: 10.5px; font-weight: 700; fill: var(--emerald); }
+    .svg-label-amber { font-family: var(--mono); font-size: 10.5px; font-weight: 700; fill: var(--amber); }
+
+    /* Footer */
+    .report-footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.15rem; }
+
+    @media (max-width: 680px) {
+      .q-grid, .img-pair, .img-trio { grid-template-columns: 1fr; }
+      .report { padding: 2.2rem 1.1rem 3.5rem; }
+    }
+
+    @media print {
+      .site-nav, .toc-strip { display: none; }
+      body { background: #ffffff; color: #111111; font-size: 11pt; }
+      .report { max-width: 100%; padding: 0; }
+      figure, .callout, .note-card, .q-card, .table-wrap { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Breadcrumb navigation">
+    <div class="site-nav-inner">
+      <div class="breadcrumbs">
+        <a href="../../" class="brand">
+          <img src="../../alabs.svg" alt="" class="brand-mark" />
+          <span>CraftLinks</span>
+        </a>
+        <span class="sep">/</span>
+        <a href="../">Olive Ledger</a>
+        <span class="sep">/</span>
+        <span>Experiment F: Phonon-Matter</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="nav-btn" onclick="window.print()" aria-label="Print guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print</span>
+        </button>
+        <button type="button" class="nav-btn theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="report">
+    <header class="report-header">
+      <div class="callout"><strong>Archive · Labs 1 and 2.</strong> This early guide predates the synthesis tests. <a class="inline-link" href="index.html">Read the findings from all five labs</a>.</div>
+      <div class="kicker">Olive Tutorial &amp; Lab Report &middot; Experiment F</div>
+      <h1>Phonon-Matter Explained</h1>
+      <p class="deck">
+        Can chains of simple vibrating beads act like tiny musical filters&mdash;and could pure vibration ever replace hardcoded chemical rules in an Artificial Life world? A ground-up guide to the idea, the experiments, and what actually happened.
+      </p>
+      <nav class="toc-strip" aria-label="Guide sections">
+        <a href="#sec-1">01 &middot; The Big Picture</a>
+        <a href="#sec-2">02 &middot; How the Toy World Works</a>
+        <a href="#sec-3">03 &middot; Q1: Do Chains Even Form?</a>
+        <a href="#sec-4">04 &middot; Q2: Ringing Under Friction</a>
+        <a href="#sec-5">05 &middot; Q3: Does Sequence Matter?</a>
+        <a href="#sec-6">06 &middot; Q4: Speed Limit</a>
+        <a href="#sec-7">07 &middot; What This Means</a>
+        <a href="phonons.html">Watch Interactive Replay &rarr;</a>
+      </nav>
+    </header>
+
+    <!-- ==================== SECTION 01 ==================== -->
+    <h2 id="sec-1"><span class="sec-num">Part 01 &middot; Start Here</span>The Big Picture: Why Test Vibrating Beads at All?</h2>
+
+    <p>
+      Before looking at a single graph or line of code, step back to the wider goal of the <a href="../../open-ended-evolution/" class="inline-link">Olive project</a>: <strong>building a simulated universe where life can evolve without a human programmer secretly steering it.</strong>
+    </p>
+    <p>
+      In real biology, open-ended evolution relies on two things working hand in hand:
+    </p>
+    <ol>
+      <li><strong>Recipes (Sequences):</strong> Long chains of building blocks&mdash;like DNA or RNA&mdash;whose order of letters can spell out virtually endless combinations.</li>
+      <li><strong>Workers (Selective Tools):</strong> Physical machines&mdash;like enzymes&mdash;that can grab one specific target molecule, trigger a specific reaction, and ignore everything else floating nearby.</li>
+    </ol>
+    <p>
+      Here is the hard part for Artificial Life. In a normal video game or computer program, you might cheat by writing an <code>if</code>-statement: <em>&ldquo;if a molecule has code <code>A-B-C</code>, cut molecule <code>D-E-F</code> in half.&rdquo;</em> The trouble is that once you hardcode a rulebook like that, evolution is trapped inside the rules you invented. Real nature has no invisible programmer checking <code>if</code>-statements. In nature, <strong>the physical order of atoms in a chain directly creates what that chain does, purely through the laws of motion.</strong>
+    </p>
+
+    <h3>The Core Idea of Phonon-Matter: Molecules as Musical Instruments</h3>
+    <p>
+      <strong>Experiment F (&ldquo;Phonon-Matter&rdquo;)</strong> asks one bold, minimalist question: <em>what is the simplest physical trick that lets a sequence of dumb beads do something selective?</em>
+    </p>
+    <p>
+      Imagine a universe containing <strong>only</strong> tiny round beads floating in space, pulling and pushing on nearby beads like little springs. There is no computer code inside any bead, no hardcoded &ldquo;copy&rdquo; command, and no list of chemical reactions. There are only four kinds of beads&mdash;light ones, medium ones, and heavy ones.
+    </p>
+    <p>
+      Now picture linking twenty of those beads into a chain and tapping the left end. A ripple of shaking travels down the line from bead to bead, just like a pulse running down a Slinky. Physicists call that traveling ripple of atomic shaking a <strong>phonon</strong>&mdash;literally a microscopic sound wave moving through matter.
+    </p>
+    <p>
+      Here is the key leap: <strong>heavy beads are harder to shake than light beads.</strong> If you arrange light and heavy beads in different sequences along a chain, you build a tiny mechanical filter&mdash;like different arrangements of xylophone bars or tuning forks. Some vibration rhythms pass straight through to the far end; other rhythms bounce back.
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 680 250" role="img" aria-label="Diagram comparing a uniform chain of light beads where a vibration wave travels smoothly across to a chain with one heavy bead in the middle where part of the wave reflects back">
+        <rect x="0" y="0" width="680" height="250" class="svg-bg" />
+
+        <!-- Row 1 Box -->
+        <rect x="18" y="16" width="644" height="86" rx="10" class="svg-plot-bg" />
+        <text x="34" y="37" class="svg-label-strong">Chain A &middot; Uniform Sequence (Light &ndash; Light &ndash; Light &ndash; Light &ndash; Light &ndash; Light)</text>
+
+        <!-- Input arrow -->
+        <text x="34" y="64" class="svg-label-accent">Tap / Heat</text>
+        <text x="34" y="78" class="svg-label-mono">(input wave)</text>
+        <line x1="112" y1="65" x2="148" y2="65" class="svg-curve-accent" />
+        <polyline points="142,60 149,65 142,70" class="svg-curve-accent" />
+
+        <!-- Springs Row 1 -->
+        <line x1="170" y1="65" x2="480" y2="65" class="svg-spring" />
+        <!-- Wave overlay Row 1 -->
+        <path d="M 164 65 Q 190 42, 216 65 T 268 65 T 320 65 T 372 65 T 424 65 T 476 65" class="svg-curve-emerald" />
+
+        <!-- 6 Light Beads Row 1 -->
+        <circle cx="170" cy="65" r="11" class="svg-dot-accent" />
+        <circle cx="232" cy="65" r="11" class="svg-dot-accent" />
+        <circle cx="294" cy="65" r="11" class="svg-dot-accent" />
+        <circle cx="356" cy="65" r="11" class="svg-dot-accent" />
+        <circle cx="418" cy="65" r="11" class="svg-dot-accent" />
+        <circle cx="480" cy="65" r="11" class="svg-dot-accent" />
+
+        <!-- Output label Row 1 -->
+        <text x="510" y="61" class="svg-label-emerald">Strong pulse arrives</text>
+        <text x="510" y="77" class="svg-label">Wave passes freely</text>
+
+        <!-- Row 2 Box -->
+        <rect x="18" y="114" width="644" height="86" rx="10" class="svg-plot-bg" />
+        <text x="34" y="135" class="svg-label-strong">Chain B &middot; Mutated Sequence (One Heavy Bead Placed in the Middle)</text>
+
+        <!-- Input arrow -->
+        <text x="34" y="162" class="svg-label-accent">Same tap</text>
+        <text x="34" y="176" class="svg-label-mono">(same rhythm)</text>
+        <line x1="112" y1="163" x2="148" y2="163" class="svg-curve-accent" />
+        <polyline points="142,158 149,163 142,168" class="svg-curve-accent" />
+
+        <!-- Springs Row 2 -->
+        <line x1="170" y1="163" x2="480" y2="163" class="svg-spring" />
+        <!-- Incoming strong wave then weak transmitted wave -->
+        <path d="M 164 163 Q 190 140, 216 163 T 268 163 T 320 163" class="svg-curve-amber" />
+        <path d="M 356 163 Q 387 156, 418 163 T 480 163" class="svg-curve-crimson" />
+
+        <!-- 5 Light + 1 Heavy Bead Row 2 -->
+        <circle cx="170" cy="163" r="11" class="svg-dot-accent" />
+        <circle cx="232" cy="163" r="11" class="svg-dot-accent" />
+        <circle cx="294" cy="163" r="11" class="svg-dot-accent" />
+        <circle cx="356" cy="163" r="16" class="svg-dot-crimson" />
+        <circle cx="418" cy="163" r="11" class="svg-dot-accent" />
+        <circle cx="480" cy="163" r="11" class="svg-dot-accent" />
+
+        <!-- Output label Row 2 -->
+        <text x="510" y="159" class="svg-label-crimson">Weaker / shifted pulse</text>
+        <text x="510" y="175" class="svg-label">Heavy bead filters rhythm</text>
+
+        <!-- Takeaway strip -->
+        <text x="340" y="226" text-anchor="middle" class="svg-label-strong">The Hope: Bead sequence &rarr; specific vibration filter &rarr; selective action (with zero hardcoded opcodes)</text>
+        <text x="340" y="242" text-anchor="middle" class="svg-label">Just like an opera singer shattering one tuned wine glass while leaving others untouched.</text>
+      </svg>
+      <figcaption>
+        <strong>Figure 1 &mdash; The Core Intuition Behind Phonon-Matter.</strong>
+        Instead of giving molecules computer instructions, the pattern of light and heavy beads turns each chain into a physical rhythm filter. If that works, the order of beads implicitly encodes physical behavior.
+      </figcaption>
+    </figure>
+
+    <p>
+      <strong>How does this fit into the bigger vision?</strong> To make this concrete, imagine handing this toy universe <em>endless compute and endless time</em>. What exact movie are we hoping to watch unfold inside the box?
+    </p>
+
+    <div class="callout">
+      <div class="callout-label">The Concrete Storyboard: What Vibrations Could (and Could Not) Do Given Endless Compute</div>
+      <p>
+        Suppose a soup is full of loose beads and wiggly chains, gently warmed at one side. A &ldquo;working&rdquo; vibrational machine would have to do three things in sequence:
+      </p>
+      <ol>
+        <li><strong>Catch &amp; Filter Heat:</strong> Random jiggling hits a chain <em>X</em>. Its exact pattern of light and heavy beads acts like an antenna, letting one specific rhythm travel to its tip while blocking others.</li>
+        <li><strong>Act as Selective Scissors or an Un-Zipper:</strong> When another molecule drifts up and touches <em>X</em>&rsquo;s vibrating tip, a target bond tuned to that exact rhythm absorbs the shaking and <strong>snaps</strong>&mdash;while mismatched molecules bounce off unharmed. In principle, that lets a sequence selectively crack open &ldquo;food&rdquo; pairs into usable monomers, cut rival strands, or <strong>shake apart two stuck copied strands</strong> so each can be copied again (just like heat melts DNA apart in PCR, except aimed at one specific sequence!).</li>
+        <li><strong>Close the Copying Loop (The Crucial Catch):</strong> Cutting alone does not create evolution&mdash;a sequence only takes off if it helps produce <em>more copies of itself</em>. Even with infinite compute, vibrations alone almost certainly cannot <em>grab</em> loose beads in order and stitch a copy together (shaking adds chaos; building a copy removes chaos). So in the best-case vision, vibrations would serve as <strong>sequence-specific scissors and un-zippers</strong>, paired with a separate stickiness rule (like complementary base-pairing) that actually lines up new beads, plus walls to keep each lineage&rsquo;s helpers nearby.</li>
+      </ol>
+      <p>
+        <strong>What would pure Phonon-Matter do today given endless compute?</strong> As currently built&mdash;without complementary templating or membranes&mdash;infinite compute would produce a rich, endlessly churning soup of chains bumping, vibrating, snapping, and rejoining, where some tougher sequences outlast brittle ones, <strong>but never true copying or open-ended evolution.</strong>
+      </p>
+    </div>
+
+    <p>
+      Before even trying to add templating or membranes on top, we needed to know whether Step 1 and Step 2 work at all in real physics. So we broke that foundation down into <strong>four simple, concrete questions</strong> and tested each one directly in code:
+    </p>
+
+    <div class="q-grid" aria-label="Four core questions and answers at a glance">
+      <div class="q-card good">
+        <div class="q-head">
+          <span class="q-num">Question 1</span>
+          <span class="pill pill-emerald">Solved With 2-Hand Rule</span>
+        </div>
+        <div class="q-title">Do chains even form out of a soup?</div>
+        <p class="q-body">
+          Ordinary sticky beads collapse <strong>99.1%</strong> into useless solid lumps. Adding a simple &ldquo;two-hands&rdquo; neighbor limit eliminates lumps (<strong>0.0%</strong>) and spontaneously grows <strong>71&ndash;80 open chains</strong>!
+        </p>
+      </div>
+      <div class="q-card mixed">
+        <div class="q-head">
+          <span class="q-num">Question 2</span>
+          <span class="pill pill-amber">Works, With a Catch</span>
+        </div>
+        <div class="q-title">Can a chain slow down and still ring?</div>
+        <p class="q-body">
+          Ordinary drag muffles waves (<strong>6.9%</strong> survives). A sluggish &ldquo;memory fluid&rdquo; keeps <strong>48.2%</strong> of the pulse (up to <strong>150&times;</strong> better on long chains), yet runs <strong>3&ndash;6&times; hotter</strong> in crowded soups.
+        </p>
+      </div>
+      <div class="q-card mixed">
+        <div class="q-head">
+          <span class="q-num">Question 3</span>
+          <span class="pill pill-amber">Filter Yes &middot; Breaking Hard</span>
+        </div>
+        <div class="q-title">Does changing one bead shift the signal?</div>
+        <p class="q-body">
+          <strong>Yes:</strong> swapping one bead changes far-end energy from <strong>117.8%</strong> down to <strong>42.2%</strong> depending on rhythm. <strong>Catch:</strong> stretching a bond toward breaking slows its rhythm by <strong>&gt;60%</strong>, throwing it off-beat.
+        </p>
+      </div>
+      <div class="q-card hard">
+        <div class="q-head">
+          <span class="q-num">Question 4</span>
+          <span class="pill pill-crimson">Still Very Slow</span>
+        </div>
+        <div class="q-title">Is it fast enough to watch evolution?</div>
+        <p class="q-body">
+          Even in fast Zig code (<strong>355 steps/sec</strong> for 10,000 beads), tracking every rapid wobble forces tiny time steps: a billion steps still takes <strong>~32.6 CPU-days</strong> on one core.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout emerald">
+      <div class="callout-label">See the Beads Move Before Reading Further</div>
+      <p>
+        Watching an experiment beats reading about it. We built a standalone interactive replay directly from our Zig simulation data where you can slow time down to &frac14;&times; speed, scrub the timeline, watch pulses race down four chains side-by-side, and watch a straight chain fold itself into a ball.
+      </p>
+      <a href="phonons.html" class="cta-btn">Open Interactive Bead Replay (phonons.html) &rarr;</a>
+    </div>
+
+    <!-- ==================== SECTION 02 ==================== -->
+    <h2 id="sec-2"><span class="sec-num">Part 02 &middot; The Setup</span>How the Toy World Works (In Plain English)</h2>
+
+    <p>
+      Our entire simulated universe runs in fast, zero-dependency Zig code. There are only three ingredients:
+    </p>
+    <ol>
+      <li><strong>Four kinds of beads:</strong> Every bead has a permanent type that never changes&mdash;ranging from light blue beads (mass <code>1.0</code>, gentle pull) up to heavy crimson beads (mass <code>2.8</code>, strong pull).</li>
+      <li><strong>Spring-like attraction and repulsion (a &ldquo;Morse spring&rdquo;):</strong> Take any two beads. Squeeze them closer than 1 unit and they push back hard so they don&rsquo;t overlap. Pull them slightly farther than 1 unit and they pull back together. Pull them far enough apart and the pull fades smoothly to zero, so bonds can actually break instead of stretching forever.</li>
+      <li><strong>A thin flat box with a heater on the left:</strong> Beads float inside a flat 2D box that wraps around at the edges (like Pac-Man), with just enough vertical wiggle room that beads can slip past each other instead of getting permanently gridlocked. In our &ldquo;soup&rdquo; runs, a warm strip on the left edge gives passing beads small random kicks, simulating a gentle heat source like a hydrothermal vent.</li>
+    </ol>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bead Type</th>
+            <th>Color in Images</th>
+            <th class="num">Mass</th>
+            <th class="num">Stickiness (Depth <em>D</em>)</th>
+            <th>Intuitive Feel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Species 0</strong></td>
+            <td><span class="species-dot" style="background:#6db3e8;"></span>Blue</td>
+            <td class="num">1.0</td>
+            <td class="num">1.2</td>
+            <td>Lightest, easiest to shake</td>
+          </tr>
+          <tr>
+            <td><strong>Species 1</strong></td>
+            <td><span class="species-dot" style="background:#52c184;"></span>Emerald</td>
+            <td class="num">1.4</td>
+            <td class="num">1.5</td>
+            <td>Light-medium</td>
+          </tr>
+          <tr>
+            <td><strong>Species 2</strong></td>
+            <td><span class="species-dot" style="background:#e2a447;"></span>Amber</td>
+            <td class="num">2.0</td>
+            <td class="num">1.8</td>
+            <td>Medium-heavy, stickier</td>
+          </tr>
+          <tr>
+            <td><strong>Species 3</strong></td>
+            <td><span class="species-dot" style="background:#e2786f;"></span>Crimson</td>
+            <td class="num">2.8</td>
+            <td class="num">2.0</td>
+            <td>Heaviest (2.8&times; mass), strongest grip</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="deep-dive">
+      <summary>+ Optional technical details: exact step loop &amp; sanity checks</summary>
+      <p>
+        Every step updates velocities and positions using <strong>Velocity-Verlet</strong> (half velocity kick &rarr; full position move &rarr; recalculate all forces via a fast 3&times;3 spatial grid &rarr; second half velocity kick), wrapped symmetrically in local friction.
+      </p>
+      <p>
+        Before trusting any chart below, we verified three baseline checks: (1) turning all diagnostic measurements on vs. off produces the exact same bit-for-bit final state hash (<code>0x81d94ab48f9487d2</code>); (2) with the heater off, total energy decreases smoothly with zero phantom energy gain; and (3) every chain-pulse test starts from a fully settled chain whose zero-input silent baseline reads <code>0.0000%</code>.
+      </p>
+    </details>
+
+    <!-- ==================== SECTION 03 ==================== -->
+    <h2 id="sec-3"><span class="sec-num">Part 03 &middot; Question 1</span>Do Chains Even Form? (And How a &ldquo;Two-Hands&rdquo; Rule Changes Everything)</h2>
+
+    <p>
+      Before a chain of beads can carry musical vibrations, <strong>chains have to exist.</strong>
+    </p>
+    <p>
+      Think about tossing 1,000 tiny round magnets into a tray and shaking it. Do they line up into neat DNA-like strands? Of course not&mdash;they slam together into tight, solid lumps. Why? Because a round magnet pulls on <em>every</em> neighbor from <em>every</em> direction, with no cap on how many neighbors it can hug at once.
+    </p>
+    <p>
+      Our first simulation confirmed that ordinary spring-like beads behave exactly like magnets in a tray. We scattered 1,000 beads evenly across our box and ran 4,000 steps. By the end, <strong>99.1% of all beads had collapsed into seven dense spherical blobs</strong>, each bead crowded by an average of nearly <strong>14 close neighbors</strong>. Literally <strong>zero</strong> beads out of 1,000 had 1, 2, 3, or 4 neighbors&mdash;not a single chain existed anywhere.
+    </p>
+
+    <figure>
+      <div class="img-pair">
+        <div class="img-panel">
+          <div class="img-panel-label">
+            <span>Start: Evenly Scattered Soup</span>
+            <span>avg 3.5 neighbors</span>
+          </div>
+          <img src="img/p1_initial_soup.png" alt="Initial evenly scattered soup of 1,000 beads at step 0" width="512" height="512" />
+          <div class="img-panel-sub">1,000 beads spread uniformly across the box.</div>
+        </div>
+        <div class="img-panel">
+          <div class="img-panel-label">
+            <span>After 4,000 Steps: Total Clumping</span>
+            <span>avg 13.8 neighbors</span>
+          </div>
+          <img src="img/p1_crystal_collapse.png" alt="1,000 beads collapsed into 7 dense spherical blobs after 4,000 steps" width="512" height="512" />
+          <div class="img-panel-sub"><strong>99.1%</strong> of beads mashed into 7 solid blobs; zero chains.</div>
+        </div>
+      </div>
+      <div class="species-legend" aria-label="Bead species color legend">
+        <span><span class="species-dot" style="background:#6db3e8;"></span>Blue (lightest)</span>
+        <span><span class="species-dot" style="background:#52c184;"></span>Emerald</span>
+        <span><span class="species-dot" style="background:#e2a447;"></span>Amber</span>
+        <span><span class="species-dot" style="background:#e2786f;"></span>Crimson (heaviest)</span>
+      </div>
+      <figcaption>
+        <strong>Figure 2 &mdash; Ordinary Sticky Beads Always Collapse Into Lumps.</strong>
+        Even with continuous heat on the left edge, unconstrained pairwise attraction pulls 991 out of 1,000 beads into seven tight droplets.
+      </figcaption>
+    </figure>
+
+    <p>
+      Even if we carefully hand-built a straight 20-bead chain and placed it alone in calm empty space, it <em>still</em> folded itself up into a ball (<strong>Figure 3</strong>). Bead #1 sits 2 units away from bead #3, which is still inside its attraction reach (2.5 units)&mdash;so the slightest wiggle lets non-adjacent beads grab each other and zip the chain shut. (Shortening the reach to 1.75 units keeps a <em>lone</em> chain straight in empty space, yet a crowded soup still clumps 99.0% into blobs.)
+    </p>
+
+    <figure>
+      <div class="img-pair">
+        <div class="img-panel">
+          <div class="img-panel-label">
+            <span>Hand-Placed Straight Chain</span>
+            <span>avg 1.9 neighbors</span>
+          </div>
+          <img src="img/p1_chain_start.png" alt="Straight 20-bead chain placed in empty space" width="512" height="512" />
+          <div class="img-panel-sub">Each middle bead touches only its left &amp; right neighbor.</div>
+        </div>
+        <div class="img-panel">
+          <div class="img-panel-label">
+            <span>After 8,000 Calm Steps</span>
+            <span>avg 6.9 neighbors</span>
+          </div>
+          <img src="img/p1_chain_collapsed.png" alt="The 20-bead chain folded itself into a compact ball" width="512" height="512" />
+          <div class="img-panel-sub">Without a neighbor limit, even a lone chain folds into a ball.</div>
+        </div>
+      </div>
+      <figcaption>
+        <strong>Figure 3 &mdash; Why Lone Chains Fold Themselves Shut.</strong>
+        You can watch this exact folding animation play out frame by frame on tab 2 of <a href="phonons.html" class="inline-link">phonons.html</a>.
+      </figcaption>
+    </figure>
+
+    <h3>How Real Atoms Avoid Lumps&mdash;And Our Simple &ldquo;Two-Hands&rdquo; Fix</h3>
+    <p>
+      Why doesn&rsquo;t real carbon chemistry turn all of life into featureless lumps? Because real atoms have a <strong>limited number of &ldquo;hands&rdquo;</strong> (chemists call this <strong>valence</strong>). Once an atom is holding hands with its full quota of neighbors, it stops pulling in more&mdash;and pushes extra interlopers away.
+    </p>
+    <p>
+      We tested two fast, strictly local ways to add this neighbor limit to our 1,000-bead soup (no hardcoded molecule objects, and no slow three-atom angle calculations&mdash;just a quick count of how crowded each bead&rsquo;s immediate neighborhood is):
+    </p>
+    <ul>
+      <li><strong>Attempt A (&ldquo;Diminishing Returns&rdquo;):</strong> Each new neighbor pulls much less strongly than the last, yet still adds a tiny bit of extra attraction. <em>Result:</em> still failed! Adding a 3rd, 4th, and 6th neighbor still paid a tiny reward, so <strong>993 of 1,000 beads still welded into one giant solid continent</strong> (<strong>Figure 4, left</strong>).</li>
+      <li><strong>Attempt B &amp; C (A True &ldquo;Two-Hands&rdquo; Limit):</strong> Holding 1 neighbor is good, holding 2 neighbors is the cozy energy sweet spot, and letting a 3rd neighbor crowd in actually <em>costs</em> energy, gently pushing the intruder away. <em>Result:</em> <strong>the solid lumps vanished completely (0.0% clumped)!</strong></li>
+    </ul>
+
+    <figure>
+      <div class="img-trio">
+        <div class="img-panel">
+          <div class="img-panel-label">
+            <span>A &middot; Diminishing Pull</span>
+            <span>75.5% lumped</span>
+          </div>
+          <img src="img/p1_sat_eam_soup.png" alt="Diminishing-returns attraction soup collapsed into one giant 993-atom solid continent" width="512" height="512" />
+          <div class="img-panel-sub">Still fails: 993 beads mashed into one solid continent, 0 chains.</div>
+        </div>
+        <div class="img-panel">
+          <div class="img-panel-label">
+            <span>B &middot; Soft Two-Hands</span>
+            <span>0.0% lumped!</span>
+          </div>
+          <img src="img/p1_sat_val2_soup.png" alt="Soft two-hands valence limit soup spontaneously forming dozens of open wiggly polymer chains across the box" width="512" height="512" />
+          <div class="img-panel-sub"><strong>71 open chains</strong> (543 beads!) persisting through 16,000 steps.</div>
+        </div>
+        <div class="img-panel">
+          <div class="img-panel-label">
+            <span>C &middot; Firm Two-Hands</span>
+            <span>0.0% lumped!</span>
+          </div>
+          <img src="img/p1_sat_val2_steep_soup.png" alt="Firm two-hands valence limit soup forming crisp non-overlapping linear filaments everywhere" width="512" height="512" />
+          <div class="img-panel-sub"><strong>80 open chains</strong> (418 beads); literally zero beads above 3 neighbors.</div>
+        </div>
+      </div>
+      <figcaption>
+        <strong>Figure 4 &mdash; The Breakthrough: A Simple &ldquo;Two-Hands&rdquo; Limit Turns Lumps Into Living Polymer Filaments.</strong>
+        Grey lines connect touching neighbors (distance &lt; 1.32). Merely weakening extra pull (A) still creates a continent. Actively penalizing a 3rd neighbor (B &amp; C) produces dozens of stable, winding chains straight out of a random soup&mdash;and runs <strong>12% faster</strong> than our original Morse simulation because the pull range is shorter (1.75 vs. 2.5).
+      </figcaption>
+    </figure>
+
+    <!-- ==================== SECTION 04 ==================== -->
+    <h2 id="sec-4"><span class="sec-num">Part 04 &middot; Question 2</span>Can a Chain Stay Calm in Space Without Muffling Its Own Music?</h2>
+
+    <p>
+      Now suppose we have a neat 20-bead chain floating in a liquid. For Phonon-Matter to work, we want two things that seem to fight each other:
+    </p>
+    <ul>
+      <li><strong>Slow whole-chain drift:</strong> We need friction so whole chains don&rsquo;t rocket endlessly across the box like hockey pucks on frictionless ice.</li>
+      <li><strong>Loud internal vibrations:</strong> We want a tap at one end of the chain to travel cleanly to the far end without dying out immediately.</li>
+    </ul>
+    <p>
+      Think about ringing a bronze bell underwater. The water stops the bell from flying across the room, <em>but it also instantly kills the bell&rsquo;s ring.</em> In a physics simulation without cheating, a single bead cannot ask, &ldquo;Am I moving because my whole molecule is drifting, or because a sound wave is passing through me?&rdquo; It only knows its own motion.
+    </p>
+    <p>
+      We tested three strictly local kinds of friction on a drifting 20-bead chain after tapping bead #1:
+    </p>
+    <ol>
+      <li><strong>Ordinary drag (like thick water):</strong> Pushes against every bead&rsquo;s current speed. It brakes the whole chain&rsquo;s drift down to <code>1.8%</code>&mdash;and kills the pulse down to just <strong><code>6.9%</code></strong> by the far end.</li>
+      <li><strong>Neighbor-only friction (rubbing between touching beads):</strong> Lets <strong><code>40.7%</code></strong> of the pulse through, because it only resists beads moving relative to each other&mdash;but because equal-and-opposite internal pushes cancel out, the chain&rsquo;s drift stays at <strong><code>100%</code> forever</strong>.</li>
+      <li><strong>Fluid with &ldquo;Memory&rdquo; (viscoelastic gel):</strong> Imagine pushing your hand slowly and steadily through thick cornstarch-and-water or sluggish honey: steady motion gives the fluid time to build up strong resistance and stop you. Now jiggle your hand rapidly back and forth in place: the sluggish fluid can&rsquo;t keep up with rapid reversals, so fast shaking slips right through!</li>
+    </ol>
+    <p>
+      Giving each bead just three private numbers that gently lag behind its own velocity creates that exact sluggish-fluid effect&mdash;with zero cheating and guaranteed energy dissipation. The result is dramatic: at the <strong>exact same final drift (<code>1.7%</code>)</strong>, the pulse arriving at the far end jumps from <strong><code>6.9%</code> to <code>48.2%</code></strong> (nearly <strong>7&times; stronger</strong>!). On longer chains, the gap widens even more: <strong>40&times; stronger</strong> on a 40-bead chain and <strong>150&times; stronger</strong> on an 80-bead chain!
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 680 264" role="img" aria-label="Comparison chart showing remaining chain drift on the horizontal axis and pulse energy arriving at the far end on the vertical axis, highlighting how local memory drag reaches 48.2% pulse energy at 1.74% drift">
+        <rect x="0" y="0" width="680" height="264" class="svg-bg" />
+        <rect x="72" y="24" width="548" height="192" rx="4" class="svg-plot-bg" />
+
+        <!-- Sweet spot box -->
+        <rect x="76" y="28" width="194" height="106" rx="6" class="svg-zone-target" />
+        <text x="173" y="49" text-anchor="middle" class="svg-label-emerald">What We Want</text>
+        <text x="173" y="65" text-anchor="middle" class="svg-label">Slow drift + strong pulse</text>
+        <text x="173" y="81" text-anchor="middle" class="svg-label-emerald">(Reached by Memory Drag!)</text>
+
+        <!-- Grid lines -->
+        <line x1="72" y1="72" x2="620" y2="72" class="svg-grid" />
+        <line x1="72" y1="120" x2="620" y2="120" class="svg-grid" />
+        <line x1="72" y1="168" x2="620" y2="168" class="svg-grid" />
+        <line x1="209" y1="24" x2="209" y2="216" class="svg-grid" />
+        <line x1="346" y1="24" x2="346" y2="216" class="svg-grid" />
+        <line x1="483" y1="24" x2="483" y2="216" class="svg-grid" />
+
+        <!-- Axes -->
+        <line x1="72" y1="24" x2="72" y2="216" class="svg-axis" />
+        <line x1="72" y1="216" x2="620" y2="216" class="svg-axis" />
+
+        <!-- Jump arrow -->
+        <line x1="81.8" y1="196" x2="81.8" y2="132" class="svg-curve-emerald" />
+        <text x="95" y="167" class="svg-label-emerald">~7&times; stronger pulse</text>
+        <text x="95" y="181" class="svg-label">at the same final drift</text>
+
+        <!-- Points -->
+        <circle cx="620.0" cy="51.4" r="5.5" class="svg-dot-accent" />
+        <text x="608" y="55" text-anchor="end" class="svg-label-accent">No friction: 85.8% pulse / 100% drift</text>
+
+        <circle cx="620.0" cy="137.8" r="5" class="svg-dot-amber" />
+        <text x="608" y="142" text-anchor="end" class="svg-label-amber">Neighbor friction: 40.7% / 100% drift</text>
+
+        <circle cx="82.0" cy="202.7" r="5.5" class="svg-dot-crimson" />
+        <text x="94" y="206" class="svg-label-crimson">Ordinary drag: 6.9% pulse / 1.8% drift</text>
+
+        <circle cx="81.5" cy="123.6" r="6" class="svg-dot-emerald" />
+        <text x="95" y="127" class="svg-label-emerald">Memory fluid: 48.2% pulse / 1.7% drift</text>
+
+        <!-- Axis labels -->
+        <text x="63" y="28" text-anchor="end" class="svg-label-mono">100%</text>
+        <text x="63" y="76" text-anchor="end" class="svg-label-mono">75%</text>
+        <text x="63" y="124" text-anchor="end" class="svg-label-mono">50%</text>
+        <text x="63" y="172" text-anchor="end" class="svg-label-mono">25%</text>
+        <text x="63" y="220" text-anchor="end" class="svg-label-mono">0%</text>
+        <text x="20" y="120" text-anchor="middle" transform="rotate(-90 20 120)" class="svg-label-strong">Peak Pulse Energy Reaching Far End</text>
+
+        <text x="72" y="234" text-anchor="middle" class="svg-label-mono">0%</text>
+        <text x="209" y="234" text-anchor="middle" class="svg-label-mono">25%</text>
+        <text x="346" y="234" text-anchor="middle" class="svg-label-mono">50%</text>
+        <text x="483" y="234" text-anchor="middle" class="svg-label-mono">75%</text>
+        <text x="620" y="234" text-anchor="middle" class="svg-label-mono">100%</text>
+        <text x="346" y="255" text-anchor="middle" class="svg-label-strong">Whole-Chain Drift Remaining (20-Bead Chain, t = 8)</text>
+      </svg>
+      <figcaption>
+        <strong>Figure 5 &mdash; Braking Whole Chains Without Killing Fast Pulses.</strong>
+        Ordinary drag kills drift and vibrations together. Neighbor friction spares vibrations but never brakes drift. A sluggish memory fluid separates them cleanly by speed of reversal. Watch all four run side by side in <a href="phonons.html" class="inline-link">phonons.html</a>.
+      </figcaption>
+    </figure>
+
+    <div class="callout amber">
+      <div class="callout-label">The Catch: What Happens in a Crowded, Colliding Soup?</div>
+      <p>
+        Memory fluid tells slow motion from fast motion&mdash;it cannot tell &ldquo;good sound waves&rdquo; from &ldquo;random collisions.&rdquo; When we put memory fluid into a crowded 1,000-bead soup, beads constantly bounce off each other rapidly, reversing direction just like vibrations do. Because the sluggish fluid lets fast bounces slip right through, it acts like a <strong>leaky radiator</strong>:
+      </p>
+      <ul>
+        <li>An unpowered hot soup cooled down to <code>0.23</code> kinetic energy per bead in ordinary drag, yet actually stayed <strong>4.2&times; to 6.3&times; hotter</strong> (<code>0.98&ndash;1.46</code>) in memory fluid.</li>
+        <li>A heated 1,000-bead soup ran <strong>3.4&times; to 4.0&times; hotter</strong> in memory fluid at matching steady-drift braking, while slow lazy waves stretching across whole chains still lost ~89% of their energy.</li>
+      </ul>
+    </div>
+
+    <details class="deep-dive">
+      <summary>+ Full data table: chain-length scaling (L = 20, 40, 80) &amp; crowded soup cooling</summary>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Chain Length</th>
+              <th class="num">Ordinary Drag Pulse</th>
+              <th class="num">Memory Fluid Pulse</th>
+              <th class="num">Gain</th>
+              <th class="num">Slow Whole-Chain Wave Surviving (Ord / Mem)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>20 beads (<em>t</em> = 8)</td><td class="num">6.94%</td><td class="num"><strong>48.15%</strong></td><td class="num">6.9&times;</td><td class="num">2.48% / 10.16%</td></tr>
+            <tr><td>40 beads (<em>t</em> = 16)</td><td class="num">0.58%</td><td class="num"><strong>23.19%</strong></td><td class="num">40&times;</td><td class="num">7.54% / 11.92%</td></tr>
+            <tr class="row-emerald"><td>80 beads (<em>t</em> = 32)</td><td class="num">0.05%</td><td class="num"><strong>7.54%</strong></td><td class="num"><strong>150&times;</strong></td><td class="num">6.59% / 11.50%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        For each velocity component <em>v</em>, the memory variable <em>u</em> obeys <em>dv/dt = &minus;s&thinsp;u</em> and <em>du/dt = s(v &minus; 2u)</em> (with <em>s = 0.75</em> matched to &gamma; = 0.50 at <em>t</em> = 8). Including stored energy &frac12;&thinsp;<em>m</em>&thinsp;<em>u</em><sup>2</sup>, total energy strictly decreases at rate &minus;2<em>msu</em><sup>2</sup> &le; 0.
+      </p>
+    </details>
+
+    <!-- ==================== SECTION 05 ==================== -->
+    <h2 id="sec-5"><span class="sec-num">Part 05 &middot; Question 3</span>Does Changing One Bead Actually Change the Vibration? (And Can Shaking Break a Bond?)</h2>
+
+    <p>
+      Now we get to the heart of the musical-instrument idea: <strong>two tests of sequence-based resonance.</strong>
+    </p>
+
+    <h3>Test 3A: Swap One Bead in the Middle &mdash; Does the Far End Notice?</h3>
+    <p>
+      We took a quiet, straight 20-bead chain of identical light blue beads and shook bead #1 back and forth smoothly like a tiny motor, trying five different shaking rhythms (from slow <code>0.40&times;</code> to fast <code>1.15&times;</code> the bond&rsquo;s natural rhythm). Then we swapped <strong>just one bead</strong> right in the middle (bead #10) from a light blue bead to a heavy crimson bead, and measured how much shaking energy reached the far end (bead #20).
+    </p>
+    <p>
+      <strong>Yes&mdash;a single bead change dramatically reshapes which rhythms get through!</strong> At a slow rhythm (<code>0.40</code>), the modified chain actually shook <strong>18% harder</strong> than the uniform chain (<code>117.8%</code>). At faster rhythms (<code>0.85</code> to <code>1.00</code>), that single heavy bead blocked more than half the energy, cutting far-end shaking down to <strong><code>42.2%</code></strong> (<strong>Figure 6</strong>).
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 680 250" role="img" aria-label="Bar chart showing far-end shaking energy of a 1-bead mutated chain relative to a uniform chain across five shaking rhythms, rising to 117.8% at 0.40 and falling to 42.2% at 1.00">
+        <rect x="0" y="0" width="680" height="250" class="svg-bg" />
+        <rect x="76" y="24" width="544" height="174" rx="4" class="svg-plot-bg" />
+
+        <!-- Grid lines (0% at y=198, 140% at y=24 => 1.243 px/%) -->
+        <line x1="76" y1="135.9" x2="620" y2="135.9" class="svg-grid" /> <!-- 50% -->
+        <line x1="76" y1="73.7" x2="620" y2="73.7" class="svg-zero" />   <!-- 100% baseline -->
+        <text x="614" y="66" text-anchor="end" class="svg-label-mono">100% = same as uniform chain</text>
+
+        <!-- Axes -->
+        <line x1="76" y1="24" x2="76" y2="198" class="svg-axis" />
+        <line x1="76" y1="198" x2="620" y2="198" class="svg-axis" />
+
+        <!-- Bars: centers 130, 239, 348, 457, 566, width 64 -->
+        <!-- 0.40: 117.8% -> y=51.6, h=146.4 -->
+        <rect x="98" y="51.6" width="64" height="146.4" rx="4" class="svg-bar-emerald" />
+        <text x="130" y="45" text-anchor="middle" class="svg-label-emerald">117.8%</text>
+
+        <!-- 0.65: 72.7% -> y=107.6, h=90.4 -->
+        <rect x="207" y="107.6" width="64" height="90.4" rx="4" class="svg-bar-accent" />
+        <text x="239" y="101" text-anchor="middle" class="svg-label-accent">72.7%</text>
+
+        <!-- 0.85: 59.1% -> y=124.5, h=73.5 -->
+        <rect x="316" y="124.5" width="64" height="73.5" rx="4" class="svg-bar-accent" />
+        <text x="348" y="118" text-anchor="middle" class="svg-label-accent">59.1%</text>
+
+        <!-- 1.00: 42.2% -> y=145.5, h=52.5 -->
+        <rect x="425" y="145.5" width="64" height="52.5" rx="4" class="svg-bar-crimson" />
+        <text x="457" y="139" text-anchor="middle" class="svg-label-crimson">42.2%</text>
+
+        <!-- 1.15: 44.0% -> y=143.3, h=54.7 -->
+        <rect x="534" y="143.3" width="64" height="54.7" rx="4" class="svg-bar-crimson" />
+        <text x="566" y="137" text-anchor="middle" class="svg-label-crimson">44.0%</text>
+
+        <!-- X labels -->
+        <text x="130" y="216" text-anchor="middle" class="svg-label-mono">0.40 &omega;&#8320;</text>
+        <text x="239" y="216" text-anchor="middle" class="svg-label-mono">0.65 &omega;&#8320;</text>
+        <text x="348" y="216" text-anchor="middle" class="svg-label-mono">0.85 &omega;&#8320;</text>
+        <text x="457" y="216" text-anchor="middle" class="svg-label-mono">1.00 &omega;&#8320;</text>
+        <text x="566" y="216" text-anchor="middle" class="svg-label-mono">1.15 &omega;&#8320;</text>
+        <text x="348" y="238" text-anchor="middle" class="svg-label-strong">Driving Rhythm (Relative to Natural Pair Frequency &omega;&#8320;)</text>
+
+        <!-- Y labels -->
+        <text x="67" y="202" text-anchor="end" class="svg-label-mono">0%</text>
+        <text x="67" y="140" text-anchor="end" class="svg-label-mono">50%</text>
+        <text x="67" y="78" text-anchor="end" class="svg-label-mono">100%</text>
+        <text x="22" y="111" text-anchor="middle" transform="rotate(-90 22 111)" class="svg-label-strong">Mutated / Uniform Response</text>
+      </svg>
+      <figcaption>
+        <strong>Figure 6 &mdash; One Bead Change Turns the Chain Into a Frequency Filter.</strong>
+        Swapping just bead #10 out of 20 (light blue &rarr; heavy crimson, changing mass, grip, and stiffness together) boosts slow shaking to 117.8% while cutting faster shaking down to 42.2%. (This measures finite-time <em>t</em> = 12 end-bead response, including reflections and work done by the driver.)
+      </figcaption>
+    </figure>
+
+    <h3>Test 3B: The Swing-Set Problem &mdash; Stretched Bonds Go Out of Tune</h3>
+    <p>
+      So a chain really can filter rhythms. What happens if you try to use a steady rhythm to actually <em>snap</em> a target bond?
+    </p>
+    <p>
+      Imagine pushing a child on a playground swing. If the swing keeps a constant beat, every push lands right in sync and sends the child higher and higher. Now imagine a weird swing that suddenly slows down to less than half speed the higher the child goes. If you keep pushing at your original steady rhythm, you start pushing <em>against</em> the swing, knocking energy right back out before the child ever loops over the bar.
+    </p>
+    <p>
+      Real breakable chemical bonds behave just like that weird swing. Because the pull weakens as two beads stretch apart, wide swings take much longer to return. We measured a single pair of beads kicked to 5%, 25%, 50%, 75%, and 90% of its breaking energy (<strong>Figure 7</strong>): by 90% of breaking energy, its natural frequency has fallen by <strong>more than 60%</strong> (down to <code>0.391&thinsp;&omega;<sub>0</sub></code>). Any fixed-frequency wave automatically loses sync well before the bond can snap.
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 680 264" role="img" aria-label="Chart of a single bond's oscillation speed dropping from 0.948 down to 0.391 as energy climbs toward breaking, closely following the exact Morse curve">
+        <rect x="0" y="0" width="680" height="264" class="svg-bg" />
+        <rect x="72" y="24" width="548" height="192" rx="4" class="svg-plot-bg" />
+
+        <line x1="72" y1="62.4" x2="620" y2="62.4" class="svg-grid" />
+        <line x1="72" y1="100.8" x2="620" y2="100.8" class="svg-grid" />
+        <line x1="72" y1="139.2" x2="620" y2="139.2" class="svg-grid" />
+        <line x1="72" y1="177.6" x2="620" y2="177.6" class="svg-grid" />
+        <line x1="209" y1="24" x2="209" y2="216" class="svg-grid" />
+        <line x1="346" y1="24" x2="346" y2="216" class="svg-grid" />
+        <line x1="483" y1="24" x2="483" y2="216" class="svg-grid" />
+
+        <line x1="72" y1="24" x2="72" y2="216" class="svg-axis" />
+        <line x1="72" y1="216" x2="620" y2="216" class="svg-axis" />
+
+        <!-- Analytic reference curve -->
+        <polyline class="svg-curve-muted" points="72.0,24.0 83.0,25.9 93.9,27.9 104.9,29.8 115.8,31.8 126.8,33.9 137.8,35.9 148.7,37.9 159.7,40.0 170.6,42.1 181.6,44.3 192.6,46.4 203.5,48.6 214.5,50.8 225.4,53.1 236.4,55.4 247.4,57.7 258.3,60.0 269.3,62.4 280.2,64.8 291.2,67.3 302.2,69.8 313.1,72.3 324.1,74.9 335.0,77.5 346.0,80.2 357.0,83.0 367.9,85.8 378.9,88.6 389.8,91.6 400.8,94.6 411.8,97.6 422.7,100.8 433.7,104.0 444.6,107.4 455.6,110.8 466.6,114.4 477.5,118.1 488.5,121.9 499.4,125.9 510.4,130.1 521.4,134.5 532.3,139.2 543.3,144.2 554.2,149.5 565.2,155.3 576.2,161.7 587.1,169.0 598.1,177.6 609.0,188.8 620.0,216.0" />
+        <!-- Measured points -->
+        <polyline class="svg-curve-accent" points="99.4,34.0 209.0,52.0 346.0,78.0 483.0,111.6 565.2,140.9" />
+
+        <circle cx="99.4" cy="34.0" r="5" class="svg-dot-accent" />
+        <text x="109" y="34" class="svg-label-accent">95% speed</text>
+        <circle cx="209.0" cy="52.0" r="5" class="svg-dot-accent" />
+        <text x="219" y="49" class="svg-label-accent">85%</text>
+        <circle cx="346.0" cy="78.0" r="5" class="svg-dot-accent" />
+        <text x="356" y="74" class="svg-label-accent">72%</text>
+        <circle cx="483.0" cy="111.6" r="5" class="svg-dot-accent" />
+        <text x="493" y="107" class="svg-label-accent">54%</text>
+        <circle cx="565.2" cy="140.9" r="5.5" class="svg-dot-crimson" />
+        <text x="548" y="122" text-anchor="end" class="svg-label-crimson">39% speed (&gt;60% drop!)</text>
+
+        <!-- Legend -->
+        <line x1="94" y1="184" x2="122" y2="184" class="svg-curve-accent" />
+        <text x="130" y="188" class="svg-label-strong">Measured in Zig (single pair of beads)</text>
+        <line x1="94" y1="202" x2="122" y2="202" class="svg-curve-muted" />
+        <text x="130" y="206" class="svg-label">Exact textbook Morse formula: &radic;(1 &minus; energy fraction)</text>
+
+        <text x="63" y="28" text-anchor="end" class="svg-label-mono">100%</text>
+        <text x="63" y="66.4" text-anchor="end" class="svg-label-mono">80%</text>
+        <text x="63" y="104.8" text-anchor="end" class="svg-label-mono">60%</text>
+        <text x="63" y="143.2" text-anchor="end" class="svg-label-mono">40%</text>
+        <text x="63" y="181.6" text-anchor="end" class="svg-label-mono">20%</text>
+        <text x="63" y="220" text-anchor="end" class="svg-label-mono">0%</text>
+        <text x="20" y="120" text-anchor="middle" transform="rotate(-90 20 120)" class="svg-label-strong">Bond Oscillation Speed</text>
+
+        <text x="72" y="234" text-anchor="middle" class="svg-label-mono">0%</text>
+        <text x="209" y="234" text-anchor="middle" class="svg-label-mono">25%</text>
+        <text x="346" y="234" text-anchor="middle" class="svg-label-mono">50%</text>
+        <text x="483" y="234" text-anchor="middle" class="svg-label-mono">75%</text>
+        <text x="620" y="234" text-anchor="middle" class="svg-label-mono">100% (breaks)</text>
+        <text x="346" y="255" text-anchor="middle" class="svg-label-strong">Energy Pumped Into Bond (% of Breaking Point)</text>
+      </svg>
+      <figcaption>
+        <strong>Figure 7 &mdash; Why a Stretched Bond Detunes Itself Out of Resonance.</strong>
+        As a bond nears its breaking point, its natural oscillation slows to 39% of its resting rhythm, falling out of sync with any steady incoming wave.
+      </figcaption>
+    </figure>
+
+    <!-- ==================== SECTION 06 ==================== -->
+    <h2 id="sec-6"><span class="sec-num">Part 06 &middot; Question 4</span>How Fast Does This World Run?</h2>
+
+    <p>
+      Evolution needs time&mdash;hundreds or thousands of generations of molecules bumping into each other, reacting, and copying. When every bond in your universe vibrates rapidly, the computer has to take tiny time snapshots (<code>&Delta;t = 0.005</code>) just to keep track of each wobble. Try taking a larger shortcut step (<code>&Delta;t = 0.080</code>) and beads jump straight through each other&rsquo;s repulsive walls, picking up huge fake energy and blowing the simulation apart (124% energy error in just 63 steps).
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Simulation World (Single CPU Core, Zig <code>ReleaseFast</code>)</th>
+            <th class="num">Beads</th>
+            <th class="num">Steps / Sec</th>
+            <th class="num">Time for 1 Billion Steps</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Original Morse soup (pull reach 2.50)</td>
+            <td class="num">2,000</td>
+            <td class="num">1,482</td>
+            <td class="num">~7.8 CPU-days</td>
+          </tr>
+          <tr>
+            <td>Original Morse soup (pull reach 2.50)</td>
+            <td class="num">10,000</td>
+            <td class="num">317</td>
+            <td class="num">~36.5 CPU-days</td>
+          </tr>
+          <tr class="row-emerald">
+            <td><strong>&ldquo;Two-Hands&rdquo; Polymer soup (pull reach 1.75)</strong></td>
+            <td class="num">10,000</td>
+            <td class="num"><strong>355</strong></td>
+            <td class="num"><strong>~32.6 CPU-days</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Moving this exact simulation onto a graphics card (GPU) could realistically speed it up 50&ndash;200&times;, turning a month on one CPU core into a few hours. Still, tracking every microscopic vibration carries a permanent 100&ndash;1,000&times; speed tax compared to simulations that skip sub-bond wobbles and step directly at the slower timescale where molecules drift and react.
+    </p>
+
+    <!-- ==================== SECTION 07 ==================== -->
+    <h2 id="sec-7"><span class="sec-num">Part 07 &middot; Putting It All Together</span>What Worked, What Is Still Missing, and Where This Fits</h2>
+
+    <p>
+      Zoom back out to the big picture. Experiment F set out to test whether pure mechanical vibration in chains of simple beads could power a minimal, non-cheating artificial chemistry. Here is the honest bottom line.
+    </p>
+
+    <h3>Three Things That Worked Better Than Expected</h3>
+    <div class="card-stack">
+      <div class="note-card good">
+        <div class="note-card-head">
+          <span class="note-card-title">1. Chains Really Can Form From a Random Soup &mdash; Cheaply</span>
+          <span class="pill pill-emerald">Solved</span>
+        </div>
+        <p>
+          Adding a smooth &ldquo;two-hands&rdquo; neighbor limit completely stops beads from clumping into featureless blobs (<strong>0.0% clumps</strong>) and spontaneously grows <strong>71&ndash;80 stable, winding polymer chains</strong> out of a random soup&mdash;without hardcoding molecules or slow 3-atom angle loops.
+        </p>
+      </div>
+      <div class="note-card good">
+        <div class="note-card-head">
+          <span class="note-card-title">2. Sequence Really Does Act as a Vibration Filter</span>
+          <span class="pill pill-emerald">Demonstrated</span>
+        </div>
+        <p>
+          Swapping a single bead in the middle of a 20-bead chain changes far-end shaking from <strong>117.8%</strong> (at slow rhythms) down to <strong>42.2%</strong> (at fast rhythms). With zero computer code inside the beads, sequence directly shapes physical response.
+        </p>
+      </div>
+      <div class="note-card mixed">
+        <div class="note-card-head">
+          <span class="note-card-title">3. Local &ldquo;Memory Fluid&rdquo; Lets Pulses Travel While Braking Drift</span>
+          <span class="pill pill-amber">Works &middot; Crowded Catch</span>
+        </div>
+        <p>
+          Giving each bead a tiny velocity memory improves pulse arrival <strong>7&times; to 150&times;</strong> over ordinary drag at the same final drift&mdash;though in dense soups it lets fast collisions slip through, running 3&ndash;6&times; hotter than ordinary fluid.
+        </p>
+      </div>
+    </div>
+
+    <h3>Four Big Missing Pieces Between Phonon-Matter and Living Chemistry</h3>
+    <div class="card-stack">
+      <div class="note-card">
+        <div class="note-card-head">
+          <span class="note-card-title">1. Shaking Breaks Things; It Doesn&rsquo;t Build Copies</span>
+          <span class="pill pill-crimson">Biggest Gap</span>
+        </div>
+        <p>
+          This is the deepest hurdle. Even if a chain acts like an acoustic lens and focuses vibrations onto one spot, focused shaking is just <strong>localized heat</strong>. Heat can snap an existing bond, yet copying a recipe requires the opposite: selectively grabbing loose beads in sequence order and stitching them into a new daughter chain. Pure vibration gives us a tiny hammer, not yet a builder.
+        </p>
+      </div>
+      <div class="note-card">
+        <div class="note-card-head">
+          <span class="note-card-title">2. Stretched Bonds Slip Out of Tune</span>
+          <span class="pill pill-crimson">Physics Limit</span>
+        </div>
+        <p>
+          Even as a hammer, pumping a bond toward breaking slows its rhythm by over 60%, making it hard for any steady wave to finish snapping a specific bond cleanly.
+        </p>
+      </div>
+      <div class="note-card">
+        <div class="note-card-head">
+          <span class="note-card-title">3. No Membranes or Cells</span>
+          <span class="pill pill-crimson">Missing Piece</span>
+        </div>
+        <p>
+          Open chains float freely in the soup. Without enclosing compartments, if one chain ever did help assemble a useful product, that product would simply drift away and benefit random neighbors instead of its own lineage.
+        </p>
+      </div>
+      <div class="note-card">
+        <div class="note-card-head">
+          <span class="note-card-title">4. The Speed Tax of Tracking Wobbles</span>
+          <span class="pill pill-crimson">Compute Limit</span>
+        </div>
+        <p>
+          Simulating every rapid atomic vibration eats 100&ndash;1,000&times; more time steps per reaction than worlds that model chemistry directly at the slower drift-and-bond timescale.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">The Endless-Compute Verdict &mdash; Where Experiment F Leaves Us</div>
+      <p>
+        Even with infinite compute, pure Phonon-Matter as tested here would stall at a dynamic polymer soup&mdash;not living evolution&mdash;because vibrations give us a <em>frequency filter and a selective scissor/un-zipper</em>, not a templating builder or a cell wall. Yet Phonon-Matter is <strong>reopened as a live experimental branch</strong> because it handed us two surprisingly clean building blocks (cheap spontaneous polymer chains via the two-hands rule, and local pulse transport via velocity memory) and proved that bead sequence genuinely shapes vibrational filtering. The next step&mdash;whether inside Phonon-Matter or across the other substrates in the <a href="../" class="inline-link">Olive Ledger</a>&mdash;is coupling that sequence-dependent physics to <strong>complementary assembly and enclosing compartments</strong>.
+      </p>
+    </div>
+
+    <h3>Explore &amp; Reproduce Locally</h3>
+    <p>
+      Try the <a href="phonons.html" class="inline-link"><strong>interactive trajectory replay (phonons.html)</strong></a> right in your browser, or reproduce every experiment in this guide from the root of the <code>olive</code> repository (Zig <code>0.17.1</code>):
+    </p>
+    <pre><code># Run unit tests (determinism, energy conservation, exact force gradients)
+zig build test
+
+# Run the pulse, folding, and frequency-filter experiments + rebuild phonons.html
+zig build run -Doptimize=ReleaseFast -- run f_phonon_matter lab
+
+# Run the long-chain memory drag, crowded soup, and two-hands polymer experiments
+zig build run -Doptimize=ReleaseFast -- run f_phonon_matter lab2</code></pre>
+
+    <footer class="report-footer">
+      <div>
+        <strong>CraftLinks Research Notes</strong> &middot; Olive Experiment F Guide
+      </div>
+      <div class="footer-links">
+        <a href="phonons.html" class="inline-link">Interactive Replay</a>
+        <a href="../#prop-f" class="inline-link">&larr; Back to Olive Ledger</a>
+        <a href="../../open-ended-evolution/" class="inline-link">OEE Pamphlet</a>
+        <a href="../../" class="inline-link">CraftLinks Home</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      var lbl = document.getElementById('themeLabel');
+      function currentTheme() {
+        var attr = document.documentElement.getAttribute('data-theme');
+        if (attr === 'dark' || attr === 'light') return attr;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      function syncLabel() {
+        if (lbl) lbl.textContent = currentTheme() === 'dark' ? 'Light' : 'Dark';
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = currentTheme() === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+          syncLabel();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
