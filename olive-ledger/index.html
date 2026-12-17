@@ -236,8 +236,8 @@
             <td><strong>2.5D Bell&ndash;Evans Tensegrity</strong><br /><em>&ldquo;Tensegrity Chemistry&rdquo;</em></td>
             <td><span class="badge badge-round">R2</span></td>
             <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
-            <td><span class="badge badge-mvp">Brief ready</span></td>
-            <td>Polymers hop over thin 2.5D walls; thermal collisions weld tar; continuous 2.5D physics takes days/weeks.</td>
+            <td><span class="badge badge-ext">Follow-up tested</span></td>
+            <td>Local energy accounting restored. Short products separated, but no eight-bead sequence copied its template.</td>
           </tr>
           <tr class="clickable-row" data-round="r2" data-target="prop-e">
             <td><strong>E</strong></td>
@@ -641,10 +641,9 @@
           <span class="card-nick">&ldquo;Tensegrity Chemistry&rdquo;</span>
         </div>
         <div class="card-meta">
-          
-          <span class="badge badge-mvp">MVP Pending</span>
+          <span class="badge badge-ext">Follow-up tested</span>
           <span class="score-cell">Novelty 6.5 / 10</span>
-          <span class="badge badge-kill">PREDICTED FAIL</span>
+          <span class="badge badge-kill">ON HOLD</span>
         </div>
       </div>
 
@@ -652,23 +651,37 @@
         <div class="plain-grid">
           <div class="plain-col">
             <div class="plain-col-label idea">The Idea in Plain English</div>
-            <p>Give immutable beads covalent bending stiffness inside a thin 2.5D slab so strands can slip over one another without 2D tangling. Use real mechanochemistry (Bell&ndash;Evans law): pulling or clamping substrates mechanically lowers reaction barriers, while a hot-to-cold thermal gradient melts finished copies apart.</p>
+            <p>Give immutable beads springy bending stiffness inside a shallow 2.5D tank with a warm central energy stripe. Test whether squeezing helps snap loose beads into chains, and whether weakening attraction once beads join chains lets newly built copies drift free.</p>
           </div>
           <div class="plain-col">
-            <div class="plain-col-label break">Why We Predict It Breaks</div>
-            <p>A thin 2.5D slab has no energetic gap between strands crossing each other and strands hopping right over a 2.5D membrane ribbon. Random thermal collisions dwarf gentle polymer clamping (welding tar), the hot zone melts evolved folds too, and stiff continuous physics burns days to weeks per thousand generations.</p>
+            <div class="plain-col-label break">Why We Put It On Hold</div>
+            <p>Shallow 2.5D walls leak polymers more easily than strands cross, brute heat shreds 20-bead backbones before 8-bead zippers truly separate, and even a smart &ldquo;let-go switch&rdquo; tested across 2,816 energy-exact chambers produced mostly 2-bead dimers (91.5%) and <strong>zero complete complementary copies</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="empirical-box">
+        <img src="tensegrity-chemistry/img/p1_ring_kz5.png" alt="Yellow 6-bead polymer climbing over a purple 2.5D ring wall while loose red monomers escape" class="empirical-img" width="168" height="168" />
+        <div>
+          <div class="empirical-kicker">Complete Visual Campaign &mdash; 2.5D Stress Tests + 2,816 Chambers</div>
+          <ul class="empirical-list">
+            <li><strong>Zero 2.5D Window &amp; Tar Filter:</strong> Soft walls leak (<code>81% vs. 50%</code> crossing) while stiff floors jam (<code>0%</code>); direct bounce-recoil subtraction eliminates thermal collision tar (<code>61 &rarr; 0</code> welds).</li>
+            <li><strong>2,816 Energy-Exact Chambers (67,878 joins):</strong> Weakening grip after incorporation beat permanent sticking (<code>563 vs. 493</code>), yet always-weak (<code>574</code>) and alternating <code>ACACACAC</code> (<code>578</code>) matched it, with <strong>0 joins</strong> in 256 pump-off controls.</li>
+            <li><strong>Selective Assembly Wall:</strong> 2,083 of 2,277 mixed-chain releases were dimers, 245 of 256 parent chains broke, and searching 9,683 eight-bead paths found <strong>0 exact complements</strong>.</li>
+          </ul>
+          <div class="report-cta-row">
+            <a href="tensegrity-chemistry/" class="report-cta-btn">Read complete visual guide &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="card-footer-strip">
-        <span>Zig MVP folder: <code>olive/proposals/d_tensegrity_25d/</code></span>
-        <span>Empirical verification: awaiting MVP run</span>
+        <span>Experiment code: <code>olive/proposals/d_tensegrity_25d/</code> (Zig 0.17.1 + 2,816-run suite)</span>
+        <span><strong>Final Verdict:</strong> On hold &mdash; exact energy ledger &amp; bounce-recoil filter salvaged</span>
       </div>
 
       <details class="audit-drawer">
         <summary>
-          <span>Read full technical audit, prior art &amp; exposed loopholes</span>
+          <span>Original proposal and pre-experiment predictions</span>
           <span class="audit-toggle-hint">Expand &darr;</span>
         </summary>
         <div class="audit-body">

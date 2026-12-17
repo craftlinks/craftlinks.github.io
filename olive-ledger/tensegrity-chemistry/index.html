@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Complete visual tutorial report on Olive Experiment D (Tensegrity Chemistry): real Zig simulations testing shallow 2.5D walls, mechanical squeezing, thermal separation, and a 2,816-chamber binding-and-release switch." />
+  <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
+  <title>Tensegrity Chemistry — Can Springy Chains Build and Release Their Own Copies? | CraftLinks</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --nav-bg: #f3efe6;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
+      --canvas-bg: #16191f;
+      --ink: #1d2228;
+      --ink-strong: #14181d;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1d5b8c;
+      --accent-soft: #f0f6fb;
+      --accent-underline: #b8d0e4;
+      --accent-hover: #b83227;
+      --crimson: #b83227;
+      --crimson-soft: #fdf2f1;
+      --emerald: #1f7a4c;
+      --emerald-soft: #eef8f2;
+      --amber: #b36b00;
+      --amber-soft: #fef8eb;
+      --purple: #6b4c9a;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --nav-bg: #1a1d21;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --canvas-bg: #111419;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-soft: #1b2836;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+        --crimson: #e2786f;
+        --crimson-soft: #2e1d1d;
+        --emerald: #52c184;
+        --emerald-soft: #182b22;
+        --amber: #e2a447;
+        --amber-soft: #2d2416;
+        --purple: #b392e8;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --nav-bg: #1a1d21;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --canvas-bg: #111419;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-soft: #1b2836;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
+      --crimson: #e2786f;
+      --crimson-soft: #2e1d1d;
+      --emerald: #52c184;
+      --emerald-soft: #182b22;
+      --amber: #e2a447;
+      --amber-soft: #2d2416;
+      --purple: #b392e8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16.5px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Navigation */
+    .site-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .site-nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .breadcrumbs a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    .breadcrumbs a.brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-strong);
+    }
+
+    .brand-mark { width: 22px; height: 22px; display: block; flex-shrink: 0; }
+    .breadcrumbs .sep { color: var(--border-strong); }
+
+    .nav-btn {
+      appearance: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 0.32rem 0.72rem;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover { color: var(--ink-strong); border-color: var(--border-strong); }
+
+    /* Main Container */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4.5rem;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.95rem, 4.3vw, 2.75rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: var(--ink-strong);
+      margin: 0 0 0.85rem;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin: 0 0 1.4rem;
+      max-width: 74ch;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.8rem;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+
+    .pill.crimson { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }
+    .pill.emerald { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .pill.amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      line-height: 1.25;
+      color: var(--ink-strong);
+      margin: 3.3rem 0 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      color: var(--ink-strong);
+      margin: 1.8rem 0 0.5rem;
+    }
+
+    p { margin: 0 0 1.05rem; max-width: 76ch; }
+    strong { color: var(--ink-strong); }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-underline);
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.08em 0.35em;
+      border-radius: 4px;
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.4rem 0 1.8rem;
+    }
+
+    .callout.crimson { border-left-color: var(--crimson); background: var(--crimson-soft); }
+    .callout.emerald { border-left-color: var(--emerald); background: var(--emerald-soft); }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink-strong);
+      margin-bottom: 0.45rem;
+    }
+
+    .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+    .callout ul { margin: 0.45rem 0 0; padding-left: 1.25rem; }
+    .callout li { margin-bottom: 0.42rem; }
+
+    /* Visual Exhibits */
+    .exhibit {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.6rem 0 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .exhibit-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .exhibit-title {
+      font-family: var(--serif);
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .exhibit-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald);
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .sim-btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 0.36rem 0.72rem;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .sim-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .sim-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .sim-btn.play-btn {
+      min-width: 72px;
+      background: var(--ink-strong);
+      border-color: var(--ink-strong);
+      color: var(--bg);
+    }
+
+    .scrub-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1 1 160px;
+      min-width: 150px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .scrub-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Canvas Grid Layouts */
+    .canvas-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .canvas-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      height: 100%;
+    }
+
+    .pane-label {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-strong);
+      gap: 0.25rem 0.5rem;
+      line-height: 1.3;
+    }
+
+    .pane-stat {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 0.14rem 0.48rem;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .pane-stat.bad { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }
+    .pane-stat.good { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .pane-stat.warn { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+    canvas.sim-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-top: auto;
+      background: var(--canvas-bg);
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.15rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .exhibit-caption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.58;
+    }
+
+    /* Phase 2: 2,816-Chamber Follow-Up Widgets */
+    .totals {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      padding: 1.1rem 0;
+      margin: 1.2rem 0 1.6rem;
+      border-block: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .totals b {
+      display: block;
+      color: var(--ink-strong);
+      font: 700 1.85rem/1.12 var(--serif);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.15rem;
+    }
+
+    .totals div:last-child b { color: var(--crimson); }
+
+    .seqbox {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      text-align: center;
+      padding: 1rem 1.15rem;
+      margin: 1.2rem 0 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .seqbox b {
+      display: block;
+      margin-top: 0.2rem;
+      font-family: var(--mono);
+      font-size: 1.04rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .bench {
+      display: grid;
+      align-items: start;
+      grid-template-columns: 1.28fr 1fr;
+      gap: 1.4rem;
+    }
+
+    .screen {
+      background: #10202d;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    #movie { display: block; width: 100%; height: auto; }
+
+    .movie-scrub {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 0.9rem;
+      color: #eff4f9;
+      font: 0.78rem var(--mono);
+      gap: 0.7rem;
+    }
+
+    .movie-scrub button {
+      cursor: pointer;
+      border: none;
+      background: #ffffff;
+      color: #10202d;
+      font-weight: 700;
+      border-radius: 6px;
+      min-width: 4.2rem;
+      padding: 0.38rem 0.55rem;
+    }
+
+    .movie-scrub input { flex: 1; min-width: 15px; accent-color: #ffc45a; cursor: pointer; }
+    .movie-scrub output { width: 6.5ch; text-align: right; }
+
+    .bench-aside label {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .bench-aside select, .filters select {
+      display: block;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      color: var(--ink);
+      font-size: 0.88rem;
+      padding: 0.5rem 0.55rem;
+      cursor: pointer;
+      margin-top: 0.25rem;
+    }
+
+    .readout {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.4rem 1rem;
+      border-block: 1px solid var(--border);
+      padding: 0.75rem 0;
+      margin: 0.75rem 0;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+    }
+
+    .readout strong {
+      font-family: var(--mono);
+      color: var(--ink-strong);
+      text-align: right;
+    }
+
+    .bench-aside p.small {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      line-height: 1.52;
+      margin: 0.6rem 0;
+    }
+
+    /* Interactive 11-Arm Comparison Chart */
+    .filters {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .filters label {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .bar {
+      font: 0.84rem var(--sans);
+      color: var(--ink);
+      display: grid;
+      width: 100%;
+      grid-template-columns: 9.5rem 1fr 3.2rem;
+      align-items: center;
+      text-align: left;
+      background: none;
+      border: 0;
+      padding: 0.44rem 0.45rem;
+      gap: 0.6rem;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .bar b { text-align: right; font-family: var(--mono); }
+    .bar[aria-pressed="true"], .bar:hover { background: var(--surface-alt); }
+    .track { background: var(--surface-alt); height: 12px; border-radius: 3px; overflow: hidden; }
+    .track i { display: block; height: 100%; background: var(--ink-muted); }
+    .mainbar { color: var(--accent); font-weight: 700; }
+    .mainbar i { background: var(--accent); }
+    .bar[aria-pressed="true"] i { background: var(--amber); }
+
+    #note {
+      margin-top: 0.95rem;
+      font-size: 0.88rem;
+      background: var(--accent-soft);
+      padding: 0.75rem 0.95rem;
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+    }
+
+    .balance {
+      margin: 1.2rem 0 1.4rem;
+      padding: 0.85rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      text-align: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-underline);
+      border-radius: 8px;
+    }
+
+    /* SVG Charts & Diagrams */
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin: 1.35rem 0 1.8rem;
+    }
+
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    .svg-bg { fill: var(--surface); }
+    .svg-panel { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1; }
+    .svg-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 3; }
+    .svg-axis { stroke: var(--border-strong); stroke-width: 1.3; }
+    .svg-text { fill: var(--ink); font-family: var(--sans); }
+    .svg-muted { fill: var(--ink-muted); font-family: var(--sans); }
+    .svg-mono { fill: var(--ink-muted); font-family: var(--mono); }
+    .svg-title { fill: var(--ink-strong); font-family: var(--serif); font-weight: 700; }
+    .svg-accent { stroke: var(--accent); fill: none; stroke-width: 2.6; }
+    .svg-crimson { stroke: var(--crimson); fill: none; stroke-width: 2.6; }
+    .svg-amber { stroke: var(--amber); fill: none; stroke-width: 2.6; }
+    .svg-emerald { stroke: var(--emerald); fill: none; stroke-width: 2.6; }
+    .svg-purple { stroke: var(--purple); fill: none; stroke-width: 2.6; }
+    .svg-fill-accent { fill: var(--accent); }
+    .svg-fill-crimson { fill: var(--crimson); }
+    .svg-fill-amber { fill: var(--amber); }
+    .svg-fill-emerald { fill: var(--emerald); }
+    .svg-fill-purple { fill: var(--purple); }
+    .svg-fill-soft-crimson { fill: var(--crimson-soft); }
+    .svg-fill-soft-amber { fill: var(--amber-soft); }
+
+    /* Summary Cards */
+    .takeaway-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.4rem 0 2rem;
+    }
+
+    .takeaway-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .takeaway-num {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.25rem;
+    }
+
+    .takeaway-card h4 {
+      font-family: var(--serif);
+      font-size: 1.04rem;
+      margin: 0 0 0.4rem;
+      color: var(--ink-strong);
+    }
+
+    .takeaway-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.56;
+    }
+
+    /* Technical Details Drawer */
+    details.tech-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1.15rem;
+      margin: 1.4rem 0;
+    }
+
+    details.tech-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink-strong);
+      font-size: 0.94rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.tech-drawer summary::-webkit-details-marker { display: none; }
+    details.tech-drawer[open] summary { margin-bottom: 0.85rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin: 0.6rem 0 1rem;
+    }
+
+    table.clean-table th, table.clean-table td {
+      padding: 0.48rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.clean-table th {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      background: var(--surface-alt);
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 740px) {
+      .canvas-grid-2, .canvas-grid-3, .bench, .seqbox, .takeaway-grid { grid-template-columns: 1fr; }
+      .totals { grid-template-columns: 1fr 1fr; }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .filters label:first-child { grid-column: 1 / -1; }
+      .bar { grid-template-columns: 7.5rem 1fr 2.6rem; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav-inner">
+      <div class="breadcrumbs">
+        <a class="brand" href="../../">
+          <img class="brand-mark" src="../../alabs.svg" alt="" />
+          <span>CraftLinks</span>
+        </a>
+        <span class="sep">/</span>
+        <a href="../">Olive Ledger</a>
+        <span class="sep">/</span>
+        <span>Tensegrity Chemistry</span>
+      </div>
+      <button id="theme-toggle" class="nav-btn" type="button">Theme</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="kicker">Olive Experiment D &middot; Complete Visual Guide</div>
+    <h1>Tensegrity Chemistry: Can Springy Chains Build and Release Their Own Copies?</h1>
+    <p class="subtitle">
+      A step-by-step, visual tour of our second full Artificial Life physics world—from shallow-tank
+      walls and thermal tar storms all the way to a 2,816-chamber test of whether a chain can build
+      and let go of its own copy. Every interactive animation plays back genuine Zig simulation data.
+    </p>
+
+    <div class="meta-strip">
+      <span class="pill crimson">Status: On Hold (No Heritable Copy)</span>
+      <span class="pill emerald">Real Zig Replays + 2,816 Chambers</span>
+      <span class="pill amber">2 Reusable Tools Salvaged</span>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 1: PLAIN-ENGLISH INTRO                                   -->
+    <!-- ================================================================ -->
+    <h2>1. What We Are Testing, in Plain English</h2>
+    <p>
+      In the <a href="../">Olive Lab</a>, we build tiny simulated physics worlds to ask one stubborn
+      question: <strong>can simple, non-living beads organize into self-copying machines on their own,
+      with zero hardcoded "copy" instructions?</strong> Real biology pulls this off through shape and
+      chemistry: folded chains grab matching loose parts, help them snap together, and then let the
+      finished copy drift free.
+    </p>
+    <p>
+      In our <a href="../phonon-matter/">previous experiment (Phonon-Matter)</a>, we tried using
+      <strong>vibrations</strong> running down bead chains as mechanical tools—and found they were too
+      fragile in crowded baths. In <strong>Experiment D (Tensegrity Chemistry)</strong>, we tried
+      something steadier and more direct: <strong>springy chains, mechanical squeezing, and a warm
+      energy stripe</strong> inside a shallow, nearly flat tank.
+    </p>
+
+    <!-- FIGURE 1: 4 Simple Rules SVG (Cleanly updated for vent energy charge) -->
+    <div class="chart-box">
+      <svg viewBox="10 0 760 225" role="img" aria-label="Visual guide to the four simple rules of Tensegrity Chemistry">
+        <rect class="svg-bg" x="10" y="0" width="760" height="225" rx="8" />
+        <text class="svg-title" x="18" y="26" font-size="15">How This Mini-World Works (4 Simple Rules)</text>
+
+        <!-- Panel 1: 5 Bead Colors -->
+        <rect class="svg-panel" x="18" y="40" width="176" height="170" rx="8" />
+        <text class="svg-text" x="30" y="61" font-size="12.5" font-weight="700">1. Five Bead Colors</text>
+        <circle cx="42" cy="88" r="8" fill="#e15a4b" />
+        <line x1="51" y1="88" x2="67" y2="88" stroke="#8892a0" stroke-width="1.5" stroke-dasharray="2 2" />
+        <circle cx="76" cy="88" r="8" fill="#469bdc" />
+        <text class="svg-muted" x="92" y="92" font-size="11">A &harr; B stick</text>
+
+        <circle cx="42" cy="118" r="8" fill="#ebb941" />
+        <line x1="51" y1="118" x2="67" y2="118" stroke="#8892a0" stroke-width="1.5" stroke-dasharray="2 2" />
+        <circle cx="76" cy="118" r="8" fill="#55be8c" />
+        <text class="svg-muted" x="92" y="122" font-size="11">C &harr; D stick</text>
+
+        <circle cx="42" cy="148" r="8" fill="#a587d2" />
+        <circle cx="62" cy="148" r="8" fill="#a587d2" />
+        <text class="svg-muted" x="78" y="152" font-size="11">Purple clumps</text>
+
+        <circle cx="46" cy="178" r="8" fill="#469bdc" />
+        <circle cx="52" cy="172" r="4" fill="#ffd151" stroke="#533607" stroke-width="1" />
+        <text class="svg-muted" x="64" y="182" font-size="11">Gold dot = charged</text>
+
+        <!-- Panel 2: Shallow 2.5D Tank -->
+        <rect class="svg-panel" x="206" y="40" width="176" height="170" rx="8" />
+        <text class="svg-text" x="218" y="61" font-size="12.5" font-weight="700">2. Shallow "2.5D" Tank</text>
+        <text class="svg-muted" x="218" y="80" font-size="11">Side view: beads can</text>
+        <text class="svg-muted" x="218" y="94" font-size="11">bob up/down slightly</text>
+        <line class="svg-grid" x1="220" y1="120" x2="368" y2="120" />
+        <line class="svg-axis" x1="220" y1="145" x2="368" y2="145" />
+        <line class="svg-grid" x1="220" y1="170" x2="368" y2="170" />
+        <circle cx="255" cy="145" r="8" fill="#a587d2" />
+        <path d="M 272 150 Q 295 112 325 145" fill="none" stroke="#ebb941" stroke-width="2.5" stroke-dasharray="3 2" />
+        <circle cx="295" cy="126" r="8" fill="#ebb941" />
+        <circle cx="335" cy="148" r="8" fill="#e15a4b" />
+        <text class="svg-muted" x="218" y="194" font-size="10.5">Spring pulls back to z = 0</text>
+
+        <!-- Panel 3: Springy Chains & Force -->
+        <rect class="svg-panel" x="394" y="40" width="176" height="170" rx="8" />
+        <text class="svg-text" x="406" y="61" font-size="12.5" font-weight="700">3. Springy Mechanics</text>
+        <text class="svg-muted" x="406" y="80" font-size="11">Squeezing helps weld;</text>
+        <text class="svg-muted" x="406" y="94" font-size="11">pulling helps snap</text>
+        <path d="M 435 162 C 425 110 538 110 528 162" fill="none" stroke="#a587d2" stroke-width="6" stroke-linecap="round" />
+        <circle cx="468" cy="154" r="9" fill="#e15a4b" />
+        <circle cx="495" cy="154" r="9" fill="#469bdc" />
+        <line x1="477" y1="154" x2="486" y2="154" stroke="#f5c542" stroke-width="3.5" />
+        <text class="svg-muted" x="406" y="194" font-size="10.5">Charged end pays exact work</text>
+
+        <!-- Panel 4: Warm Energy Vent -->
+        <rect class="svg-panel" x="582" y="40" width="180" height="170" rx="8" />
+        <text class="svg-text" x="594" y="61" font-size="12.5" font-weight="700">4. Warm Energy Vent</text>
+        <text class="svg-muted" x="594" y="80" font-size="11">Central stripe warms &amp;</text>
+        <text class="svg-muted" x="594" y="94" font-size="11">charges passing beads</text>
+        <rect x="650" y="106" width="44" height="72" rx="4" fill="#d95b26" opacity="0.28" />
+        <text class="svg-mono" x="602" y="122" font-size="10">COOL</text>
+        <text class="svg-mono" x="658" y="122" font-size="10">VENT</text>
+        <text class="svg-mono" x="722" y="122" font-size="10">COOL</text>
+        <line x1="600" y1="148" x2="638" y2="148" stroke="#e15a4b" stroke-width="4" stroke-linecap="round" />
+        <line x1="600" y1="157" x2="638" y2="157" stroke="#469bdc" stroke-width="4" stroke-linecap="round" />
+        <line x1="658" y1="138" x2="686" y2="132" stroke="#e15a4b" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="658" y1="164" x2="686" y2="170" stroke="#469bdc" stroke-width="3.5" stroke-linecap="round" />
+        <text class="svg-muted" x="594" y="194" font-size="10.5">Powers bonds, drains to sink</text>
+      </svg>
+    </div>
+
+    <div class="callout crimson">
+      <div class="callout-title">The Whole Story in 4 Bullets</div>
+      <p>
+        We built this world in Zig with an exact energy ledger (checked to <code>6 &times; 10<sup>&minus;14</sup></code>
+        per reaction) and tested every piece of the design step by step. Here is what actually happened:
+      </p>
+      <ul>
+        <li><strong>Shallow 2.5D walls leak:</strong> Any floor soft enough for strands to cross lets loose beads and polymers hop right over a closed ring wall too. Stiffening the floor seals the wall—but jams strand crossing to <strong>0%</strong>.</li>
+        <li><strong>Thermal bumping makes glue (and our filter fixes it):</strong> Naive squeezing glues 38% of an empty soup into random tar. Subtracting direct two-bead bounce recoil cuts random tar to nearly zero—one clean technique we get to keep.</li>
+        <li><strong>Brute heat shreds catalysts before zippers open:</strong> In a hot bath, long 20-bead chains unravel and break apart while 94% of 8-bead duplexes still haven't fully let go.</li>
+        <li><strong>Even a smart "let-go switch" stalls at tiny fragments (2,816 chambers):</strong> When we weakened attraction once beads joined a chain, more short chains floated free than with permanent strong sticking—yet <strong>91.5% were tiny 2-bead dimers</strong>, boring controls matched the output, and <strong>zero full complementary copies</strong> ever appeared.</li>
+      </ul>
+    </div>
+
+    <p>
+      Rather than taking any of those conclusions on faith, <strong>walk through the five interactive
+      exhibits below and watch the real Zig simulations yourself.</strong>
+    </p>
+
+    <!-- ================================================================ -->
+    <!-- PART I: THE SHALLOW-PUDDLE TRAP                                  -->
+    <!-- ================================================================ -->
+    <h2>2. Part I: The Shallow-Puddle Trap</h2>
+    <p>
+      Why build a shallow "2.5D" tank instead of flat 2D or full 3D? On a completely flat 2D tabletop,
+      strands tangle like traffic jams and closed rings become airtight coffins where food can't get in.
+      Full 3D avoids both issues, but costs far more compute. So we tried a middle ground: a thin pancake
+      where a vertical spring (strength <code>k<sub>z</sub></code>) gently pulls every bead toward the
+      middle plane (<code>z = 0</code>).
+    </p>
+    <p>
+      The hope was a sweet spot where <strong>strands can duck over each other</strong>, yet a
+      <strong>closed purple wall still keeps its cargo inside</strong>. Click through the three floor
+      stiffnesses below and watch the <strong>Side View</strong> on the right:
+    </p>
+
+    <div class="exhibit" id="exhibit-p1">
+      <div class="exhibit-head">
+        <span class="exhibit-title">Interactive Replay 1A: Can a 2.5D Purple Ring Hold Its Cargo?</span>
+        <span class="exhibit-tag">Real Zig Trajectory</span>
+      </div>
+      <div class="controls-bar">
+        <button class="sim-btn play-btn" id="p1-play" type="button">Pause</button>
+        <div class="btn-group" id="p1-modes">
+          <button class="sim-btn active" data-mode="soft" type="button">Soft Floor (k<sub>z</sub>=0.5)</button>
+          <button class="sim-btn" data-mode="mid" type="button">Middle (k<sub>z</sub>=2.0)</button>
+          <button class="sim-btn" data-mode="stiff" type="button">Flat &amp; Stiff (k<sub>z</sub>=16)</button>
+        </div>
+        <div class="scrub-wrap">
+          <input type="range" id="p1-scrub" min="0" max="64" value="0" />
+          <span id="p1-step">step 0</span>
+        </div>
+      </div>
+
+      <div class="canvas-grid-2">
+        <div class="pane">
+          <div class="pane-label">
+            <span>Top-Down View (x, y)</span>
+            <span class="pane-stat" id="p1-leak-stat">Escaped: 0 / 12</span>
+          </div>
+          <canvas id="p1-top" class="sim-canvas" width="380" height="310"></canvas>
+        </div>
+        <div class="pane">
+          <div class="pane-label">
+            <span>Side View (x, z) &mdash; Beads Hop Over</span>
+            <span class="pane-stat" id="p1-z-stat">k_z = 0.5</span>
+          </div>
+          <canvas id="p1-side" class="sim-canvas" width="380" height="310"></canvas>
+        </div>
+      </div>
+
+      <div class="legend-row">
+        <span class="leg-item"><span class="dot" style="background:#a587d2"></span>Purple ring wall (26 beads)</span>
+        <span class="leg-item"><span class="dot" style="background:#e15a4b"></span>Red loose beads (12 inside at start)</span>
+        <span class="leg-item"><span class="dot" style="background:#ebb941"></span>Yellow 6-bead guest chain</span>
+      </div>
+      <div class="exhibit-caption" id="p1-caption">
+        <strong>Soft Floor (k<sub>z</sub> = 0.5):</strong> Because the purple ring is only one bead tall with no roof or floor,
+        red beads bob slightly up or down in the side view and hop right over the wall (9 of 12 escape here).
+        Even the yellow 6-bead chain climbs onto the purple rim.
+      </div>
+    </div>
+
+    <p>
+      What happens when you stiffen the floor to stop the leaks? Watch a blue 6-bead strand try to cross
+      a vertical red barrier strand under the exact same gentle push:
+    </p>
+
+    <div class="exhibit" id="exhibit-p1b">
+      <div class="exhibit-head">
+        <span class="exhibit-title">Interactive Replay 1B: Strand Crossing &mdash; Soft Crosses, Stiff Jams</span>
+        <span class="exhibit-tag">Real Zig Trajectory</span>
+      </div>
+      <div class="controls-bar">
+        <button class="sim-btn play-btn" id="p1c-play" type="button">Pause</button>
+        <div class="scrub-wrap">
+          <input type="range" id="p1c-scrub" min="0" max="50" value="0" />
+          <span id="p1c-step">step 0</span>
+        </div>
+      </div>
+      <div class="canvas-grid-2">
+        <div class="pane">
+          <div class="pane-label">
+            <span>Soft Floor (k<sub>z</sub> = 0.5): Slips Over Cleanly</span>
+            <span class="pane-stat good">50% cross rate</span>
+          </div>
+          <canvas id="p1c-soft" class="sim-canvas" width="380" height="225"></canvas>
+        </div>
+        <div class="pane">
+          <div class="pane-label">
+            <span>Stiff Floor (k<sub>z</sub> = 4.0): Jammed Dead</span>
+            <span class="pane-stat bad">0% cross rate</span>
+          </div>
+          <canvas id="p1c-stiff" class="sim-canvas" width="380" height="225"></canvas>
+        </div>
+      </div>
+      <div class="exhibit-caption">
+        Each panel shows top-down (top) and side view (bottom). At <code>k<sub>z</sub> = 0.5</code>, the blue strand
+        ducks past the red barrier in the side view. At <code>k<sub>z</sub> = 4.0</code>—still soft enough for 18% of
+        monomers to leak out!—strand crossing has already collapsed to <strong>0%</strong>.
+      </div>
+    </div>
+
+    <!-- P1 SWEEP CHART -->
+    <div class="chart-box">
+      <svg viewBox="0 0 760 285" role="img" aria-label="Sweep of slab stiffness kz showing zero gap between strand crossing and wall escape">
+        <rect class="svg-bg" x="0" y="0" width="760" height="285" rx="8" />
+        <text class="svg-title" x="20" y="26" font-size="15">The No-Goldilocks Chart: Crossing vs. Wall Escape Across 7 Floor Stiffnesses</text>
+        <text class="svg-muted" x="20" y="44" font-size="11.5">16 trials per point, same temperature (T = 0.35), same gentle push (F = 0.35)</text>
+
+        <line class="svg-grid" x1="70" y1="65" x2="710" y2="65" />
+        <line class="svg-grid" x1="70" y1="105" x2="710" y2="105" />
+        <line class="svg-grid" x1="70" y1="145" x2="710" y2="145" />
+        <line class="svg-grid" x1="70" y1="185" x2="710" y2="185" />
+        <line class="svg-axis" x1="70" y1="225" x2="710" y2="225" />
+        <line class="svg-axis" x1="70" y1="65" x2="70" y2="225" />
+
+        <text class="svg-mono" x="62" y="69" font-size="10.5" text-anchor="end">100%</text>
+        <text class="svg-mono" x="62" y="109" font-size="10.5" text-anchor="end">75%</text>
+        <text class="svg-mono" x="62" y="149" font-size="10.5" text-anchor="end">50%</text>
+        <text class="svg-mono" x="62" y="189" font-size="10.5" text-anchor="end">25%</text>
+        <text class="svg-mono" x="62" y="229" font-size="10.5" text-anchor="end">0%</text>
+
+        <text class="svg-mono" x="100" y="244" font-size="10.5" text-anchor="middle">0.25</text>
+        <text class="svg-mono" x="195" y="244" font-size="10.5" text-anchor="middle">0.50</text>
+        <text class="svg-mono" x="290" y="244" font-size="10.5" text-anchor="middle">1.0</text>
+        <text class="svg-mono" x="385" y="244" font-size="10.5" text-anchor="middle">2.0</text>
+        <text class="svg-mono" x="480" y="244" font-size="10.5" text-anchor="middle">4.0</text>
+        <text class="svg-mono" x="575" y="244" font-size="10.5" text-anchor="middle">8.0</text>
+        <text class="svg-mono" x="670" y="244" font-size="10.5" text-anchor="middle">16.0</text>
+        <text class="svg-muted" x="390" y="264" font-size="11.5" text-anchor="middle">&larr; Soft Floor (k_z) &nbsp;&nbsp;|&nbsp;&nbsp; Flat &amp; Stiff Floor &rarr;</text>
+
+        <rect class="svg-fill-soft-crimson" x="480" y="65" width="215" height="160" opacity="0.55" />
+        <text class="svg-muted" x="588" y="84" font-size="11" text-anchor="middle" font-weight="600">2D Traffic-Jam Zone</text>
+        <text class="svg-muted" x="588" y="99" font-size="10" text-anchor="middle">(0% strand crossing)</text>
+
+        <polyline class="svg-crimson" points="100,85 195,95 290,125 385,155 480,205 575,215 670,225" />
+        <polyline class="svg-amber" stroke-dasharray="6 4" points="100,95 195,92.5 290,100.8 385,149.2 480,196.7 575,224.2 670,225" />
+        <polyline class="svg-accent" points="100,95 195,145 290,155 385,185 480,225 575,225 670,225" />
+
+        <circle class="svg-fill-crimson" cx="100" cy="85" r="4" /><circle class="svg-fill-crimson" cx="195" cy="95" r="4" />
+        <circle class="svg-fill-crimson" cx="290" cy="125" r="4" /><circle class="svg-fill-crimson" cx="385" cy="155" r="4" />
+        <circle class="svg-fill-crimson" cx="480" cy="205" r="4" /><circle class="svg-fill-crimson" cx="575" cy="215" r="4" /><circle class="svg-fill-crimson" cx="670" cy="225" r="4" />
+
+        <circle class="svg-fill-accent" cx="100" cy="95" r="4" /><circle class="svg-fill-accent" cx="195" cy="145" r="4" />
+        <circle class="svg-fill-accent" cx="290" cy="155" r="4" /><circle class="svg-fill-accent" cx="385" cy="185" r="4" />
+        <circle class="svg-fill-accent" cx="480" cy="225" r="4" /><circle class="svg-fill-accent" cx="575" cy="225" r="4" /><circle class="svg-fill-accent" cx="670" cy="225" r="4" />
+
+        <line class="svg-crimson" x1="88" y1="278" x2="110" y2="278" />
+        <text class="svg-text" x="116" y="281" font-size="11">Polymer Escapes Wall (higher everywhere)</text>
+        <line class="svg-amber" stroke-dasharray="5 3" x1="355" y1="278" x2="377" y2="278" />
+        <text class="svg-text" x="383" y="281" font-size="11">Loose Beads Leak Out</text>
+        <line class="svg-accent" x1="535" y1="278" x2="557" y2="278" />
+        <text class="svg-text" x="563" y="281" font-size="11">Strands Cross Cleanly</text>
+      </svg>
+    </div>
+
+    <p>
+      The red curve (<strong>escaping the wall</strong>) sits above the blue curve (<strong>crossing
+      another strand</strong>) at every single floor stiffness. Because a 2.5D ribbon has no ceiling or
+      floor, hopping over a cell wall is no harder than hopping over another strand. Real compartments
+      need <strong>true 3D enclosures</strong>.
+    </p>
+
+    <!-- ================================================================ -->
+    <!-- PART II: THE WELDING-TAR STORM & ITS CLEAN FIX                   -->
+    <!-- ================================================================ -->
+    <h2>3. Part II: The Welding-Tar Storm (and One Clean Fix We Kept)</h2>
+    <p>
+      Next, we tested Proposal D's core chemical idea: <strong>squeeze-to-weld mechanics</strong>
+      (formally the <em>Bell&ndash;Evans law</em>). When two charged beads are pressed tightly together,
+      they need less thermal luck to snap into a covalent bond.
+    </p>
+    <p>
+      The snag? In a warm bath, loose beads slam into each other constantly by random chance. Each
+      head-on bounce creates a huge brief compression spike! Watch two tanks starting from the
+      <strong>exact same</strong> unseeded soup of loose beads—with zero templates or folded tools
+      anywhere:
+    </p>
+
+    <div class="exhibit" id="exhibit-p2">
+      <div class="exhibit-head">
+        <span class="exhibit-title">Interactive Replay 2: Raw Squeezing Welds Random Tar; Filtering Stops It</span>
+        <span class="exhibit-tag">Matched Zig Soup Replay</span>
+      </div>
+      <div class="controls-bar">
+        <button class="sim-btn play-btn" id="p2-play" type="button">Pause</button>
+        <div class="scrub-wrap">
+          <input type="range" id="p2-scrub" min="0" max="64" value="0" />
+          <span id="p2-step">step 0</span>
+        </div>
+      </div>
+
+      <div class="canvas-grid-2">
+        <div class="pane">
+          <div class="pane-label">
+            <span>Left: Raw Contact Squeeze</span>
+            <span class="pane-stat bad" id="p2-raw-stat">Accidental welds: 0</span>
+          </div>
+          <canvas id="p2-raw" class="sim-canvas" width="380" height="360"></canvas>
+        </div>
+        <div class="pane">
+          <div class="pane-label">
+            <span>Right: Filtered External Clamping</span>
+            <span class="pane-stat good" id="p2-filt-stat">Accidental welds: 0</span>
+          </div>
+          <canvas id="p2-filt" class="sim-canvas" width="380" height="360"></canvas>
+        </div>
+      </div>
+
+      <div class="legend-row">
+        <span class="leg-item"><span class="dot" style="background:#ffffff;border:1px solid #888"></span>Bright white line = accidental covalent weld (flashes gold when formed)</span>
+        <span class="leg-item"><span class="dot" style="background:#7d8490"></span>Gray pairs = passive spectator beads</span>
+      </div>
+      <div class="exhibit-caption">
+        On the left, naive contact compression lets random thermal bounces trigger <strong>27 accidental welds</strong>
+        (and in our larger 400-bead soup benchmark: <strong>61 welds gluing 37.9% of the soup into tar</strong>).
+        On the right, subtracting each pair's own bounce recoil cuts isolated two-bead collision spikes to zero
+        (400-bead benchmark: <strong>61 &rarr; 4</strong> with instant bounce subtraction, and <strong>0</strong>
+        with time-smoothing).
+      </div>
+    </div>
+
+    <div class="callout emerald">
+      <div class="callout-title">Salvage #1: Bounce-Subtracted Force Sensing</div>
+      <p>
+        Subtracting direct two-bead bounce recoil (<code>F<sub>env</sub> = 0.5&thinsp;(F<sub>i</sub> &minus; F<sub>j</sub>)&middot;r&#770; + F<sub>pair</sub>&middot;r&#770;</code>)
+        is strictly local, costs almost nothing, and wipes out 2-body thermal tar spikes. We carried this
+        exact upgrade straight into the large follow-up campaign in Section 5.
+      </p>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PART III: WHY BRUTE HEAT FAILS TO OPEN ZIPPERS                   -->
+    <!-- ================================================================ -->
+    <h2>4. Part III: Why Brute Heat Destroys Catalysts Before Zippers Open</h2>
+    <p>
+      Now suppose a chain actually manages to build a complementary copy. That fresh copy sticks tightly
+      to its parent like two halves of a magnetic zipper. The original Proposal D hoped a hot stripe in
+      the tank would simply melt the zipper open.
+    </p>
+    <p>
+      Here is the catch: the same weak stickiness holding the zipper shut (<code>A&harr;B</code>) is what
+      holds a 20-bead purple catalyst folded into shape (<code>H&harr;H</code>)—and hot water also shakes
+      covalent backbones until they snap. The longer a chain is, the more links can break.
+    </p>
+    <p>
+      <strong>Click through the three temperature buttons below</strong> and watch three molecules in the
+      same water bath:
+    </p>
+
+    <div class="exhibit" id="exhibit-p3">
+      <div class="exhibit-head">
+        <span class="exhibit-title">Interactive Replay 3: Turn Up the Heat and Watch Who Survives</span>
+        <span class="exhibit-tag">Real Zig Trajectory</span>
+      </div>
+      <div class="controls-bar">
+        <button class="sim-btn play-btn" id="p3-play" type="button">Pause</button>
+        <div class="btn-group" id="p3-modes">
+          <button class="sim-btn active" data-mode="cool" type="button">Cool (T = 0.25)</button>
+          <button class="sim-btn" data-mode="warm" type="button">Warm (T = 1.00)</button>
+          <button class="sim-btn" data-mode="hot" type="button">Hot (T = 1.65)</button>
+        </div>
+        <div class="scrub-wrap">
+          <input type="range" id="p3-scrub" min="0" max="50" value="0" />
+          <span id="p3-step">step 0</span>
+        </div>
+      </div>
+
+      <div class="canvas-grid-3">
+        <div class="pane">
+          <div class="pane-label">
+            <span>1. The Zipper (8 Pairs)</span>
+            <span class="pane-stat" id="p3-dup-stat">Aligned: 8/8</span>
+          </div>
+          <canvas id="p3-dup" class="sim-canvas" width="260" height="245"></canvas>
+        </div>
+        <div class="pane">
+          <div class="pane-label">
+            <span>2. Folded Catalyst (20)</span>
+            <span class="pane-stat" id="p3-f20-stat">Bonds: 19/19</span>
+          </div>
+          <canvas id="p3-f20" class="sim-canvas" width="260" height="245"></canvas>
+        </div>
+        <div class="pane">
+          <div class="pane-label">
+            <span>3. Short Strand (4)</span>
+            <span class="pane-stat" id="p3-l4-stat">Bonds: 3/3</span>
+          </div>
+          <canvas id="p3-l4" class="sim-canvas" width="260" height="245"></canvas>
+        </div>
+      </div>
+
+      <div class="exhibit-caption" id="p3-caption">
+        <strong>Cool (T = 0.25):</strong> Every chain stays intact—and the red-and-blue zipper stays locked shut
+        (8/8 aligned). Nothing separates to start a second generation.
+      </div>
+    </div>
+
+    <!-- P3 ZERO-CONTACT TEMPERATURE SWEEP CHART (UPDATED FROM DIAGNOSTICS.TXT!) -->
+    <div class="chart-box">
+      <svg viewBox="0 0 760 285" role="img" aria-label="Corrected 7-temperature sweep measuring true zero-contact duplex separation versus backbone survival">
+        <rect class="svg-bg" x="0" y="0" width="760" height="285" rx="8" />
+        <text class="svg-title" x="20" y="26" font-size="15">Full 7-Temperature Sweep: Brute Heat Shreds Chains Before Zippers Truly Let Go</text>
+        <text class="svg-muted" x="20" y="44" font-size="11.5">16 runs per temperature; blue curve requires genuine zero-contact separation (not merely shifted alignment)</text>
+
+        <line class="svg-grid" x1="70" y1="65" x2="710" y2="65" />
+        <line class="svg-grid" x1="70" y1="105" x2="710" y2="105" />
+        <line class="svg-grid" x1="70" y1="145" x2="710" y2="145" />
+        <line class="svg-grid" x1="70" y1="185" x2="710" y2="185" />
+        <line class="svg-axis" x1="70" y1="225" x2="710" y2="225" />
+        <line class="svg-axis" x1="70" y1="65" x2="70" y2="225" />
+
+        <text class="svg-mono" x="62" y="69" font-size="10.5" text-anchor="end">100%</text>
+        <text class="svg-mono" x="62" y="109" font-size="10.5" text-anchor="end">75%</text>
+        <text class="svg-mono" x="62" y="149" font-size="10.5" text-anchor="end">50%</text>
+        <text class="svg-mono" x="62" y="189" font-size="10.5" text-anchor="end">25%</text>
+        <text class="svg-mono" x="62" y="229" font-size="10.5" text-anchor="end">0%</text>
+
+        <text class="svg-mono" x="100" y="244" font-size="10.5" text-anchor="middle">0.25</text>
+        <text class="svg-mono" x="195" y="244" font-size="10.5" text-anchor="middle">0.50</text>
+        <text class="svg-mono" x="290" y="244" font-size="10.5" text-anchor="middle">0.75</text>
+        <text class="svg-mono" x="385" y="244" font-size="10.5" text-anchor="middle">1.00</text>
+        <text class="svg-mono" x="480" y="244" font-size="10.5" text-anchor="middle">1.30</text>
+        <text class="svg-mono" x="575" y="244" font-size="10.5" text-anchor="middle">1.65</text>
+        <text class="svg-mono" x="670" y="244" font-size="10.5" text-anchor="middle">2.00</text>
+        <text class="svg-muted" x="390" y="264" font-size="11.5" text-anchor="middle">Water Bath Temperature (T)</text>
+
+        <!-- Exact diagnostics.txt values! -->
+        <!-- L4 Backbone Intact (Emerald): 100, 100, 100, 100, 87.5, 37.5, 0 -->
+        <polyline class="svg-emerald" points="100,65 195,65 290,65 385,65 480,85 575,165 670,225" />
+        <!-- L20 Backbone Intact (Crimson): 100, 100, 100, 93.8, 25.0, 0, 0 -->
+        <polyline class="svg-crimson" points="100,65 195,65 290,65 385,75 480,185 575,225 670,225" />
+        <!-- L20 Fold Contacts Intact (Purple dashed): 100, 92.2, 54.7, 55.5, 34.4, 12.5, 3.1 -->
+        <polyline class="svg-purple" stroke-dasharray="6 4" points="100,65 195,77.5 290,137.5 385,136.2 480,170 575,205 670,220" />
+        <!-- True Zero-Contact Duplex Separation (Blue): 0, 0, 0, 0, 0, 6.3, 6.3 -->
+        <polyline class="svg-accent" points="100,225 195,225 290,225 385,225 480,225 575,215 670,215" />
+
+        <circle class="svg-fill-emerald" cx="575" cy="165" r="4.5" />
+        <circle class="svg-fill-purple" cx="575" cy="205" r="4.5" />
+        <circle class="svg-fill-accent" cx="575" cy="215" r="4.5" />
+        <circle class="svg-fill-crimson" cx="575" cy="225" r="4.5" />
+
+        <line class="svg-accent" x1="28" y1="278" x2="50" y2="278" />
+        <text class="svg-text" x="56" y="281" font-size="10.5">Zipper Fully Free (0 contacts)</text>
+        <line class="svg-purple" stroke-dasharray="5 3" x1="224" y1="278" x2="246" y2="278" />
+        <text class="svg-text" x="252" y="281" font-size="10.5">20-Bead Fold</text>
+        <line class="svg-crimson" x1="348" y1="278" x2="370" y2="278" />
+        <text class="svg-text" x="376" y="281" font-size="10.5">20-Bead Backbone</text>
+        <line class="svg-emerald" x1="504" y1="278" x2="526" y2="278" />
+        <text class="svg-text" x="532" y="281" font-size="10.5">4-Bead Backbone</text>
+      </svg>
+    </div>
+
+    <p>
+      Look how stark that blue line is when we demand <em>true separation</em> (zero lingering sticky
+      contacts between the two strands, rather than just slipping out of alignment): even at
+      <code>T = 1.65</code>, only <strong>6.3%</strong> of 8-bead zippers truly separate—yet
+      <strong>0%</strong> of 20-bead backbones survive intact (and their folds collapse to 12.5%).
+      Brute heat simply cannot solve release without destroying the very chains we want to copy.
+    </p>
+
+    <!-- ================================================================ -->
+    <!-- PART IV: THE FOLLOW-UP — CAN A "LET-GO SWITCH" SAVE COPYING?     -->
+    <!-- ================================================================ -->
+    <h2>5. Part IV: The Smarter Test &mdash; Can a "Let-Go Switch" Save Copying?</h2>
+    <p>
+      That raised a sharp, genuinely hopeful question: <strong>what if chains don't need scalding heat
+      to let go?</strong> Instead, we built a gentle local rule inspired by real biochemistry:
+    </p>
+    <ul>
+      <li>While a bead is <strong>loose</strong>, it sticks strongly to a matching partner on a chain (well depth <code>1.4</code>)—helping recruit the right building blocks onto a template.</li>
+      <li>The moment <strong>both</strong> beads have joined covalent chains, their mutual attraction automatically weakens (from <code>1.4</code> down to <code>0.4</code>), so a newly formed chain can drift free in a mild bath (<code>T = 0.30 &rarr; 0.50</code>)!</li>
+    </ul>
+    <p>
+      To give this idea a completely fair, energy-exact trial, we ran <strong>2,816 small chambers</strong>
+      across 11 experimental setups, 2 bead supplies, and 2 timesteps. Each chamber started with one
+      8-bead template floating among 40 loose beads. The physics engine contains <strong>zero</strong>
+      copying instructions—after each run finishes, an independent scorer inspects the recorded history to
+      see if a complementary daughter chain ever assembled and drifted free (reading in either direction):
+    </p>
+
+    <div class="seqbox">
+      <div>Starting 8-Bead Chain <b>A A C A C C C A</b></div>
+      <div>Target Complementary Copy <b>B B D B D D D B</b></div>
+    </div>
+
+    <div class="totals">
+      <div><b>2,816</b>simulated chambers</div>
+      <div><b>67,878</b>new covalent bonds</div>
+      <div><b>9,683</b>8-bead paths checked</div>
+      <div><b>0</b>exact complements</div>
+    </div>
+
+    <!-- INTERACTIVE EXHIBIT 4A: 48-BEAD CHAMBER MOVIE PLAYER -->
+    <div class="exhibit" id="exhibit-release-movie">
+      <div class="exhibit-head">
+        <span class="exhibit-title">Interactive Replay 4A: Watch a Live 48-Bead Chamber in Action</span>
+        <span class="exhibit-tag">Real Zig Recording &middot; Seed 18000</span>
+      </div>
+      <div class="bench">
+        <div class="screen">
+          <canvas id="movie" width="1000" height="1000" aria-label="Top view of 48 beads moving across a warm central vent. White rings mark the eight original beads."></canvas>
+          <div class="movie-scrub">
+            <button id="play" type="button">Play</button>
+            <input id="frame" aria-label="Replay frame" type="range" min="0" max="150" value="60" />
+            <output id="time">t 24.0</output>
+          </div>
+        </div>
+        <div class="bench-aside">
+          <label>Choose an Experiment to Watch
+            <select id="arm">
+              <option value="mixed">Switch ON (grip weakens after joining)</option>
+              <option value="strong">Always Strong (1.4 throughout)</option>
+              <option value="weak">Always Weak (0.4 throughout)</option>
+              <option value="repeat">Simple Repeat (ACACACAC + switch)</option>
+              <option value="silent">Energy Pump OFF (silent control)</option>
+            </select>
+          </label>
+          <p id="armdesc" class="small"></p>
+          <div class="readout">
+            <span>Starting chain</span><strong id="sequence"></strong>
+            <span>Original links still intact</span><strong id="left"></strong>
+            <span>Beads holding vent charge</span><strong id="charges"></strong>
+            <span>Total bonds in chamber</span><strong id="links"></strong>
+          </div>
+          <p class="small">
+            <strong>How to read the tank:</strong> <strong>White rings</strong> mark the 8 original seed
+            beads (even after the chain breaks). <strong>White bars</strong> are covalent bonds.
+            <strong>Gold dots</strong> show beads holding stored energy picked up in the warm central
+            stripe (between the dashed lines).
+          </p>
+          <p class="small">
+            Watch the <em>Original links still intact</em> readout: even at mild bath temperatures, the
+            starting 8-bead chain breaks apart in <strong>245 of 256 runs</strong>, while loose beads
+            mostly snap into random 2-bead pairs.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE EXHIBIT 4B: 11-ARM BAR CHART COMPARISON -->
+    <div class="exhibit" id="exhibit-release-chart">
+      <div class="exhibit-head">
+        <span class="exhibit-title">Interactive Explorer 4B: Compare All 11 Experiments (64 Worlds per Bar)</span>
+        <span class="exhibit-tag">2,816-Chamber Dataset</span>
+      </div>
+      <div class="filters">
+        <label>What to Measure
+          <select id="metric">
+            <option value="released">Released products (any new chain &ge; 2 beads)</option>
+            <option value="near">Released after touching an original bead</option>
+            <option value="any4">Released chains of length 4+</option>
+            <option value="joins">Total new covalent bonds formed</option>
+            <option value="last_quarter">Fresh pairs formed in final quarter</option>
+            <option value="exact_released">Exact 8-bead complements released</option>
+          </select>
+        </label>
+        <label>Complementary Supply
+          <select id="supply">
+            <option value="base">Normal (8 B and 8 D)</option>
+            <option value="scarce">Scarce (4 B and 4 D)</option>
+          </select>
+        </label>
+        <label>Timestep
+          <select id="scale">
+            <option value="1">0.005 (standard)</option>
+            <option value="2">0.0025 (half-step check)</option>
+          </select>
+        </label>
+      </div>
+      <div id="chart" role="group" aria-label="Total event counts by experiment"></div>
+      <div id="note" aria-live="polite"></div>
+      <div class="exhibit-caption">
+        Click any bar to compare it directly against the main <strong>Mixed chain (Switch ON)</strong> run.
+        Try switching <em>What to Measure</em> from <strong>Released products</strong> down to
+        <strong>Released chains of length 4+</strong> and <strong>Exact 8-bead complements</strong>—watch
+        almost everything vanish!
+      </div>
+    </div>
+
+    <h3>What the 2,816 Chambers Actually Proved</h3>
+    <p>
+      At first glance, the let-go switch looked like a win: under normal supply, the mixed chain freed
+      <strong>563 products</strong> across 64 chambers, compared with <strong>493</strong> when sticking
+      stayed permanently strong (about <code>+1.09</code> extra releases per chamber, confirmed at half
+      timestep: <code>565</code> vs. <code>491</code>).
+    </p>
+    <p>
+      <strong>Then the controls told the real story:</strong>
+    </p>
+    <ul>
+      <li><strong>Simple controls matched or beat the switch:</strong> Keeping attraction <em>always weak</em> (<code>574</code>) or swapping in a boring alternating <code>ACACACAC</code> chain (<code>578</code>) released just as many products—no switch and no complex sequence needed.</li>
+      <li><strong>91.5% of "releases" were tiny 2-bead scraps:</strong> Out of <strong>2,277</strong> mixed-chain releases across all four conditions, <strong>2,083</strong> were 2-bead dimers, <strong>174</strong> were 3-bead trimers, <strong>18</strong> were 4-bead chains, and just <strong>2</strong> reached 5 beads.</li>
+      <li><strong>The template broke before copying finished:</strong> Only <strong>11 of 256</strong> starting mixed chains kept all 7 original backbone bonds intact to the end of the run.</li>
+      <li><strong>Zero complete copies anywhere:</strong> Even when we loosened every rule and searched all <strong>9,683</strong> eight-bead open paths formed across all 2,816 runs (including fragments and reused beads), the best match hit <strong>5 of 8 positions</strong>—and <strong>0 exact complements</strong> existed to test for a second generation.</li>
+    </ul>
+
+    <!-- ================================================================ -->
+    <!-- PART V: EXACT ENERGY & SPEED WALL                                -->
+    <!-- ================================================================ -->
+    <h2>6. Part V: Exact Energy Accounting &amp; the Speed Wall</h2>
+    <p>
+      To be sure none of these results were hidden accounting bugs, the engine enforces an exact local
+      energy budget on every single reaction: when two beads try to join, the code calculates the exact
+      change in spring, bending, and neighbor-well energy, and pays it out of one endpoint's stored vent
+      charge (6 units max). If the bond costs more than that charge, the attempt is rejected; leftover
+      credit drains cleanly into heat.
+    </p>
+
+    <div class="balance">
+      Mechanical energy + Stored vent charge + Heat removed<br />
+      = Starting energy + Vent charging work + Bath thermal input
+    </div>
+
+    <p>
+      Across all 67,878 accepted joins and 19,063 cuts, the worst single-batch energy residual was
+      <strong>6.04 &times; 10<sup>&minus;14</sup></strong> (floating-point machine precision!), and all
+      <strong>256 pump-off chambers made zero bonds</strong>.
+    </p>
+
+    <p>
+      Finally, we benchmarked our compiled Zig engine (<code>-Doptimize=ReleaseFast</code>) on clean
+      non-overlapping soups containing 20-bead chains to see how fast continuous spring physics runs as
+      worlds grow:
+    </p>
+
+    <div class="chart-box">
+      <svg viewBox="0 0 760 220" role="img" aria-label="Compiled Zig ReleaseFast throughput across 1,000 to 10,000 beads">
+        <rect class="svg-bg" x="0" y="0" width="760" height="220" rx="8" />
+        <text class="svg-title" x="20" y="26" font-size="15">Measured Zig Speed: Fast Per Bead, Still Heavy at Population Scale</text>
+        <text class="svg-muted" x="20" y="44" font-size="11.5">Clean non-overlapping soups with 20-bead chains, full 3-body bending, and exact energy-checked reactions</text>
+
+        <!-- Bar 1: N = 1,000 -> 3624 steps/s -->
+        <text class="svg-text" x="20" y="84" font-size="12" font-weight="600">1,000 beads</text>
+        <text class="svg-mono" x="20" y="100" font-size="10">20 chains (L=20)</text>
+        <rect class="svg-panel" x="155" y="72" width="480" height="24" rx="5" />
+        <rect class="svg-fill-emerald" x="155" y="72" width="480" height="24" rx="5" opacity="0.86" />
+        <text x="625" y="88" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="end">3,624 steps/sec (276 ns/bead)</text>
+
+        <!-- Bar 2: N = 4,000 -> 893 steps/s -->
+        <text class="svg-text" x="20" y="132" font-size="12" font-weight="600">4,000 beads</text>
+        <text class="svg-mono" x="20" y="148" font-size="10">80 chains (L=20)</text>
+        <rect class="svg-panel" x="155" y="120" width="480" height="24" rx="5" />
+        <rect class="svg-fill-amber" x="155" y="120" width="118" height="24" rx="5" opacity="0.88" />
+        <text class="svg-text" x="282" y="136" font-size="11.5" font-weight="600">893 steps/sec (280 ns/bead)</text>
+
+        <!-- Bar 3: N = 10,000 -> 366 steps/s -->
+        <text class="svg-text" x="20" y="180" font-size="12" font-weight="600">10,000 beads</text>
+        <text class="svg-mono" x="20" y="196" font-size="10">200 chains (L=20)</text>
+        <rect class="svg-panel" x="155" y="168" width="480" height="24" rx="5" />
+        <rect class="svg-fill-crimson" x="155" y="168" width="49" height="24" rx="5" opacity="0.88" />
+        <text class="svg-text" x="213" y="184" font-size="11.5" font-weight="600">366 steps/sec (273 ns/bead &mdash; linear scaling, no copies yet to scale)</text>
+      </svg>
+    </div>
+
+    <p>
+      The engine scales cleanly in linear time (about <strong>275 nanoseconds per bead-step</strong> from
+      1,000 to 10,000 beads). Scaling up to huge worlds or GPUs won't help until the underlying chemistry
+      can reliably assemble and release at least one full, intact copy in a small chamber first.
+    </p>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 7: FINAL VERDICT & NEXT STEPS                            -->
+    <!-- ================================================================ -->
+    <h2>7. Verdict: What We Keep &amp; Where to Go Next</h2>
+
+    <div class="takeaway-grid">
+      <div class="takeaway-card">
+        <div class="takeaway-num">Lesson 01</div>
+        <h4>Drop the 2.5D Pancake</h4>
+        <p>
+          A shallow 2.5D tank cannot separate strand crossing from wall leakage. Future worlds that need
+          compartments must operate in <strong>true 3D</strong>.
+        </p>
+      </div>
+      <div class="takeaway-card">
+        <div class="takeaway-num">Lesson 02</div>
+        <h4>Keep Both Clean Engineering Wins</h4>
+        <p>
+          We salvaged (1) exact local reaction energy accounting verified to <code>6 &times; 10<sup>&minus;14</sup></code>,
+          and (2) direct bounce-recoil subtraction that eliminates random thermal collision tar.
+        </p>
+      </div>
+      <div class="takeaway-card">
+        <div class="takeaway-num">Lesson 03</div>
+        <h4>Selective Assembly Is the Real Wall</h4>
+        <p>
+          Helping short chains let go wasn't enough. Without a mechanism that protects the parent backbone
+          and selectively stitches matching neighbors in order, beads simply form 2-bead dimers.
+        </p>
+      </div>
+      <div class="takeaway-card">
+        <div class="takeaway-num">Lesson 04</div>
+        <h4>Move Beyond Continuous 2.5D Springs</h4>
+        <p>
+          After two continuous-physics campaigns (Phonon-Matter and Tensegrity Chemistry), the highest-leverage
+          next move is testing fast <strong>discrete 3D lattice gases</strong>—such as <strong>Proposal J
+          (Photon-Loom)</strong> or <strong>Proposal G-Ext (Chiral Ring Templates)</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Final Decision on Proposal D</div>
+      <p>
+        <strong>On hold / set aside before scaling.</strong> Retain the exact energy-ledger repair and
+        bounce-subtracted clamping primitive; stop this 2.5D replication mechanism here until a substrate
+        demonstrates selective, template-preserving copying in small chambers.
+      </p>
+    </div>
+
+    <!-- TECHNICAL METHODS & DOWNLOADS -->
+    <details class="tech-drawer">
+      <summary>
+        <span>Technical Verification, Methods &amp; Raw Data Downloads</span>
+        <span style="font-size:0.8rem;color:var(--ink-muted)">Expand &darr;</span>
+      </summary>
+      <p style="font-size:0.88rem;color:var(--ink-muted);">
+        All code lives under <code>olive/proposals/d_tensegrity_25d/</code> (Zig 0.17.1 + Python 3.10+ stdlib).
+        Reproduce unit tests and controls with <code>zig build test --summary all</code> and
+        <code>zig build run -Doptimize=ReleaseFast -- run d_tensegrity_25d controls</code>, or re-run the
+        full 2,816-chamber campaign with <code>python3 proposals/d_tensegrity_25d/campaign.py --workers 8</code>.
+      </p>
+      <table class="clean-table">
+        <thead>
+          <tr><th>Audit Check</th><th>Result</th><th>Measured Evidence</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Exact conservative forces (<code>|F - (-&nabla;U)|</code>)</td><td>PASS</td><td><code>&lt; 1e-6</code> across all 5 terms (<code>zig build test</code>)</td></tr>
+          <tr><td>Replay determinism (observers OFF vs. ON)</td><td>PASS</td><td>Bit-identical physical + PRNG hash (<code>0xad7c18c30180bd63</code> + 5 recorded arms)</td></tr>
+          <tr><td>Reaction energy ledger</td><td>PASS</td><td>Peak reaction-batch residual <code>6.04 &times; 10<sup>&minus;14</sup></code>; 69,188 over-budget proposals rejected</td></tr>
+          <tr><td>Unpowered reactive quench (hot &amp; cold, zero barrier)</td><td>PASS</td><td>68 joins/68 cuts (hot) and 59 joins/59 cuts (cold); zero total-energy rise</td></tr>
+          <tr><td>Pump-off silent controls (256 chambers)</td><td>PASS</td><td><code>0</code> joins across all 256 pump-off runs</td></tr>
+          <tr><td>Timestep-halving sensitivity (<code>0.005</code> vs. <code>0.0025</code>)</td><td>PASS</td><td>Worst integration drift drops <code>0.0685 &rarr; 0.0160</code>; release counts consistent (<code>563</code> vs. <code>565</code>)</td></tr>
+          <tr><td>Segment non-crossing &amp; species conservation</td><td>PASS</td><td>Checked every step in all 2,816 small chambers; zero aborts</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.86rem;color:var(--ink-muted);margin-bottom:0;">
+        <strong>Download raw data &amp; full protocol:</strong>
+        <a href="data/summary.csv" download>44 group totals (CSV)</a> &middot;
+        <a href="data/worlds.csv" download>2,816 individual chambers (CSV)</a> &middot;
+        <a href="data/methods.md">Full protocol &amp; reproduction guide (Markdown)</a>
+      </p>
+    </details>
+
+    <footer>
+      <div><a href="../">&larr; Back to Olive Substrate Ledger</a></div>
+      <div><a href="../phonon-matter/">Read Experiment F: Phonon-Matter &rarr;</a></div>
+    </footer>
+  </main>
+
+  <script src="data/replays.js"></script>
+  <script src="data/release.js"></script>
+  <script>
+    (function () {
+      // Theme toggle matching craftlinks.art
+      var themeBtn = document.getElementById('theme-toggle');
+      function updateThemeLabel() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
+      }
+      updateThemeLabel();
+      themeBtn.addEventListener('click', function () {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var next = dark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+        updateThemeLabel();
+      });
+
+      var SP_COL = ['#e15a4b', '#469bdc', '#ebb941', '#55be8c', '#a587d2', '#7d8490'];
+      function minImg(d, L) {
+        if (d > 0.5 * L) return d - L;
+        if (d < -0.5 * L) return d + L;
+        return d;
+      }
+      function drawCircle(ctx, x, y, r, fill, stroke) {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+
+      var DATA = window.TENSEGRITY_REPLAYS;
+      if (DATA) {
+        // ===================================================================
+        // EXHIBIT 1A: P1 Ring Containment (Top-down + Side Cross-Section z)
+        // ===================================================================
+        (function () {
+          var topC = document.getElementById('p1-top');
+          var sideC = document.getElementById('p1-side');
+          var tctx = topC.getContext('2d');
+          var sctx = sideC.getContext('2d');
+          var scrub = document.getElementById('p1-scrub');
+          var stepEl = document.getElementById('p1-step');
+          var leakEl = document.getElementById('p1-leak-stat');
+          var zEl = document.getElementById('p1-z-stat');
+          var capEl = document.getElementById('p1-caption');
+          var playBtn = document.getElementById('p1-play');
+          var modeBtns = document.querySelectorAll('#p1-modes .sim-btn');
+
+          var mode = 'soft', frameIdx = 0, playing = true;
+          var CAPTIONS = {
+            soft: '<strong>Soft Floor (k<sub>z</sub> = 0.5):</strong> Because the purple ring is only one bead tall with no roof or floor, red beads bob up/down in the side view and hop right over the wall (9 of 12 escape here). Even the yellow 6-bead chain climbs onto the purple rim.',
+            mid: '<strong>Middle Floor (k<sub>z</sub> = 2.0):</strong> Tightening the vertical spring 4&times; shrinks vertical wiggle, yet 8 of 12 red monomers still squeeze over the purple wall—while strand crossing has already dropped to 25%.',
+            stiff: '<strong>Flat &amp; Stiff Floor (k<sub>z</sub> = 16.0):</strong> Look at the side view on the right—every bead is squashed flat into a single pancake plane. Zero beads escape (0/12), sealing the ring into a 2D prison where strands can no longer cross each other either.'
+          };
+
+          function drawP1() {
+            var ds = DATA.p1_rings[mode];
+            var fr = ds.frames[frameIdx];
+            var L = ds.lx, p = fr.p;
+            var W = topC.width, H = topC.height;
+
+            var r0x = p[0] / 100, r0y = p[1] / 100, rcx = 0, rcy = 0;
+            for (var i = 0; i < ds.n_ring; i++) {
+              rcx += r0x + minImg(p[i * 3] / 100 - r0x, L);
+              rcy += r0y + minImg(p[i * 3 + 1] / 100 - r0y, L);
+            }
+            rcx /= ds.n_ring; rcy /= ds.n_ring;
+
+            tctx.fillStyle = '#14171d';
+            tctx.fillRect(0, 0, W, H);
+            var scale = Math.min(W, H) / 20.5;
+            function tx(wx) { return W * 0.5 + minImg(wx - rcx, L) * scale; }
+            function ty(wy) { return H * 0.5 + minImg(wy - rcy, L) * scale; }
+
+            tctx.strokeStyle = 'rgba(205, 184, 240, 0.75)';
+            tctx.lineWidth = 2.2;
+            for (var i = 0; i < ds.n_ring; i++) {
+              var j = (i + 1) % ds.n_ring;
+              var x1 = tx(p[i * 3] / 100), y1 = ty(p[i * 3 + 1] / 100);
+              var x2 = tx(p[j * 3] / 100), y2 = ty(p[j * 3 + 1] / 100);
+              if (Math.hypot(x2 - x1, y2 - y1) < 60) {
+                tctx.beginPath(); tctx.moveTo(x1, y1); tctx.lineTo(x2, y2); tctx.stroke();
+              }
+            }
+            var pStart = ds.n_ring + ds.n_mono;
+            tctx.strokeStyle = 'rgba(255, 224, 130, 0.9)';
+            tctx.lineWidth = 2.6;
+            for (var k = 0; k < ds.n_poly - 1; k++) {
+              var a = pStart + k, b = a + 1;
+              var x1 = tx(p[a * 3] / 100), y1 = ty(p[a * 3 + 1] / 100);
+              var x2 = tx(p[b * 3] / 100), y2 = ty(p[b * 3 + 1] / 100);
+              if (Math.hypot(x2 - x1, y2 - y1) < 60) {
+                tctx.beginPath(); tctx.moveTo(x1, y1); tctx.lineTo(x2, y2); tctx.stroke();
+              }
+            }
+            var order = [];
+            for (var i = 0; i < ds.n_ring + ds.n_mono + ds.n_poly; i++) order.push(i);
+            order.sort(function (a, b) { return p[a * 3 + 2] - p[b * 3 + 2]; });
+            for (var oi = 0; oi < order.length; oi++) {
+              var idx = order[oi];
+              var col = idx < ds.n_ring ? '#a587d2' : (idx < pStart ? '#e15a4b' : '#ebb941');
+              var z = p[idx * 3 + 2] / 100;
+              var rad = Math.max(4.5, (0.46 + 0.08 * Math.max(-1.2, Math.min(1.2, z))) * scale);
+              drawCircle(tctx, tx(p[idx * 3] / 100), ty(p[idx * 3 + 1] / 100), rad, col, 'rgba(0,0,0,0.35)');
+            }
+
+            // Side view (x, z)
+            var SW = sideC.width, SH = sideC.height;
+            sctx.fillStyle = '#14171d';
+            sctx.fillRect(0, 0, SW, SH);
+            sctx.strokeStyle = 'rgba(255,255,255,0.14)';
+            sctx.setLineDash([4, 4]);
+            sctx.beginPath(); sctx.moveTo(0, SH * 0.5); sctx.lineTo(SW, SH * 0.5); sctx.stroke();
+            sctx.setLineDash([]);
+            var zScale = 36;
+            sctx.strokeStyle = 'rgba(165,135,210,0.22)';
+            sctx.beginPath(); sctx.moveTo(0, SH * 0.5 - zScale); sctx.lineTo(SW, SH * 0.5 - zScale); sctx.stroke();
+            sctx.beginPath(); sctx.moveTo(0, SH * 0.5 + zScale); sctx.lineTo(SW, SH * 0.5 + zScale); sctx.stroke();
+            sctx.fillStyle = 'rgba(255,255,255,0.45)';
+            sctx.font = '11px monospace';
+            sctx.fillText('z = +1 bead', 10, SH * 0.5 - zScale - 6);
+            sctx.fillText('z = 0 (floor)', 10, SH * 0.5 - 6);
+            sctx.fillText('z = -1 bead', 10, SH * 0.5 + zScale + 14);
+
+            function sx(wx) { return SW * 0.5 + minImg(wx - rcx, L) * scale; }
+            function sz(wz) { return SH * 0.5 - wz * zScale; }
+
+            for (var i = 0; i < ds.n_ring; i++) {
+              drawCircle(sctx, sx(p[i * 3] / 100), sz(p[i * 3 + 2] / 100), 6.2, 'rgba(165,135,210,0.65)', null);
+            }
+            sctx.strokeStyle = 'rgba(255,224,130,0.85)';
+            sctx.lineWidth = 2.5;
+            for (var k = 0; k < ds.n_poly - 1; k++) {
+              var a = pStart + k, b = a + 1;
+              var x1 = sx(p[a * 3] / 100), y1 = sz(p[a * 3 + 2] / 100);
+              var x2 = sx(p[b * 3] / 100), y2 = sz(p[b * 3 + 2] / 100);
+              if (Math.abs(x2 - x1) < 60) {
+                sctx.beginPath(); sctx.moveTo(x1, y1); sctx.lineTo(x2, y2); sctx.stroke();
+              }
+            }
+            for (var k = 0; k < ds.n_poly; k++) {
+              var idx = pStart + k;
+              drawCircle(sctx, sx(p[idx * 3] / 100), sz(p[idx * 3 + 2] / 100), 7.2, '#ebb941', 'rgba(0,0,0,0.4)');
+            }
+            for (var m = 0; m < ds.n_mono; m++) {
+              var idx = ds.n_ring + m;
+              drawCircle(sctx, sx(p[idx * 3] / 100), sz(p[idx * 3 + 2] / 100), 6.6, '#e15a4b', 'rgba(0,0,0,0.4)');
+            }
+
+            scrub.value = frameIdx;
+            stepEl.textContent = 'step ' + fr.s;
+            leakEl.textContent = 'Escaped: ' + fr.mo + ' / 12';
+            leakEl.className = 'pane-stat ' + (fr.mo >= 4 ? 'bad' : (fr.mo === 0 ? 'good' : 'warn'));
+            zEl.textContent = 'k_z = ' + ds.kz.toFixed(1);
+          }
+
+          modeBtns.forEach(function (b) {
+            b.addEventListener('click', function () {
+              modeBtns.forEach(function (x) { x.classList.remove('active'); });
+              b.classList.add('active');
+              mode = b.getAttribute('data-mode');
+              frameIdx = 0;
+              capEl.innerHTML = CAPTIONS[mode];
+              drawP1();
+            });
+          });
+          playBtn.addEventListener('click', function () {
+            playing = !playing;
+            playBtn.textContent = playing ? 'Pause' : 'Play';
+          });
+          scrub.addEventListener('input', function () {
+            playing = false; playBtn.textContent = 'Play';
+            frameIdx = parseInt(scrub.value, 10);
+            drawP1();
+          });
+          drawP1();
+          setInterval(function () {
+            if (!playing) return;
+            frameIdx = (frameIdx + 1) % DATA.p1_rings[mode].frames.length;
+            drawP1();
+          }, 120);
+        })();
+
+        // ===================================================================
+        // EXHIBIT 1B: Strand X-Crossing
+        // ===================================================================
+        (function () {
+          var cSoft = document.getElementById('p1c-soft').getContext('2d');
+          var cStiff = document.getElementById('p1c-stiff').getContext('2d');
+          var scrub = document.getElementById('p1c-scrub');
+          var stepEl = document.getElementById('p1c-step');
+          var playBtn = document.getElementById('p1c-play');
+          var frameIdx = 0, playing = true;
+
+          function drawCross(ctx, ds) {
+            var W = ctx.canvas.width, H = ctx.canvas.height;
+            var fr = ds.frames[frameIdx], p = fr.p;
+            ctx.fillStyle = '#14171d';
+            ctx.fillRect(0, 0, W, H);
+            var splitY = 138;
+            ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+            ctx.beginPath(); ctx.moveTo(0, splitY); ctx.lineTo(W, splitY); ctx.stroke();
+            ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            ctx.font = '10px monospace';
+            ctx.fillText('TOP VIEW (x, y)', 8, 14);
+            ctx.fillText('SIDE VIEW (x, z)', 8, splitY + 14);
+
+            function sx(wx) { return 24 + (wx - 3.5) * 16.5; }
+            function sy(wy) { return 70 + (wy - 12.0) * 10.2; }
+            function sz(wz) { return splitY + 46 - wz * 22; }
+
+            function drawStrand(start, count, col, isSide) {
+              ctx.strokeStyle = col;
+              ctx.lineWidth = 2.6;
+              ctx.beginPath();
+              for (var i = 0; i < count; i++) {
+                var k = start + i;
+                var x = sx(p[k * 3] / 100);
+                var y = isSide ? sz(p[k * 3 + 2] / 100) : sy(p[k * 3 + 1] / 100);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+              for (var i = 0; i < count; i++) {
+                var k = start + i;
+                var x = sx(p[k * 3] / 100);
+                var y = isSide ? sz(p[k * 3 + 2] / 100) : sy(p[k * 3 + 1] / 100);
+                drawCircle(ctx, x, y, 5.2, col, 'rgba(0,0,0,0.4)');
+              }
+            }
+            ctx.fillStyle = 'rgba(70,155,220,0.55)';
+            ctx.fillText('push →', 24, 58);
+            drawStrand(0, 10, '#e15a4b', false);
+            drawStrand(10, 6, '#469bdc', false);
+            drawStrand(0, 10, '#e15a4b', true);
+            drawStrand(10, 6, '#469bdc', true);
+          }
+
+          function render() {
+            drawCross(cSoft, DATA.p1_cross.soft);
+            drawCross(cStiff, DATA.p1_cross.stiff);
+            scrub.value = frameIdx;
+            stepEl.textContent = 'step ' + DATA.p1_cross.soft.frames[frameIdx].s;
+          }
+          playBtn.addEventListener('click', function () {
+            playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play';
+          });
+          scrub.addEventListener('input', function () {
+            playing = false; playBtn.textContent = 'Play';
+            frameIdx = parseInt(scrub.value, 10); render();
+          });
+          render();
+          setInterval(function () {
+            if (!playing) return;
+            frameIdx = (frameIdx + 1) % DATA.p1_cross.soft.frames.length;
+            render();
+          }, 120);
+        })();
+
+        // ===================================================================
+        // EXHIBIT 2: Welding-Tar Storm vs. Filtered Clamping
+        // ===================================================================
+        (function () {
+          var cRaw = document.getElementById('p2-raw').getContext('2d');
+          var cFilt = document.getElementById('p2-filt').getContext('2d');
+          var rawStat = document.getElementById('p2-raw-stat');
+          var filtStat = document.getElementById('p2-filt-stat');
+          var scrub = document.getElementById('p2-scrub');
+          var stepEl = document.getElementById('p2-step');
+          var playBtn = document.getElementById('p2-play');
+          var frameIdx = 0, playing = true;
+
+          function drawSoup(ctx, ds, statEl) {
+            var W = ctx.canvas.width, H = ctx.canvas.height;
+            var fr = ds.frames[frameIdx];
+            var prev = frameIdx > 0 ? ds.frames[frameIdx - 1] : null;
+            var L = ds.lx, sc = W / L, p = fr.p, sp = ds.sp;
+            ctx.fillStyle = '#14171d';
+            ctx.fillRect(0, 0, W, H);
+
+            var prevSet = {};
+            if (prev) {
+              for (var k = 0; k < prev.b.length; k += 2) prevSet[prev.b[k] + '_' + prev.b[k + 1]] = true;
+            }
+            for (var k = 0; k < fr.b.length; k += 2) {
+              var a = fr.b[k], b = fr.b[k + 1];
+              var x1 = p[a * 2] / 100, y1 = p[a * 2 + 1] / 100;
+              var x2 = p[b * 2] / 100, y2 = p[b * 2 + 1] / 100;
+              if (Math.abs(x2 - x1) > L * 0.4 || Math.abs(y2 - y1) > L * 0.4) continue;
+              var isSpec = sp[a] === 5;
+              var isNew = !isSpec && prev && !prevSet[a + '_' + b];
+              ctx.strokeStyle = isSpec ? 'rgba(140,148,160,0.45)' : (isNew ? '#ffe066' : 'rgba(255,255,255,0.92)');
+              ctx.lineWidth = isSpec ? 1.8 : (isNew ? 4.4 : 2.8);
+              ctx.beginPath(); ctx.moveTo(x1 * sc, y1 * sc); ctx.lineTo(x2 * sc, y2 * sc); ctx.stroke();
+              if (isNew) {
+                drawCircle(ctx, 0.5 * (x1 + x2) * sc, 0.5 * (y1 + y2) * sc, 11, 'rgba(255,224,102,0.34)', null);
+              }
+            }
+            for (var i = 0; i < sp.length; i++) {
+              var x = (p[i * 2] / 100) * sc, y = (p[i * 2 + 1] / 100) * sc;
+              var isSpec = sp[i] === 5;
+              drawCircle(ctx, x, y, isSpec ? 4.6 : 6.4, SP_COL[sp[i]], isSpec ? null : 'rgba(0,0,0,0.35)');
+            }
+            statEl.textContent = 'Accidental welds: ' + fr.lig;
+            statEl.className = 'pane-stat ' + (fr.lig >= 8 ? 'bad' : (fr.lig === 0 ? 'good' : 'warn'));
+          }
+
+          function render() {
+            drawSoup(cRaw, DATA.p2_soup.raw, rawStat);
+            drawSoup(cFilt, DATA.p2_soup.filtered, filtStat);
+            scrub.value = frameIdx;
+            stepEl.textContent = 'step ' + DATA.p2_soup.raw.frames[frameIdx].s;
+          }
+          playBtn.addEventListener('click', function () {
+            playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play';
+          });
+          scrub.addEventListener('input', function () {
+            playing = false; playBtn.textContent = 'Play';
+            frameIdx = parseInt(scrub.value, 10); render();
+          });
+          render();
+          setInterval(function () {
+            if (!playing) return;
+            frameIdx = (frameIdx + 1) % DATA.p2_soup.raw.frames.length;
+            render();
+          }, 125);
+        })();
+
+        // ===================================================================
+        // EXHIBIT 3: Hot-Vent Paradox (3 Molecules x 3 Temperatures)
+        // ===================================================================
+        (function () {
+          var cDup = document.getElementById('p3-dup').getContext('2d');
+          var cF20 = document.getElementById('p3-f20').getContext('2d');
+          var cL4 = document.getElementById('p3-l4').getContext('2d');
+          var dupStat = document.getElementById('p3-dup-stat');
+          var f20Stat = document.getElementById('p3-f20-stat');
+          var l4Stat = document.getElementById('p3-l4-stat');
+          var scrub = document.getElementById('p3-scrub');
+          var stepEl = document.getElementById('p3-step');
+          var capEl = document.getElementById('p3-caption');
+          var playBtn = document.getElementById('p3-play');
+          var modeBtns = document.querySelectorAll('#p3-modes .sim-btn');
+
+          var mode = 'cool', frameIdx = 0, playing = true;
+          var CAPTIONS = {
+            cool: '<strong>Cool (T = 0.25):</strong> Every chain stays intact—and the red-and-blue zipper stays locked shut (8/8 aligned). Nothing separates to start a second generation.',
+            warm: '<strong>Warm (T = 1.00):</strong> The red-and-blue zipper still clings together (5/8 aligned), while the 20-bead purple fold is already wobbling loose.',
+            hot: '<strong>Hot (T = 1.65):</strong> The 20-bead purple catalyst unravels completely and <strong>snaps into fragments</strong> (10/19 bonds left; 0% survive unbroken across 16 trials), while the 4-bead strand stays intact (3/3 bonds)—and across 16 trials, only 6.3% of zippers even reach full zero-contact separation!'
+          };
+
+          function drawMolecule(ctx, coords, bonds, colors, L, bgTint) {
+            var W = ctx.canvas.width, H = ctx.canvas.height;
+            ctx.fillStyle = bgTint;
+            ctx.fillRect(0, 0, W, H);
+            var n = coords.length / 2;
+            var x0 = coords[0] / 100, y0 = coords[1] / 100, cx = 0, cy = 0;
+            for (var i = 0; i < n; i++) {
+              cx += x0 + minImg(coords[i * 2] / 100 - x0, L);
+              cy += y0 + minImg(coords[i * 2 + 1] / 100 - y0, L);
+            }
+            cx /= n; cy /= n;
+            var sc = W / 15.0;
+            function mx(wx) { return W * 0.5 + minImg(wx - cx, L) * sc; }
+            function my(wy) { return H * 0.5 + minImg(wy - cy, L) * sc; }
+
+            ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+            ctx.lineWidth = 2.6;
+            for (var k = 0; k < bonds.length; k += 2) {
+              var a = bonds[k], b = bonds[k + 1];
+              var x1 = mx(coords[a * 2] / 100), y1 = my(coords[a * 2 + 1] / 100);
+              var x2 = mx(coords[b * 2] / 100), y2 = my(coords[b * 2 + 1] / 100);
+              if (Math.hypot(x2 - x1, y2 - y1) < 55) {
+                ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+              }
+            }
+            for (var i = 0; i < n; i++) {
+              drawCircle(ctx, mx(coords[i * 2] / 100), my(coords[i * 2 + 1] / 100), 7.2, colors[i], 'rgba(0,0,0,0.4)');
+            }
+          }
+
+          var dupBonds = [0,1,1,2,2,3,3,4,4,5,5,6,6,7, 8,9,9,10,10,11,11,12,12,13,13,14,14,15];
+          var dupCols = [];
+          for (var i = 0; i < 8; i++) dupCols.push('#e15a4b');
+          for (var i = 0; i < 8; i++) dupCols.push('#469bdc');
+          var f20Cols = []; for (var i = 0; i < 20; i++) f20Cols.push('#a587d2');
+          var l4Cols = ['#e15a4b','#e15a4b','#e15a4b','#e15a4b'];
+
+          function render() {
+            var ds = DATA.p3_heat[mode];
+            var fr = ds.frames[frameIdx];
+            var bg = mode === 'cool' ? '#141923' : (mode === 'warm' ? '#1f1916' : '#2b1613');
+            drawMolecule(cDup, fr.d, dupBonds, dupCols, ds.lx, bg);
+            drawMolecule(cF20, fr.f, fr.fbonds, f20Cols, ds.lx, bg);
+            drawMolecule(cL4, fr.l4, fr.l4b, l4Cols, ds.lx, bg);
+
+            dupStat.textContent = fr.dp <= 2 ? ('Unaligned (' + fr.dp + '/8)') : ('Aligned: ' + fr.dp + '/8');
+            dupStat.className = 'pane-stat ' + (fr.dp <= 2 ? 'warn' : 'good');
+            var broken20 = 19 - fr.fb;
+            f20Stat.textContent = broken20 > 0 ? ('SNAPPED! (' + fr.fb + '/19)') : ('Fold: ' + fr.fc + '/8 | 19/19');
+            f20Stat.className = 'pane-stat ' + (broken20 > 0 ? 'bad' : (fr.fc <= 4 ? 'warn' : 'good'));
+            l4Stat.textContent = fr.sb === 3 ? 'Intact (3/3)' : ('Broken (' + fr.sb + '/3)');
+            l4Stat.className = 'pane-stat ' + (fr.sb === 3 ? 'good' : 'bad');
+
+            scrub.value = frameIdx;
+            stepEl.textContent = 'step ' + fr.s;
+          }
+
+          modeBtns.forEach(function (b) {
+            b.addEventListener('click', function () {
+              modeBtns.forEach(function (x) { x.classList.remove('active'); });
+              b.classList.add('active');
+              mode = b.getAttribute('data-mode');
+              frameIdx = 0;
+              capEl.innerHTML = CAPTIONS[mode];
+              render();
+            });
+          });
+          playBtn.addEventListener('click', function () {
+            playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play';
+          });
+          scrub.addEventListener('input', function () {
+            playing = false; playBtn.textContent = 'Play';
+            frameIdx = parseInt(scrub.value, 10); render();
+          });
+          render();
+          setInterval(function () {
+            if (!playing) return;
+            frameIdx = (frameIdx + 1) % DATA.p3_heat[mode].frames.length;
+            render();
+          }, 125);
+        })();
+      }
+
+      // =====================================================================
+      // EXHIBIT 4A & 4B: 2,816-Chamber Binding & Release Follow-Up (`dataset`)
+      // =====================================================================
+      if (typeof dataset !== 'undefined') {
+        var el = function (id) { return document.getElementById(id); };
+        var names = {
+          mixed: 'Mixed chain (Switch)',
+          strong: 'Always strong (1.4)',
+          weak: 'Always weak (0.4)',
+          repeat: 'Alternating ACACACAC',
+          blocks: 'Two blocks AAAACCCC',
+          shuffle: 'Shuffled ACCAACCA',
+          cut: 'Cut seed (3+3+2)',
+          soup: 'Unlinked starting beads',
+          silent: 'Energy pump off',
+          no_force: 'Compression off',
+          reverse: 'Reversed storage'
+        };
+        var selected = 'strong';
+
+        function drawBarChart() {
+          var m = el('metric').value;
+          var rows = dataset.groups.filter(function (r) {
+            return r.scale === el('scale').value && r.supply === el('supply').value;
+          });
+          var max = Math.max(1, Math.max.apply(null, rows.map(function (r) { return +r[m]; })));
+          var host = el('chart');
+          host.replaceChildren();
+          Object.keys(names).forEach(function (name) {
+            var r = rows.find(function (x) { return x.arm === name; });
+            if (!r) return;
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'bar ' + (name === 'mixed' ? 'mainbar' : '');
+            b.setAttribute('aria-pressed', String(selected === name));
+            b.innerHTML = '<span>' + names[name] + '</span><span class="track"><i style="width:' + (100 * (+r[m]) / max) + '%"></i></span><b>' + r[m] + '</b>';
+            b.onclick = function () { selected = name; drawBarChart(); };
+            host.appendChild(b);
+          });
+          var a = rows.find(function (r) { return r.arm === 'mixed'; });
+          var b = rows.find(function (r) { return r.arm === selected; });
+          if (!a || !b) return;
+          var mean = (+a[m] - (+b[m])) / 64;
+          var margin = +b[m + '_margin'];
+          el('note').textContent = selected === 'mixed'
+            ? 'Mixed chain (Switch ON): ' + a[m] + ' total events across 64 runs. Click any other bar to compare.'
+            : 'Mixed chain minus ' + names[selected] + ': ' + (mean > 0 ? '+' : '') + mean.toFixed(2) + ' per chamber' +
+              (Number.isFinite(margin) ? '  (approx. 95% interval ' + (mean - margin).toFixed(2) + ' to ' + (mean + margin).toFixed(2) + ')' : '');
+        }
+        ['supply', 'metric', 'scale'].forEach(function (id) { el(id).onchange = drawBarChart; });
+        drawBarChart();
+
+        var mctx = el('movie').getContext('2d');
+        var mCols = { A: '#fe9476', B: '#79c6ff', C: '#f6d375', D: '#83dab4', H: '#c1a2ed' };
+        var mDesc = {
+          mixed: 'Loose beads stick strongly (1.4). Once both partners have joined chains, their attraction drops to 0.4 so new chains can drift free.',
+          strong: 'Complementary contacts stay strongly sticky (1.4) even after joining chains.',
+          weak: 'Complementary contacts stay gently weak (0.4) the entire time.',
+          repeat: 'Same let-go switch, tested on a boring alternating ACACACAC starting chain.',
+          silent: 'Warm bath stays on, but the vent supplies zero stored energy charge (confirms zero bonds form).'
+        };
+
+        function drawMovie() {
+          var arm = el('arm').value;
+          var film = dataset.films[arm];
+          var frameData = film.frames[+el('frame').value];
+          var time = frameData[0], bonds = frameData[1], p = frameData[2];
+
+          el('armdesc').textContent = mDesc[arm];
+          el('time').textContent = 't ' + time.toFixed(1);
+          el('sequence').textContent = film.seq.slice(0, 8);
+          el('charges').textContent = p.filter(function (b) { return b[2]; }).length;
+          el('links').textContent = bonds.length;
+          el('left').textContent = bonds.filter(function (e) {
+            return (e % 48) < 8 && Math.floor(e / 48) + 1 === (e % 48);
+          }).length + ' / 7';
+
+          mctx.setTransform(1000 / 1350, 0, 0, 1000 / 1350, 0, 0);
+          var bg = mctx.createLinearGradient(0, 0, 1350, 0);
+          ['#10202d', '#162537', '#3d2c30', '#162537', '#10202d'].forEach(function (c, i) { bg.addColorStop(i / 4, c); });
+          mctx.fillStyle = bg;
+          mctx.fillRect(0, 0, 1350, 1350);
+
+          mctx.strokeStyle = 'rgba(248, 197, 128, 0.35)';
+          mctx.lineWidth = 2;
+          mctx.setLineDash([12, 12]);
+          [405, 945].forEach(function (x) {
+            mctx.beginPath(); mctx.moveTo(x, 0); mctx.lineTo(x, 1350); mctx.stroke();
+          });
+          mctx.setLineDash([]);
+
+          [-1350, 0, 1350].forEach(function (dx) {
+            [-1350, 0, 1350].forEach(function (dy) {
+              mctx.save();
+              mctx.translate(dx, dy);
+              bonds.forEach(function (e) {
+                var p1 = p[Math.floor(e / 48)], p2 = p[e % 48];
+                var x = p1[0], y = p1[1];
+                var u = p2[0] - Math.round((p2[0] - x) / 1350) * 1350;
+                var v = p2[1] - Math.round((p2[1] - y) / 1350) * 1350;
+                mctx.beginPath(); mctx.moveTo(x, y); mctx.lineTo(u, v);
+                mctx.lineWidth = 12; mctx.strokeStyle = '#e7e9ef'; mctx.stroke();
+              });
+              p.forEach(function (pt, i) {
+                var x = pt[0], y = pt[1], q = pt[2];
+                if (x + dx < -60 || x + dx > 1410 || y + dy < -60 || y + dy > 1410) return;
+                mctx.beginPath(); mctx.arc(x, y, 40, 0, Math.PI * 2);
+                mctx.fillStyle = mCols[film.seq[i]]; mctx.fill();
+                mctx.lineWidth = 5; mctx.strokeStyle = '#152331'; mctx.stroke();
+                if (i < 8) {
+                  mctx.beginPath(); mctx.arc(x, y, 47, 0, Math.PI * 2);
+                  mctx.strokeStyle = '#ffffff'; mctx.lineWidth = 5; mctx.stroke();
+                }
+                mctx.font = 'bold 36px system-ui';
+                mctx.textAlign = 'center';
+                mctx.fillStyle = '#10202d';
+                mctx.fillText(film.seq[i], x, y + 13);
+                if (q) {
+                  mctx.beginPath(); mctx.arc(x + 31, y - 32, 14, 0, Math.PI * 2);
+                  mctx.fillStyle = '#ffd151'; mctx.fill();
+                  mctx.strokeStyle = '#533607'; mctx.lineWidth = 4; mctx.stroke();
+                }
+              });
+              mctx.restore();
+            });
+          });
+        }
+
+        var movieTimer = null;
+        function pauseMovie() {
+          clearInterval(movieTimer);
+          movieTimer = null;
+          el('play').textContent = 'Play';
+        }
+        el('play').onclick = function () {
+          if (movieTimer) { pauseMovie(); return; }
+          if (+el('frame').value === 150) el('frame').value = 0;
+          el('play').textContent = 'Pause';
+          movieTimer = setInterval(function () {
+            el('frame').value = +el('frame').value + 1;
+            drawMovie();
+            if (+el('frame').value === 150) pauseMovie();
+          }, 110);
+        };
+        el('frame').oninput = function () { pauseMovie(); drawMovie(); };
+        el('arm').onchange = drawMovie;
+        drawMovie();
+      }
+    })();
+  </script>
+</body>
+</html>
