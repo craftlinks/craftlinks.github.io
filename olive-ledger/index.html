@@ -284,8 +284,8 @@
             <td><strong>Ballistic Flux-Cavity Lattice Gas</strong><br /><em>&ldquo;Photon-Loom&rdquo; &middot; Path 1</em></td>
             <td><span class="badge badge-round">R4</span></td>
             <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
-            <td><span class="badge badge-mvp">Brief ready</span></td>
-            <td>Optical second law (Liouville) prevents passive mirrors from concentrating flux; 1-atom reflector beats a 30-atom cavity.</td>
+            <td><span class="badge badge-ext">MVP tested</span></td>
+            <td>Passive mirrors strictly darken interiors (0.02&times;&ndash;0.05&times;); inelastic fluorescence legally hits 14&times;&ndash;20&times; at 77 MCUPS, but uncopyable mirrors &amp; wall decay still block replication.</td>
           </tr>
           <tr class="clickable-row" data-round="r4" data-target="prop-k">
             <td><strong>K</strong></td>
@@ -1211,10 +1211,9 @@
           <span class="card-nick">&ldquo;Photon-Loom&rdquo; &middot; Path 1</span>
         </div>
         <div class="card-meta">
-          
-          <span class="badge badge-mvp">MVP Pending</span>
+          <span class="badge badge-ext">MVP tested</span>
           <span class="score-cell">Novelty 6.5 / 10</span>
-          <span class="badge badge-kill">PREDICTED FAIL</span>
+          <span class="badge badge-kill">SET ASIDE</span>
         </div>
       </div>
 
@@ -1225,15 +1224,30 @@
             <p>Abandon wet biochemistry completely: build a GPU-friendly 3D lattice gas where conserved fuel packets travel in straight lines like photons, bouncing off mirror atoms. The bet is that organisms evolve hollow pinhole micro-mirrors to trap and focus two-photon hotspots inside.</p>
           </div>
           <div class="plain-col">
-            <div class="plain-col-label break">Why We Predict It Breaks</div>
-            <p>By Liouville&rsquo;s theorem (conservation of &eacute;tendue), passive mirrors cannot make a cavity brighter than the light source&mdash;every extra bounce only loses photons to decay, so a hollow cavity is darker than the open soup (and under a directional beam, a single mirror atom beats a 30-atom cavity). Mirror atoms also lack complementary partners and cannot be template-copied.</p>
+            <div class="plain-col-label break">What the Experiments Found</div>
+            <p>Passive mirrors obeyed Liouville&rsquo;s theorem exactly (18&times;&ndash;61&times; darker inside, and 1 mirror atom beat a 35-atom box). Switching to <em>inelastic Stokes fluorescence</em> legally broke the brightness limit (14&times;&ndash;20&times; brighter in 2D, 13.5&times; in 3D) at 77M cell-updates/sec, but uncopyable mirror atoms, heat-lamp tar, and thermal wall breakup still yielded <strong>0 daughter cavities</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="empirical-box">
+        <img src="photon-loom/img/p1b_inelastic_thumb.png" alt="Real Zig heatmap of a teal dichroic pinhole cavity glowing bright with trapped red photons" class="empirical-img" width="168" height="168" />
+        <div>
+          <div class="empirical-kicker">Complete Visual Campaign &mdash; Passive vs. Fluorescence Optics (2D &amp; 3D)</div>
+          <ul class="empirical-list">
+            <li><strong>Liouville Confirmed / Legally Bypassed:</strong> Passive <code>R</code> pinhole boxes dropped to <code>0.047&times;</code> (2D) and <code>0.016&times;</code> (3D) density, and a 1-atom reflector beat a 35-atom box. Inelastic Stokes fluorescence (<code>F<sub>blue</sub> &rarr; F<sub>red</sub> + heat</code> inside dichroic <code>D</code> walls) reached <strong>14.3&times;&ndash;20.0&times;</strong> (2D) and <strong>13.5&times;</strong> (3D) with <code>0</code> ledger residual.</li>
+            <li><strong>Fragility vs. Species Gap:</strong> Ballistic focusing collapsed to <code>0.0%</code> on a 1-voxel shift (while fluorescence kept <code>83.9%</code> with a 1-voxel crack), yet free-feed chemistry produced <code>0</code> templated <code>R/T</code> mirror copies alongside <code>94.5&ndash;158.4</code> tar bonds.</li>
+            <li><strong>Speed vs. Structural Collapse:</strong> 4-byte packed cells hit <strong>77.0 MCUPS</strong> on 1 CPU thread (<code>64&sup3;</code>), but <code>C05</code> bond decay collapsed mobile walls (<code>13.65&times; &rarr; 0.29&times;</code>) and 4-atom parasites fully reptated through 1-voxel pinholes in <code>28.1%</code> of trials.</li>
+          </ul>
+          <div class="report-cta-row">
+            <a href="photon-loom/" class="report-cta-btn">Read complete visual guide &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="card-footer-strip">
         <span>Zig MVP folder: <code>olive/proposals/j_photon_loom/</code></span>
-        <span>Empirical verification: awaiting MVP run</span>
+        <span>Empirical verification: complete (<a href="photon-loom/">interactive visual report</a>)</span>
       </div>
 
       <details class="audit-drawer">

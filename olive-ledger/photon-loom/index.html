@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Complete visual tutorial report on Olive Experiment J (Photon-Loom): real Zig simulations testing passive pinhole mirror cavities, Liouville's brightness limit, inelastic Stokes fluorescence traps, 1-atom retroreflector shortcuts, and mobile wall collapse." />
+  <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
+  <title>Photon-Loom — Can Tiny Mirror Boxes Trap Light to Power Life? | CraftLinks</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --nav-bg: #f3efe6;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
+      --canvas-bg: #13171e;
+      --ink: #1d2228;
+      --ink-strong: #14181d;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1d5b8c;
+      --accent-soft: #f0f6fb;
+      --accent-underline: #b8d0e4;
+      --accent-hover: #b83227;
+      --crimson: #b83227;
+      --crimson-soft: #fdf2f1;
+      --emerald: #1f7a4c;
+      --emerald-soft: #eef8f2;
+      --amber: #b36b00;
+      --amber-soft: #fef8eb;
+      --teal: #0f7b72;
+      --teal-soft: #ebf7f6;
+      --purple: #6b4c9a;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --nav-bg: #1a1d21;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --canvas-bg: #0f1319;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-soft: #1b2836;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+        --crimson: #e2786f;
+        --crimson-soft: #2e1d1d;
+        --emerald: #52c184;
+        --emerald-soft: #182b22;
+        --amber: #e2a447;
+        --amber-soft: #2d2416;
+        --teal: #4fd1c5;
+        --teal-soft: #142a29;
+        --purple: #b392e8;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --nav-bg: #1a1d21;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --canvas-bg: #0f1319;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-soft: #1b2836;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
+      --crimson: #e2786f;
+      --crimson-soft: #2e1d1d;
+      --emerald: #52c184;
+      --emerald-soft: #182b22;
+      --amber: #e2a447;
+      --amber-soft: #2d2416;
+      --teal: #4fd1c5;
+      --teal-soft: #142a29;
+      --purple: #b392e8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16.5px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Navigation */
+    .site-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .site-nav-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .breadcrumbs a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    .breadcrumbs a.brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--ink-strong);
+      font-weight: 700;
+    }
+
+    .breadcrumbs img { width: 18px; height: 18px; display: block; }
+
+    .theme-toggle {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Layout */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.95rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      color: var(--ink-strong);
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 68ch;
+      margin: 0 0 1.4rem;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.7rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+
+    .pill.crimson { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }
+    .pill.emerald { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .pill.amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .pill.teal { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      line-height: 1.25;
+      color: var(--ink-strong);
+      margin: 3.3rem 0 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      color: var(--ink-strong);
+      margin: 1.8rem 0 0.5rem;
+    }
+
+    p { margin: 0 0 1.05rem; max-width: 76ch; }
+    strong { color: var(--ink-strong); }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-underline);
+    }
+
+    a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.08em 0.35em;
+      border-radius: 4px;
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.4rem 0 1.8rem;
+    }
+
+    .callout.crimson { border-left-color: var(--crimson); background: var(--crimson-soft); }
+    .callout.emerald { border-left-color: var(--emerald); background: var(--emerald-soft); }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink-strong);
+      margin-bottom: 0.45rem;
+    }
+
+    .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+    .callout ul { margin: 0.45rem 0 0; padding-left: 1.25rem; }
+    .callout li { margin-bottom: 0.42rem; }
+
+    /* Table of contents */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.05rem 1.3rem;
+      margin: 1.6rem 0 2.2rem;
+    }
+
+    .toc-title {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.35rem 1.5rem;
+      font-size: 0.92rem;
+    }
+
+    /* Species Legend Cards */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.2rem 0 1.8rem;
+    }
+
+    @media (max-width: 680px) {
+      .legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .legend-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .legend-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin-bottom: 0.25rem;
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      flex: 0 0 13px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    /* Interactive Exhibit Frames */
+    .exhibit {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.15rem 1.2rem 1.25rem;
+      margin: 1.6rem 0 2.2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .exhibit-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .exhibit-label {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .exhibit-title {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0.1rem 0 0;
+    }
+
+    .exhibit-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0 0 0.95rem;
+      max-width: none;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.75rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    .btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-strong);
+      border-radius: 6px;
+      padding: 0.34rem 0.72rem;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .scrubber-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1 1 180px;
+      min-width: 160px;
+    }
+
+    .scrubber-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .frame-readout {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .seg-group .btn {
+      border: none;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .seg-group .btn:last-child { border-right: none; }
+
+    /* Pane grids — strictly aligned bottom edges */
+    .pane-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      align-items: stretch;
+    }
+
+    .pane-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 760px) {
+      .pane-grid-3, .pane-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .pane {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.7rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .pane-title {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--ink-strong);
+      line-height: 1.25;
+    }
+
+    .pane-badge {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+    }
+
+    .pane-badge.bad { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }
+    .pane-badge.good { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .pane-badge.warn { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+    .pane-stat {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.5rem;
+      min-height: 1.25em;
+    }
+
+    canvas.sim-canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border-strong);
+      margin-top: auto;
+      image-rendering: pixelated;
+    }
+
+    .canvas-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.05rem;
+      margin-top: 0.75rem;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+    }
+
+    .canvas-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.2rem 0 1.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      padding: 0.52rem 0.66rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-family: var(--mono); font-size: 0.82rem; }
+    tr.highlight td { background: var(--teal-soft); font-weight: 600; }
+
+    /* SVG Bar Chart */
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 1.3rem 0 1.8rem;
+    }
+
+    .chart-box svg { width: 100%; height: auto; display: block; }
+    .svg-label { fill: var(--ink-strong); font-family: var(--sans); font-size: 13px; font-weight: 600; }
+    .svg-sub { fill: var(--ink-muted); font-family: var(--mono); font-size: 11px; }
+    .svg-grid { stroke: var(--border); stroke-width: 1; }
+    .svg-bar-f { fill: #7c8a99; }
+    .svg-bar-d { fill: #c47a34; }
+    .svg-bar-j { fill: #1f7a4c; }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <div class="breadcrumbs">
+        <a class="brand" href="../../"><img src="../../alabs.svg" alt="" />CraftLinks</a>
+        <span>/</span>
+        <a href="../">Olive Ledger</a>
+        <span>/</span>
+        <span>Photon-Loom (J)</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="kicker">Olive Experimental Report &middot; Proposal J (Round 4 &middot; Path 1)</div>
+    <h1>Photon-Loom: Can Tiny Mirror Boxes Trap Light to Power Life?</h1>
+    <p class="subtitle">
+      A visual, ground-up tour of our third experimental campaign. We built an integer optical lattice gas in Zig to test whether hollow mirror boxes can focus ballistic light into chemical hotspots&mdash;and discovered both why passive mirrors fail and how <em>inelastic fluorescence</em> legally breaks the brightness trap.
+    </p>
+
+    <div class="meta-pills">
+      <span class="pill crimson">Verdict: Passive J Fails (P1&ndash;P4 Confirmed)</span>
+      <span class="pill teal">Discovery: Inelastic Fluorescence Beats Liouville (13&times;&ndash;20&times;)</span>
+      <span class="pill emerald">Speed: 77M cell-updates/sec (1 CPU thread)</span>
+      <span class="pill amber">Exact Integer Ledger Residual: 0</span>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">The 60-Second Takeaway</div>
+      <p>
+        Our first two experiments (<a href="../phonon-matter/">Phonon-Matter</a> and <a href="../tensegrity-chemistry/">Tensegrity Chemistry</a>) used continuous forces and hit a severe speed wall (~3.6 million particle-steps per second). <strong>Proposal J</strong> tried a radical escape: throw out wet biochemistry completely and use a blazingly fast integer grid where packets of light (<em>photons</em>) fly in straight lines, bounce off mirror atoms, and trigger chemical bonds whenever <strong>two photons collide at the same voxel</strong>.
+      </p>
+      <ul>
+        <li><strong>The speed bet paid off enormously:</strong> packing every cell into 4 bytes runs at <strong>77 million cell-updates per second</strong> on a single CPU thread (~20&times; faster per degree of freedom than our continuous physics engines).</li>
+        <li><strong>The passive mirror bet failed exactly as physics predicted:</strong> by <em>Liouville&rsquo;s theorem</em>, passive mirrors can never make the inside of a pinhole box brighter than the outside. Our passive boxes were <strong>18&times;&ndash;61&times; darker</strong> than the open soup, and a single mirror atom beat a 35-atom box under a directional beam.</li>
+        <li><strong>A genuine surprise &mdash; fluorescence works:</strong> when we tested <em>inelastic</em> light conversion (high-energy blue light passing through one-way dichroic walls and converting into trapped red light while paying a 2-unit heat tax), cavities jumped to <strong>14&times;&ndash;20&times; brighter</strong> in 2D and <strong>13.5&times; brighter</strong> in 3D, with exact zero-error energy accounting.</li>
+        <li><strong>Three deeper walls remain:</strong> mirror atoms have no complementary partners and cannot be copied (<code>0</code> mirror copies), bright interiors still glue random background tar unless chemistry is selective, and mobile walls snap open under thermal bond decay (<code>13.7&times; &rarr; 0.29&times;</code>) while 1-voxel pinholes let parasite chains snake straight inside.</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="Guide sections">
+      <div class="toc-title">How to Read This Guide</div>
+      <ol>
+        <li><a href="#sec-rules">How the Toy Optical Universe Works</a></li>
+        <li><a href="#sec-liouville">Test 1: Why Mirrors Make a Room Darker (and How Fluorescence Fixes It)</a></li>
+        <li><a href="#sec-retro">Test 2: The 1-Atom Mirror Shortcut</a></li>
+        <li><a href="#sec-brittle">Test 3: 1-Voxel Fragility vs. Crack-Tolerant Traps</a></li>
+        <li><a href="#sec-copy">Test 4: Heat-Lamp Tar and Uncopyable Mirrors</a></li>
+        <li><a href="#sec-mobile">Test 5: Speed, Melting Walls, and Parasite Invasion</a></li>
+        <li><a href="#sec-verdict">Audit Scorecard &amp; What We Keep</a></li>
+      </ol>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 1: THE RULES -->
+    <!-- ================================================================== -->
+    <h2 id="sec-rules">1. How the Toy Optical Universe Works</h2>
+    <p>
+      Before looking at any experiment, let&rsquo;s build intuition for the rules of this world. Instead of floating-point coordinates and smooth springs, space is a crisp 2D (or 3D) checkerboard of grid cells. Every cell fits inside a single <strong>32-bit integer (4 bytes)</strong> holding its matter atom, up to two covalent bonds to neighbors, and directional slots for flying light packets.
+    </p>
+    <p>
+      Every tick of the clock, three simple things happen everywhere at once:
+    </p>
+    <ol>
+      <li><strong>Light flies straight at 1 cell per tick</strong> along the grid axes (up, down, left, right&mdash;plus forward and back in 3D). Each photon has a small chance <code>&gamma;</code> per tick of fading away into waste heat.</li>
+      <li><strong>Mirrors bounce light cleanly</strong> without losing or merging rays. Flat walls bounce light straight back; 45&deg; beveled corners and diagonals deflect light by 90&deg;. Every reflection rule is an exact mathematical permutation, verified across all <code>1,024</code> 2D states and <code>3,072</code> 3D states with <strong>zero</strong> lost or merged rays.</li>
+      <li><strong>Two-photon flashes power chemistry:</strong> forming a covalent bond costs <code>3</code> units of energy. A single baseline photon (<code>F<sub>red</sub></code>) carries only <code>2</code> units&mdash;not enough! Only when <strong>two photons cross the exact same cell at the same tick</strong> (<code>2 + 2 = 4</code>) can they pay for a bond (<code>3</code>) and release <code>1</code> unit of heat.</li>
+    </ol>
+
+    <div class="legend-grid">
+      <div class="legend-card">
+        <div class="legend-head"><span class="swatch" style="background:#f59e0b;"></span>F<sub>red</sub> Photon (E = 2)</div>
+        Baseline fuel packet. Needs a pair (<code>F + F</code>) at one cell to power a covalent bond.
+      </div>
+      <div class="legend-card">
+        <div class="legend-head"><span class="swatch" style="background:#38bdf8;"></span>F<sub>blue</sub> Photon (E = 4)</div>
+        High-energy pump photon used in our exploratory fluorescence test.
+      </div>
+      <div class="legend-card">
+        <div class="legend-head"><span class="swatch" style="background:#94a3b8;"></span>Mirror Atom (R)</div>
+        Passive broadband reflector. Bounces every photon back elastically.
+      </div>
+      <div class="legend-card">
+        <div class="legend-head"><span class="swatch" style="background:#2dd4bf;"></span>Dichroic Wall (D)</div>
+        One-way spectral filter: lets <code>F<sub>blue</sub></code> straight through, reflects <code>F<sub>red</sub></code>.
+      </div>
+      <div class="legend-card">
+        <div class="legend-head"><span class="swatch" style="background:#e879f9;"></span>Converter (T)</div>
+        Down-converts <code>F<sub>blue</sub></code> (4) &rarr; <code>F<sub>red</sub></code> (2) + <code>2</code> heat inside a cavity.
+      </div>
+      <div class="legend-card">
+        <div class="legend-head"><span class="swatch" style="background:#facc15;"></span>A &amp; <span class="swatch" style="background:#4ade80;"></span>B Monomers</div>
+        Complementary chemical letters (<code>A &harr; B</code>) that can form valence-2 chains.
+      </div>
+    </div>
+
+    <p>
+      <strong>The dream behind Proposal J:</strong> in open space, ambient light is dilute, so two photons rarely meet at the same voxel. Proposal J bet that living structures could evolve <em>hollow mirror boxes with tiny pinholes</em> that trap light inside, creating blazing two-photon hotspots to assemble copies of themselves&mdash;while solid clumps of junk stay dark.
+    </p>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 2: P1 LIOUVILLE VS FLUORESCENCE -->
+    <!-- ================================================================== -->
+    <h2 id="sec-liouville">2. Test 1: Why Mirrors Make a Room Darker (and How Fluorescence Fixes It)</h2>
+    <p>
+      Imagine walking into a dark room with mirror walls and a tiny peephole facing a sunny street. Does the room fill up with light until it is brighter than the sun outside? Of course not! Light that sneaks in through the peephole can bounce around, but <strong>every ray can also be traced backward in time</strong>. Because passive reflections never merge two rays into one (a law called <em>Liouville&rsquo;s theorem</em>, or conservation of &eacute;tendue), every interior light path falls into one of two buckets:
+    </p>
+    <ul>
+      <li><strong>Paths connected to the pinhole:</strong> they trace back outside after <code>k</code> bounces. Even with zero decay they can only match the outside brightness; with any finite decay <code>&gamma; &gt; 0</code>, every extra bounce loses photons by <code>(1 &minus; &gamma;)<sup>k</sup></code>, making the interior <em>darker</em> than open space.</li>
+      <li><strong>Closed trapped loops:</strong> rays that bounce forever around the inside walls never touch the pinhole&mdash;so external light can <em>never enter them</em>. They stay pitch black (<code>0.0000</code>).</li>
+    </ul>
+    <p>
+      <strong>Can we break this trap legally without cheating thermodynamics?</strong> Yes! Think of a greenhouse or a fluorescent mineral. Shine high-energy <strong>blue light</strong> (<code>E = 4</code>) from outside through walls made of <strong>dichroic mirrors (<code>D</code>)</strong> that are transparent to blue light but reflective to red light. When a blue photon hits a magenta converter (<code>T</code>) inside the room, it drops half its energy as heat (<code>Q = 2</code>) and turns into a <strong>red photon</strong> (<code>E = 2</code>) right onto those trapped interior orbits! Because entropy is exported as heat, red photons pile up inside until the room glows far brighter than the open soup.
+    </p>
+
+    <div class="exhibit" id="exhibit1">
+      <div class="exhibit-head">
+        <div>
+          <div class="exhibit-label">Interactive Exhibit 1 &middot; Real Zig Replay (P1A + P1B)</div>
+          <div class="exhibit-title">Open Soup vs. Passive Mirror Box vs. Inelastic Fluorescence Box</div>
+        </div>
+      </div>
+      <p class="exhibit-desc">
+        All three chambers receive the exact same isotropic light from all four borders (<code>p<sub>emit</sub> = 1/16</code>, decay <code>&gamma; = 1/128</code>). Watch bright white sparks whenever two red photons collide at the same cell, or switch to <strong>Steady-State Heatmap</strong> to see the 1,200-step average.
+      </p>
+      <div class="controls-bar">
+        <button class="btn" id="ex1Play" type="button">Pause</button>
+        <div class="seg-group" role="group" aria-label="Exhibit 1 view mode">
+          <button class="btn active" id="ex1ModeLive" type="button">Live Photons</button>
+          <button class="btn" id="ex1ModeHeat" type="button">Steady-State Heatmap</button>
+        </div>
+        <div class="scrubber-wrap">
+          <input type="range" id="ex1Scrub" min="0" max="79" value="0" aria-label="Exhibit 1 frame scrubber" />
+          <span class="frame-readout" id="ex1Frame">frame 1 / 80</span>
+        </div>
+      </div>
+      <div class="pane-grid-3">
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">A. Open Soup Control</span>
+            <span class="pane-badge">1.00&times; baseline</span>
+          </div>
+          <div class="pane-stat" id="ex1StatOpen">Center &lt;F&gt;: 0.209 &middot; P(F+F): 1.49%</div>
+          <canvas class="sim-canvas" id="ex1Open" width="288" height="288"></canvas>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">B. Passive Mirror Pinhole (R)</span>
+            <span class="pane-badge bad">0.02&times; flashes</span>
+          </div>
+          <div class="pane-stat" id="ex1StatPassive">Center &lt;F&gt;: 0.011 &middot; P(F+F): 0.03%</div>
+          <canvas class="sim-canvas" id="ex1Passive" width="288" height="288"></canvas>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">C. Fluorescence Box (D + T)</span>
+            <span class="pane-badge good">17.6&times; flashes</span>
+          </div>
+          <div class="pane-stat" id="ex1StatInel">Center &lt;F&gt;: 0.799 &middot; P(F+F): 26.3%</div>
+          <canvas class="sim-canvas" id="ex1Inel" width="288" height="288"></canvas>
+        </div>
+      </div>
+      <div class="canvas-legend">
+        <span><i class="swatch" style="background:#f59e0b;"></i>F<sub>red</sub> photon</span>
+        <span><i class="swatch" style="background:#38bdf8;"></i>F<sub>blue</sub> pump photon</span>
+        <span><i class="swatch" style="background:#ffffff;"></i>Two-photon flash (F + F)</span>
+        <span><i class="swatch" style="background:#94a3b8;"></i>Passive mirror R</span>
+        <span><i class="swatch" style="background:#2dd4bf;"></i>Dichroic wall D</span>
+        <span><i class="swatch" style="background:#e879f9;"></i>Converter T</span>
+      </div>
+    </div>
+
+    <p>
+      The full-scale benchmark (<code>64&times;64</code> in 2D and <code>32&times;32&times;32</code> in true 3D) shows how stark this contrast is. Notice the crucial control row: an <strong>open <code>T</code> converter core with no walls</strong> achieves only <code>0.05&times;&ndash;0.10&times;</code> of open-soup coincidences because newly created red photons immediately fly away. You genuinely need the <em>enclosed cavity</em> to trap them.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Configuration (Isotropic p<sub>emit</sub> = 1/16)</th>
+            <th>Grid / &gamma;</th>
+            <th class="num">&lt;F<sub>red</sub>&gt;</th>
+            <th class="num">P(F + F)</th>
+            <th class="num">vs. Open</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Open soup control (baseline red)</td>
+            <td>2D 64&sup2; / 1/128</td>
+            <td class="num">0.1962</td>
+            <td class="num">0.013410</td>
+            <td class="num">1.00&times;</td>
+          </tr>
+          <tr>
+            <td>Passive mirror pinhole (<code>R</code>)</td>
+            <td>2D 64&sup2; / 1/128</td>
+            <td class="num">0.0105</td>
+            <td class="num">0.000308</td>
+            <td class="num">0.02&times;</td>
+          </tr>
+          <tr>
+            <td>Passive sealed box (<code>R</code>)</td>
+            <td>2D 64&sup2; / 1/128</td>
+            <td class="num">0.0000</td>
+            <td class="num">0.000000</td>
+            <td class="num">0.00&times;</td>
+          </tr>
+          <tr>
+            <td>Open converter (<code>T</code>, no walls)</td>
+            <td>2D 64&sup2; / 1/128</td>
+            <td class="num">0.0362</td>
+            <td class="num">0.000656</td>
+            <td class="num">0.05&times;</td>
+          </tr>
+          <tr class="highlight">
+            <td>Dichroic pinhole (<code>D + T</code>)</td>
+            <td>2D 64&sup2; / 1/128</td>
+            <td class="num">0.6607</td>
+            <td class="num">0.191526</td>
+            <td class="num">14.28&times;</td>
+          </tr>
+          <tr class="highlight">
+            <td>Dichroic sealed (<code>D + T</code>)</td>
+            <td>2D 64&sup2; / 1/128</td>
+            <td class="num">0.8508</td>
+            <td class="num">0.268393</td>
+            <td class="num">20.01&times;</td>
+          </tr>
+          <tr>
+            <td>Open 3D soup (baseline red)</td>
+            <td>3D 32&sup3; / 1/128</td>
+            <td class="num">0.3383</td>
+            <td class="num">0.040560</td>
+            <td class="num">1.00&times;</td>
+          </tr>
+          <tr>
+            <td>Passive 3D pinhole (218 <code>R</code>)</td>
+            <td>3D 32&sup3; / 1/32</td>
+            <td class="num">0.0037</td>
+            <td class="num">0.000040</td>
+            <td class="num">0.002&times;</td>
+          </tr>
+          <tr class="highlight">
+            <td>3D dichroic pinhole (<code>D + T</code>)</td>
+            <td>3D 32&sup3; / 1/128</td>
+            <td class="num">1.8782</td>
+            <td class="num">0.545653</td>
+            <td class="num">13.45&times;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 3: P2 1-ATOM RETROREFLECTOR -->
+    <!-- ================================================================== -->
+    <h2 id="sec-retro">3. Test 2: The 1-Atom Mirror Shortcut</h2>
+    <p>
+      Wait&mdash;what if light doesn&rsquo;t come from all directions, but shines as a single directional beam from the left wall (like sunlight from one direction)? In an open directional beam, all photons travel right (<code>+x</code>) in parallel lanes, so two photons <em>never</em> collide head-on: the open-beam coincidence rate is <strong>literally zero (<code>0.000000</code>)</strong>.
+    </p>
+    <p>
+      To get two-photon flashes, you just need to bounce some light backward. Now ask an evolutionary question: why would an organism ever spend <strong>35 mirror atoms</strong> building a hollow pinhole box when placing <strong>one single mirror atom</strong> directly behind a target site bounces the incoming ray straight back through the target on the very next tick, with minimal travel distance and zero shadowing?
+    </p>
+
+    <div class="exhibit" id="exhibit2">
+      <div class="exhibit-head">
+        <div>
+          <div class="exhibit-label">Interactive Exhibit 2 &middot; Real Zig Replay (P2)</div>
+          <div class="exhibit-title">Collimated Left-to-Right Beam: 1 Atom vs. 35-Atom Box vs. Fluorescence Box</div>
+        </div>
+      </div>
+      <p class="exhibit-desc">
+        Light streams strictly left-to-right from the left wall (<code>p<sub>emit</sub> = 1/8</code>, <code>&gamma; = 1/64</code>). The cyan crosshair marks the exact target site <code>(18, 18)</code>. Notice how a single <code>R</code> atom beats the 35-atom passive box, while the fluorescence box defeats both.
+      </p>
+      <div class="controls-bar">
+        <button class="btn" id="ex2Play" type="button">Pause</button>
+        <div class="seg-group" role="group" aria-label="Exhibit 2 view mode">
+          <button class="btn active" id="ex2ModeLive" type="button">Live Photons</button>
+          <button class="btn" id="ex2ModeHeat" type="button">Steady-State Heatmap</button>
+        </div>
+        <div class="scrubber-wrap">
+          <input type="range" id="ex2Scrub" min="0" max="74" value="0" aria-label="Exhibit 2 frame scrubber" />
+          <span class="frame-readout" id="ex2Frame">frame 1 / 75</span>
+        </div>
+      </div>
+      <div class="pane-grid-3">
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">A. 1-Atom Retroreflector</span>
+            <span class="pane-badge warn">1 mirror atom</span>
+          </div>
+          <div class="pane-stat" id="ex2StatRetro">P(F+F) @site: 1.13% &middot; 1.13%/atom</div>
+          <canvas class="sim-canvas" id="ex2Retro" width="288" height="288"></canvas>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">B. 35-Atom Passive Box</span>
+            <span class="pane-badge bad">35&times; cost, worse!</span>
+          </div>
+          <div class="pane-stat" id="ex2StatPassive">P(F+F) @site: 0.69% &middot; 0.02%/atom</div>
+          <canvas class="sim-canvas" id="ex2Passive" width="288" height="288"></canvas>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">C. 39-Atom Fluorescence Box</span>
+            <span class="pane-badge good">13.9&times; 1-atom</span>
+          </div>
+          <div class="pane-stat" id="ex2StatInel">P(F+F) @site: 15.6% &middot; 0.40%/atom</div>
+          <canvas class="sim-canvas" id="ex2Inel" width="288" height="288"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      On our full <code>64&times;64</code> optical bench, the <strong>1-atom retroreflector</strong> scored <code>0.004667</code> coincidences per step (<code>0.004667</code> per mirror atom), outright beating the <strong>35-atom passive pinhole box</strong> (<code>0.004333</code> total, <code>0.000124</code> per atom&mdash;<strong>37.6&times; less efficient per atom</strong>). Even a 7-atom 45&deg; focusing dish (<code>0.0280</code>) still earned slightly less per atom (<code>0.0040</code>) than a solitary mirror atom. By contrast, an open 2-atom <code>D + T</code> pair gave <code>0.000000</code>, while the 39-atom inelastic fluorescence box reached <code>0.1167</code>&mdash;<strong>25&times; higher</strong> than the 1-atom shortcut.
+    </p>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 4: P3A BRITTLENESS VS CRACK TOLERANCE -->
+    <!-- ================================================================== -->
+    <h2 id="sec-brittle">4. Test 3: 1-Voxel Fragility vs. Crack-Tolerant Traps</h2>
+    <p>
+      Any structure built out of thermal, jostling matter has to tolerate small mistakes. What happens if a single mirror atom jiggles by <strong>1 grid cell</strong>?
+    </p>
+    <p>
+      In ballistic focusing optics (left pane below), two narrow beams enter along rows <code>y = 14</code> and <code>y = 22</code> and bounce off 45&deg; mirrors so they cross head-on at the cyan target <code>(18, 18)</code>. Slide the upper mirror <strong>1 cell to the right</strong>, or let a single atom hop <strong>1 cell left</strong> to break the 45&deg; corner, and the crossing vanishes completely (<code>100% &rarr; 0.0%</code>).
+    </p>
+    <p>
+      Now compare that with our inelastic fluorescence box (right pane below). Because trapped red photons bounce diffusely in all directions rather than aiming at a razor-thin focal pixel, knocking a <strong>1-voxel hole</strong> in the wall still keeps <strong>83.9%</strong> of its sealed coincidence rate on the <code>64&times;64</code> bench (and <strong>53.9%</strong> with a 2-voxel crack!).
+    </p>
+
+    <div class="exhibit" id="exhibit3">
+      <div class="exhibit-head">
+        <div>
+          <div class="exhibit-label">Interactive Exhibit 3 &middot; Real Zig Replays &amp; Heatmaps (P3A)</div>
+          <div class="exhibit-title">Ballistic Focus Cliff (Left) vs. Fluorescence Wall-Crack Tolerance (Right)</div>
+        </div>
+      </div>
+      <div class="pane-grid-2">
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">Ballistic 2-Ray Focus</span>
+            <span class="pane-badge" id="ex3LeftBadge">100% aligned</span>
+          </div>
+          <div class="pane-stat" id="ex3LeftStat">Target (18, 18) P(F+F): 3.00%</div>
+          <div class="controls-bar" style="margin-bottom:0.6rem;">
+            <div class="seg-group" role="group" aria-label="Ballistic mirror alignment">
+              <button class="btn active" id="ex3BtnAlign" type="button">Aligned</button>
+              <button class="btn" id="ex3BtnShift" type="button">+1 Voxel Shift</button>
+              <button class="btn" id="ex3BtnHop" type="button">1-Atom Hop</button>
+            </div>
+            <button class="btn" id="ex3Play" type="button">Pause</button>
+          </div>
+          <canvas class="sim-canvas" id="ex3Left" width="324" height="324"></canvas>
+        </div>
+
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">Inelastic Cavity Wall Crack</span>
+            <span class="pane-badge good" id="ex3RightBadge">100% sealed</span>
+          </div>
+          <div class="pane-stat" id="ex3RightStat">Interior P(F+F): 36.5% (0-voxel gap)</div>
+          <div class="controls-bar" style="margin-bottom:0.6rem;">
+            <div class="seg-group" role="group" aria-label="Wall gap size">
+              <button class="btn active" data-gap-idx="0" type="button">Gap 0</button>
+              <button class="btn" data-gap-idx="1" type="button">Gap 1</button>
+              <button class="btn" data-gap-idx="2" type="button">Gap 2</button>
+              <button class="btn" data-gap-idx="3" type="button">Gap 4</button>
+              <button class="btn" data-gap-idx="4" type="button">Gap 8</button>
+            </div>
+          </div>
+          <canvas class="sim-canvas" id="ex3Right" width="324" height="324"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 5: P3B TAR AND UNCOPYABLE MIRRORS -->
+    <!-- ================================================================== -->
+    <h2 id="sec-copy">5. Test 4: Heat-Lamp Tar and Uncopyable Mirrors</h2>
+    <p>
+      So inelastic fluorescence actually solves the optical brightness limit, beats the 1-atom shortcut, and survives 1-voxel cracks. Does that mean a fluorescent Photon-Loom can evolve open-ended life?
+    </p>
+    <p>
+      To find out, we put a real template strand&mdash;<code>A-B-A-B-R-T-A-B</code>, carrying both chemical letters (<code>A/B</code>) and optical mirror/converter genes (<code>R/T</code>)&mdash;into a free-moving monomer soup under driven two-photon flashes, and tested both ways of wiring up chemistry:
+    </p>
+    <ul>
+      <li><strong>Indiscriminate two-photon ligation (left):</strong> any two neighboring atoms at an <code>F + F</code> flash bond together. Result: a bright cavity acts like a nonspecific heat lamp, gluing the soup into tangled random chains (<strong>158.4 tar bonds</strong>, <strong>0</strong> template copies across 16 seeds).</li>
+      <li><strong>Complementary <code>A &harr; B</code> template-boosted ligation (right):</strong> even if we grant a generous <code>64&times;</code> speed boost when free <code>A</code> and <code>B</code> monomers align next to a bonded template, <code>R</code>, <code>T</code>, and <code>D</code> have <strong>no complementary pairing partners</strong>. Gold <code>A</code> and green <code>B</code> segments get copied (<code>20.4</code> templated joins per run), while the silver <code>R</code> and magenta <code>T</code> genes are structurally invisible (<strong><code>0</code> mirror/converter copies</strong>).</li>
+    </ul>
+
+    <div class="exhibit" id="exhibit4">
+      <div class="exhibit-head">
+        <div>
+          <div class="exhibit-label">Interactive Exhibit 4 &middot; Real Zig Chemistry Replays (P3B)</div>
+          <div class="exhibit-title">Free Monomer Soup Around Template <code>A-B-A-B-R-T-A-B</code></div>
+        </div>
+      </div>
+      <p class="exhibit-desc">
+        Watch 1,540 steps of free-feed chemistry on a <code>28&times;28</code> grid. White lines show covalent bonds. Under indiscriminate flashes (left), random chains quickly snarl into background tar. Under templated <code>A &harr; B</code> copying (right), <code>A/B</code> pairs occasionally join beside the template, but <code>R</code> (silver) and <code>T</code> (magenta) cannot template-copy themselves.
+      </p>
+      <div class="controls-bar">
+        <button class="btn" id="ex4Play" type="button">Pause</button>
+        <div class="scrubber-wrap">
+          <input type="range" id="ex4Scrub" min="0" max="44" value="0" aria-label="Exhibit 4 frame scrubber" />
+          <span class="frame-readout" id="ex4Frame">step 0</span>
+        </div>
+      </div>
+      <div class="pane-grid-2">
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">A. Indiscriminate F + F Ligation</span>
+            <span class="pane-badge bad">Heat-lamp tar</span>
+          </div>
+          <div class="pane-stat" id="ex4StatInd">Bonds: 7 &middot; Total ligations: 0</div>
+          <canvas class="sim-canvas" id="ex4Ind" width="336" height="336"></canvas>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">B. Complementary A &harr; B Templating</span>
+            <span class="pane-badge warn">0 R/T copies</span>
+          </div>
+          <div class="pane-stat" id="ex4StatTmp">Bonds: 7 &middot; Templated A/B: 0 &middot; R/T: 0</div>
+          <canvas class="sim-canvas" id="ex4Tmp" width="336" height="336"></canvas>
+        </div>
+      </div>
+      <div class="canvas-legend">
+        <span><i class="swatch" style="background:#facc15;"></i>Monomer A</span>
+        <span><i class="swatch" style="background:#4ade80;"></i>Monomer B</span>
+        <span><i class="swatch" style="background:#94a3b8;"></i>Mirror R (no complement)</span>
+        <span><i class="swatch" style="background:#e879f9;"></i>Converter T (no complement)</span>
+        <span><i class="swatch" style="background:#ffffff;"></i>Covalent bond</span>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 6: P4 SPEED, WALL MELTDOWN, PARASITES -->
+    <!-- ================================================================== -->
+    <h2 id="sec-mobile">6. Test 5: Blazing Speed vs. Melting Walls &amp; Parasite Invasion</h2>
+    <p>
+      Before looking at the final structural collapse, give credit where it is due: the discrete integer lattice-gas engine is <strong>astoundingly fast</strong>. Using a stride-4 multi-color sublattice (<code>16</code> colors in 2D, <code>64</code> in 3D) so bonded atoms hop safely in parallel with zero race conditions and zero bond crossings, a single CPU core updates <strong>77 million cells per second</strong> on a <code>64&times;64&times;64</code> cube&mdash;roughly <strong>20&times; faster per degree of freedom</strong> than our continuous molecular-dynamics runs.
+    </p>
+
+    <div class="chart-box" aria-label="Single-CPU throughput comparison">
+      <div class="exhibit-label" style="margin-bottom:0.45rem;">Single-CPU-Thread Throughput Comparison (ReleaseFast, Million Updates / sec)</div>
+      <svg viewBox="0 0 680 165" role="img" aria-label="Bar chart comparing Proposal F 3.55M, Proposal D 3.66M, and Proposal J 77.0M updates per second">
+        <line class="svg-grid" x1="210" y1="18" x2="210" y2="145"></line>
+        <line class="svg-grid" x1="360" y1="18" x2="360" y2="145"></line>
+        <line class="svg-grid" x1="510" y1="18" x2="510" y2="145"></line>
+        <line class="svg-grid" x1="650" y1="18" x2="650" y2="145"></line>
+
+        <text class="svg-label" x="10" y="45">Proposal F (Phonon MD)</text>
+        <text class="svg-sub" x="10" y="60">N = 10,000 atoms &middot; 355 steps/s</text>
+        <rect class="svg-bar-f" x="210" y="30" width="20" height="26" rx="4"></rect>
+        <text class="svg-sub" x="238" y="47">3.55 M atom-steps/s</text>
+
+        <text class="svg-label" x="10" y="92">Proposal D (Tensegrity MD)</text>
+        <text class="svg-sub" x="10" y="107">N = 10,000 beads &middot; 366 steps/s</text>
+        <rect class="svg-bar-d" x="210" y="77" width="21" height="26" rx="4"></rect>
+        <text class="svg-sub" x="239" y="94">3.66 M bead-steps/s</text>
+
+        <text class="svg-label" x="10" y="138">Proposal J (Photon-Loom 64&sup3;)</text>
+        <text class="svg-sub" x="10" y="153">262,144 cells &middot; 294 steps/s</text>
+        <rect class="svg-bar-j" x="210" y="123" width="440" height="26" rx="4"></rect>
+        <text class="svg-sub" x="640" y="140" text-anchor="end" style="fill:#ffffff;font-weight:700;">77.0 M cell-updates/s (21&times;)</text>
+      </svg>
+    </div>
+
+    <p>
+      Raw speed alone cannot rescue broken cavity mechanics, though. In real non-equilibrium matter, walls cannot be frozen masonry glued permanently in place&mdash;atoms must diffuse thermally and covalent bonds must have a non-zero passive decay rate (<code>C05</code> anti-slag) so dead waste recycles. Look at what happens the moment we turn on thermal hopping and slow bond decay (<code>p<sub>break</sub> = 1/512</code>):
+    </p>
+    <ul>
+      <li><strong>The cavity snaps open and spills its light (left):</strong> as soon as two or three bonds along the valence-2 dichroic wall break thermally, the loop unzips and drifts apart (<code>R<sub>g</sub></code> doubles from <code>5.8</code> to <code>11.7</code>), and interior trapped light drops from <strong>13.65&times; down to 0.29&times;</strong> (worse than open soup!). In 3D the problem is even starker: a 1D valence-2 chain cannot even weave a closed 2D shell.</li>
+      <li><strong>Parasite chains snake straight through the pinhole (right):</strong> any pinhole wide enough to admit chemical food lets 1D linear parasite strands reptate end-on into the cavity. Across 32 trials, a 4-atom <code>A-B-A-B</code> strand poked inside in <strong>50.0% (16/32)</strong> of runs and crawled all <code>4/4</code> atoms completely inside in <strong>28.1% (9/32)</strong>.</li>
+    </ul>
+
+    <div class="exhibit" id="exhibit5">
+      <div class="exhibit-head">
+        <div>
+          <div class="exhibit-label">Interactive Exhibit 5 &middot; Real Zig Replays (P4B + P4C)</div>
+          <div class="exhibit-title">Thermal Wall Unraveling (Left) &amp; 1D Parasite Pinhole Reptation (Right)</div>
+        </div>
+      </div>
+      <p class="exhibit-desc">
+        Left: a pre-filled, glowing dichroic loop (<code>p<sub>hop</sub> = 1/16</code>, <code>p<sub>break</sub> = 1/512</code>) unzips and spills its trapped red photons as bonds decay. Right: real Zig trial (seed <code>5607</code>) where a 4-atom <code>A-B-A-B</code> parasite chain snakes end-on through the 1-voxel pinhole completely into the interior.
+      </p>
+      <div class="controls-bar">
+        <button class="btn" id="ex5Play" type="button">Pause</button>
+        <div class="scrubber-wrap">
+          <input type="range" id="ex5Scrub" min="0" max="54" value="0" aria-label="Exhibit 5 frame scrubber" />
+          <span class="frame-readout" id="ex5Frame">frame 1 / 55</span>
+        </div>
+      </div>
+      <div class="pane-grid-2">
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">A. Dichroic Wall Under Bond Decay</span>
+            <span class="pane-badge bad" id="ex5BadgeA">40 trapped F<sub>red</sub></span>
+          </div>
+          <div class="pane-stat" id="ex5StatA">t = 0 &middot; Wall bonds: 46 &middot; Interior F<sub>red</sub>: 40</div>
+          <canvas class="sim-canvas" id="ex5Wall" width="324" height="324"></canvas>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <span class="pane-title">B. 4-Atom Parasite Reptation</span>
+            <span class="pane-badge warn" id="ex5BadgeB">0 / 4 inside</span>
+          </div>
+          <div class="pane-stat" id="ex5StatB">t = 0 &middot; Parasite atoms inside cavity: 0 / 4</div>
+          <canvas class="sim-canvas" id="ex5Para" width="324" height="324"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 7: AUDIT SCORECARD & VERDICT -->
+    <!-- ================================================================== -->
+    <h2 id="sec-verdict">7. Audit Scorecard &amp; What We Carry Forward</h2>
+    <p>
+      Every simulation in this report passed all mandatory Section V (<code>D05</code>) verification controls: bit-exact replay determinism with observers OFF vs. ON (<code>0x658318f6d70a698e</code>), exact zero-residual integer energy accounting (<code>E + Q == E<sub>0</sub> + I</code> checked at every tick), monotonic unpowered decay from hot starts (<code>1271 &rarr; 0</code>, residual <code>0</code>), zero silent ligations when emitters are off, and an exhaustive bijection proof of specular reflection.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Prediction</th>
+            <th>Result</th>
+            <th>Key Measured Numbers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>P1 &middot; Liouville Limit</strong></td>
+            <td>Confirmed (passive) / Bypassed (inelastic)</td>
+            <td>Passive <code>R</code> pinhole: <code>0.047&times;</code> (2D), <code>0.016&times;</code> (3D) &lt;F&gt;. Inelastic <code>D + T</code>: <strong>14.3&times;&ndash;20.0&times;</strong> (2D), <strong>13.5&times;</strong> (3D) <code>P(F+F)</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>P2 &middot; 1-Atom Shortcut</strong></td>
+            <td>Confirmed (passive) / Defeated (inelastic)</td>
+            <td>1-atom <code>R</code> beats 35-atom passive box (<code>0.00467</code> vs. <code>0.00433</code>, <code>37.6&times;</code> better/atom). Inelastic <code>D + T</code> box hits <code>0.1167</code> (<code>25&times;</code> 1-atom).</td>
+          </tr>
+          <tr>
+            <td><strong>P3 &middot; Brittleness &amp; Species</strong></td>
+            <td>Confirmed</td>
+            <td>Pinhole-ray +1 shift: <code>100% &rarr; 0.0%</code>; 1-atom hop: <code>21.1%</code> (inelastic gap 1: <code>83.9%</code>). Free-feed <code>R/T</code> templated copies: <strong>0</strong>; tar bonds: <code>94.5&ndash;158.4</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>P4 &middot; Speed vs. Collapse</strong></td>
+            <td>Confirmed</td>
+            <td><strong>77.0 MCUPS</strong> at <code>64&sup3;</code> (<code>4</code> B/cell). With <code>C05</code> decay, wall gain collapses <code>13.65&times; &rarr; 0.29&times; &rarr; 0.00&times;</code>; parasite full entry <code>28.1%</code>; free-feed daughters: <strong>0</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout emerald">
+      <div class="callout-title">Two Genuine Building Blocks Salvaged from Proposal J</div>
+      <p>
+        Even though Proposal J is set aside as a complete life substrate, running the experiment paid off with two concrete engineering insights we would never have trusted on paper alone:
+      </p>
+      <ul>
+        <li><strong>Inelastic Frequency-Shifting Traps Are Thermodynamically Sound and Crack-Tolerant:</strong> paying a local heat tax (<code>E<sub>in</sub> &rarr; E<sub>trap</sub> + Q</code>) inside a selectively permeable boundary legally concentrates energy by more than an order of magnitude in true 3D, beats 1-atom shortcuts, and survives small wall defects.</li>
+        <li><strong>4-Byte Packed Integer Lattice Gases Break the Speed Wall:</strong> stride-4 multi-color sublattice updates with exact integer conservation hit <strong>77 million cell-updates/sec on a single CPU thread</strong> with zero floating-point drift&mdash;demonstrating a viable computational foundation for future 3D non-biomimetic substrates once heritable self-assembly and deformable boundaries are solved.</li>
+      </ul>
+    </div>
+
+    <p>
+      <strong>Reproduce every number and replay locally:</strong> clone <code>olive</code> (Zig <code>0.17.1</code>) and run <code>zig build test</code> followed by <code>zig build run -Doptimize=ReleaseFast -- run j_photon_loom all</code>.
+    </p>
+
+    <footer>
+      <span>CraftLinks &middot; Olive Research Ledger &middot; Experiment J ("Photon-Loom")</span>
+      <span><a href="../">&larr; Back to Olive Ledger</a> &middot; <a href="../tensegrity-chemistry/">Prev: Tensegrity Chemistry (D)</a></span>
+    </footer>
+  </main>
+
+  <script src="data/replays.js"></script>
+  <script>
+  (function () {
+    // Theme toggle
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('themeToggle');
+    function syncThemeLabel() {
+      var isDark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      themeBtn.textContent = isDark ? 'Light mode' : 'Dark mode';
+    }
+    syncThemeLabel();
+    themeBtn.addEventListener('click', function () {
+      var isDark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = isDark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+      syncThemeLabel();
+    });
+
+    var DATA = window.PHOTON_LOOM_DATA;
+    if (!DATA) return;
+
+    var SPECIES_COL = {
+      1: '#94a3b8', // R mirror
+      2: '#e879f9', // T converter
+      3: '#facc15', // A monomer
+      4: '#4ade80', // B monomer
+      5: '#2dd4bf'  // D dichroic
+    };
+
+    function popcount4(m) {
+      return ((m & 1) ? 1 : 0) + ((m & 2) ? 1 : 0) + ((m & 4) ? 1 : 0) + ((m & 8) ? 1 : 0);
+    }
+
+    function drawOpticalLive(canvas, scen, frameIdx, targetCoord) {
+      var ctx = canvas.getContext('2d');
+      var nx = scen.nx, ny = scen.ny;
+      var cw = canvas.width / nx, ch = canvas.height / ny;
+      ctx.fillStyle = '#10141c';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle grid lines
+      ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+      ctx.lineWidth = 1;
+      for (var gx = 0; gx <= nx; gx += 6) {
+        ctx.beginPath(); ctx.moveTo(gx * cw, 0); ctx.lineTo(gx * cw, canvas.height); ctx.stroke();
+      }
+      for (var gy = 0; gy <= ny; gy += 6) {
+        ctx.beginPath(); ctx.moveTo(0, gy * ch); ctx.lineTo(canvas.width, gy * ch); ctx.stroke();
+      }
+
+      // Draw static matter
+      for (var i = 0; i < scen.matter.length; i++) {
+        var m = scen.matter[i];
+        ctx.fillStyle = SPECIES_COL[m[2]] || '#ccc';
+        ctx.fillRect(m[0] * cw + 0.5, m[1] * ch + 0.5, cw - 1, ch - 1);
+      }
+
+      // Draw photons in current frame: flat array [x, y, f_red, f_blue, ...]
+      var fr = scen.frames[frameIdx];
+      for (var p = 0; p < fr.length; p += 4) {
+        var x = fr[p], y = fr[p + 1], red = fr[p + 2], blue = fr[p + 3];
+        var cx = (x + 0.5) * cw, cy = (y + 0.5) * ch;
+        var nr = popcount4(red);
+
+        if (blue !== 0) {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.85)';
+          ctx.beginPath();
+          ctx.arc(cx, cy, cw * 0.28, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (nr === 1) {
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.arc(cx, cy, cw * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (nr >= 2) {
+          // Two-photon coincidence flash!
+          ctx.fillStyle = 'rgba(255, 245, 190, 0.35)';
+          ctx.beginPath();
+          ctx.arc(cx, cy, cw * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(cx, cy, cw * 0.44, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (targetCoord) {
+        var tx = (targetCoord[0] + 0.5) * cw, ty = (targetCoord[1] + 0.5) * ch;
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(targetCoord[0] * cw - 2, targetCoord[1] * ch - 2, cw + 4, ch + 4);
+        ctx.beginPath();
+        ctx.moveTo(tx - 6, ty); ctx.lineTo(tx + 6, ty);
+        ctx.moveTo(tx, ty - 6); ctx.lineTo(tx, ty + 6);
+        ctx.stroke();
+      }
+    }
+
+    function drawOpticalHeat(canvas, nx, ny, heatRed, matter, maxScale, targetCoord) {
+      var ctx = canvas.getContext('2d');
+      var cw = canvas.width / nx, ch = canvas.height / ny;
+      ctx.fillStyle = '#10141c';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (var y = 0; y < ny; y++) {
+        for (var x = 0; x < nx; x++) {
+          var v = Math.min(1, heatRed[y * nx + x] / maxScale);
+          if (v > 0.004) {
+            var r = Math.round(20 + 235 * Math.pow(v, 0.65));
+            var g = Math.round(24 + 195 * Math.pow(v, 1.35));
+            var b = Math.round(36 + 110 * Math.pow(v, 2.2));
+            ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+            ctx.fillRect(x * cw, y * ch, cw + 0.3, ch + 0.3);
+          }
+        }
+      }
+
+      for (var i = 0; i < matter.length; i++) {
+        var m = matter[i];
+        ctx.fillStyle = SPECIES_COL[m[2]] || '#ccc';
+        ctx.fillRect(m[0] * cw + 0.5, m[1] * ch + 0.5, cw - 1, ch - 1);
+      }
+
+      if (targetCoord) {
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(targetCoord[0] * cw - 2, targetCoord[1] * ch - 2, cw + 4, ch + 4);
+      }
+    }
+
+    function drawMatterAndBonds(canvas, nx, ny, state, photons, highlightBox) {
+      var ctx = canvas.getContext('2d');
+      var cw = canvas.width / nx, ch = canvas.height / ny;
+      ctx.fillStyle = '#10141c';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (highlightBox) {
+        ctx.fillStyle = 'rgba(45, 212, 191, 0.07)';
+        ctx.fillRect(highlightBox[0] * cw, highlightBox[1] * ch,
+          (highlightBox[2] - highlightBox[0] + 1) * cw,
+          (highlightBox[3] - highlightBox[1] + 1) * ch);
+      }
+
+      // Draw optional photon field first
+      if (photons) {
+        for (var p = 0; p < photons.length; p += 4) {
+          var px = photons[p], py = photons[p + 1], red = photons[p + 2], blue = photons[p + 3];
+          var cx = (px + 0.5) * cw, cy = (py + 0.5) * ch;
+          var nr = popcount4(red);
+          if (blue !== 0) {
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+            ctx.beginPath(); ctx.arc(cx, cy, cw * 0.24, 0, Math.PI * 2); ctx.fill();
+          }
+          if (nr === 1) {
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.85)';
+            ctx.beginPath(); ctx.arc(cx, cy, cw * 0.32, 0, Math.PI * 2); ctx.fill();
+          } else if (nr >= 2) {
+            ctx.fillStyle = 'rgba(255, 245, 190, 0.35)';
+            ctx.beginPath(); ctx.arc(cx, cy, cw * 0.75, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(cx, cy, cw * 0.4, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+
+      // Draw covalent bonds
+      ctx.strokeStyle = 'rgba(248, 250, 252, 0.85)';
+      ctx.lineWidth = Math.max(1.5, cw * 0.18);
+      var b = state.b;
+      for (var i = 0; i < b.length; i += 4) {
+        ctx.beginPath();
+        ctx.moveTo((b[i] + 0.5) * cw, (b[i + 1] + 0.5) * ch);
+        ctx.lineTo((b[i + 2] + 0.5) * cw, (b[i + 3] + 0.5) * ch);
+        ctx.stroke();
+      }
+
+      // Draw atoms
+      var m = state.m;
+      for (var j = 0; j < m.length; j += 3) {
+        var ax = (m[j] + 0.5) * cw, ay = (m[j + 1] + 0.5) * ch;
+        ctx.fillStyle = SPECIES_COL[m[j + 2]] || '#ccc';
+        ctx.beginPath();
+        ctx.arc(ax, ay, cw * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // ================= EXHIBIT 1 =================
+    var ex1Playing = true, ex1Mode = 'live', ex1Idx = 0;
+    var ex1OpenC = document.getElementById('ex1Open');
+    var ex1PassC = document.getElementById('ex1Passive');
+    var ex1InelC = document.getElementById('ex1Inel');
+    var ex1Scrub = document.getElementById('ex1Scrub');
+    var ex1Frame = document.getElementById('ex1Frame');
+    var ex1PlayBtn = document.getElementById('ex1Play');
+    var ex1LiveBtn = document.getElementById('ex1ModeLive');
+    var ex1HeatBtn = document.getElementById('ex1ModeHeat');
+
+    function renderEx1() {
+      if (ex1Mode === 'live') {
+        drawOpticalLive(ex1OpenC, DATA.ex1.open, ex1Idx, null);
+        drawOpticalLive(ex1PassC, DATA.ex1.passive, ex1Idx, null);
+        drawOpticalLive(ex1InelC, DATA.ex1.inelastic, ex1Idx, null);
+        ex1Frame.textContent = 'frame ' + (ex1Idx + 1) + ' / ' + DATA.ex1.open.frames.length;
+      } else {
+        drawOpticalHeat(ex1OpenC, 36, 36, DATA.ex1.open.heatRed, DATA.ex1.open.matter, 0.95, null);
+        drawOpticalHeat(ex1PassC, 36, 36, DATA.ex1.passive.heatRed, DATA.ex1.passive.matter, 0.95, null);
+        drawOpticalHeat(ex1InelC, 36, 36, DATA.ex1.inelastic.heatRed, DATA.ex1.inelastic.matter, 0.95, null);
+        ex1Frame.textContent = '1,200-step average';
+      }
+      ex1Scrub.value = ex1Idx;
+    }
+
+    ex1PlayBtn.addEventListener('click', function () {
+      ex1Playing = !ex1Playing;
+      ex1PlayBtn.textContent = ex1Playing ? 'Pause' : 'Play';
+    });
+    ex1LiveBtn.addEventListener('click', function () {
+      ex1Mode = 'live'; ex1LiveBtn.classList.add('active'); ex1HeatBtn.classList.remove('active'); renderEx1();
+    });
+    ex1HeatBtn.addEventListener('click', function () {
+      ex1Mode = 'heat'; ex1HeatBtn.classList.add('active'); ex1LiveBtn.classList.remove('active'); renderEx1();
+    });
+    ex1Scrub.addEventListener('input', function () {
+      ex1Idx = parseInt(ex1Scrub.value, 10); ex1Mode = 'live';
+      ex1LiveBtn.classList.add('active'); ex1HeatBtn.classList.remove('active'); renderEx1();
+    });
+
+    // ================= EXHIBIT 2 =================
+    var ex2Playing = true, ex2Mode = 'live', ex2Idx = 0;
+    var ex2RetroC = document.getElementById('ex2Retro');
+    var ex2PassC = document.getElementById('ex2Passive');
+    var ex2InelC = document.getElementById('ex2Inel');
+    var ex2Scrub = document.getElementById('ex2Scrub');
+    var ex2Frame = document.getElementById('ex2Frame');
+    var ex2PlayBtn = document.getElementById('ex2Play');
+    var ex2LiveBtn = document.getElementById('ex2ModeLive');
+    var ex2HeatBtn = document.getElementById('ex2ModeHeat');
+
+    function renderEx2() {
+      var target = [18, 18];
+      if (ex2Mode === 'live') {
+        drawOpticalLive(ex2RetroC, DATA.ex2.retro, ex2Idx, target);
+        drawOpticalLive(ex2PassC, DATA.ex2.passiveBox, ex2Idx, target);
+        drawOpticalLive(ex2InelC, DATA.ex2.inelasticBox, ex2Idx, target);
+        ex2Frame.textContent = 'frame ' + (ex2Idx + 1) + ' / ' + DATA.ex2.retro.frames.length;
+      } else {
+        drawOpticalHeat(ex2RetroC, 36, 36, DATA.ex2.retro.heatRed, DATA.ex2.retro.matter, 0.90, target);
+        drawOpticalHeat(ex2PassC, 36, 36, DATA.ex2.passiveBox.heatRed, DATA.ex2.passiveBox.matter, 0.90, target);
+        drawOpticalHeat(ex2InelC, 36, 36, DATA.ex2.inelasticBox.heatRed, DATA.ex2.inelasticBox.matter, 0.90, target);
+        ex2Frame.textContent = '1,600-step average';
+      }
+      ex2Scrub.value = ex2Idx;
+    }
+
+    ex2PlayBtn.addEventListener('click', function () {
+      ex2Playing = !ex2Playing;
+      ex2PlayBtn.textContent = ex2Playing ? 'Pause' : 'Play';
+    });
+    ex2LiveBtn.addEventListener('click', function () {
+      ex2Mode = 'live'; ex2LiveBtn.classList.add('active'); ex2HeatBtn.classList.remove('active'); renderEx2();
+    });
+    ex2HeatBtn.addEventListener('click', function () {
+      ex2Mode = 'heat'; ex2HeatBtn.classList.add('active'); ex2LiveBtn.classList.remove('active'); renderEx2();
+    });
+    ex2Scrub.addEventListener('input', function () {
+      ex2Idx = parseInt(ex2Scrub.value, 10); ex2Mode = 'live';
+      ex2LiveBtn.classList.add('active'); ex2HeatBtn.classList.remove('active'); renderEx2();
+    });
+
+    // ================= EXHIBIT 3 =================
+    var ex3Playing = true, ex3Mode = 'aligned', ex3Idx = 0, ex3GapIdx = 0;
+    var ex3LeftC = document.getElementById('ex3Left');
+    var ex3RightC = document.getElementById('ex3Right');
+    var ex3LeftBadge = document.getElementById('ex3LeftBadge');
+    var ex3LeftStat = document.getElementById('ex3LeftStat');
+    var ex3RightBadge = document.getElementById('ex3RightBadge');
+    var ex3RightStat = document.getElementById('ex3RightStat');
+    var ex3PlayBtn = document.getElementById('ex3Play');
+    var ex3BtnAlign = document.getElementById('ex3BtnAlign');
+    var ex3BtnShift = document.getElementById('ex3BtnShift');
+    var ex3BtnHop = document.getElementById('ex3BtnHop');
+
+    function renderEx3Left() {
+      var scen = DATA.ex3[ex3Mode];
+      drawOpticalLive(ex3LeftC, scen, ex3Idx % scen.frames.length, scen.target);
+    }
+
+    function setEx3Mode(mode) {
+      ex3Mode = mode;
+      ex3BtnAlign.classList.toggle('active', mode === 'aligned');
+      ex3BtnShift.classList.toggle('active', mode === 'shifted');
+      ex3BtnHop.classList.toggle('active', mode === 'hopped');
+      var base = DATA.ex3.aligned.focusCoinc;
+      var cur = DATA.ex3[mode].focusCoinc;
+      var pct = base > 0 ? Math.round(100 * cur / base) : 0;
+      ex3LeftStat.textContent = 'Target (18, 18) P(F+F): ' + (cur * 100).toFixed(2) + '%';
+      ex3LeftBadge.textContent = pct + '% of aligned';
+      ex3LeftBadge.className = 'pane-badge ' + (pct === 100 ? 'good' : 'bad');
+      renderEx3Left();
+    }
+
+    function renderEx3Right() {
+      var g = DATA.ex3.gaps[ex3GapIdx];
+      var base = DATA.ex3.gaps[0].coinc;
+      var pct = (100 * g.coinc / base).toFixed(1);
+      drawOpticalHeat(ex3RightC, g.nx, g.ny, g.heatRed, g.matter, 1.15, null);
+      ex3RightStat.textContent = 'Interior P(F+F): ' + (g.coinc * 100).toFixed(1) + '% (' + g.gap + '-voxel gap)';
+      ex3RightBadge.textContent = pct + '% of sealed';
+      ex3RightBadge.className = 'pane-badge ' + (parseFloat(pct) >= 60 ? 'good' : (parseFloat(pct) >= 35 ? 'warn' : 'bad'));
+    }
+
+    ex3BtnAlign.addEventListener('click', function () { setEx3Mode('aligned'); });
+    ex3BtnShift.addEventListener('click', function () { setEx3Mode('shifted'); });
+    ex3BtnHop.addEventListener('click', function () { setEx3Mode('hopped'); });
+    ex3PlayBtn.addEventListener('click', function () {
+      ex3Playing = !ex3Playing;
+      ex3PlayBtn.textContent = ex3Playing ? 'Pause' : 'Play';
+    });
+    var gapBtns = document.querySelectorAll('[data-gap-idx]');
+    for (var gi = 0; gi < gapBtns.length; gi++) {
+      gapBtns[gi].addEventListener('click', function (e) {
+        ex3GapIdx = parseInt(e.currentTarget.getAttribute('data-gap-idx'), 10);
+        for (var k = 0; k < gapBtns.length; k++) {
+          gapBtns[k].classList.toggle('active', k === ex3GapIdx);
+        }
+        renderEx3Right();
+      });
+    }
+
+    // ================= EXHIBIT 4 =================
+    var ex4Playing = true, ex4Idx = 0;
+    var ex4IndC = document.getElementById('ex4Ind');
+    var ex4TmpC = document.getElementById('ex4Tmp');
+    var ex4Scrub = document.getElementById('ex4Scrub');
+    var ex4Frame = document.getElementById('ex4Frame');
+    var ex4StatInd = document.getElementById('ex4StatInd');
+    var ex4StatTmp = document.getElementById('ex4StatTmp');
+    var ex4PlayBtn = document.getElementById('ex4Play');
+
+    function renderEx4() {
+      var fi = DATA.ex4.indiscriminate.frames[ex4Idx];
+      var ft = DATA.ex4.templated.frames[ex4Idx];
+      drawMatterAndBonds(ex4IndC, DATA.ex4.indiscriminate.nx, DATA.ex4.indiscriminate.ny, fi.state, null, null);
+      drawMatterAndBonds(ex4TmpC, DATA.ex4.templated.nx, DATA.ex4.templated.ny, ft.state, null, null);
+      ex4Frame.textContent = 'step ' + fi.t;
+      ex4StatInd.textContent = 'Bonds: ' + fi.bonds + ' · Total ligations: ' + fi.lig;
+      ex4StatTmp.textContent = 'Bonds: ' + ft.bonds + ' · Templated A/B: ' + ft.templ + ' · R/T: 0';
+      ex4Scrub.value = ex4Idx;
+    }
+
+    ex4PlayBtn.addEventListener('click', function () {
+      ex4Playing = !ex4Playing;
+      ex4PlayBtn.textContent = ex4Playing ? 'Pause' : 'Play';
+    });
+    ex4Scrub.addEventListener('input', function () {
+      ex4Idx = parseInt(ex4Scrub.value, 10); renderEx4();
+    });
+
+    // ================= EXHIBIT 5 =================
+    var ex5Playing = true, ex5Idx = 0;
+    var ex5WallC = document.getElementById('ex5Wall');
+    var ex5ParaC = document.getElementById('ex5Para');
+    var ex5Scrub = document.getElementById('ex5Scrub');
+    var ex5Frame = document.getElementById('ex5Frame');
+    var ex5StatA = document.getElementById('ex5StatA');
+    var ex5BadgeA = document.getElementById('ex5BadgeA');
+    var ex5StatB = document.getElementById('ex5StatB');
+    var ex5BadgeB = document.getElementById('ex5BadgeB');
+    var ex5PlayBtn = document.getElementById('ex5Play');
+
+    function renderEx5() {
+      var fw = DATA.ex5.wallDecay.frames[ex5Idx];
+      var fp = DATA.ex5.parasite.frames[ex5Idx];
+      drawMatterAndBonds(ex5WallC, DATA.ex5.wallDecay.nx, DATA.ex5.wallDecay.ny, fw.state, fw.photons, [14, 14, 22, 22]);
+      drawMatterAndBonds(ex5ParaC, DATA.ex5.parasite.nx, DATA.ex5.parasite.ny, fp.state, null, [14, 12, 22, 20]);
+      ex5Frame.textContent = 'frame ' + (ex5Idx + 1) + ' / ' + DATA.ex5.wallDecay.frames.length;
+      ex5StatA.textContent = 't = ' + fw.t + ' · Wall bonds: ' + fw.bonds + ' · Interior F_red: ' + fw.intRed;
+      ex5BadgeA.textContent = fw.intRed + ' trapped F_red';
+      ex5BadgeA.className = 'pane-badge ' + (fw.intRed >= 22 ? 'good' : (fw.intRed >= 10 ? 'warn' : 'bad'));
+      ex5StatB.textContent = 't = ' + fp.t + ' · Parasite atoms inside: ' + fp.inside + ' / 4';
+      ex5BadgeB.textContent = fp.inside + ' / 4 inside';
+      ex5BadgeB.className = 'pane-badge ' + (fp.inside === 4 ? 'bad' : (fp.inside > 0 ? 'warn' : ''));
+      ex5Scrub.value = ex5Idx;
+    }
+
+    ex5PlayBtn.addEventListener('click', function () {
+      ex5Playing = !ex5Playing;
+      ex5PlayBtn.textContent = ex5Playing ? 'Pause' : 'Play';
+    });
+    ex5Scrub.addEventListener('input', function () {
+      ex5Idx = parseInt(ex5Scrub.value, 10); renderEx5();
+    });
+
+    // Initial render & steady animation loop
+    renderEx1();
+    renderEx2();
+    setEx3Mode('aligned');
+    renderEx3Right();
+    renderEx4();
+    renderEx5();
+
+    var tick = 0;
+    setInterval(function () {
+      tick++;
+      if (ex1Playing && ex1Mode === 'live') {
+        ex1Idx = (ex1Idx + 1) % DATA.ex1.open.frames.length;
+        renderEx1();
+      }
+      if (ex2Playing && ex2Mode === 'live') {
+        ex2Idx = (ex2Idx + 1) % DATA.ex2.retro.frames.length;
+        renderEx2();
+      }
+      if (ex3Playing) {
+        ex3Idx = (ex3Idx + 1) % DATA.ex3.aligned.frames.length;
+        renderEx3Left();
+      }
+      if (tick % 2 === 0) {
+        if (ex4Playing) {
+          ex4Idx = (ex4Idx + 1) % DATA.ex4.indiscriminate.frames.length;
+          renderEx4();
+        }
+        if (ex5Playing) {
+          ex5Idx = (ex5Idx + 1) % DATA.ex5.wallDecay.frames.length;
+          renderEx5();
+        }
+      }
+    }, 110);
+  })();
+  </script>
+</body>
+</html>
