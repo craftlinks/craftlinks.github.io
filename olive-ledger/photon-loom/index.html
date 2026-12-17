@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Complete visual tutorial report on Olive Experiment J (Photon-Loom): real Zig simulations testing passive pinhole mirror cavities, Liouville's brightness limit, inelastic Stokes fluorescence traps, 1-atom retroreflector shortcuts, and mobile wall collapse." />
+  <meta name="description" content="Complete visual tutorial report on Olive Experiment J (Photon-Loom): passive mirrors vs. inelastic fluorescence, a 704-run loaded optical bench, 256 four-letter copying runs, and 3,328 mobile optical chemistry trials." />
   <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
   <title>Photon-Loom — Can Tiny Mirror Boxes Trap Light to Power Life? | CraftLinks</title>
   <script>
@@ -207,10 +207,10 @@
     }
 
     .subtitle {
-      font-size: 1.08rem;
+      font-size: 1.07rem;
       color: var(--ink-muted);
-      max-width: 68ch;
-      margin: 0 0 1.4rem;
+      max-width: 70ch;
+      margin: 0 0 1.35rem;
     }
 
     .meta-pills {
@@ -246,13 +246,14 @@
       margin: 3.3rem 0 0.75rem;
       padding-bottom: 0.4rem;
       border-bottom: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
     }
 
     h3 {
       font-family: var(--serif);
       font-size: 1.18rem;
       color: var(--ink-strong);
-      margin: 1.8rem 0 0.5rem;
+      margin: 1.85rem 0 0.5rem;
     }
 
     p { margin: 0 0 1.05rem; max-width: 76ch; }
@@ -325,12 +326,12 @@
       margin: 0;
       padding-left: 1.2rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 0.35rem 1.5rem;
       font-size: 0.92rem;
     }
 
-    /* Species Legend Cards */
+    /* Species Legend Cards (balanced 3x2) */
     .legend-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -384,7 +385,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 0.5rem 1rem;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.65rem;
     }
 
     .exhibit-label {
@@ -479,6 +480,123 @@
     }
 
     .seg-group .btn:last-child { border-right: none; }
+
+    /* Loaded Optical Bench Exhibit (Exhibit 2) */
+    .bench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.25fr);
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 740px) {
+      .bench-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .bench-col {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.85rem 0.9rem;
+    }
+
+    .bench-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .bench-select {
+      width: 100%;
+      min-width: 0;
+      color: var(--ink-strong);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 0.45rem 0.6rem;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #focus {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      display: block;
+      margin: 0.7rem 0 0.6rem;
+      border-radius: 6px;
+      background: #101e2c;
+      border: 1px solid var(--border-strong);
+    }
+
+    .bench-scrub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.45rem;
+    }
+
+    #pos {
+      flex: 1;
+      min-width: 0;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    #ranking { margin: 0.95rem 0 0.75rem; }
+
+    .deviceRow {
+      display: grid;
+      grid-template-columns: 7.4rem 1fr 3.6rem;
+      align-items: center;
+      font-size: 0.82rem;
+      margin: 0.72rem 0;
+      gap: 0.48rem;
+      color: var(--ink-strong);
+    }
+
+    .deviceRow b {
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .deviceRow span {
+      height: 0.74rem;
+      border-radius: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .deviceRow i {
+      display: block;
+      height: 100%;
+      border-radius: 2px;
+      background: var(--teal);
+    }
+
+    .deviceRow.red i { background: var(--crimson); }
+
+    #interpret {
+      margin: 0.8rem 0 0;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: none;
+    }
 
     /* Pane grids — strictly aligned bottom edges */
     .pane-grid-3 {
@@ -598,16 +716,23 @@
     th {
       background: var(--surface-alt);
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--ink-muted);
-      white-space: nowrap;
+      line-height: 1.3;
     }
 
     tr:last-child td { border-bottom: none; }
-    td.num, th.num { text-align: right; font-family: var(--mono); font-size: 0.82rem; }
+    td.num, th.num { text-align: right; font-family: var(--mono); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
     tr.highlight td { background: var(--teal-soft); font-weight: 600; }
+
+    .table-note {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin: -1.1rem 0 1.6rem;
+      max-width: 78ch;
+    }
 
     /* SVG Bar Chart */
     .chart-box {
@@ -625,6 +750,28 @@
     .svg-bar-f { fill: #7c8a99; }
     .svg-bar-d { fill: #c47a34; }
     .svg-bar-j { fill: #1f7a4c; }
+
+    /* Download strip */
+    .download-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1.05rem;
+      margin: 1.4rem 0 1.8rem;
+      font-size: 0.86rem;
+    }
+
+    .download-strip strong {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
 
     footer {
       margin-top: 3.5rem;
@@ -657,26 +804,26 @@
     <div class="kicker">Olive Experimental Report &middot; Proposal J (Round 4 &middot; Path 1)</div>
     <h1>Photon-Loom: Can Tiny Mirror Boxes Trap Light to Power Life?</h1>
     <p class="subtitle">
-      A visual, ground-up tour of our third experimental campaign. We built an integer optical lattice gas in Zig to test whether hollow mirror boxes can focus ballistic light into chemical hotspots&mdash;and discovered both why passive mirrors fail and how <em>inelastic fluorescence</em> legally breaks the brightness trap.
+      A complete visual guide to our third experimental campaign. We built a 4-byte integer optical lattice gas in Zig and ran over <strong>4,288 paired simulations</strong> testing passive mirror boxes, inelastic fluorescence traps under real energy load, compact optical shortcuts, four-letter template copying, and mobile optical chemistry.
     </p>
 
     <div class="meta-pills">
-      <span class="pill crimson">Verdict: Passive J Fails (P1&ndash;P4 Confirmed)</span>
-      <span class="pill teal">Discovery: Inelastic Fluorescence Beats Liouville (13&times;&ndash;20&times;)</span>
-      <span class="pill emerald">Speed: 77M cell-updates/sec (1 CPU thread)</span>
-      <span class="pill amber">Exact Integer Ledger Residual: 0</span>
+      <span class="pill crimson">Verdict: Life Substrate On Hold</span>
+      <span class="pill teal">Kept: 4-Byte Optics &amp; Loaded Benchmark</span>
+      <span class="pill amber">8-Atom Cross Beats 39-Atom Box (+85%)</span>
+      <span class="pill emerald">Exact Integer Ledger Residual: 0</span>
     </div>
 
     <div class="callout">
       <div class="callout-title">The 60-Second Takeaway</div>
       <p>
-        Our first two experiments (<a href="../phonon-matter/">Phonon-Matter</a> and <a href="../tensegrity-chemistry/">Tensegrity Chemistry</a>) used continuous forces and hit a severe speed wall (~3.6 million particle-steps per second). <strong>Proposal J</strong> tried a radical escape: throw out wet biochemistry completely and use a blazingly fast integer grid where packets of light (<em>photons</em>) fly in straight lines, bounce off mirror atoms, and trigger chemical bonds whenever <strong>two photons collide at the same voxel</strong>.
+        Our first two experiments (<a href="../phonon-matter/">Phonon-Matter</a> and <a href="../tensegrity-chemistry/">Tensegrity Chemistry</a>) used continuous forces and hit a severe compute wall. <strong>Proposal J</strong> tried a radical escape: replace smooth molecular forces with a fast integer grid where packets of light (<em>photons</em>) fly in straight lines, bounce off mirrors, and trigger chemical bonds whenever <strong>two photons meet at the same cell</strong>.
       </p>
       <ul>
-        <li><strong>The speed bet paid off enormously:</strong> packing every cell into 4 bytes runs at <strong>77 million cell-updates per second</strong> on a single CPU thread (~20&times; faster per degree of freedom than our continuous physics engines).</li>
-        <li><strong>The passive mirror bet failed exactly as physics predicted:</strong> by <em>Liouville&rsquo;s theorem</em>, passive mirrors can never make the inside of a pinhole box brighter than the outside. Our passive boxes were <strong>18&times;&ndash;61&times; darker</strong> than the open soup, and a single mirror atom beat a 35-atom box under a directional beam.</li>
-        <li><strong>A genuine surprise &mdash; fluorescence works:</strong> when we tested <em>inelastic</em> light conversion (high-energy blue light passing through one-way dichroic walls and converting into trapped red light while paying a 2-unit heat tax), cavities jumped to <strong>14&times;&ndash;20&times; brighter</strong> in 2D and <strong>13.5&times; brighter</strong> in 3D, with exact zero-error energy accounting.</li>
-        <li><strong>Three deeper walls remain:</strong> mirror atoms have no complementary partners and cannot be copied (<code>0</code> mirror copies), bright interiors still glue random background tar unless chemistry is selective, and mobile walls snap open under thermal bond decay (<code>13.7&times; &rarr; 0.29&times;</code>) while 1-voxel pinholes let parasite chains snake straight inside.</li>
+        <li><strong>Passive mirrors make rooms darker, not brighter:</strong> by <em>Liouville&rsquo;s theorem</em>, passive reflectors never concentrate isotropic light above the outside source. Our passive pinhole boxes dropped to <strong>0.05&times;</strong> (2D) and <strong>0.016&times;</strong> (3D) of open-soup density, and sealed boxes stayed pitch black.</li>
+        <li><strong>Inelastic fluorescence stores light, yet tiny shortcuts still beat big boxes:</strong> sending high-energy blue light through one-way dichroic walls to convert into trapped red light (exporting heat) genuinely stores photons. However, when a real consuming load draws energy out of the center across <strong>32 paired seeds</strong>, a symmetric <strong>8-atom cross</strong> delivered <strong>85% more photon pairs</strong> (<code>37.38</code> vs. <code>20.17</code> per 1,000 ticks) than a 39-atom pinhole box&mdash;and a <strong>3-atom axial trap</strong> already captured pairs at <code>3.58</code> per atom (<code>6.9&times;</code> the box&rsquo;s efficiency).</li>
+        <li><strong>Template copying failed across 256 four-letter chambers and 3,328 mobile optical chambers:</strong> even when we generously gave mirror and converter atoms explicit pairing partners (<code>R &harr; T</code>), all 192 illuminated four-letter chambers built eight-atom paths and <strong>zero matched the target complement</strong>. In mobile optical chemistry, loose atoms assembled the repeating target <strong>more often</strong> (<code>7</code> times) than the matching starting strand (<code>3</code> times), and a fresh 128-seed holdout under local stored-energy ports left any chain-count edge indistinguishable from zero (<code>+0.16 [&minus;0.20, +0.53]</code>).</li>
+        <li><strong>What we keep:</strong> the 4-byte packed integer lattice gas (<code>77M</code> cell-updates/sec on 1 CPU thread), exact zero-residual energy accounting including mobile 3-bit port excitations, and the loaded optical harvest benchmark. Proposal J remains on hold as a route to open-ended life.</li>
       </ul>
     </div>
 
@@ -684,12 +831,12 @@
       <div class="toc-title">How to Read This Guide</div>
       <ol>
         <li><a href="#sec-rules">How the Toy Optical Universe Works</a></li>
-        <li><a href="#sec-liouville">Test 1: Why Mirrors Make a Room Darker (and How Fluorescence Fixes It)</a></li>
-        <li><a href="#sec-retro">Test 2: The 1-Atom Mirror Shortcut</a></li>
-        <li><a href="#sec-brittle">Test 3: 1-Voxel Fragility vs. Crack-Tolerant Traps</a></li>
-        <li><a href="#sec-copy">Test 4: Heat-Lamp Tar and Uncopyable Mirrors</a></li>
+        <li><a href="#sec-liouville">Test 1: Passive Mirrors vs. Fluorescence Storage</a></li>
+        <li><a href="#sec-load">Test 2: Delivering Real Energy Under Load &amp; Compact Shortcuts</a></li>
+        <li><a href="#sec-brittle">Test 3: 1-Voxel Optical Fragility vs. Crack Tolerance</a></li>
+        <li><a href="#sec-copy">Test 4: Four-Letter Copying &amp; Mobile Optical Chemistry (3,584 Runs)</a></li>
         <li><a href="#sec-mobile">Test 5: Speed, Melting Walls, and Parasite Invasion</a></li>
-        <li><a href="#sec-verdict">Audit Scorecard &amp; What We Keep</a></li>
+        <li><a href="#sec-verdict">Audit Scorecard, Reopening Criterion &amp; Raw Data</a></li>
       </ol>
     </nav>
 
@@ -698,72 +845,72 @@
     <!-- ================================================================== -->
     <h2 id="sec-rules">1. How the Toy Optical Universe Works</h2>
     <p>
-      Before looking at any experiment, let&rsquo;s build intuition for the rules of this world. Instead of floating-point coordinates and smooth springs, space is a crisp 2D (or 3D) checkerboard of grid cells. Every cell fits inside a single <strong>32-bit integer (4 bytes)</strong> holding its matter atom, up to two covalent bonds to neighbors, and directional slots for flying light packets.
+      Instead of floating-point coordinates and smooth springs, space in Photon-Loom is a crisp 2D (or 3D) checkerboard of grid cells. Every cell fits inside a single <strong>32-bit integer (4 bytes)</strong> holding its matter atom, up to two covalent bonds to neighbors (<code>&ell;&sup2; &isin; {1, 2}</code>), directional slots for flying light packets, and an optional 3-bit local energy excitation.
     </p>
     <p>
-      Every tick of the clock, three simple things happen everywhere at once:
+      Every tick of the clock, three strictly local rules run everywhere at once:
     </p>
     <ol>
-      <li><strong>Light flies straight at 1 cell per tick</strong> along the grid axes (up, down, left, right&mdash;plus forward and back in 3D). Each photon has a small chance <code>&gamma;</code> per tick of fading away into waste heat.</li>
-      <li><strong>Mirrors bounce light cleanly</strong> without losing or merging rays. Flat walls bounce light straight back; 45&deg; beveled corners and diagonals deflect light by 90&deg;. Every reflection rule is an exact mathematical permutation, verified across all <code>1,024</code> 2D states and <code>3,072</code> 3D states with <strong>zero</strong> lost or merged rays.</li>
-      <li><strong>Two-photon flashes power chemistry:</strong> forming a covalent bond costs <code>3</code> units of energy. A single baseline photon (<code>F<sub>red</sub></code>) carries only <code>2</code> units&mdash;not enough! Only when <strong>two photons cross the exact same cell at the same tick</strong> (<code>2 + 2 = 4</code>) can they pay for a bond (<code>3</code>) and release <code>1</code> unit of heat.</li>
+      <li><strong>Light flies straight at 1 cell per tick</strong> along the grid axes (up, down, left, right&mdash;plus forward and back in 3D). Each photon has a small probability <code>&gamma;</code> per tick of decaying into waste heat.</li>
+      <li><strong>Mirrors bounce light cleanly</strong> without losing or merging rays. Flat walls reverse rays straight back; 45&deg; beveled corners and diagonals deflect rays by 90&deg;. Every reflection operator is an exact mathematical permutation, verified exhaustively across all <code>1,024</code> 2D states and <code>3,072</code> 3D states with <strong>zero</strong> lost or merged rays.</li>
+      <li><strong>Two-photon flashes pay for chemical bonds:</strong> forming a covalent bond stores <code>3</code> integer units of bond energy. A single baseline red photon (<code>F<sub>red</sub></code>) carries only <code>2</code> units&mdash;not enough. Only when <strong>two red photons</strong> (<code>2 + 2 = 4</code>) pay for the reaction can a bond form (<code>3</code>), releasing <code>1</code> unit of heat. When a bond later breaks thermally, all <code>3</code> units return to heat.</li>
     </ol>
 
     <div class="legend-grid">
       <div class="legend-card">
         <div class="legend-head"><span class="swatch" style="background:#f59e0b;"></span>F<sub>red</sub> Photon (E = 2)</div>
-        Baseline fuel packet. Needs a pair (<code>F + F</code>) at one cell to power a covalent bond.
+        Baseline fuel packet. Two red photons (<code>4</code> units) pay for one covalent bond (<code>3</code>) plus <code>1</code> heat.
       </div>
       <div class="legend-card">
         <div class="legend-head"><span class="swatch" style="background:#38bdf8;"></span>F<sub>blue</sub> Photon (E = 4)</div>
-        High-energy pump photon used in our exploratory fluorescence test.
+        Higher-energy pump photon used in fluorescence traps (twice the energy per photon of red).
       </div>
       <div class="legend-card">
         <div class="legend-head"><span class="swatch" style="background:#94a3b8;"></span>Mirror Atom (R)</div>
-        Passive broadband reflector. Bounces every photon back elastically.
+        Passive broadband reflector. Bounces both red and blue photons back elastically.
       </div>
       <div class="legend-card">
         <div class="legend-head"><span class="swatch" style="background:#2dd4bf;"></span>Dichroic Wall (D)</div>
-        One-way spectral filter: lets <code>F<sub>blue</sub></code> straight through, reflects <code>F<sub>red</sub></code>.
+        One-way spectral filter: transparent to <code>F<sub>blue</sub></code>, specularly reflective to <code>F<sub>red</sub></code>.
       </div>
       <div class="legend-card">
         <div class="legend-head"><span class="swatch" style="background:#e879f9;"></span>Converter (T)</div>
-        Down-converts <code>F<sub>blue</sub></code> (4) &rarr; <code>F<sub>red</sub></code> (2) + <code>2</code> heat inside a cavity.
+        Turns incoming <code>F<sub>blue</sub></code> (<code>4</code>) into scattered <code>F<sub>red</sub></code> (<code>2</code>) plus <code>2</code> units of heat.
       </div>
       <div class="legend-card">
         <div class="legend-head"><span class="swatch" style="background:#facc15;"></span>A &amp; <span class="swatch" style="background:#4ade80;"></span>B Monomers</div>
-        Complementary chemical letters (<code>A &harr; B</code>) that can form valence-2 chains.
+        Complementary chemical letters (<code>A &harr; B</code>) that can bond into valence-2 polymer strands.
       </div>
     </div>
 
     <p>
-      <strong>The dream behind Proposal J:</strong> in open space, ambient light is dilute, so two photons rarely meet at the same voxel. Proposal J bet that living structures could evolve <em>hollow mirror boxes with tiny pinholes</em> that trap light inside, creating blazing two-photon hotspots to assemble copies of themselves&mdash;while solid clumps of junk stay dark.
+      <strong>The hypothesis behind Proposal J:</strong> in open space, dilute photons rarely cross the same cell at once. Proposal J asked whether hollow mirror boxes with tiny pinholes could trap light into bright interior hotspots, creating a physical advantage for complex 3D cavities that simple monomers or solid blobs could never imitate.
     </p>
 
     <!-- ================================================================== -->
     <!-- SECTION 2: P1 LIOUVILLE VS FLUORESCENCE -->
     <!-- ================================================================== -->
-    <h2 id="sec-liouville">2. Test 1: Why Mirrors Make a Room Darker (and How Fluorescence Fixes It)</h2>
+    <h2 id="sec-liouville">2. Test 1: Passive Mirrors vs. Fluorescence Storage</h2>
     <p>
-      Imagine walking into a dark room with mirror walls and a tiny peephole facing a sunny street. Does the room fill up with light until it is brighter than the sun outside? Of course not! Light that sneaks in through the peephole can bounce around, but <strong>every ray can also be traced backward in time</strong>. Because passive reflections never merge two rays into one (a law called <em>Liouville&rsquo;s theorem</em>, or conservation of &eacute;tendue), every interior light path falls into one of two buckets:
+      Walk into a dark room with mirrored walls and a tiny peephole facing a sunny street. Does light pile up inside until the room outshines the sun? No&mdash;because passive specular reflections are reversible and never merge two light paths into one (<em>Liouville&rsquo;s theorem</em>, or conservation of &eacute;tendue). Tracing any interior ray backward in time leaves only two possibilities:
     </p>
     <ul>
-      <li><strong>Paths connected to the pinhole:</strong> they trace back outside after <code>k</code> bounces. Even with zero decay they can only match the outside brightness; with any finite decay <code>&gamma; &gt; 0</code>, every extra bounce loses photons by <code>(1 &minus; &gamma;)<sup>k</sup></code>, making the interior <em>darker</em> than open space.</li>
-      <li><strong>Closed trapped loops:</strong> rays that bounce forever around the inside walls never touch the pinhole&mdash;so external light can <em>never enter them</em>. They stay pitch black (<code>0.0000</code>).</li>
+      <li><strong>Paths that exit the pinhole:</strong> they trace outside after <code>k</code> bounces. Even with zero decay they can at best equal outside brightness; with any decay <code>&gamma; &gt; 0</code>, each bounce attenuates them by <code>(1 &minus; &gamma;)<sup>k</sup></code>, making the interior <em>darker</em> than open space.</li>
+      <li><strong>Closed trapped loops:</strong> rays bouncing endlessly around the interior walls never touch the pinhole&mdash;so external light can <em>never enter them</em>. They stay permanently dark (<code>0.0000</code>).</li>
     </ul>
     <p>
-      <strong>Can we break this trap legally without cheating thermodynamics?</strong> Yes! Think of a greenhouse or a fluorescent mineral. Shine high-energy <strong>blue light</strong> (<code>E = 4</code>) from outside through walls made of <strong>dichroic mirrors (<code>D</code>)</strong> that are transparent to blue light but reflective to red light. When a blue photon hits a magenta converter (<code>T</code>) inside the room, it drops half its energy as heat (<code>Q = 2</code>) and turns into a <strong>red photon</strong> (<code>E = 2</code>) right onto those trapped interior orbits! Because entropy is exported as heat, red photons pile up inside until the room glows far brighter than the open soup.
+      <strong>How fluorescence gets light onto trapped orbits:</strong> shine high-energy <strong>blue photons</strong> (<code>E = 4</code>) through walls of <strong>dichroic mirrors (<code>D</code>)</strong> that let blue light pass freely while reflecting red light. When a blue photon hits a magenta converter (<code>T</code>) inside, it sheds <code>2</code> energy units as heat and emits a <strong>red photon</strong> (<code>E = 2</code>) directly onto trapped interior paths! Because each conversion pays a 2-unit heat tax, red photons accumulate inside the walls.
     </p>
 
     <div class="exhibit" id="exhibit1">
       <div class="exhibit-head">
         <div>
-          <div class="exhibit-label">Interactive Exhibit 1 &middot; Real Zig Replay (P1A + P1B)</div>
+          <div class="exhibit-label">Interactive Exhibit 1 &middot; Unloaded Optical Bench (2D Isotropic Light)</div>
           <div class="exhibit-title">Open Soup vs. Passive Mirror Box vs. Inelastic Fluorescence Box</div>
         </div>
       </div>
       <p class="exhibit-desc">
-        All three chambers receive the exact same isotropic light from all four borders (<code>p<sub>emit</sub> = 1/16</code>, decay <code>&gamma; = 1/128</code>). Watch bright white sparks whenever two red photons collide at the same cell, or switch to <strong>Steady-State Heatmap</strong> to see the 1,200-step average.
+        All three chambers receive isotropic border emission at probability <code>p<sub>emit</sub> = 1/16</code> and decay <code>&gamma; = 1/128</code> (note: blue photons carry <code>E = 4</code> vs. red <code>E = 2</code>, so Pane C receives twice the incident energy budget). Switch to <strong>Steady-State Heatmap</strong> to see the 1,200-step average.
       </p>
       <div class="controls-bar">
         <button class="btn" id="ex1Play" type="button">Pause</button>
@@ -779,57 +926,53 @@
       <div class="pane-grid-3">
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">A. Open Soup Control</span>
-            <span class="pane-badge">1.00&times; baseline</span>
+            <span class="pane-title">A. Open Soup (Red E=2)</span>
+            <span class="pane-badge">baseline</span>
           </div>
-          <div class="pane-stat" id="ex1StatOpen">Center &lt;F&gt;: 0.209 &middot; P(F+F): 1.49%</div>
+          <div class="pane-stat" id="ex1StatOpen">Center &lt;F&gt;: 0.209 &middot; Bright ticks: 1.49%</div>
           <canvas class="sim-canvas" id="ex1Open" width="288" height="288"></canvas>
         </div>
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">B. Passive Mirror Pinhole (R)</span>
-            <span class="pane-badge bad">0.02&times; flashes</span>
+            <span class="pane-title">B. Passive Pinhole (R)</span>
+            <span class="pane-badge bad">19&times; darker</span>
           </div>
-          <div class="pane-stat" id="ex1StatPassive">Center &lt;F&gt;: 0.011 &middot; P(F+F): 0.03%</div>
+          <div class="pane-stat" id="ex1StatPassive">Center &lt;F&gt;: 0.011 &middot; Bright ticks: 0.03%</div>
           <canvas class="sim-canvas" id="ex1Passive" width="288" height="288"></canvas>
         </div>
         <div class="pane">
           <div class="pane-head">
             <span class="pane-title">C. Fluorescence Box (D + T)</span>
-            <span class="pane-badge good">17.6&times; flashes</span>
+            <span class="pane-badge good">stored F<sub>red</sub></span>
           </div>
-          <div class="pane-stat" id="ex1StatInel">Center &lt;F&gt;: 0.799 &middot; P(F+F): 26.3%</div>
+          <div class="pane-stat" id="ex1StatInel">Center &lt;F&gt;: 0.799 &middot; Bright ticks: 26.3%</div>
           <canvas class="sim-canvas" id="ex1Inel" width="288" height="288"></canvas>
         </div>
       </div>
       <div class="canvas-legend">
         <span><i class="swatch" style="background:#f59e0b;"></i>F<sub>red</sub> photon</span>
         <span><i class="swatch" style="background:#38bdf8;"></i>F<sub>blue</sub> pump photon</span>
-        <span><i class="swatch" style="background:#ffffff;"></i>Two-photon flash (F + F)</span>
+        <span><i class="swatch" style="background:#ffffff;"></i>Two-photon overlap (F + F)</span>
         <span><i class="swatch" style="background:#94a3b8;"></i>Passive mirror R</span>
         <span><i class="swatch" style="background:#2dd4bf;"></i>Dichroic wall D</span>
         <span><i class="swatch" style="background:#e879f9;"></i>Converter T</span>
       </div>
     </div>
 
-    <p>
-      The full-scale benchmark (<code>64&times;64</code> in 2D and <code>32&times;32&times;32</code> in true 3D) shows how stark this contrast is. Notice the crucial control row: an <strong>open <code>T</code> converter core with no walls</strong> achieves only <code>0.05&times;&ndash;0.10&times;</code> of open-soup coincidences because newly created red photons immediately fly away. You genuinely need the <em>enclosed cavity</em> to trap them.
-    </p>
-
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Configuration (Isotropic p<sub>emit</sub> = 1/16)</th>
+            <th>Unloaded Configuration (Isotropic p<sub>emit</sub> = 1/16)</th>
             <th>Grid / &gamma;</th>
             <th class="num">&lt;F<sub>red</sub>&gt;</th>
-            <th class="num">P(F + F)</th>
-            <th class="num">vs. Open</th>
+            <th class="num">Bright Ticks</th>
+            <th class="num">vs. Open Red</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Open soup control (baseline red)</td>
+            <td>Open soup control (baseline red, E = 2)</td>
             <td>2D 64&sup2; / 1/128</td>
             <td class="num">0.1962</td>
             <td class="num">0.013410</td>
@@ -850,28 +993,28 @@
             <td class="num">0.00&times;</td>
           </tr>
           <tr>
-            <td>Open converter (<code>T</code>, no walls)</td>
+            <td>Open converter core (<code>T</code> only, blue E = 4)</td>
             <td>2D 64&sup2; / 1/128</td>
             <td class="num">0.0362</td>
             <td class="num">0.000656</td>
             <td class="num">0.05&times;</td>
           </tr>
           <tr class="highlight">
-            <td>Dichroic pinhole (<code>D + T</code>)</td>
+            <td>Dichroic pinhole (<code>D + T</code>, blue E = 4)</td>
             <td>2D 64&sup2; / 1/128</td>
             <td class="num">0.6607</td>
             <td class="num">0.191526</td>
             <td class="num">14.28&times;</td>
           </tr>
           <tr class="highlight">
-            <td>Dichroic sealed (<code>D + T</code>)</td>
+            <td>Dichroic sealed (<code>D + T</code>, blue E = 4)</td>
             <td>2D 64&sup2; / 1/128</td>
             <td class="num">0.8508</td>
             <td class="num">0.268393</td>
             <td class="num">20.01&times;</td>
           </tr>
           <tr>
-            <td>Open 3D soup (baseline red)</td>
+            <td>Open 3D soup (baseline red, E = 2)</td>
             <td>3D 32&sup3; / 1/128</td>
             <td class="num">0.3383</td>
             <td class="num">0.040560</td>
@@ -885,7 +1028,7 @@
             <td class="num">0.002&times;</td>
           </tr>
           <tr class="highlight">
-            <td>3D dichroic pinhole (<code>D + T</code>)</td>
+            <td>3D dichroic pinhole (<code>D + T</code>, blue E = 4)</td>
             <td>3D 32&sup3; / 1/128</td>
             <td class="num">1.8782</td>
             <td class="num">0.545653</td>
@@ -894,89 +1037,149 @@
         </tbody>
       </table>
     </div>
+    <p class="table-note">
+      <strong>Important physical caveat:</strong> the table above measures <em>unloaded</em> photon occupancy (nothing absorbs the light), and at equal emission rates a blue photon supplies twice the incident energy of a red photon. Comparing storage against real delivered work requires putting an actual consuming load at the focal point and matching input power&mdash;which is Test 2.
+    </p>
 
     <!-- ================================================================== -->
-    <!-- SECTION 3: P2 1-ATOM RETROREFLECTOR -->
+    <!-- SECTION 3: LOADED OPTICAL BENCH & SHORTCUTS -->
     <!-- ================================================================== -->
-    <h2 id="sec-retro">3. Test 2: The 1-Atom Mirror Shortcut</h2>
+    <h2 id="sec-load">3. Test 2: Delivering Real Energy Under Load &amp; Compact Shortcuts</h2>
     <p>
-      Wait&mdash;what if light doesn&rsquo;t come from all directions, but shines as a single directional beam from the left wall (like sunlight from one direction)? In an open directional beam, all photons travel right (<code>+x</code>) in parallel lanes, so two photons <em>never</em> collide head-on: the open-beam coincidence rate is <strong>literally zero (<code>0.000000</code>)</strong>.
+      Counting how often two photons pass through an empty cell is like counting the same coin crossing a doorway over and over. A real chemical reaction <strong>consumes</strong> both photons when it fires. If a box traps photons for 100 bounces, an unloaded sensor counts that same pair dozens of times&mdash;even though a chemical reaction at the center can spend it only <strong>once</strong>.
     </p>
     <p>
-      To get two-photon flashes, you just need to bounce some light backward. Now ask an evolutionary question: why would an organism ever spend <strong>35 mirror atoms</strong> building a hollow pinhole box when placing <strong>one single mirror atom</strong> directly behind a target site bounces the incoming ray straight back through the target on the very next tick, with minimal travel distance and zero shadowing?
+      To separate stored brightness from actual usable power, we built a paired <strong>loaded optical bench</strong> on <code>64&times;64</code> across <strong>32 seeds</strong> (<code>7100&ndash;7131</code>, 704 runs total). Under a left-to-right collimated beam (<code>&gamma; = 1/64</code>, identical seed-coupled photon streams across devices), a consuming absorber at the center <code>(32, 32)</code> removes two red photons on every qualifying tick and records <code>4</code> units of extracted energy to heat. We also compared passive red reflectors at <strong>matched mean input power</strong> (<code>p<sub>emit</sub> = 1/4</code> red vs. <code>1/8</code> blue, delivering <code>95,971</code> vs. <code>96,049</code> energy units).
     </p>
 
     <div class="exhibit" id="exhibit2">
       <div class="exhibit-head">
         <div>
-          <div class="exhibit-label">Interactive Exhibit 2 &middot; Real Zig Replay (P2)</div>
-          <div class="exhibit-title">Collimated Left-to-Right Beam: 1 Atom vs. 35-Atom Box vs. Fluorescence Box</div>
+          <div class="exhibit-label">Interactive Exhibit 2 &middot; Loaded Optical Bench &amp; 32-Seed Ranking (704 Runs)</div>
+          <div class="exhibit-title">How Much Usable Light Actually Reaches an Absorbing Load?</div>
         </div>
       </div>
       <p class="exhibit-desc">
-        Light streams strictly left-to-right from the left wall (<code>p<sub>emit</sub> = 1/8</code>, <code>&gamma; = 1/64</code>). The cyan crosshair marks the exact target site <code>(18, 18)</code>. Notice how a single <code>R</code> atom beats the 35-atom passive box, while the fluorescence box defeats both.
+        Left: zoomed <code>13&times;13</code> replay around the central absorbing load (gold square, seed <code>7100</code>, ticks <code>500&ndash;799</code>). Click <strong>Next pair &rarr;</strong> to jump straight to each absorption event. Right: exact 32-seed ranking across four metrics&mdash;notice how dramatically the numbers drop when you switch from <em>Bright ticks without a load</em> to <em>Pairs absorbed</em>!
+      </p>
+      <div class="bench-grid">
+        <div class="bench-col">
+          <div class="bench-eyebrow">Absorber On &middot; Seed 7100 (13&times;13 Zoom)</div>
+          <select class="bench-select" id="device" aria-label="Device to replay">
+            <option value="cross8">8 atoms &middot; symmetric cross (4 T + 4 D)</option>
+            <option value="axial3">3 atoms &middot; axial trap (D&ndash;T&ndash;focus&ndash;D)</option>
+            <option value="box39">39 atoms &middot; dichroic pinhole box</option>
+            <option value="retro_power">1 atom &middot; red mirror (matched power)</option>
+          </select>
+          <canvas width="520" height="520" id="focus" aria-label="13 by 13 cells around the central absorber"></canvas>
+          <div class="bench-scrub">
+            <button class="btn" id="runFilm" type="button">Play</button>
+            <input id="pos" type="range" min="0" max="299" value="0" aria-label="Replay frame" />
+          </div>
+          <div class="bench-scrub">
+            <output id="tick"></output>
+            <button class="btn" type="button" id="hit">Next pair &rarr;</button>
+          </div>
+        </div>
+
+        <div class="bench-col">
+          <div class="bench-eyebrow">32 Paired Seeds &middot; 3,000 Scored Ticks Each</div>
+          <select class="bench-select" id="measure" aria-label="Quantity to compare">
+            <option value="pairs">Pairs absorbed per 1,000 ticks (loaded)</option>
+            <option value="atom">Pairs absorbed per 1,000 ticks per atom</option>
+            <option value="idle">Bright ticks per 1,000 without a load (unloaded)</option>
+            <option value="energy">Share of total incoming boundary energy (%)</option>
+          </select>
+          <div id="ranking"></div>
+          <p id="interpret" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="canvas-legend">
+        <span><i class="swatch" style="background:#63beff;"></i>Incoming F<sub>blue</sub> arrow</span>
+        <span><i class="swatch" style="background:#ff6860;"></i>Converted F<sub>red</sub> arrow</span>
+        <span><i class="swatch" style="background:#c986e6;"></i>Converter T (circle)</span>
+        <span><i class="swatch" style="background:#b8cedc;"></i>Mirror D / R (square)</span>
+        <span><i class="swatch" style="background:#ffc45d;"></i>Central absorber (flashes on pair draw)</span>
+      </div>
+    </div>
+
+    <p>
+      The loaded bench revealed <strong>two decisive surprises</strong> that overturn the case for large optical cavities:
+    </p>
+    <ol>
+      <li><strong>A load cuts apparent brightness by 10&times;:</strong> unloaded, the 8-atom cross logged <strong>391.25 bright ticks</strong> per 1,000; once the central absorber actually removed each qualifying pair, it delivered only <strong>37.38 pairs</strong> per 1,000 (capturing just <code>0.47%</code> of boundary input energy).</li>
+      <li><strong>Tiny symmetric shortcuts beat 39-atom boxes in both passive and fluorescent optics:</strong>
+        <ul>
+          <li><em>Under identical blue illumination (32 paired seeds):</em> an <strong>8-atom symmetric cross</strong> (4 <code>T</code> one step from center backed by 4 <code>D</code> two steps away) delivered <strong>37.38 pairs/1,000</strong>&mdash;beating the <strong>39-atom pinhole box</strong> (<code>20.17</code>) on <strong>all 32 seeds</strong> (+85%, mean difference <code>+17.21 [16.37, 18.05]</code>) and even beating the <strong>40-atom sealed box</strong> (<code>32.66</code>)! Worse for evolutionary complexity, a <strong>3-atom axial trap</strong> (<code>D&ndash;T&ndash;focus&ndash;D</code>) already delivered <code>10.75</code> pairs/1,000 (<code>3.58</code> per atom vs. <code>0.52</code> for the 39-atom box).</li>
+          <li><em>Under passive red illumination (32 paired seeds):</em> a <strong>1-atom mirror</strong> behind the focus and a <strong>35-atom passive pinhole box</strong> were statistically indistinguishable in absolute delivery (<code>4.87</code> vs. <code>5.14</code> pairs/1,000, difference <code>+0.27 [&minus;0.36, +0.90]</code>; at matched power, <code>19.22</code> vs. <code>18.01</code>), giving the solitary mirror a <strong>33&times;&ndash;37&times; efficiency advantage per atom</strong>!</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="exhibit" id="exhibit3">
+      <div class="exhibit-head">
+        <div>
+          <div class="exhibit-label">Interactive Exhibit 3 &middot; Wide 36&times;36 Collimated Beam Context</div>
+          <div class="exhibit-title">Why the 35-Atom Passive Box Wastes 97% of the Incoming Beam</div>
+        </div>
+      </div>
+      <p class="exhibit-desc">
+        Zooming back out to the full <code>36&times;36</code> chamber shows the geometry clearly: a passive box blocks almost the entire left-to-right beam on its outer wall, letting only one narrow lane enter the pinhole&mdash;no better than putting a single mirror atom right behind the target crosshair.
       </p>
       <div class="controls-bar">
         <button class="btn" id="ex2Play" type="button">Pause</button>
-        <div class="seg-group" role="group" aria-label="Exhibit 2 view mode">
+        <div class="seg-group" role="group" aria-label="Exhibit 3 view mode">
           <button class="btn active" id="ex2ModeLive" type="button">Live Photons</button>
           <button class="btn" id="ex2ModeHeat" type="button">Steady-State Heatmap</button>
         </div>
         <div class="scrubber-wrap">
-          <input type="range" id="ex2Scrub" min="0" max="74" value="0" aria-label="Exhibit 2 frame scrubber" />
+          <input type="range" id="ex2Scrub" min="0" max="74" value="0" aria-label="Exhibit 3 frame scrubber" />
           <span class="frame-readout" id="ex2Frame">frame 1 / 75</span>
         </div>
       </div>
       <div class="pane-grid-3">
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">A. 1-Atom Retroreflector</span>
-            <span class="pane-badge warn">1 mirror atom</span>
+            <span class="pane-title">A. 1-Atom Red Mirror</span>
+            <span class="pane-badge warn">1 atom</span>
           </div>
-          <div class="pane-stat" id="ex2StatRetro">P(F+F) @site: 1.13% &middot; 1.13%/atom</div>
+          <div class="pane-stat">Unloaded @target: 1.13% &middot; 33&times; leaner</div>
           <canvas class="sim-canvas" id="ex2Retro" width="288" height="288"></canvas>
         </div>
         <div class="pane">
           <div class="pane-head">
             <span class="pane-title">B. 35-Atom Passive Box</span>
-            <span class="pane-badge bad">35&times; cost, worse!</span>
+            <span class="pane-badge bad">blocks beam</span>
           </div>
-          <div class="pane-stat" id="ex2StatPassive">P(F+F) @site: 0.69% &middot; 0.02%/atom</div>
+          <div class="pane-stat">Unloaded @target: 0.69% &middot; 35&times; cost</div>
           <canvas class="sim-canvas" id="ex2Passive" width="288" height="288"></canvas>
         </div>
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">C. 39-Atom Fluorescence Box</span>
-            <span class="pane-badge good">13.9&times; 1-atom</span>
+            <span class="pane-title">C. 39-Atom Dichroic Box</span>
+            <span class="pane-badge good">transparent wall</span>
           </div>
-          <div class="pane-stat" id="ex2StatInel">P(F+F) @site: 15.6% &middot; 0.40%/atom</div>
+          <div class="pane-stat">Unloaded @target: 15.6% (beaten by 8-cross)</div>
           <canvas class="sim-canvas" id="ex2Inel" width="288" height="288"></canvas>
         </div>
       </div>
     </div>
 
-    <p>
-      On our full <code>64&times;64</code> optical bench, the <strong>1-atom retroreflector</strong> scored <code>0.004667</code> coincidences per step (<code>0.004667</code> per mirror atom), outright beating the <strong>35-atom passive pinhole box</strong> (<code>0.004333</code> total, <code>0.000124</code> per atom&mdash;<strong>37.6&times; less efficient per atom</strong>). Even a 7-atom 45&deg; focusing dish (<code>0.0280</code>) still earned slightly less per atom (<code>0.0040</code>) than a solitary mirror atom. By contrast, an open 2-atom <code>D + T</code> pair gave <code>0.000000</code>, while the 39-atom inelastic fluorescence box reached <code>0.1167</code>&mdash;<strong>25&times; higher</strong> than the 1-atom shortcut.
-    </p>
-
     <!-- ================================================================== -->
     <!-- SECTION 4: P3A BRITTLENESS VS CRACK TOLERANCE -->
     <!-- ================================================================== -->
-    <h2 id="sec-brittle">4. Test 3: 1-Voxel Fragility vs. Crack-Tolerant Traps</h2>
+    <h2 id="sec-brittle">4. Test 3: 1-Voxel Optical Fragility vs. Crack Tolerance</h2>
     <p>
-      Any structure built out of thermal, jostling matter has to tolerate small mistakes. What happens if a single mirror atom jiggles by <strong>1 grid cell</strong>?
+      Structures made of thermally jostling atoms must survive tiny geometric shifts. In ballistic focusing optics (left pane below), two narrow beams enter along rows <code>y = 14</code> and <code>y = 22</code> and reflect off 45&deg; mirrors to cross head-on at the target cell <code>(18, 18)</code>. Shifting the upper mirror by <strong>1 cell</strong>&mdash;or letting a single atom hop 1 cell to break the 45&deg; corner&mdash;drops focal coincidences straight to <strong><code>0.0%</code></strong> (on wide beams, a 1-atom mirror hop still drops focus to <code>21.1%</code>).
     </p>
     <p>
-      In ballistic focusing optics (left pane below), two narrow beams enter along rows <code>y = 14</code> and <code>y = 22</code> and bounce off 45&deg; mirrors so they cross head-on at the cyan target <code>(18, 18)</code>. Slide the upper mirror <strong>1 cell to the right</strong>, or let a single atom hop <strong>1 cell left</strong> to break the 45&deg; corner, and the crossing vanishes completely (<code>100% &rarr; 0.0%</code>).
-    </p>
-    <p>
-      Now compare that with our inelastic fluorescence box (right pane below). Because trapped red photons bounce diffusely in all directions rather than aiming at a razor-thin focal pixel, knocking a <strong>1-voxel hole</strong> in the wall still keeps <strong>83.9%</strong> of its sealed coincidence rate on the <code>64&times;64</code> bench (and <strong>53.9%</strong> with a 2-voxel crack!).
+      Diffuse fluorescence traps behave far more gracefully (right pane below): because converted red photons bounce in all directions rather than aiming at a single focal pixel, punching a <strong>1-voxel hole</strong> in the dichroic wall retains <strong>83.9%</strong> of unloaded interior brightness on the <code>64&sup2;</code> bench (and <strong>53.9%</strong> with a 2-voxel hole).
     </p>
 
-    <div class="exhibit" id="exhibit3">
+    <div class="exhibit" id="exhibit4">
       <div class="exhibit-head">
         <div>
-          <div class="exhibit-label">Interactive Exhibit 3 &middot; Real Zig Replays &amp; Heatmaps (P3A)</div>
+          <div class="exhibit-label">Interactive Exhibit 4 &middot; Geometry Perturbation Sweep (P3A)</div>
           <div class="exhibit-title">Ballistic Focus Cliff (Left) vs. Fluorescence Wall-Crack Tolerance (Right)</div>
         </div>
       </div>
@@ -984,13 +1187,13 @@
         <div class="pane">
           <div class="pane-head">
             <span class="pane-title">Ballistic 2-Ray Focus</span>
-            <span class="pane-badge" id="ex3LeftBadge">100% aligned</span>
+            <span class="pane-badge good" id="ex3LeftBadge">100% of aligned</span>
           </div>
           <div class="pane-stat" id="ex3LeftStat">Target (18, 18) P(F+F): 3.00%</div>
           <div class="controls-bar" style="margin-bottom:0.6rem;">
             <div class="seg-group" role="group" aria-label="Ballistic mirror alignment">
               <button class="btn active" id="ex3BtnAlign" type="button">Aligned</button>
-              <button class="btn" id="ex3BtnShift" type="button">+1 Voxel Shift</button>
+              <button class="btn" id="ex3BtnShift" type="button">+1 Shift</button>
               <button class="btn" id="ex3BtnHop" type="button">1-Atom Hop</button>
             </div>
             <button class="btn" id="ex3Play" type="button">Pause</button>
@@ -1001,7 +1204,7 @@
         <div class="pane">
           <div class="pane-head">
             <span class="pane-title">Inelastic Cavity Wall Crack</span>
-            <span class="pane-badge good" id="ex3RightBadge">100% sealed</span>
+            <span class="pane-badge good" id="ex3RightBadge">100.0% of sealed</span>
           </div>
           <div class="pane-stat" id="ex3RightStat">Interior P(F+F): 36.5% (0-voxel gap)</div>
           <div class="controls-bar" style="margin-bottom:0.6rem;">
@@ -1019,34 +1222,32 @@
     </div>
 
     <!-- ================================================================== -->
-    <!-- SECTION 5: P3B TAR AND UNCOPYABLE MIRRORS -->
+    <!-- SECTION 5: COPYING & MOBILE OPTICAL CHEMISTRY -->
     <!-- ================================================================== -->
-    <h2 id="sec-copy">5. Test 4: Heat-Lamp Tar and Uncopyable Mirrors</h2>
+    <h2 id="sec-copy">5. Test 4: Can Optical Strands Copy Themselves? (3,584 Paired Chambers)</h2>
     <p>
-      So inelastic fluorescence actually solves the optical brightness limit, beats the 1-atom shortcut, and survives 1-voxel cracks. Does that mean a fluorescent Photon-Loom can evolve open-ended life?
+      Harvesting light is only half the story. For open-ended evolution, a strand carrying structural information must direct the assembly of <strong>new, independent copies</strong> from free feed atoms&mdash;beating unbonded, fragmented, and repeating controls under the exact same light. We tested this in two large, strictly audited campaigns.
     </p>
-    <p>
-      To find out, we put a real template strand&mdash;<code>A-B-A-B-R-T-A-B</code>, carrying both chemical letters (<code>A/B</code>) and optical mirror/converter genes (<code>R/T</code>)&mdash;into a free-moving monomer soup under driven two-photon flashes, and tested both ways of wiring up chemistry:
-    </p>
-    <ul>
-      <li><strong>Indiscriminate two-photon ligation (left):</strong> any two neighboring atoms at an <code>F + F</code> flash bond together. Result: a bright cavity acts like a nonspecific heat lamp, gluing the soup into tangled random chains (<strong>158.4 tar bonds</strong>, <strong>0</strong> template copies across 16 seeds).</li>
-      <li><strong>Complementary <code>A &harr; B</code> template-boosted ligation (right):</strong> even if we grant a generous <code>64&times;</code> speed boost when free <code>A</code> and <code>B</code> monomers align next to a bonded template, <code>R</code>, <code>T</code>, and <code>D</code> have <strong>no complementary pairing partners</strong>. Gold <code>A</code> and green <code>B</code> segments get copied (<code>20.4</code> templated joins per run), while the silver <code>R</code> and magenta <code>T</code> genes are structurally invisible (<strong><code>0</code> mirror/converter copies</strong>).</li>
-    </ul>
 
-    <div class="exhibit" id="exhibit4">
+    <h3>5A. Four-Letter Template Copying (256 Chambers, <code>ABABRTAB</code>)</h3>
+    <p>
+      First, we seeded a mixed eight-atom strand&mdash;<code>A-B-A-B-R-T-A-B</code>, combining chemical letters (<code>A/B</code>) with optical species (<code>R/T</code>)&mdash;into a <code>32&times;32</code> free-monomer soup under red illumination across <strong>64 paired seeds</strong> (2,500 ticks each, guaranteeing at least 23 free feed atoms of every species). In the baseline rule, only <code>A &harr; B</code> has a complementary pairing boost, leaving <code>R</code> and <code>T</code> uncopyable. To ask whether species coverage alone would rescue copying, we also ran a deliberately generous diagnostic rule granting <code>R &harr; T</code> the exact same <code>64&times;</code> alignment boost, alongside unbonded and dark controls.
+    </p>
+
+    <div class="exhibit" id="exhibit5">
       <div class="exhibit-head">
         <div>
-          <div class="exhibit-label">Interactive Exhibit 4 &middot; Real Zig Chemistry Replays (P3B)</div>
+          <div class="exhibit-label">Interactive Exhibit 5 &middot; Real Zig Chemistry Replays</div>
           <div class="exhibit-title">Free Monomer Soup Around Template <code>A-B-A-B-R-T-A-B</code></div>
         </div>
       </div>
       <p class="exhibit-desc">
-        Watch 1,540 steps of free-feed chemistry on a <code>28&times;28</code> grid. White lines show covalent bonds. Under indiscriminate flashes (left), random chains quickly snarl into background tar. Under templated <code>A &harr; B</code> copying (right), <code>A/B</code> pairs occasionally join beside the template, but <code>R</code> (silver) and <code>T</code> (magenta) cannot template-copy themselves.
+        Left: indiscriminate two-photon flashes glue random neighbors into dense background chains. Right: adding complementary alignment bias increases local aligned joins anywhere in the soup, yet fails to assemble a full complementary copy of the planted strand.
       </p>
       <div class="controls-bar">
         <button class="btn" id="ex4Play" type="button">Pause</button>
         <div class="scrubber-wrap">
-          <input type="range" id="ex4Scrub" min="0" max="44" value="0" aria-label="Exhibit 4 frame scrubber" />
+          <input type="range" id="ex4Scrub" min="0" max="44" value="0" aria-label="Exhibit 5 frame scrubber" />
           <span class="frame-readout" id="ex4Frame">step 0</span>
         </div>
       </div>
@@ -1054,39 +1255,156 @@
         <div class="pane">
           <div class="pane-head">
             <span class="pane-title">A. Indiscriminate F + F Ligation</span>
-            <span class="pane-badge bad">Heat-lamp tar</span>
+            <span class="pane-badge bad">Background chains</span>
           </div>
           <div class="pane-stat" id="ex4StatInd">Bonds: 7 &middot; Total ligations: 0</div>
           <canvas class="sim-canvas" id="ex4Ind" width="336" height="336"></canvas>
         </div>
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">B. Complementary A &harr; B Templating</span>
-            <span class="pane-badge warn">0 R/T copies</span>
+            <span class="pane-title">B. Complementary A &harr; B Bias</span>
+            <span class="pane-badge warn">0 exact copies</span>
           </div>
-          <div class="pane-stat" id="ex4StatTmp">Bonds: 7 &middot; Templated A/B: 0 &middot; R/T: 0</div>
+          <div class="pane-stat" id="ex4StatTmp">Bonds: 7 &middot; Aligned joins: 0</div>
           <canvas class="sim-canvas" id="ex4Tmp" width="336" height="336"></canvas>
         </div>
       </div>
       <div class="canvas-legend">
         <span><i class="swatch" style="background:#facc15;"></i>Monomer A</span>
         <span><i class="swatch" style="background:#4ade80;"></i>Monomer B</span>
-        <span><i class="swatch" style="background:#94a3b8;"></i>Mirror R (no complement)</span>
-        <span><i class="swatch" style="background:#e879f9;"></i>Converter T (no complement)</span>
+        <span><i class="swatch" style="background:#94a3b8;"></i>Mirror R</span>
+        <span><i class="swatch" style="background:#e879f9;"></i>Converter T</span>
         <span><i class="swatch" style="background:#ffffff;"></i>Covalent bond</span>
       </div>
     </div>
 
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Condition (64 Paired Runs)</th>
+            <th class="num">Aligned<br />Joins</th>
+            <th class="num">At Start<br />Pairs</th>
+            <th class="num">R/T at<br />Start</th>
+            <th class="num">Runs w/<br />Len 8</th>
+            <th class="num">Exact<br /><code>BABATRBA</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Original (<code>A &harr; B</code> only)</td>
+            <td class="num">1,323</td>
+            <td class="num">16</td>
+            <td class="num">0</td>
+            <td class="num">64</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td>Extended (<code>A &harr; B</code> and <code>R &harr; T</code>)</td>
+            <td class="num">4,020</td>
+            <td class="num">30</td>
+            <td class="num">14</td>
+            <td class="num">64</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td>Extended, unbonded starting atoms</td>
+            <td class="num">4,219</td>
+            <td class="num">5</td>
+            <td class="num">2</td>
+            <td class="num">64</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td>Extended, dark control (emitters off)</td>
+            <td class="num">0</td>
+            <td class="num">0</td>
+            <td class="num">0</td>
+            <td class="num">0</td>
+            <td class="num">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      Every tick with a bond change scanned every ordered 8-atom feed-only path in both directions (including segments inside rings and longer chains). Nearly all aligned joins happened between random soup neighbors, not next to the planted strand: even under the generous <code>R &harr; T</code> rule, starting-pair joins rose by only <code>+0.39</code> events per chamber over unbonded controls (<code>[+0.15, +0.63]</code>), at most 2 of 7 starting edges were ever witnessed, and <strong>zero</strong> of 192 illuminated chambers matched all 8 letters (11 reached 7/8, including 3 unbonded controls; 95% upper bound &le; 6.1% on the 48 fresh seeds).
+    </p>
+
+    <h3>5B. Mobile Optical Chemistry (3,072 Main + 256 Fresh Holdout Chambers)</h3>
+    <p>
+      Because a valence-2 chain cannot hold the branched 8-atom cross together, we tested whether a <strong>mobile optical ring</strong> made of 6 dichroic mirrors (<code>D</code>) and 2 converters (<code>T</code>) could bias new assembly in <code>24&times;24</code> chambers filled with 56 free feed atoms (<code>42 D + 14 T</code>) under isotropic blue light for 2,000 ticks. Across <strong>128 paired seeds</strong> (<code>8100&ndash;8227</code>), we compared four starting states with identical matter budgets: a repeating ring (<code>DTDDDTDD</code>), a grouped rearrangement (<code>DTTDDDDD</code>), cut fragments (<code>3 + 3 + 2</code>), and completely loose atoms&mdash;plus dark and unpowered-hot controls.
+    </p>
+    <p>
+      We tested <strong>four local reaction laws</strong>: (1) <em>Original</em> single-endpoint two-photon ligation, (2) <em>Site</em> with randomized disjoint edge scheduling, (3) <em>Facing</em> requiring simultaneous opposing red photons on both reacting endpoints, and (4) <em>Port</em>, where a free-valence atom captures a single red photon into a <strong>3-bit mobile excitation</strong> (<code>E = 2</code>, decay <code>1/8</code>) that travels with the atom until it meets a facing excited partner. Every rule maintained exact zero-residual integer energy conservation.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rule (128 Seeds, <code>DTDDDTDD</code>)</th>
+            <th class="num">Ligations</th>
+            <th class="num">New Feed<br />Pairs</th>
+            <th class="num">Separated<br />Chains</th>
+            <th class="num">Len-8<br />Paths</th>
+            <th class="num"><code>DTDDDTDD</code></th>
+            <th class="num"><code>DTTDDDDD</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Original (1-site F + F)</td>
+            <td class="num">137.15</td>
+            <td class="num">68.06</td>
+            <td class="num">16.09</td>
+            <td class="num">63</td>
+            <td class="num">3</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td>Site (shuffled edge groups)</td>
+            <td class="num">137.30</td>
+            <td class="num">68.16</td>
+            <td class="num">16.03</td>
+            <td class="num">52</td>
+            <td class="num">3</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td>Facing (opposing endpoints)</td>
+            <td class="num">53.21</td>
+            <td class="num">33.60</td>
+            <td class="num">11.08</td>
+            <td class="num">1</td>
+            <td class="num">0</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td>Port (mobile 3-bit excitation)</td>
+            <td class="num">49.55</td>
+            <td class="num">32.90</td>
+            <td class="num">11.45</td>
+            <td class="num">1</td>
+            <td class="num">0</td>
+            <td class="num">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      A separated product must be an all-feed open chain with identical ordered IDs remaining clear of every founder atom for 16 consecutive ticks. Under <em>Original</em> chemistry, the repeating target <code>DTDDDTDD</code> appeared <strong>3 times</strong> with its own founder, <strong>3</strong> with <code>DTTDDDDD</code>, <strong>3</strong> with fragments, and <strong>7 times</strong> with completely <strong>loose atoms</strong>&mdash;consistent with chance assembly. Under both per-endpoint energy laws (<em>Facing</em> and <em>Port</em>, 512 driven chambers each), <strong>0 exact matches</strong> appeared. A borderline <code>+0.34</code> advantage in broad separated chains for <em>Port</em> over loose atoms shrank in a <strong>fresh 128-seed holdout</strong> (<code>9100&ndash;9227</code>) to <code>+0.16 [&minus;0.20, +0.53]</code> (<code>11.23</code> vs. <code>11.06</code> chains; identical <code>32.44</code> new feed bonds/chamber).
+    </p>
+
     <!-- ================================================================== -->
     <!-- SECTION 6: P4 SPEED, WALL MELTDOWN, PARASITES -->
     <!-- ================================================================== -->
-    <h2 id="sec-mobile">6. Test 5: Blazing Speed vs. Melting Walls &amp; Parasite Invasion</h2>
+    <h2 id="sec-mobile">6. Test 5: Speed, Melting Walls, and Parasite Invasion</h2>
     <p>
-      Before looking at the final structural collapse, give credit where it is due: the discrete integer lattice-gas engine is <strong>astoundingly fast</strong>. Using a stride-4 multi-color sublattice (<code>16</code> colors in 2D, <code>64</code> in 3D) so bonded atoms hop safely in parallel with zero race conditions and zero bond crossings, a single CPU core updates <strong>77 million cells per second</strong> on a <code>64&times;64&times;64</code> cube&mdash;roughly <strong>20&times; faster per degree of freedom</strong> than our continuous molecular-dynamics runs.
+      On raw computational efficiency, the 4-byte packed lattice gas with stride-4 multi-color sublattice updates is a clear engineering win: on a single CPU thread it timed at <strong>77.0 million cell-updates per second</strong> on a <code>64&times;64&times;64</code> cube over a 40-step window (<code>17,493 steps/s</code> on <code>64&sup2;</code>, <code>1,508 steps/s</code> on <code>32&sup3;</code>, <code>294 steps/s</code> on <code>64&sup3;</code>). Keep one caveat in mind: raw cell updates per second cannot substitute for evolutionary generation time until a substrate actually reproduces.
     </p>
 
     <div class="chart-box" aria-label="Single-CPU throughput comparison">
-      <div class="exhibit-label" style="margin-bottom:0.45rem;">Single-CPU-Thread Throughput Comparison (ReleaseFast, Million Updates / sec)</div>
+      <div class="exhibit-label" style="margin-bottom:0.45rem;">Single-CPU-Thread Timing Window Comparison (ReleaseFast, Million Updates / sec)</div>
       <svg viewBox="0 0 680 165" role="img" aria-label="Bar chart comparing Proposal F 3.55M, Proposal D 3.66M, and Proposal J 77.0M updates per second">
         <line class="svg-grid" x1="210" y1="18" x2="210" y2="145"></line>
         <line class="svg-grid" x1="360" y1="18" x2="360" y2="145"></line>
@@ -1111,27 +1429,27 @@
     </div>
 
     <p>
-      Raw speed alone cannot rescue broken cavity mechanics, though. In real non-equilibrium matter, walls cannot be frozen masonry glued permanently in place&mdash;atoms must diffuse thermally and covalent bonds must have a non-zero passive decay rate (<code>C05</code> anti-slag) so dead waste recycles. Look at what happens the moment we turn on thermal hopping and slow bond decay (<code>p<sub>break</sub> = 1/512</code>):
+      Finally, even if an optical shell did assemble, two structural vulnerabilities remain under mobile physics:
     </p>
     <ul>
-      <li><strong>The cavity snaps open and spills its light (left):</strong> as soon as two or three bonds along the valence-2 dichroic wall break thermally, the loop unzips and drifts apart (<code>R<sub>g</sub></code> doubles from <code>5.8</code> to <code>11.7</code>), and interior trapped light drops from <strong>13.65&times; down to 0.29&times;</strong> (worse than open soup!). In 3D the problem is even starker: a 1D valence-2 chain cannot even weave a closed 2D shell.</li>
-      <li><strong>Parasite chains snake straight through the pinhole (right):</strong> any pinhole wide enough to admit chemical food lets 1D linear parasite strands reptate end-on into the cavity. Across 32 trials, a 4-atom <code>A-B-A-B</code> strand poked inside in <strong>50.0% (16/32)</strong> of runs and crawled all <code>4/4</code> atoms completely inside in <strong>28.1% (9/32)</strong>.</li>
+      <li><strong>Thermal bond decay unzips hollow walls (left):</strong> under mandatory passive bond decay (<code>p<sub>break</sub> = 1/512</code>) and thermal hopping (<code>p<sub>hop</sub> = 1/16</code>), a pre-built valence-2 dichroic wall snaps open, expands (<code>R<sub>g</sub>: 5.8 &rarr; 11.7</code>), and drops from <strong>13.65&times; to 0.29&times;</strong> relative coincidence (and <code>0.00&times;</code> at <code>p<sub>hop</sub> = 1/4</code>). In 3D, a 1D valence-2 chain cannot even crosslink a closed 2D shell.</li>
+      <li><strong>1D parasite chains snake straight through pinholes (right):</strong> across 32 trials, a 4-atom <code>A-B-A-B</code> parasite chain starting outside a 1-voxel pinhole partially entered in <strong>50.0% (16/32)</strong> of runs and crawled all <code>4/4</code> atoms completely inside in <strong>28.1% (9/32)</strong>.</li>
     </ul>
 
-    <div class="exhibit" id="exhibit5">
+    <div class="exhibit" id="exhibit6">
       <div class="exhibit-head">
         <div>
-          <div class="exhibit-label">Interactive Exhibit 5 &middot; Real Zig Replays (P4B + P4C)</div>
-          <div class="exhibit-title">Thermal Wall Unraveling (Left) &amp; 1D Parasite Pinhole Reptation (Right)</div>
+          <div class="exhibit-label">Interactive Exhibit 6 &middot; Structural Survival Replays (P4B + P4C)</div>
+          <div class="exhibit-title">Dichroic Wall Unraveling (Left) &amp; 1D Parasite Pinhole Reptation (Right)</div>
         </div>
       </div>
       <p class="exhibit-desc">
-        Left: a pre-filled, glowing dichroic loop (<code>p<sub>hop</sub> = 1/16</code>, <code>p<sub>break</sub> = 1/512</code>) unzips and spills its trapped red photons as bonds decay. Right: real Zig trial (seed <code>5607</code>) where a 4-atom <code>A-B-A-B</code> parasite chain snakes end-on through the 1-voxel pinhole completely into the interior.
+        Left: a pre-filled, glowing dichroic loop (<code>p<sub>hop</sub> = 1/16</code>, <code>p<sub>break</sub> = 1/512</code>, no free feed&mdash;testing wall survival only) snaps open and spills its trapped red photons. Right: real Zig trial (seed <code>5607</code>) showing a 4-atom <code>A-B-A-B</code> parasite snaking completely through a 1-voxel pinhole.
       </p>
       <div class="controls-bar">
         <button class="btn" id="ex5Play" type="button">Pause</button>
         <div class="scrubber-wrap">
-          <input type="range" id="ex5Scrub" min="0" max="54" value="0" aria-label="Exhibit 5 frame scrubber" />
+          <input type="range" id="ex5Scrub" min="0" max="54" value="0" aria-label="Exhibit 6 frame scrubber" />
           <span class="frame-readout" id="ex5Frame">frame 1 / 55</span>
         </div>
       </div>
@@ -1139,7 +1457,7 @@
         <div class="pane">
           <div class="pane-head">
             <span class="pane-title">A. Dichroic Wall Under Bond Decay</span>
-            <span class="pane-badge bad" id="ex5BadgeA">40 trapped F<sub>red</sub></span>
+            <span class="pane-badge good" id="ex5BadgeA">40 trapped F<sub>red</sub></span>
           </div>
           <div class="pane-stat" id="ex5StatA">t = 0 &middot; Wall bonds: 46 &middot; Interior F<sub>red</sub>: 40</div>
           <canvas class="sim-canvas" id="ex5Wall" width="324" height="324"></canvas>
@@ -1147,7 +1465,7 @@
         <div class="pane">
           <div class="pane-head">
             <span class="pane-title">B. 4-Atom Parasite Reptation</span>
-            <span class="pane-badge warn" id="ex5BadgeB">0 / 4 inside</span>
+            <span class="pane-badge" id="ex5BadgeB">0 / 4 inside</span>
           </div>
           <div class="pane-stat" id="ex5StatB">t = 0 &middot; Parasite atoms inside cavity: 0 / 4</div>
           <canvas class="sim-canvas" id="ex5Para" width="324" height="324"></canvas>
@@ -1156,60 +1474,74 @@
     </div>
 
     <!-- ================================================================== -->
-    <!-- SECTION 7: AUDIT SCORECARD & VERDICT -->
+    <!-- SECTION 7: AUDIT SCORECARD, DECISION & DATA -->
     <!-- ================================================================== -->
-    <h2 id="sec-verdict">7. Audit Scorecard &amp; What We Carry Forward</h2>
+    <h2 id="sec-verdict">7. Unified Audit Scorecard, Decision &amp; Raw Data</h2>
     <p>
-      Every simulation in this report passed all mandatory Section V (<code>D05</code>) verification controls: bit-exact replay determinism with observers OFF vs. ON (<code>0x658318f6d70a698e</code>), exact zero-residual integer energy accounting (<code>E + Q == E<sub>0</sub> + I</code> checked at every tick), monotonic unpowered decay from hot starts (<code>1271 &rarr; 0</code>, residual <code>0</code>), zero silent ligations when emitters are off, and an exhaustive bijection proof of specular reflection.
+      All experiments passed exact integer conservation and reproducibility audits: <strong>0</strong> bijection violations across <code>1,024</code> 2D and <code>3,072</code> 3D single-photon states; bit-identical physical + PRNG hashes with observers OFF vs. ON across all <code>256</code> four-letter replays and <code>96</code> paired mobile replays; exact zero-residual <code>E + Q == E<sub>0</sub> + I</code> balance at every mobile tick (including 3-bit mobile port excitations); zero ligations in all dark controls; and zero late feed pairs in unpowered hot controls.
     </p>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Prediction</th>
-            <th>Result</th>
-            <th>Key Measured Numbers</th>
+            <th>Question / Prediction</th>
+            <th>Verdict</th>
+            <th>Measured Evidence</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>P1 &middot; Liouville Limit</strong></td>
-            <td>Confirmed (passive) / Bypassed (inelastic)</td>
-            <td>Passive <code>R</code> pinhole: <code>0.047&times;</code> (2D), <code>0.016&times;</code> (3D) &lt;F&gt;. Inelastic <code>D + T</code>: <strong>14.3&times;&ndash;20.0&times;</strong> (2D), <strong>13.5&times;</strong> (3D) <code>P(F+F)</code>.</td>
+            <td><strong>P1 &middot; Passive Brightness Limit</strong></td>
+            <td>Confirmed (passive) / Storage works (inelastic)</td>
+            <td>Passive <code>R</code> pinhole: <code>0.047&times;</code> (2D), <code>0.016&times;</code> (3D) &lt;F&gt;. Inelastic <code>D + T</code> stores trapped red light with exact <code>0</code> ledger residual (under twice the per-photon energy of red).</td>
           </tr>
           <tr>
-            <td><strong>P2 &middot; 1-Atom Shortcut</strong></td>
-            <td>Confirmed (passive) / Defeated (inelastic)</td>
-            <td>1-atom <code>R</code> beats 35-atom passive box (<code>0.00467</code> vs. <code>0.00433</code>, <code>37.6&times;</code> better/atom). Inelastic <code>D + T</code> box hits <code>0.1167</code> (<code>25&times;</code> 1-atom).</td>
+            <td><strong>P2 &middot; Compact Shortcuts Under Load</strong></td>
+            <td>Shortcuts win in both regimes</td>
+            <td>32 paired seeds: <strong>8-atom cross</strong> beats 39-atom blue box on <code>32/32</code> seeds (<code>37.38</code> vs. <code>20.17</code> pairs/1,000); <strong>3-atom trap</strong> hits <code>3.58</code>/atom vs. <code>0.52</code>; <strong>1-atom red mirror</strong> matches 35-atom red box at <code>33&times;&ndash;37&times;</code> lower atom cost.</td>
           </tr>
           <tr>
-            <td><strong>P3 &middot; Brittleness &amp; Species</strong></td>
-            <td>Confirmed</td>
-            <td>Pinhole-ray +1 shift: <code>100% &rarr; 0.0%</code>; 1-atom hop: <code>21.1%</code> (inelastic gap 1: <code>83.9%</code>). Free-feed <code>R/T</code> templated copies: <strong>0</strong>; tar bonds: <code>94.5&ndash;158.4</code>.</td>
+            <td><strong>P3 &middot; Fragility &amp; Sequence Copying</strong></td>
+            <td>Confirmed &mdash; 0 exact copies</td>
+            <td>Ballistic focus drops to <code>0.0%</code> on 1-voxel shift (fluorescence keeps <code>83.9%</code> unloaded at gap 1). <strong>256 four-letter runs</strong> (even with scripted <code>R &harr; T</code>): <strong>0</strong> exact complements. <strong>3,328 mobile runs</strong>: loose atoms matched <code>DTDDDTDD</code> more often (<code>7</code> vs. <code>3</code>); holdout port edge <code>+0.16 [&minus;0.20, +0.53]</code>.</td>
           </tr>
           <tr>
-            <td><strong>P4 &middot; Speed vs. Collapse</strong></td>
-            <td>Confirmed</td>
-            <td><strong>77.0 MCUPS</strong> at <code>64&sup3;</code> (<code>4</code> B/cell). With <code>C05</code> decay, wall gain collapses <code>13.65&times; &rarr; 0.29&times; &rarr; 0.00&times;</code>; parasite full entry <code>28.1%</code>; free-feed daughters: <strong>0</strong>.</td>
+            <td><strong>P4 &middot; Speed vs. Structural Survival</strong></td>
+            <td>Fast grid, fragile walls</td>
+            <td><strong>77.0 MCUPS</strong> at <code>64&sup3;</code> (<code>4</code> B/cell, 40-step window). Under <code>C05</code> decay, mobile walls collapse <code>13.65&times; &rarr; 0.29&times; &rarr; 0.00&times;</code>; 4-atom parasites fully enter pinholes in <code>28.1%</code> of trials.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="callout emerald">
-      <div class="callout-title">Two Genuine Building Blocks Salvaged from Proposal J</div>
+      <div class="callout-title">Decision &amp; Reopening Criterion for Olive</div>
       <p>
-        Even though Proposal J is set aside as a complete life substrate, running the experiment paid off with two concrete engineering insights we would never have trusted on paper alone:
+        <strong>Keep the 4-byte integer optical engine and the loaded harvest benchmark. Keep Proposal J on hold as an artificial-life substrate.</strong> Do not scale this design to larger cavities or GPUs on the basis of unloaded brightness alone.
       </p>
-      <ul>
-        <li><strong>Inelastic Frequency-Shifting Traps Are Thermodynamically Sound and Crack-Tolerant:</strong> paying a local heat tax (<code>E<sub>in</sub> &rarr; E<sub>trap</sub> + Q</code>) inside a selectively permeable boundary legally concentrates energy by more than an order of magnitude in true 3D, beats 1-atom shortcuts, and survives small wall defects.</li>
-        <li><strong>4-Byte Packed Integer Lattice Gases Break the Speed Wall:</strong> stride-4 multi-color sublattice updates with exact integer conservation hit <strong>77 million cell-updates/sec on a single CPU thread</strong> with zero floating-point drift&mdash;demonstrating a viable computational foundation for future 3D non-biomimetic substrates once heritable self-assembly and deformable boundaries are solved.</li>
-      </ul>
+      <p>
+        <strong>What would reopen Proposal J:</strong> a mobile, irregular (aperiodic) optical seed that reproducibly outperforms composition-matched rearrangements, short fragments, repeating patterns, and loose atoms on <em>released, functionally active all-feed descendants</em> under the exact same drive on fresh seeds&mdash;and whose descendants repeat that advantage when seeded as the next generation.
+      </p>
+    </div>
+
+    <div class="download-strip">
+      <strong>Inspect Raw Evidence (4,288 Paired Runs):</strong>
+      <a href="data/followup.md" download>Follow-up summary (MD)</a>
+      <span>&middot;</span>
+      <a href="data/harvest.md" download>Full methods (MD)</a>
+      <span>&middot;</span>
+      <a href="data/bench.csv" download>Optical bench (704 rows, CSV)</a>
+      <span>&middot;</span>
+      <a href="data/ancestry.csv" download>Four-letter copying (256 rows, CSV)</a>
+      <span>&middot;</span>
+      <a href="data/mobile.csv" download>Mobile chemistry (3,072 rows, CSV)</a>
+      <span>&middot;</span>
+      <a href="data/holdout.csv" download>Fresh holdout (256 rows, CSV)</a>
     </div>
 
     <p>
-      <strong>Reproduce every number and replay locally:</strong> clone <code>olive</code> (Zig <code>0.17.1</code>) and run <code>zig build test</code> followed by <code>zig build run -Doptimize=ReleaseFast -- run j_photon_loom all</code>.
+      <strong>Reproduce every test locally (Zig <code>0.17.1</code> + Python 3 stdlib):</strong> run <code>zig build test --summary all</code>, <code>zig build -Doptimize=ReleaseFast</code>, <code>zig-out/bin/olive run j_photon_loom all</code>, <code>python3 proposals/j_photon_loom/ancestry.py</code>, and <code>python3 proposals/j_photon_loom/campaign.py --workers 8</code>.
     </p>
 
     <footer>
@@ -1218,6 +1550,8 @@
     </footer>
   </main>
 
+  <script src="data/frames.js"></script>
+  <script src="data/followup.js"></script>
   <script src="data/replays.js"></script>
   <script>
   (function () {
@@ -1261,7 +1595,6 @@
       ctx.fillStyle = '#10141c';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle grid lines
       ctx.strokeStyle = 'rgba(255,255,255,0.035)';
       ctx.lineWidth = 1;
       for (var gx = 0; gx <= nx; gx += 6) {
@@ -1271,14 +1604,12 @@
         ctx.beginPath(); ctx.moveTo(0, gy * ch); ctx.lineTo(canvas.width, gy * ch); ctx.stroke();
       }
 
-      // Draw static matter
       for (var i = 0; i < scen.matter.length; i++) {
         var m = scen.matter[i];
         ctx.fillStyle = SPECIES_COL[m[2]] || '#ccc';
         ctx.fillRect(m[0] * cw + 0.5, m[1] * ch + 0.5, cw - 1, ch - 1);
       }
 
-      // Draw photons in current frame: flat array [x, y, f_red, f_blue, ...]
       var fr = scen.frames[frameIdx];
       for (var p = 0; p < fr.length; p += 4) {
         var x = fr[p], y = fr[p + 1], red = fr[p + 2], blue = fr[p + 3];
@@ -1297,7 +1628,6 @@
           ctx.arc(cx, cy, cw * 0.34, 0, Math.PI * 2);
           ctx.fill();
         } else if (nr >= 2) {
-          // Two-photon coincidence flash!
           ctx.fillStyle = 'rgba(255, 245, 190, 0.35)';
           ctx.beginPath();
           ctx.arc(cx, cy, cw * 0.85, 0, Math.PI * 2);
@@ -1366,7 +1696,6 @@
           (highlightBox[3] - highlightBox[1] + 1) * ch);
       }
 
-      // Draw optional photon field first
       if (photons) {
         for (var p = 0; p < photons.length; p += 4) {
           var px = photons[p], py = photons[p + 1], red = photons[p + 2], blue = photons[p + 3];
@@ -1388,7 +1717,6 @@
         }
       }
 
-      // Draw covalent bonds
       ctx.strokeStyle = 'rgba(248, 250, 252, 0.85)';
       ctx.lineWidth = Math.max(1.5, cw * 0.18);
       var b = state.b;
@@ -1399,7 +1727,6 @@
         ctx.stroke();
       }
 
-      // Draw atoms
       var m = state.m;
       for (var j = 0; j < m.length; j += 3) {
         var ax = (m[j] + 0.5) * cw, ay = (m[j + 1] + 0.5) * ch;
@@ -1451,7 +1778,7 @@
       ex1LiveBtn.classList.add('active'); ex1HeatBtn.classList.remove('active'); renderEx1();
     });
 
-    // ================= EXHIBIT 2 =================
+    // ================= EXHIBIT 3 (WIDE BEAM) =================
     var ex2Playing = true, ex2Mode = 'live', ex2Idx = 0;
     var ex2RetroC = document.getElementById('ex2Retro');
     var ex2PassC = document.getElementById('ex2Passive');
@@ -1493,7 +1820,7 @@
       ex2LiveBtn.classList.add('active'); ex2HeatBtn.classList.remove('active'); renderEx2();
     });
 
-    // ================= EXHIBIT 3 =================
+    // ================= EXHIBIT 4 (BRITTLENESS VS CRACKS) =================
     var ex3Playing = true, ex3Mode = 'aligned', ex3Idx = 0, ex3GapIdx = 0;
     var ex3LeftC = document.getElementById('ex3Left');
     var ex3RightC = document.getElementById('ex3Right');
@@ -1553,7 +1880,7 @@
       });
     }
 
-    // ================= EXHIBIT 4 =================
+    // ================= EXHIBIT 5 (CHEMISTRY) =================
     var ex4Playing = true, ex4Idx = 0;
     var ex4IndC = document.getElementById('ex4Ind');
     var ex4TmpC = document.getElementById('ex4Tmp');
@@ -1570,7 +1897,7 @@
       drawMatterAndBonds(ex4TmpC, DATA.ex4.templated.nx, DATA.ex4.templated.ny, ft.state, null, null);
       ex4Frame.textContent = 'step ' + fi.t;
       ex4StatInd.textContent = 'Bonds: ' + fi.bonds + ' · Total ligations: ' + fi.lig;
-      ex4StatTmp.textContent = 'Bonds: ' + ft.bonds + ' · Templated A/B: ' + ft.templ + ' · R/T: 0';
+      ex4StatTmp.textContent = 'Bonds: ' + ft.bonds + ' · Aligned joins (all): ' + ft.templ;
       ex4Scrub.value = ex4Idx;
     }
 
@@ -1582,7 +1909,7 @@
       ex4Idx = parseInt(ex4Scrub.value, 10); renderEx4();
     });
 
-    // ================= EXHIBIT 5 =================
+    // ================= EXHIBIT 6 (WALL DECAY & PARASITE) =================
     var ex5Playing = true, ex5Idx = 0;
     var ex5WallC = document.getElementById('ex5Wall');
     var ex5ParaC = document.getElementById('ex5Para');
