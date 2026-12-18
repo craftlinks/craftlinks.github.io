@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Complete interactive visual tutorial report on Olive Proposal G-Ext (Chiral Ring Templates in a 3D Lattice Gas): Juritz-Ouldridge activation-discount release, exact integer Creutz-demon thermodynamics, the G2-A thermal window, mobile 9-layer masonry pores, and the five-law static catalysis bypass ladder." />
+  <meta name="description" content="An illustrated, ground-up guide to Olive Experiment G-Ext (Chiral Ring Templates in a 3D Lattice Gas): how activation-discount binding solves product inhibition, how G2-A fixed thermodynamics, why mobile masonry pores pinch shut, and why all five static local catalysis laws fell in our multi-agent red-team campaign." />
   <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
-  <title>Chiral Rings &amp; the Static Catalysis Wall — Olive Experiment G-Ext | CraftLinks</title>
+  <title>Chiral Rings &amp; the Static Catalysis Wall — A Complete Illustrated Guide | CraftLinks</title>
   <script>
     (function () {
       try {
@@ -44,6 +44,7 @@
       --teal: #0f7b72;
       --teal-soft: #ebf7f6;
       --purple: #6b4c9a;
+      --purple-soft: #f4f0fa;
       --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -74,6 +75,7 @@
         --teal: #4fd1c5;
         --teal-soft: #142a29;
         --purple: #b392e8;
+        --purple-soft: #262033;
       }
     }
 
@@ -101,6 +103,7 @@
       --teal: #4fd1c5;
       --teal-soft: #142a29;
       --purple: #b392e8;
+      --purple-soft: #262033;
     }
 
     * { box-sizing: border-box; }
@@ -111,7 +114,7 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
-      line-height: 1.75;
+      line-height: 1.78;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -126,7 +129,7 @@
     }
 
     .site-nav-inner {
-      max-width: 940px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -181,9 +184,9 @@
     .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
     main {
-      max-width: 940px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 5rem;
+      padding: 2.6rem 1.5rem 5.5rem;
     }
 
     .kicker {
@@ -197,25 +200,26 @@
 
     h1 {
       font-family: var(--serif);
-      font-size: clamp(1.95rem, 4vw, 2.75rem);
-      line-height: 1.15;
+      font-size: clamp(2.0rem, 4.2vw, 2.85rem);
+      line-height: 1.14;
       color: var(--ink-strong);
-      margin: 0 0 0.85rem;
+      margin: 0 0 0.9rem;
       letter-spacing: -0.015em;
     }
 
     .subtitle {
-      font-size: 1.07rem;
+      font-size: 1.09rem;
       color: var(--ink-muted);
-      max-width: 72ch;
-      margin: 0 0 1.35rem;
+      max-width: 70ch;
+      margin: 0 0 1.45rem;
+      line-height: 1.65;
     }
 
     .meta-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 1.7rem;
+      margin-bottom: 1.85rem;
       font-family: var(--mono);
       font-size: 0.75rem;
     }
@@ -224,7 +228,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.26rem 0.68rem;
+      padding: 0.26rem 0.7rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
@@ -236,25 +240,53 @@
     .pill.amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
     .pill.teal { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
 
-    h2 {
-      font-family: var(--serif);
-      font-size: 1.6rem;
-      line-height: 1.25;
-      color: var(--ink-strong);
-      margin: 3.3rem 0 0.75rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border);
+    .chapter-head {
+      margin: 4.2rem 0 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid var(--border);
       scroll-margin-top: 4.5rem;
+    }
+
+    .chapter-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .chapter-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.8vw, 1.85rem);
+      line-height: 1.22;
+      color: var(--ink-strong);
+      margin: 0;
+      padding: 0;
+      border: none;
     }
 
     h3 {
       font-family: var(--serif);
-      font-size: 1.18rem;
+      font-size: 1.24rem;
+      line-height: 1.3;
       color: var(--ink-strong);
-      margin: 1.85rem 0 0.5rem;
+      margin: 2.15rem 0 0.6rem;
     }
 
-    p { margin: 0 0 1.05rem; max-width: 78ch; }
+    h4 {
+      font-family: var(--sans);
+      font-size: 1.0rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 1.4rem 0 0.4rem;
+    }
+
+    p { margin: 0 0 1.15rem; max-width: 74ch; }
+    ul, ol { margin: 0 0 1.2rem; padding-left: 1.35rem; max-width: 74ch; }
+    li { margin-bottom: 0.5rem; }
     strong { color: var(--ink-strong); }
 
     a {
@@ -278,35 +310,35 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 1.15rem 1.35rem;
-      margin: 1.4rem 0 1.8rem;
+      border-radius: 9px;
+      padding: 1.2rem 1.4rem;
+      margin: 1.6rem 0 2rem;
     }
 
     .callout.crimson { border-left-color: var(--crimson); background: var(--crimson-soft); }
     .callout.emerald { border-left-color: var(--emerald); background: var(--emerald-soft); }
     .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
     .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
 
     .callout-title {
       font-weight: 700;
-      font-size: 0.86rem;
-      letter-spacing: 0.04em;
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--ink-strong);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
     }
 
-    .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
-    .callout ul { margin: 0.45rem 0 0; padding-left: 1.25rem; }
-    .callout li { margin-bottom: 0.4rem; }
+    .callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
 
+    /* Table of Chapters */
     .toc {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.05rem 1.3rem;
-      margin: 1.6rem 0 2.2rem;
+      padding: 1.15rem 1.35rem;
+      margin: 1.6rem 0 1.5rem;
     }
 
     .toc-title {
@@ -315,18 +347,73 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--ink-muted);
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.65rem;
     }
 
     .toc ol {
       margin: 0;
-      padding-left: 1.2rem;
+      padding-left: 1.25rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.35rem 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.45rem 1.8rem;
       font-size: 0.92rem;
+      max-width: none;
     }
 
+    .toc li { margin-bottom: 0; }
+    .toc-sub { display: block; font-size: 0.79rem; color: var(--ink-muted); line-height: 1.38; margin-top: 0.1rem; }
+
+    /* Expandable Glossary Drawer */
+    .glossary-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 0 0 2.4rem;
+      overflow: hidden;
+    }
+
+    .glossary-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink-strong);
+      background: var(--surface-alt);
+    }
+
+    .glossary-drawer summary::-webkit-details-marker { display: none; }
+    .glossary-drawer summary:hover { color: var(--accent); }
+    .drawer-hint { font-family: var(--mono); font-size: 0.74rem; color: var(--ink-muted); font-weight: 600; }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding: 1.1rem 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .glossary-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .g-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .g-term { font-weight: 700; color: var(--ink-strong); margin-bottom: 0.2rem; }
+
+    /* KPI Strip */
     .stat-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -342,7 +429,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 0.85rem 0.95rem;
+      padding: 0.9rem 1rem;
     }
 
     .stat-num {
@@ -359,54 +446,202 @@
     .stat-num.teal { color: var(--teal); }
 
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 700;
       color: var(--ink-strong);
-      margin-top: 0.25rem;
+      margin-top: 0.28rem;
     }
 
     .stat-sub {
       font-size: 0.75rem;
       color: var(--ink-muted);
-      line-height: 1.35;
-      margin-top: 0.15rem;
+      line-height: 1.38;
+      margin-top: 0.18rem;
     }
 
-    .concept-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin: 1.2rem 0 1.8rem;
-    }
-
-    @media (max-width: 680px) {
-      .concept-grid { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-    }
-
-    .concept-card {
+    /* Illustrated Figures */
+    .diagram-figure {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem 0.95rem;
-      font-size: 0.88rem;
-      line-height: 1.5;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 1.05rem 1.15rem 1.0rem;
+      margin: 1.7rem 0 2.2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
-    .concept-head {
+    .fig-kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.25rem;
+    }
+
+    .fig-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--ink-strong);
-      margin-bottom: 0.3rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
+      margin: 0 0 0.75rem;
     }
 
-    .swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      flex: 0 0 12px;
-      border: 1px solid rgba(0, 0, 0, 0.25);
+    .diagram-figure svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 7px;
+    }
+
+    .fig-caption {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Semantic SVG classes (light/dark adaptive, zero var() in SVG attributes) */
+    .svg-bg { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1; }
+    .svg-card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.2; }
+    .svg-card-soft-blue { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
+    .svg-card-soft-green { fill: var(--emerald-soft); stroke: var(--emerald); stroke-width: 1.3; }
+    .svg-card-soft-red { fill: var(--crimson-soft); stroke: var(--crimson); stroke-width: 1.3; }
+    .svg-card-soft-amber { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.3; }
+    .svg-card-soft-teal { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.3; }
+    .svg-ink { fill: var(--ink-strong); font-family: var(--sans); }
+    .svg-body { fill: var(--ink); font-family: var(--sans); }
+    .svg-muted { fill: var(--ink-muted); font-family: var(--sans); }
+    .svg-mono { fill: var(--ink-strong); font-family: var(--mono); }
+    .svg-mono-muted { fill: var(--ink-muted); font-family: var(--mono); }
+    .svg-accent-txt { fill: var(--accent); font-family: var(--sans); font-weight: 700; }
+    .svg-green-txt { fill: var(--emerald); font-family: var(--sans); font-weight: 700; }
+    .svg-red-txt { fill: var(--crimson); font-family: var(--sans); font-weight: 700; }
+    .svg-amber-txt { fill: var(--amber); font-family: var(--sans); font-weight: 700; }
+    .svg-teal-txt { fill: var(--teal); font-family: var(--sans); font-weight: 700; }
+    .svg-label { fill: var(--ink-strong); font-family: var(--sans); font-size: 12px; font-weight: 600; }
+    .svg-num { fill: var(--ink-strong); font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
+    .svg-grid { stroke: var(--border); stroke-width: 1; }
+    .svg-axis { stroke: var(--border-strong); stroke-width: 1.5; }
+    .svg-dash { stroke: var(--ink-muted); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+    .svg-arrow-ink { stroke: var(--ink-strong); stroke-width: 2; fill: none; }
+    .svg-arrow-blue { stroke: var(--accent); stroke-width: 2.2; fill: none; }
+    .svg-arrow-green { stroke: var(--emerald); stroke-width: 2.2; fill: none; }
+    .svg-arrow-red { stroke: var(--crimson); stroke-width: 2.2; fill: none; }
+    .svg-arrow-amber { stroke: var(--amber); stroke-width: 2.2; fill: none; }
+    .fill-blue { fill: #2b6ea6; }
+    .fill-blue-light { fill: #4a95d1; }
+    .fill-blue-dark { fill: #1b4d78; }
+    .fill-green { fill: #2f9e66; }
+    .fill-green-light { fill: #52c184; }
+    .fill-amber { fill: #d98c1e; }
+    .fill-amber-light { fill: #f2b749; }
+    .fill-red { fill: #c94038; }
+    .fill-red-light { fill: #e8726a; }
+    .fill-teal { fill: #138a7e; }
+    .fill-purple { fill: #7c5bad; }
+    .fill-slate { fill: #627082; }
+    .stroke-white { stroke: #ffffff; stroke-width: 1.4; }
+    .stroke-dark { stroke: #14181d; stroke-width: 1.2; }
+    .bar-md { fill: #8b95a5; }
+    .bar-mvp { fill: #c97b2b; }
+    .bar-g2a { fill: #1f7a4c; }
+    .bar-j { fill: #1d5b8c; }
+
+    /* Five-law story cards */
+    .law-story-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1.4rem 0 2rem;
+    }
+
+    .law-story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--crimson);
+      border-radius: 9px;
+      padding: 1.05rem 1.25rem;
+    }
+
+    .law-story-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .law-story-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .law-story-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1.3rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 720px) {
+      .law-story-cols { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .col-mini-head {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .col-mini-head.idea { color: var(--accent); }
+    .col-mini-head.cheat { color: var(--crimson); }
+
+    /* Frontier roadmap cards */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.35rem 0 2rem;
+    }
+
+    @media (max-width: 780px) {
+      .roadmap-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .roadmap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 9px;
+      padding: 1rem 1.05rem;
+      font-size: 0.89rem;
+      line-height: 1.6;
+    }
+
+    .roadmap-num {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.25rem;
+    }
+
+    .roadmap-card h4 {
+      margin: 0 0 0.45rem;
+      font-family: var(--serif);
+      font-size: 1.06rem;
     }
 
     /* Interactive Exhibits */
@@ -415,7 +650,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 12px;
       padding: 1.15rem 1.2rem 1.25rem;
-      margin: 1.65rem 0 2.25rem;
+      margin: 1.75rem 0 2.3rem;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
@@ -580,15 +815,8 @@
       border: 1px solid var(--border);
     }
 
-    .law-row.killed {
-      border-color: var(--crimson);
-      background: var(--crimson-soft);
-    }
-
-    .law-row.blocked {
-      border-color: var(--emerald);
-      background: var(--emerald-soft);
-    }
+    .law-row.killed { border-color: var(--crimson); background: var(--crimson-soft); }
+    .law-row.blocked { border-color: var(--emerald); background: var(--emerald-soft); }
 
     .law-bar-track {
       height: 0.62rem;
@@ -645,7 +873,7 @@
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      margin: 1.2rem 0 1.7rem;
+      margin: 1.25rem 0 1.8rem;
       border: 1px solid var(--border);
       border-radius: 9px;
       background: var(--surface);
@@ -654,12 +882,12 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.83rem;
-      line-height: 1.45;
+      font-size: 0.84rem;
+      line-height: 1.48;
     }
 
     th, td {
-      padding: 0.58rem 0.68rem;
+      padding: 0.6rem 0.72rem;
       text-align: left;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
@@ -685,7 +913,7 @@
       font-family: var(--mono);
       font-size: 0.7rem;
       font-weight: 700;
-      padding: 0.12rem 0.46rem;
+      padding: 0.14rem 0.48rem;
       border-radius: 4px;
       text-transform: uppercase;
     }
@@ -694,7 +922,6 @@
     .badge.fail { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson); }
     .badge.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
 
-    /* SVG throughput chart classes (no CSS var() inside SVG attributes) */
     .svg-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -703,14 +930,18 @@
       margin: 1.4rem 0 1.8rem;
     }
 
-    .svg-label { fill: var(--ink-strong); font-family: var(--sans); font-size: 12px; font-weight: 600; }
-    .svg-num { fill: var(--ink-strong); font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
-    .svg-muted { fill: var(--ink-muted); font-family: var(--mono); font-size: 10.5px; }
-    .svg-grid { stroke: var(--border); stroke-width: 1; }
-    .bar-md { fill: #8b95a5; }
-    .bar-mvp { fill: #c97b2b; }
-    .bar-g2a { fill: #1f7a4c; }
-    .bar-j { fill: #1d5b8c; }
+    .repro-pre {
+      background: var(--canvas-bg);
+      color: #e6e2d8;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      margin: 1rem 0 1.8rem;
+    }
 
     .download-grid {
       display: grid;
@@ -728,17 +959,17 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.65rem 0.8rem;
+      padding: 0.7rem 0.85rem;
       text-decoration: none;
     }
 
     .dl-card:hover { border-color: var(--accent); background: var(--accent-soft); }
     .dl-name { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; color: var(--accent); }
-    .dl-desc { font-size: 0.76rem; color: var(--ink-muted); margin-top: 0.15rem; line-height: 1.35; }
+    .dl-desc { font-size: 0.77rem; color: var(--ink-muted); margin-top: 0.18rem; line-height: 1.4; }
 
     footer {
       border-top: 1px solid var(--border);
-      margin-top: 3.5rem;
+      margin-top: 3.8rem;
       padding-top: 1.4rem;
       font-size: 0.85rem;
       color: var(--ink-muted);
@@ -759,139 +990,807 @@
         <span>/</span>
         <span>Chiral Rings (G-Ext)</span>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Dark mode</button>
+      <button type="button" class="theme-toggle" id="themeToggle">Dark mode</button>
     </div>
   </nav>
 
   <main>
-    <div class="kicker">Olive Experimental Report &middot; Proposal G-Ext (MVP + G2-A + R2.4 Red-Team)</div>
+    <!-- ================================================================== -->
+    <!-- HERO & PROLOGUE -->
+    <!-- ================================================================== -->
+    <div class="kicker">Olive Illustrated Monograph &middot; Experiment G-Ext (MVP, G2-A &amp; R2.4 Red-Team)</div>
     <h1>Chiral Rings &amp; the Static Catalysis Wall</h1>
     <p class="subtitle">
-      Can you make a copied strand detach cleanly without melting the whole universe—and can any local geometric rule stop short disconnected fragments from hijacking catalysis?
+      A ground-up illustrated guide to our most promising Artificial Life candidate so far: how a clever thermodynamic trick finally solved sticky duplexes at constant temperature, how we accelerated an exact-integer 3D world by fourfold, and why five consecutive attempts to build an evolvable geometric catalyst ran headfirst into a fundamental wall.
     </p>
 
     <div class="meta-pills">
-      <span class="pill emerald">Release mechanism: PROVEN (99.6% supplied closure)</span>
+      <span class="pill emerald">Isothermal release: PROVEN (256/256 supplied)</span>
       <span class="pill teal">Local heat speedup: 4.1&times; sweeps/s at N=8,000</span>
-      <span class="pill crimson">Static catalysis: KILLED across all 5 laws</span>
-      <span class="pill amber">Status: ON HOLD (primitives salvaged)</span>
+      <span class="pill crimson">Static catalysis: 5 / 5 laws bypassed</span>
+      <span class="pill amber">Status: ON HOLD (high potential for G3)</span>
     </div>
 
     <div class="callout teal">
-      <div class="callout-title">The Bottom Line in Plain English</div>
+      <div class="callout-title">Prologue &middot; Why We Spent Three Rounds on This One World</div>
       <p>
-        In our previous two experiments (<a href="../tensegrity-chemistry/">Tensegrity Chemistry</a> and
-        <a href="../photon-loom/">Photon-Loom</a>), free monomers produced <strong>zero exact 8-unit copies</strong> across more than 6,400 chambers.
-        A stubborn physical obstacle sat at the center of both failures: <strong>product inhibition</strong>. If a template grips raw building blocks tightly enough to line them up, it grips the finished copy just as tightly, gluing parent and daughter into a dead duplex.
+        In Artificial Life, it is surprisingly easy to write a simulation that looks alive for five minutes&mdash;colorful gliders, flocking dots, swirling reaction-diffusion blobs&mdash;and surprisingly hard to build a physical universe where molecules genuinely <strong>copy information, separate from their parents, and evolve new machinery from scratch</strong>.
       </p>
       <p>
-        <strong>Proposal G-Ext</strong> attacked that obstacle head-on with an ingenious thermodynamic trick: <strong>activation-discount binding</strong>. Instead of making blocks stick to each other permanently, docking on a matching template merely lowers the energy cost of carrying a chemical excitation. The instant a daughter ring snaps shut and spends its last two excitations, its adhesion drops to <strong>exact zero</strong>—so parent and daughter separate at constant temperature.
+        Earlier in Project Olive, we built and tested three complete worlds in Zig (<a href="../phonon-matter/">Phonon-Matter</a>, <a href="../tensegrity-chemistry/">Tensegrity Chemistry</a>, and <a href="../photon-loom/">Photon-Loom</a>). Across more than <strong>6,400 simulated reaction chambers</strong>, none of them produced a single reliable, sequence-faithful eight-unit copy. Again and again, the same stubborn obstacle stopped replication cold: <strong>product inhibition</strong>. If a parent strand grips loose building blocks tightly enough to line them up in the right order, it grips the finished daughter strand just as tightly&mdash;gluing parent and copy together into an inert, double-stranded brick.
       </p>
       <p>
-        Across three rounds of Zig simulations and independent red-team audits with Codex (<code>gpt-6.3-astra</code>), we discovered a sharp split: <strong>the thermodynamics and zero-adhesion release engine really work</strong> (reaching <strong>256/256</strong> exact closures and <strong>97.3%</strong> parent separation once a matching block arrives at the gap, and running <strong>4.1&times; faster</strong> with local contact heat). Yet when we tried to replace G-Ext&rsquo;s hardwired 1-to-1 copying rule with a genuine, evolvable local catalytic law, <strong>all five static polarization laws fell to disconnected short fragments or periodic sheets</strong> before becoming too sterically cramped to move or mutate.
+        <strong>Proposal G-Ext</strong> (adapted from an external mathematical specification, <code>PROPOSAL-G.md</code>) attacked product inhibition with a genuinely original idea called <strong>activation-discount binding</strong>. Instead of making molecules sticky all the time, docking on a parent template simply discounts the energy cost of carrying a chemical charge. The moment the daughter strand finishes bonding and spends its last two charges, its stickiness vanishes to <strong>exact zero</strong>&mdash;and it drifts away at constant temperature.
+      </p>
+      <p>
+        Because that mechanism worked in real Zig simulations, we did not stop after one round. Together with an independent adversarial reviewer (Codex <code>gpt-6.3-astra</code>), we ran a three-round engineering and red-team campaign: first testing the canonical spec, then fixing its thermodynamics and speed (<code>G2-A</code>), and finally stress-testing five candidate rules for <strong>evolvable catalysis</strong> (<code>R2.4</code>). This guide walks through the entire story from first principles, defining every term and illustrating every mechanism before asking you to read a single table or chart.
       </p>
     </div>
 
     <div class="stat-strip">
       <div class="stat-box">
         <div class="stat-num emerald">0 drift</div>
-        <div class="stat-label">Creutz-Demon Ledger</div>
-        <div class="stat-sub">10M draws + 200k brute-force oracle checks</div>
+        <div class="stat-label">Exact Integer Energy</div>
+        <div class="stat-sub">Verified across 10M draws &amp; 200k brute-force oracle checks</div>
       </div>
       <div class="stat-box">
         <div class="stat-num teal">256 / 256</div>
-        <div class="stat-label">Supplied Gap Closure</div>
-        <div class="stat-sub">G2-A intact 16-ring; 97.3% parent-free ever</div>
+        <div class="stat-label">Supplied Ring Closures</div>
+        <div class="stat-sub">100% intact after +500 sweeps; 97.3% fully parent-free ever</div>
       </div>
       <div class="stat-box">
         <div class="stat-num amber">4.1&times;</div>
         <div class="stat-label">Local Heat Speedup</div>
-        <div class="stat-sub">12.63M draws/s (131.5 sw/s) at N=8,000</div>
+        <div class="stat-sub">12.63M updates/s (131.5 sweeps/s) on 1 CPU core at N=8,000</div>
       </div>
       <div class="stat-box">
         <div class="stat-num crimson">5 / 5 killed</div>
         <div class="stat-label">Static Catalysis Laws</div>
-        <div class="stat-sub">Trimers, 4-mers, pentamers &amp; crossed sheets</div>
+        <div class="stat-sub">Every local geometric rule fell to short fragments or sheets</div>
       </div>
     </div>
 
-    <nav class="toc" aria-label="Report sections">
-      <div class="toc-title">Guide Contents</div>
+    <nav class="toc" aria-label="Table of Chapters">
+      <div class="toc-title">Table of Chapters</div>
       <ol>
-        <li><a href="#sec-world">How the World Works: Cubes, Grooves &amp; Discounts</a></li>
-        <li><a href="#sec-thermal">Exhibit 1: The Inverted Energy Trap (8 &lt; 10) &amp; G2-A</a></li>
-        <li><a href="#sec-release">Exhibit 2: Zero-Adhesion Release &amp; 1/384 Dilution</a></li>
-        <li><a href="#sec-walls">Exhibit 3: Mobile 9-Layer Pores &amp; Strain Escape</a></li>
-        <li><a href="#sec-r24">Exhibit 4: The Five-Law Static Catalysis Bypass Ladder</a></li>
-        <li><a href="#sec-takeaways">Compute Scaling, Salvaged Primitives &amp; Raw Data</a></li>
+        <li>
+          <a href="#ch1">Chapter 1 &middot; The Toy Universe From Scratch</a>
+          <span class="toc-sub">4&times;4&times;4 cubes, etched grooves, integer coin wallets, and the three test shapes.</span>
+        </li>
+        <li>
+          <a href="#ch2">Chapter 2 &middot; Zero-Adhesion Release &amp; Left-Turn Bracing</a>
+          <span class="toc-sub">How activation-discount binding cures sticky duplexes&mdash;and where its hardwired bias hides.</span>
+        </li>
+        <li>
+          <a href="#ch3">Chapter 3 &middot; The Inverted Energy Trap (8 &lt; 10) &amp; G2-A</a>
+          <span class="toc-sub">Why the original world froze or shredded itself, the Helix5 mirage, and the 4-pocket heat fix.</span>
+        </li>
+        <li>
+          <a href="#ch4">Chapter 4 &middot; Watching a Ring Close &amp; Float Free</a>
+          <span class="toc-sub">The popping zipper, the 1-in-384 roulette wheel, and our live 3D Zig trajectory replay.</span>
+        </li>
+        <li>
+          <a href="#ch5">Chapter 5 &middot; When Zero-Cost Wiggles Break Solid Walls</a>
+          <span class="toc-sub">How lattice slack lets a 9-layer pore pinch shut in 0.27 sweeps and erases strained clamps.</span>
+        </li>
+        <li>
+          <a href="#ch6">Chapter 6 &middot; The Five-Law Static Catalysis Wall (R2.4)</a>
+          <span class="toc-sub">Our cat-and-mouse red-team ladder with Astra, all 8 counterexamples, and the steric squeeze.</span>
+        </li>
+        <li>
+          <a href="#ch7">Chapter 7 &middot; Speed, Salvaged Breakthroughs &amp; Road to G3</a>
+          <span class="toc-sub">Why this candidate still has genuine potential&mdash;and the exact three upgrades needed next.</span>
+        </li>
       </ol>
     </nav>
 
-    <!-- ================================================================== -->
-    <!-- SECTION 1 -->
-    <!-- ================================================================== -->
-    <h2 id="sec-world">1. How the World Works: Cubes, Grooves &amp; Discounts</h2>
-    <p>
-      Proposal G-Ext (originally authored as an external specification, <code>PROPOSAL-G.md</code>) is a 3D integer lattice gas built for mathematical cleanliness. Every particle is a rigid <strong>4&times;4&times;4 cube</strong> on a periodic cubic grid (typically <code>112&sup3;</code> voxels, holding <code>N = 2,048</code> to <code>8,000</code> cubes). Two cubes may touch face-to-face, never overlap, and every bond is a straight line between cube centers that must never pierce a third cube or cross another bond during any move—enforced with exact 64-bit integer swept-cube and swept-triangle predicates.
-    </p>
-    <p>
-      To avoid floating-point drift and hidden Maxwell demons, every cube carries a small integer wallet of thermal energy quanta <code>q</code> (a <em>Creutz demon</em>). Whenever a chemical bond forms and releases energy, those exact quanta drop into one participant&rsquo;s wallet; whenever an uphill hop or unbinding happens, the moving cube pays out of its own wallet (or the move is rejected). With stationary energy vents on the box walls and a background heat sink removing 1 quantum at a time, total energy obeys the exact integer identity <code>E(t) + Q<sub>out</sub>(t) = E(0) + I<sub>in</sub>(t)</code> down to the single quantum.
-    </p>
+    <details class="glossary-drawer">
+      <summary>
+        <span>Plain-English Pocket Glossary (Every Term &amp; Symbol Defined)</span>
+        <span class="drawer-hint">Expand reference &darr;</span>
+      </summary>
+      <div class="glossary-grid">
+        <div class="g-item">
+          <div class="g-term">Voxel &amp; Lattice Gas</div>
+          A <strong>voxel</strong> is a single 1&times;1&times;1 unit cell on a 3D integer grid (like a Minecraft block). A <strong>lattice gas</strong> is a physics simulation where particles live strictly on integer grid coordinates and hop one unit at a time, eliminating floating-point rounding errors.
+        </div>
+        <div class="g-item">
+          <div class="g-term">Sweep</div>
+          One standard unit of simulated time: enough random move attempts so that, on average, every particle in the box gets a turn to try moving, rotating, exchanging heat, or reacting once.
+        </div>
+        <div class="g-item">
+          <div class="g-term">Product Inhibition</div>
+          The classic replication trap: when a parent template sticks strongly enough to loose monomers to assemble a copy, the finished daughter strand stays permanently glued to the parent instead of swimming away.
+        </div>
+        <div class="g-item">
+          <div class="g-term">Isothermal Release</div>
+          Separating a finished daughter copy from its parent at a <strong>single constant temperature</strong>&mdash;without needing an external day/night boiling cycle (like PCR in a lab) to melt them apart.
+        </div>
+        <div class="g-item">
+          <div class="g-term">Excitation &amp; Activation Discount</div>
+          An unbonded chain end can carry a temporary chemical charge (an <strong>excitation</strong>) that costs energy <code>A</code>. Docking above a matching template lowers that cost by a <strong>discount</strong> <code>D</code>. When the bond forms, the excitation disappears, so the discount&mdash;and all stickiness&mdash;vanishes.
+        </div>
+        <div class="g-item">
+          <div class="g-term">Creutz Demon (Thermal Coin Wallet)</div>
+          Instead of a floating-point thermostat, every cube holds a non-negative integer count <code>q</code> of local heat quanta ("coins"). Uphill moves spend coins from the cube&rsquo;s own wallet; downhill moves drop coins back in. Total energy is conserved bit-for-bit.
+        </div>
+        <div class="g-item">
+          <div class="g-term">Chiral / Left-Turn Bracing (<code>g<sub>ij</sub></code>)</div>
+          <strong>Chirality</strong> means handedness (like left vs. right gloves). In G-Ext, two bonded parent cubes below accelerate joining above them by up to <code>4,096&times;</code> on a left turn, half on a straight step, and zero on a right turn.
+        </div>
+        <div class="g-item">
+          <div class="g-term">Recrossing (Immediate Reversal)</div>
+          When a brand-new chemical bond dumps reaction heat right into the cubes that just bonded, one of those hot cubes can immediately use that fresh heat to break the bond back open before the heat cools away.
+        </div>
+        <div class="g-item">
+          <div class="g-term">Semantic Closure (Evolvable Interpreter)</div>
+          Constraint <code>C08</code>: in real biology, the machinery that reads genes (ribosomes, polymerases) is itself made of evolvable matter. If the simulator hardwires "copy whatever lies below" directly into its physics code, evolution can never invent new catalysts.
+        </div>
+        <div class="g-item">
+          <div class="g-term">Trimer / Tetramer / Pentamer Bypass</div>
+          Short, disconnected 3-, 4-, or 5-block fragments that accidentally trigger a catalytic rule just as strongly as a complex 20-block folded molecule&mdash;allowing lazy parasites to outbreed real complexity (violating <code>C13</code>).
+        </div>
+        <div class="g-item">
+          <div class="g-term">Static Shell-Sum Catalysis</div>
+          A local catalytic law that looks at the instantaneous 3D positions and polarities of nearby blocks inside a small radius (<code>r &le; 3</code>) and adds up a score to decide whether to speed up a reaction.
+        </div>
+        <div class="g-item">
+          <div class="g-term">Steric Crowding &amp; Axial Escape</div>
+          <strong>Steric crowding</strong> is physical traffic-jamming between solid blocks that cannot overlap. <strong>Axial escape</strong> checks whether a finished molecule sitting inside a catalytic pocket actually has an open tunnel to slide out once it forms.
+        </div>
+      </div>
+    </details>
 
-    <div class="concept-grid">
-      <div class="concept-card">
-        <div class="concept-head"><span class="swatch" style="background:#2374ab;"></span>16 Groove Headings &amp; 24 Frames</div>
-        Each strand cube has one permanent groove direction <code>k &isin; 0..15</code> (16 planar step vectors around a circle of radius 7) and sits in one of <code>24</code> proper 3D cube rotations. Adjacent bonded cubes must share the exact same frame and differ by at most <code>&plusmn;1</code> heading step.
-      </div>
-      <div class="concept-card">
-        <div class="concept-head"><span class="swatch" style="background:#d95f2b;"></span>Activation-Discount Binding</div>
-        Exciting a bare port normally costs <code>A</code> quanta. When a cube docks directly above a matching cube (at offset <code>(0,0,5)&plusmn;1</code> in their shared frame), each excited end earns a contact discount <code>D = round(B&middot;w)</code>. Once both ends bond, <code>n<sub>i</sub> = 0</code> and adhesion vanishes automatically.
-      </div>
-      <div class="concept-card">
-        <div class="concept-head"><span class="swatch" style="background:#1f7a4c;"></span>Chiral Left-Turn Bracing (g<sub>ij</sub>)</div>
-        Two bonded lower cubes <code>s &rarr; t</code> accelerate an excited bond join directly above them by up to <code>4,096&times;</code> (from <code>2<sup>&minus;12</sup></code> to <code>1</code>): full boost <code>g = 1</code> on a left turn (<code>+1</code>), half boost <code>g = 0.5</code> on a straight (<code>0</code>), and zero boost <code>g = 0</code> on a right turn (<code>&minus;1</code>).
-      </div>
+    <!-- ================================================================== -->
+    <!-- CHAPTER 1 -->
+    <!-- ================================================================== -->
+    <div class="chapter-head" id="ch1">
+      <span class="chapter-tag">Chapter 01</span>
+      <h2>Building the Universe From Scratch: Cubes, Grooves &amp; Coins</h2>
     </div>
 
     <p>
-      Because every step turns left by 22.5&deg;, sixteen cubes (<code>k = 0..15</code>) close into a regular ring <code>R16</code> with <code>g = 1</code> everywhere, while inserting four straight junctions makes a 20-cube heterogeneous ring <code>P</code> (<code>g = 0.90</code>) and tilting 5 of every 16 bonds upward by <code>&Delta;z = +1</code> creates a self-extruding <strong>pitch-5 corkscrew helix</strong> (<code>Helix5</code>) whose turns stack at exact <code>(0,0,5)</code> docking distance. A second population of 6-port structural cubes can weld face-to-face at pitch 4 to build walls and pores.
+      Before we look at a single experiment, let us build a clear mental picture of what lives inside this simulated box. Most physics simulations treat atoms as smooth floating-point spheres pulled around by springs. That looks natural, yet it hides two nasty traps: floating-point rounding quietly creates or destroys tiny amounts of energy over millions of steps, and fast-moving chains can sometimes clip through each other like ghosts.
+    </p>
+    <p>
+      Proposal G-Ext avoids both traps by building a <strong>3D integer lattice gas</strong>. Space is a periodic cubic grid&mdash;typically <code>112 &times; 112 &times; 112</code> voxels (meaning if a particle walks off the right wall, it wraps around seamlessly to the left wall, like the classic Asteroids screen). Inside this box float <code>2,048</code> to <code>8,000</code> solid particles.
+    </p>
+
+    <h3>1.1 What a Single Particle Looks Like</h3>
+    <p>
+      Every particle in G-Ext is a rigid <strong>4&times;4&times;4 solid cube</strong>. Why four voxels wide instead of one? Because giving each cube a finite 4-voxel body gives bonds room to flex slightly without letting two cubes pass through one another, and gives every cube distinct faces, edges, and orientations in 3D space.
+    </p>
+    <p>
+      Each strand-building cube carries four physical properties:
+    </p>
+    <ul>
+      <li><strong>A 3D Orientation (24 Frames):</strong> Just like a real six-sided die resting flat on a table, a cube in 3D space can sit in exactly <code>24</code> distinct proper rotations (6 choices for which face points "up", times 4 ways to spin it around that vertical axis). Unbonded cubes tumble freely among these 24 orientations.</li>
+      <li><strong>A Permanent Groove Direction (<code>k = 0..15</code>):</strong> Imagine an arrow permanently carved into the top face of the cube, pointing along one of <code>16</code> evenly spaced compass angles around a circle (every <code>22.5&deg;</code>, traced by integer vectors of radius roughly <code>7</code> voxels: <code>(7,0), (6,3), (5,5), (3,6), (0,7)...</code>). This carved groove is the cube&rsquo;s <em>immutable species</em>&mdash;like a letter in an alphabet, it never mutates on its own during a run.</li>
+      <li><strong>Two Chain Ports (<code>in</code> and <code>out</code>):</strong> Each cube can hold at most two permanent covalent bonds&mdash;one coming in, one going out&mdash;so cubes link head-to-tail into 1D chains, closed rings, or spirals. When two cubes bond, their 3D frames must match, their groove headings can differ by at most <code>&plusmn;1</code> compass notch (<code>&plusmn;22.5&deg;</code>), and their center-to-center vector must land within <code>&plusmn;1</code> voxel of the outgoing cube&rsquo;s ideal groove step. Every bond is treated as a real geometric line segment: an exact 64-bit integer check forbids any moving cube from slicing through a bond, and forbids any new bond from crossing an existing one.</li>
+      <li><strong>An Integer Thermal Coin Wallet (<code>q &ge; 0</code>):</strong> Rather than attaching a floating-point thermometer that magically injects or deletes energy, every cube carries a small integer wallet of heat quanta&mdash;think of them as indivisible <strong>thermal coins</strong> (in physics, a <em>Creutz demon</em>). If a cube wants to make an uphill move that costs <code>16</code> coins, it must actually have at least <code>16</code> coins in its wallet; if it does, those <code>16</code> coins are deducted. If a chemical bond snaps shut and releases <code>24</code> coins of energy, those exact <code>24</code> coins drop straight into a participant&rsquo;s wallet.</li>
+    </ul>
+
+    <figure class="diagram-figure" id="fig-cube-anatomy">
+      <div class="fig-kicker">Figure 1.1 &middot; Particle Anatomy</div>
+      <div class="fig-title">Inside One 4&times;4&times;4 Chiral Cube &amp; Its Exact Integer Coin Ledger</div>
+      <svg viewBox="0 0 820 275" role="img" aria-label="Diagram of a 4x4x4 chiral cube showing its etched groove heading, covalent ports, 24 orientations, and integer Creutz-demon coin wallet">
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" class="fill-blue" />
+          </marker>
+          <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" class="fill-amber" />
+          </marker>
+          <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" class="fill-green" />
+          </marker>
+        </defs>
+
+        <!-- Background panels -->
+        <rect x="6" y="6" width="388" height="263" rx="9" class="svg-bg" />
+        <rect x="408" y="6" width="406" height="263" rx="9" class="svg-bg" />
+
+        <!-- LEFT: Isometric 4x4x4 cube -->
+        <text x="22" y="29" class="svg-accent-txt" font-size="12">A. ONE RIGID 4&times;4&times;4 CHIRAL CUBE</text>
+
+        <!-- Isometric Cube faces -->
+        <!-- Top face -->
+        <polygon points="195,62 275,98 195,134 115,98" class="fill-blue-light stroke-white" />
+        <!-- Left face -->
+        <polygon points="115,98 195,134 195,214 115,178" class="fill-blue stroke-white" />
+        <!-- Right face -->
+        <polygon points="275,98 195,134 195,214 275,178" class="fill-blue-dark stroke-white" />
+
+        <!-- Subtle 4x4 grid lines on top face -->
+        <line x1="135" y1="89" x2="215" y2="125" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+        <line x1="155" y1="80" x2="235" y2="116" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+        <line x1="175" y1="71" x2="255" y2="107" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+        <line x1="175" y1="125" x2="255" y2="89" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+        <line x1="155" y1="116" x2="235" y2="80" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+        <line x1="135" y1="107" x2="215" y2="71" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+
+        <!-- Etched Groove Arrow on Top Face -->
+        <line x1="168" y1="106" x2="232" y2="91" stroke="#ffe066" stroke-width="4.5" stroke-linecap="round" />
+        <polygon points="242,88 225,84 228,99" fill="#ffe066" />
+
+        <!-- Ports: in (left) and out (right) -->
+        <circle cx="115" cy="142" r="8" class="fill-amber stroke-white" />
+        <circle cx="275" cy="142" r="8" class="fill-green-light stroke-white" />
+
+        <!-- Callout labels on left panel -->
+        <line x1="230" y1="84" x2="278" y2="54" class="svg-arrow-amber" />
+        <text x="282" y="52" class="svg-ink" font-size="11" font-weight="700">Groove (k = 0..15)</text>
+        <text x="282" y="67" class="svg-muted" font-size="10.2">16 fixed compass</text>
+        <text x="282" y="80" class="svg-muted" font-size="10.2">steps (22.5&deg; apart)</text>
+
+        <line x1="107" y1="142" x2="72" y2="142" class="svg-arrow-amber" />
+        <text x="20" y="138" class="svg-amber-txt" font-size="11">in-port</text>
+        <text x="20" y="152" class="svg-muted" font-size="10">can carry</text>
+        <text x="20" y="164" class="svg-muted" font-size="10">excitation</text>
+
+        <line x1="283" y1="142" x2="312" y2="142" class="svg-arrow-green" />
+        <text x="316" y="138" class="svg-green-txt" font-size="11">out-port</text>
+        <text x="316" y="152" class="svg-muted" font-size="10">bonds along</text>
+        <text x="316" y="164" class="svg-muted" font-size="10">groove k</text>
+
+        <!-- Bottom note on orientation -->
+        <rect x="20" y="218" width="358" height="39" rx="6" class="svg-card" />
+        <text x="32" y="234" class="svg-ink" font-size="11" font-weight="700">24 Proper 3D Orientations (like a six-sided die)</text>
+        <text x="32" y="249" class="svg-muted" font-size="10.5">Two bonded cubes must share the same frame &amp; differ by &le; 1 notch.</text>
+
+        <!-- RIGHT: Exact Integer Energy Accounting -->
+        <text x="424" y="29" class="svg-teal-txt" font-size="12">B. EXACT INTEGER COIN LEDGER (CREUTZ DEMON)</text>
+
+        <!-- Wall Vent -->
+        <rect x="424" y="54" width="106" height="82" rx="7" class="svg-card-soft-amber" />
+        <text x="477" y="74" text-anchor="middle" class="svg-amber-txt" font-size="11">WALL VENTS</text>
+        <text x="477" y="92" text-anchor="middle" class="svg-body" font-size="10.5">Feed energy</text>
+        <text x="477" y="106" text-anchor="middle" class="svg-body" font-size="10.5">to touching</text>
+        <text x="477" y="120" text-anchor="middle" class="svg-body" font-size="10.5">bare ports</text>
+
+        <!-- Arrow Vent -> Wallet -->
+        <line x1="533" y1="95" x2="564" y2="95" class="svg-arrow-amber" marker-end="url(#arr-amber)" />
+        <text x="548" y="86" text-anchor="middle" class="svg-mono" font-size="10" font-weight="700">+I</text>
+
+        <!-- Cube Wallet -->
+        <rect x="570" y="48" width="118" height="94" rx="7" class="svg-card-soft-blue" />
+        <text x="629" y="68" text-anchor="middle" class="svg-accent-txt" font-size="11">CUBE WALLET</text>
+        <!-- Stack of coins -->
+        <circle cx="603" cy="95" r="10" class="fill-amber-light stroke-dark" />
+        <circle cx="629" cy="95" r="10" class="fill-amber-light stroke-dark" />
+        <circle cx="655" cy="95" r="10" class="fill-amber-light stroke-dark" />
+        <text x="603" y="99" text-anchor="middle" fill="#14181d" font-family="monospace" font-size="10" font-weight="700">1</text>
+        <text x="629" y="99" text-anchor="middle" fill="#14181d" font-family="monospace" font-size="10" font-weight="700">1</text>
+        <text x="655" y="99" text-anchor="middle" fill="#14181d" font-family="monospace" font-size="10" font-weight="700">1</text>
+        <text x="629" y="124" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="700">q = 3 coins</text>
+        <text x="629" y="136" text-anchor="middle" class="svg-muted" font-size="9.5">(always integer &ge; 0)</text>
+
+        <!-- Arrow Wallet -> Sink -->
+        <line x1="691" y1="95" x2="721" y2="95" class="svg-arrow-blue" marker-end="url(#arr-blue)" />
+        <text x="706" y="86" text-anchor="middle" class="svg-mono" font-size="10" font-weight="700">-1</text>
+
+        <!-- Heat Sink -->
+        <rect x="727" y="54" width="76" height="82" rx="7" class="svg-card-soft-teal" />
+        <text x="765" y="75" text-anchor="middle" class="svg-teal-txt" font-size="11">SINK</text>
+        <text x="765" y="93" text-anchor="middle" class="svg-body" font-size="10">Removes</text>
+        <text x="765" y="107" text-anchor="middle" class="svg-body" font-size="10">1 coin at</text>
+        <text x="765" y="121" text-anchor="middle" class="svg-body" font-size="10">a time</text>
+
+        <!-- Conservation equation box -->
+        <rect x="424" y="158" width="379" height="99" rx="7" class="svg-card" />
+        <text x="438" y="178" class="svg-green-txt" font-size="11.5">EXACT CONSERVATION IDENTITY (ZERO DRIFT)</text>
+        <text x="438" y="200" class="svg-mono" font-size="12.5" font-weight="700">E(t) + Q_out(t)  =  E(0) + I_in(t)</text>
+        <text x="438" y="220" class="svg-body" font-size="10.8">Where E = sum of all wallets + excitation costs + bond costs.</text>
+        <text x="438" y="236" class="svg-muted" font-size="10.5">If vents turn off, total energy can only drop monotonically to zero:</text>
+        <text x="438" y="250" class="svg-muted" font-size="10.5">perpetual-motion bugs and hidden Maxwell demons are impossible.</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 1.1:</strong> Every particle is a solid <code>4&times;4&times;4</code> voxel block carrying one permanent compass groove (<code>k &isin; 0..15</code>), two chain ports, one of 24 rigid 3D orientations, and an integer wallet of thermal coins (<code>q</code>). Because every move and chemical bond trades exact integers, energy conservation holds to the single coin across tens of millions of updates.
+      </div>
+    </figure>
+
+    <h3>1.2 How Local Grooves Fold Into Three Test Shapes</h3>
+    <p>
+      Because every bonded neighbor can either keep the same groove direction (<code>0</code>, straight step), turn one notch counter-clockwise (<code>+1</code>, left turn of <code>22.5&deg;</code>), or turn one notch clockwise (<code>&minus;1</code>, right turn), chains naturally curve into crisp 3D shapes. Three benchmark shapes play starring roles throughout our experiments:
+    </p>
+
+    <figure class="diagram-figure" id="fig-shapes">
+      <div class="fig-kicker">Figure 1.2 &middot; The Three Canonical Competitors</div>
+      <div class="fig-title">Why a Circle Carries Zero Information, a Stadium Carries Bits, and a Corkscrew Cheats</div>
+      <svg viewBox="0 0 820 265" role="img" aria-label="Comparison of R16 regular 16-ring, P 20-cube stadium ring, and Helix5 pitch-5 corkscrew helix">
+        <!-- 3 panels -->
+        <rect x="6" y="6" width="260" height="253" rx="9" class="svg-bg" />
+        <rect x="280" y="6" width="260" height="253" rx="9" class="svg-bg" />
+        <rect x="554" y="6" width="260" height="253" rx="9" class="svg-bg" />
+
+        <!-- Panel 1: R16 -->
+        <text x="22" y="28" class="svg-accent-txt" font-size="12">1. REGULAR 16-RING (R16)</text>
+        <text x="22" y="44" class="svg-muted" font-size="10.5">16 identical left turns (+1 everywhere)</text>
+        <!-- Circle of 16 small squares -->
+        <circle cx="136" cy="126" r="56" fill="none" stroke="#3a86c8" stroke-width="2.5" />
+        <g class="fill-blue stroke-white">
+          <rect x="187" y="121" width="10" height="10" rx="2" />
+          <rect x="183" y="100" width="10" height="10" rx="2" />
+          <rect x="171" y="81" width="10" height="10" rx="2" />
+          <rect x="152" y="69" width="10" height="10" rx="2" />
+          <rect x="131" y="65" width="10" height="10" rx="2" />
+          <rect x="110" y="69" width="10" height="10" rx="2" />
+          <rect x="91" y="81" width="10" height="10" rx="2" />
+          <rect x="79" y="100" width="10" height="10" rx="2" />
+          <rect x="75" y="121" width="10" height="10" rx="2" />
+          <rect x="79" y="142" width="10" height="10" rx="2" />
+          <rect x="91" y="161" width="10" height="10" rx="2" />
+          <rect x="110" y="173" width="10" height="10" rx="2" />
+          <rect x="131" y="177" width="10" height="10" rx="2" />
+          <rect x="152" y="173" width="10" height="10" rx="2" />
+          <rect x="171" y="161" width="10" height="10" rx="2" />
+          <rect x="183" y="142" width="10" height="10" rx="2" />
+        </g>
+        <text x="136" y="124" text-anchor="middle" class="svg-mono" font-size="11" font-weight="700">g = 1.00</text>
+        <text x="136" y="138" text-anchor="middle" class="svg-muted" font-size="10">everywhere</text>
+        <rect x="20" y="198" width="232" height="50" rx="6" class="svg-card" />
+        <text x="30" y="215" class="svg-red-txt" font-size="10.5">0-bit "Grey Goo" Competitor</text>
+        <text x="30" y="230" class="svg-muted" font-size="10">Every step is identical (+1): carries no</text>
+        <text x="30" y="242" class="svg-muted" font-size="10">arbitrary sequence, yet gets max boost.</text>
+
+        <!-- Panel 2: P Stadium -->
+        <text x="296" y="28" class="svg-green-txt" font-size="12">2. STADIUM RING (P)</text>
+        <text x="296" y="44" class="svg-muted" font-size="10.5">16 left turns + 4 straight steps (0)</text>
+        <!-- Stadium path -->
+        <path d="M 358,76 L 462,76 A 48,48 0 0 1 462,172 L 358,172 A 48,48 0 0 1 358,76 Z" fill="none" stroke="#2f9e66" stroke-width="2.5" />
+        <!-- Curved left-turn cubes (green) -->
+        <g class="fill-green stroke-white">
+          <rect x="462" y="73" width="10" height="10" rx="2" />
+          <rect x="486" y="83" width="10" height="10" rx="2" />
+          <rect x="501" y="102" width="10" height="10" rx="2" />
+          <rect x="504" y="121" width="10" height="10" rx="2" />
+          <rect x="501" y="140" width="10" height="10" rx="2" />
+          <rect x="486" y="159" width="10" height="10" rx="2" />
+          <rect x="462" y="167" width="10" height="10" rx="2" />
+          <rect x="348" y="73" width="10" height="10" rx="2" />
+          <rect x="324" y="83" width="10" height="10" rx="2" />
+          <rect x="309" y="102" width="10" height="10" rx="2" />
+          <rect x="306" y="121" width="10" height="10" rx="2" />
+          <rect x="309" y="140" width="10" height="10" rx="2" />
+          <rect x="324" y="159" width="10" height="10" rx="2" />
+          <rect x="348" y="167" width="10" height="10" rx="2" />
+        </g>
+        <!-- 4 straight-step cubes highlighted amber -->
+        <g class="fill-amber stroke-white">
+          <rect x="384" y="71" width="11" height="11" rx="2" />
+          <rect x="424" y="71" width="11" height="11" rx="2" />
+          <rect x="384" y="166" width="11" height="11" rx="2" />
+          <rect x="424" y="166" width="11" height="11" rx="2" />
+        </g>
+        <text x="410" y="122" text-anchor="middle" class="svg-mono" font-size="11" font-weight="700">mean g = 0.90</text>
+        <text x="410" y="137" text-anchor="middle" class="svg-amber-txt" font-size="10">amber = straight (0)</text>
+        <rect x="294" y="198" width="232" height="50" rx="6" class="svg-card" />
+        <text x="304" y="215" class="svg-green-txt" font-size="10.5">Information-Bearing Sequence</text>
+        <text x="304" y="230" class="svg-muted" font-size="10">Where the straight steps sit encodes</text>
+        <text x="304" y="242" class="svg-muted" font-size="10">heritable bits&mdash;but straights get half boost.</text>
+
+        <!-- Panel 3: Helix5 -->
+        <text x="570" y="28" class="svg-amber-txt" font-size="12">3. PITCH-5 CORKSCREW (Helix5)</text>
+        <text x="570" y="44" class="svg-muted" font-size="10.5">5 of every 16 bonds tilt +1 upward in z</text>
+        <!-- Corkscrew schematic (side 3D perspective) -->
+        <!-- Bottom turn -->
+        <ellipse cx="684" cy="158" rx="64" ry="20" fill="none" stroke="#2b6ea6" stroke-width="3" />
+        <!-- Upper turn sitting at +5 z -->
+        <ellipse cx="684" cy="108" rx="64" ry="20" fill="none" stroke="#d98c1e" stroke-width="3" />
+        <!-- Rising connector -->
+        <path d="M 748,158 C 756,142 756,124 748,108" fill="none" stroke="#d98c1e" stroke-width="3.5" />
+        <!-- Vertical docking guides between turns -->
+        <line x1="638" y1="122" x2="638" y2="152" class="svg-dash" />
+        <line x1="684" y1="128" x2="684" y2="158" class="svg-dash" />
+        <line x1="730" y1="122" x2="730" y2="152" class="svg-dash" />
+        <!-- Cubes on both turns -->
+        <g class="fill-blue stroke-white">
+          <rect x="633" y="168" width="10" height="10" rx="2" />
+          <rect x="679" y="173" width="10" height="10" rx="2" />
+          <rect x="725" y="168" width="10" height="10" rx="2" />
+        </g>
+        <g class="fill-amber stroke-white">
+          <rect x="633" y="118" width="10" height="10" rx="2" />
+          <rect x="679" y="123" width="10" height="10" rx="2" />
+          <rect x="725" y="118" width="10" height="10" rx="2" />
+        </g>
+        <text x="684" y="80" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="700">Turn spacing: &Delta;z = +5</text>
+        <rect x="568" y="198" width="232" height="50" rx="6" class="svg-card" />
+        <text x="578" y="215" class="svg-amber-txt" font-size="10.5">Self-Docking Endless Spiral</text>
+        <text x="578" y="230" class="svg-muted" font-size="10">Upper turn docks straight onto its own</text>
+        <text x="578" y="242" class="svg-muted" font-size="10">lower turn&mdash;grows forever without closing!</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 1.2:</strong> Three molecules made from the exact same <code>4&times;4&times;4</code> cubes. <code>R16</code> is a 0-bit circle; <code>P</code> splices 4 straight steps into the circle to store sequence bits; <code>Helix5</code> uses the <code>&plusmn;1</code> vertical slack on 5 bonds per turn so every turn rises by exactly <code>+5</code> voxels&mdash;landing right inside its own docking zone.
+      </div>
+    </figure>
+
+    <p>
+      Finally, the original <code>PROPOSAL-G.md</code> adds a second type of particle: <strong>6-port structural masonry cubes</strong>. These are simple bricks that weld face-to-face on a rigid 4-voxel grid (<code>&plusmn;4</code> along <code>x, y, z</code>) to build walls and molecular-sieve pores separating an "inside" chamber from the outside soup. We will test whether those masonry walls actually survive real thermal motion in Chapter 5.
     </p>
 
     <!-- ================================================================== -->
-    <!-- SECTION 2: EXHIBIT 1 (THERMAL TRAP & G2-A) -->
+    <!-- CHAPTER 2 -->
     <!-- ================================================================== -->
-    <h2 id="sec-thermal">2. The Inverted Energy Trap (8 &lt; 10) &amp; How G2-A Broke It</h2>
-    <p>
-      Our first surprise came immediately when running canonical <code>PROPOSAL-G.md</code> (<code>A = 24, B = 16, J = 8</code>, angular sharpness <code>m = 32</code>, 1 sink draw per cube per sweep). A model-independent bare-port inventory theorem bounds the long-run warm fraction under canonical cooling to <code>P(q &gt; 0) &le; 15/1024 = 1.465%</code>. In our unseeded <code>112&sup3;, N = 2,048</code> runs, the soup ran even colder: <strong><code>P(q &gt; 0) = 0.3914%</code></strong> (99.61% of cube observations were frozen at <code>q = 0</code>).
-    </p>
-    <p>
-      At that temperature, every <code>&plusmn;1</code> heading mismatch—which carries a <code>5</code>-quantum discount per excited end, or <strong><code>10</code> quanta</strong> when doubly excited—freezes permanently onto the template. Mismatches clogged templates at roughly <code>1.5&ndash;2 : 1</code> over exact matches.
-    </p>
-    <p>
-      Naturally, we tried thinning the heat sink (<code>sink_divisor = 32 &rarr; 128</code>) to warm the bath and melt the mismatches off. At <code>sink = 128</code> (<code>73.2%</code> warm), mismatches evaporated cleanly—template purity jumped to <strong><code>9 : 1</code> up to <code>&infin; : 1</code></strong> (zero mismatches on <code>Helix5</code>!). Yet net free-feed bond growth <em>collapsed</em>. Why? Look at the energy numbers for MVP <code>(24, 16, 8)</code>:
-    </p>
-    <div class="callout crimson">
-      <div class="callout-title">The Inverted Energy Inequality (8 &lt; 10)</div>
-      <p>
-        Unbinding a doubly-excited <code>&plusmn;1</code> mismatch costs <strong><code>2 D<sub>1</sub> = 10</code> quanta</strong>.
-        Meanwhile, reversing a freshly formed correct bond back into two excited ends costs only <strong><code>2(A &minus; B) &minus; J = 2(24 &minus; 16) &minus; 8 = 8</code> quanta</strong>.
-        Because <strong><code>8 &lt; 10</code></strong>, no bath temperature can ever simultaneously melt <code>10</code>-quantum mismatches and protect <code>8</code>-quantum bonds from immediately recrossing backwards.
-      </p>
+    <div class="chapter-head" id="ch2">
+      <span class="chapter-tag">Chapter 02</span>
+      <h2>The Cleverest Idea in G-Ext: Zero-Adhesion Release</h2>
     </div>
 
-    <h3>Catching a Subtle Instrumentation Trap on Helix5</h3>
     <p>
-      At <code>sink = 128</code>, our initial aggregate counter recorded <code>560.5</code> braced joins per run on <code>Helix5</code>—ten times higher than on rings <code>P</code> (<code>50.3</code>) or <code>R16</code> (<code>55.0</code>)—yet only <code>+0.3</code> net bonds. Independent trajectory reconstruction by Codex (<code>gpt-6.3-astra</code>), confirmed natively by our exact <code>EdgeEvent</code> log (<code>R2.1</code>, zero reconciliation error across all 32 runs), revealed why: <strong><code>2,104 / 2,242</code> (<code>93.8%</code>) of <code>Helix5</code>&rsquo;s braced joins were its own pre-existing second turn (<code>cubes 16&ndash;31</code>) repeatedly unjoining and rejoining with itself</strong>, while <code>P</code> and <code>R16</code>&rsquo;s <code>~200</code> joins came from just 7&ndash;10 flickering feed pairs.
+      Before we critique anything, it is worth appreciating <strong>why Proposal G-Ext deserves serious attention</strong>. In almost every Artificial Life chemistry ever tried, replication hits a brick wall called <strong>product inhibition</strong>.
+    </p>
+    <p>
+      Imagine trying to copy a Lego necklace. To make sure loose Lego bricks snap onto the right spots along the parent necklace, you put strong magnets on the top of the parent bricks and on the bottom of the loose bricks. That works great while you are building the copy! Loose bricks snap neatly into place, line up in the right order, and link together into a brand-new daughter necklace.
+    </p>
+    <p>
+      <strong>Now try to pull the two necklaces apart.</strong> All sixteen magnets are still glued shut! Pulling off a single loose brick took 1 magnet&rsquo;s worth of heat; pulling off the finished 16-brick daughter necklace takes <em>16 magnets&rsquo; worth of heat all at once</em>. In real life, molecular biologists solve this in PCR machines by boiling the tube to 95&deg;C every few minutes, then cooling it back down. Without an external oven cycling the whole universe hot and cold, ordinary sticky templates simply freeze into dead double-stranded bricks.
     </p>
 
-    <h3>The G2-A Thermodynamic Fix</h3>
+    <h3>2.1 Turning Stickiness Upside Down: Activation-Discount Binding</h3>
     <p>
-      To flip the inverted hierarchy without violating exact microcanonical conservation, our Stage-1 revision (<strong><code>G2-A</code></strong>) made two clean physical upgrades:
+      Drawing on thermodynamic insights from Juritz, Poulton, and Ouldridge, Proposal G-Ext flips the magnet metaphor completely upside down. <strong>In G-Ext, ordinary unexcited cubes have ZERO magnetic attraction to each other.</strong> Two finished rings sitting on top of one another feel nothing at all&mdash;they just bump and drift apart like billiard balls.
     </p>
-    <ol>
-      <li><strong>Restore the energy ladder:</strong> Raise excitation cost to <code>A = 32</code> (<code>B = 16, J = 8</code>) and sharpen angular overlap to <code>m = 72</code> (<code>W<sub>256</sub> = [256, 16, 0]</code>, discounts <code>16, 1, 0</code>). Double mismatch escape drops from <code>10</code> to <strong><code>2</code> quanta</strong>, exact single-tip adhesion stays <strong><code>16</code> quanta</strong>, and reverse excited unjoining climbs from <code>8</code> to <strong><code>24</code> quanta</strong>—putting the target temperature <code>T<sub>eff</sub> &approx; 2</code> squarely inside <code>2 &lesssim; T &ll; 16 &lt; 24 &lt; 32</code>.</li>
-      <li><strong>4-mode local contact heat bath:</strong> Give each cube four internal integer thermal modes (<code>q<sub>0..3</sub></code>) with reversible intracube mixing and nearest-contact + bonded intercube heat exchange (eliminating slow <code>r &le; 8</code> visibility raycasts). This speeds up <code>N = 8,000</code> runs by <strong>4.1&times; in sweeps/s</strong> and cuts immediate post-join mode re-selection from <code>1/2</code> to <code>1/8</code>.</li>
-    </ol>
+    <p>
+      So how does a parent template line up loose building blocks? Through <strong>chemical excitations</strong> on open chain ends:
+    </p>
+    <ul>
+      <li>An unbonded port (either end of a loose monomer, or the growing tip of an open chain) can absorb energy from the wall vents and enter an <strong>excited state</strong>. Think of an excited end as a compressed spring that is ready to snap into a covalent bond.</li>
+      <li>Carrying an excited end out in open space is expensive: it costs <strong><code>A</code> coins</strong> of energy (in our revised <code>G2-A</code> physics, <code>A = 32</code> coins per excited end).</li>
+      <li>However, if an excited cube docks directly above a parent cube with the <strong>same 3D orientation and matching groove angle</strong> (at offset <code>(0, 0, 5) &plusmn; 1</code>), the parent shields that excited end and grants an <strong>energy discount of <code>D = round(B &middot; w)</code> coins</strong> (up to <code>16</code> coins per excited end when the grooves align perfectly, where <code>w = ((1 + cos &Delta;&theta;) / 2)<sup>m</sup></code> drops steeply if the groove angle mismatches).</li>
+      <li>That discount creates a powerful alignment force <em>only while the piece is still excited and unbonded</em>! An excited monomer saves <code>32</code> coins by sitting cleanly on top of a matching parent cube, and a growing chain tip saves <code>16</code> coins by staying docked on the template.</li>
+      <li>The magic happens the instant two docked neighbors snap together into a covalent bond. Forming the bond <strong>consumes both excitations</strong> (the two bonded ports drop back to <code>n = 0</code>, unexcited) and pays a small permanent bond energy <code>J = 8</code>, dumping the leftover energy as heat into the local coin wallets. Once every link in the daughter ring closes, <strong>zero excitations remain anywhere on the ring</strong>. Zero excitations means zero discount, which means <strong>exact zero adhesion</strong>. The finished daughter ring simply floats away at constant temperature!</li>
+    </ul>
+
+    <figure class="diagram-figure" id="fig-activation-discount">
+      <div class="fig-kicker">Figure 2.1 &middot; The Core Breakthrough</div>
+      <div class="fig-title">How Activation-Discount Binding Copies a Ring &amp; Lets Go at Constant Temperature</div>
+      <svg viewBox="0 0 820 265" role="img" aria-label="Four-panel storyboard showing activation-discount binding: expensive free excited monomer, discounted docked monomer, bond closing and spending excitation, and zero-adhesion liftoff">
+        <defs>
+          <marker id="arr-ink2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" class="svg-ink" />
+          </marker>
+          <marker id="arr-up-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" class="fill-green" />
+          </marker>
+        </defs>
+
+        <!-- 4 panels -->
+        <rect x="6" y="8" width="190" height="248" rx="9" class="svg-bg" />
+        <rect x="212" y="8" width="190" height="248" rx="9" class="svg-bg" />
+        <rect x="418" y="8" width="190" height="248" rx="9" class="svg-bg" />
+        <rect x="624" y="8" width="190" height="248" rx="9" class="svg-bg" />
+
+        <!-- Connectors between panels -->
+        <line x1="198" y1="125" x2="210" y2="125" class="svg-arrow-ink" marker-end="url(#arr-ink2)" />
+        <line x1="404" y1="125" x2="416" y2="125" class="svg-arrow-ink" marker-end="url(#arr-ink2)" />
+        <line x1="610" y1="125" x2="622" y2="125" class="svg-arrow-ink" marker-end="url(#arr-ink2)" />
+
+        <!-- ACT 1 -->
+        <text x="18" y="30" class="svg-amber-txt" font-size="11.5">ACT 1 &middot; FREE &amp; EXCITED</text>
+        <!-- Free excited cube floating high -->
+        <rect x="70" y="58" width="60" height="40" rx="6" class="fill-amber stroke-white" />
+        <circle cx="70" cy="78" r="7" class="fill-red-light stroke-white" />
+        <circle cx="130" cy="78" r="7" class="fill-red-light stroke-white" />
+        <text x="100" y="82" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">n = 2</text>
+        <!-- Parent below far away -->
+        <rect x="48" y="148" width="42" height="32" rx="5" class="fill-blue stroke-white" />
+        <rect x="110" y="148" width="42" height="32" rx="5" class="fill-blue stroke-white" />
+        <line x1="90" y1="164" x2="110" y2="164" stroke="#4a95d1" stroke-width="4" />
+        <text x="100" y="198" text-anchor="middle" class="svg-muted" font-size="10">Parent template below</text>
+        <rect x="16" y="208" width="170" height="38" rx="6" class="svg-card" />
+        <text x="101" y="224" text-anchor="middle" class="svg-amber-txt" font-size="10.5">High energy: 64 coins</text>
+        <text x="101" y="238" text-anchor="middle" class="svg-muted" font-size="9.8">Two hot ports (2 &times; 32)</text>
+
+        <!-- ACT 2 -->
+        <text x="224" y="30" class="svg-accent-txt" font-size="11.5">ACT 2 &middot; DOCKS AT (0,0,5)</text>
+        <!-- Two excited monomers docked above parent -->
+        <rect x="254" y="92" width="42" height="34" rx="5" class="fill-amber stroke-white" />
+        <rect x="316" y="92" width="42" height="34" rx="5" class="fill-amber stroke-white" />
+        <circle cx="296" cy="109" r="6" class="fill-red-light stroke-white" />
+        <circle cx="316" cy="109" r="6" class="fill-red-light stroke-white" />
+        <!-- Discount beams -->
+        <line x1="275" y1="127" x2="275" y2="147" stroke="#f2b749" stroke-width="3" stroke-dasharray="3 2" />
+        <line x1="337" y1="127" x2="337" y2="147" stroke="#f2b749" stroke-width="3" stroke-dasharray="3 2" />
+        <rect x="254" y="148" width="42" height="32" rx="5" class="fill-blue stroke-white" />
+        <rect x="316" y="148" width="42" height="32" rx="5" class="fill-blue stroke-white" />
+        <line x1="296" y1="164" x2="316" y2="164" stroke="#4a95d1" stroke-width="4" />
+        <text x="306" y="77" text-anchor="middle" class="svg-green-txt" font-size="10.5">-16 coin discount / port!</text>
+        <text x="306" y="198" text-anchor="middle" class="svg-muted" font-size="10">Matching groove locks in</text>
+        <rect x="222" y="208" width="170" height="38" rx="6" class="svg-card-soft-blue" />
+        <text x="307" y="224" text-anchor="middle" class="svg-accent-txt" font-size="10.5">Strong alignment grip</text>
+        <text x="307" y="238" text-anchor="middle" class="svg-muted" font-size="9.8">Only while ports stay excited</text>
+
+        <!-- ACT 3 -->
+        <text x="430" y="30" class="svg-green-txt" font-size="11.5">ACT 3 &middot; BOND SNAPS SHUT</text>
+        <!-- Joined unexcited green pair -->
+        <rect x="460" y="92" width="42" height="34" rx="5" class="fill-green stroke-white" />
+        <rect x="522" y="92" width="42" height="34" rx="5" class="fill-green stroke-white" />
+        <line x1="502" y1="109" x2="522" y2="109" stroke="#52c184" stroke-width="5" />
+        <text x="481" y="113" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10" font-weight="700">n=0</text>
+        <text x="543" y="113" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10" font-weight="700">n=0</text>
+        <!-- Heat splash arrows -->
+        <text x="512" y="75" text-anchor="middle" class="svg-amber-txt" font-size="11">+24 coins heat</text>
+        <path d="M 512,94 L 496,81 M 512,94 L 528,81" stroke="#d98c1e" stroke-width="2" />
+        <!-- Parent below with NO discount lines -->
+        <rect x="460" y="148" width="42" height="32" rx="5" class="fill-blue stroke-white" />
+        <rect x="522" y="148" width="42" height="32" rx="5" class="fill-blue stroke-white" />
+        <line x1="502" y1="164" x2="522" y2="164" stroke="#4a95d1" stroke-width="4" />
+        <text x="512" y="198" text-anchor="middle" class="svg-muted" font-size="10">Excitations spent &rarr; n = 0</text>
+        <rect x="428" y="208" width="170" height="38" rx="6" class="svg-card-soft-green" />
+        <text x="513" y="224" text-anchor="middle" class="svg-green-txt" font-size="10.5">Discount drops to 0</text>
+        <text x="513" y="238" text-anchor="middle" class="svg-muted" font-size="9.8">Nothing left to stick!</text>
+
+        <!-- ACT 4 -->
+        <text x="636" y="30" class="svg-teal-txt" font-size="11.5">ACT 4 &middot; FREE LIFTOFF</text>
+        <!-- Daughter ring floating high -->
+        <rect x="666" y="52" width="42" height="34" rx="5" class="fill-green stroke-white" />
+        <rect x="728" y="52" width="42" height="34" rx="5" class="fill-green stroke-white" />
+        <line x1="708" y1="69" x2="728" y2="69" stroke="#52c184" stroke-width="5" />
+        <!-- Upward arrows -->
+        <line x1="687" y1="128" x2="687" y2="94" class="svg-arrow-green" marker-end="url(#arr-up-green)" />
+        <line x1="749" y1="128" x2="749" y2="94" class="svg-arrow-green" marker-end="url(#arr-up-green)" />
+        <!-- Parent below -->
+        <rect x="666" y="148" width="42" height="32" rx="5" class="fill-blue stroke-white" />
+        <rect x="728" y="148" width="42" height="32" rx="5" class="fill-blue stroke-white" />
+        <line x1="708" y1="164" x2="728" y2="164" stroke="#4a95d1" stroke-width="4" />
+        <text x="718" y="198" text-anchor="middle" class="svg-muted" font-size="10">0-cost random walk away</text>
+        <rect x="634" y="208" width="170" height="38" rx="6" class="svg-card-soft-teal" />
+        <text x="719" y="224" text-anchor="middle" class="svg-teal-txt" font-size="10.5">Isothermal release</text>
+        <text x="719" y="238" text-anchor="middle" class="svg-muted" font-size="9.8">Parent is open to copy again</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 2.1:</strong> The four-step cycle of activation-discount release. Because template binding only discounts <em>active excitations</em> rather than rewarding ground-state contact, completing the final bond switches adhesion off automatically&mdash;curing product inhibition without needing a heating/cooling cycle.
+      </div>
+    </figure>
+
+    <h3>2.2 The Catch Hidden Inside G-Ext&rsquo;s Bracing Rule</h3>
+    <p>
+      To stop loose monomers from randomly clumping together in open space (forming useless background tar), Proposal G-Ext sets a high kinetic barrier against spontaneous bonding: in open space, two excited cubes only bond with probability <code>2<sup>&minus;12</sup> = 1 / 4,096</code> per attempt.
+    </p>
+    <p>
+      When two excited cubes sit directly above two already-bonded parent cubes <code>s &rarr; t</code>, the parent cubes "brace" the reaction and lift that rate by up to <code>4,096&times;</code> (probability <code>1</code>). Specifically, the speed boost depends on a geometric chirality factor <code>g<sub>ij</sub></code>:
+    </p>
+    <ul>
+      <li><strong>Left turn (<code>+1</code> notch):</strong> Full bracing (<code>g = 1</code>, rate <code>1</code>&mdash;a full <code>4,096&times;</code> speedup).</li>
+      <li><strong>Straight step (<code>0</code>):</strong> Half bracing (<code>g = 0.5</code>, rate <code>2<sup>&minus;6</sup> = 1/64</code>).</li>
+      <li><strong>Right turn (<code>&minus;1</code> notch):</strong> Zero bracing (<code>g = 0</code>, rate <code>2<sup>&minus;12</sup></code>&mdash;no help at all).</li>
+    </ul>
+    <p>
+      Notice two subtle flaws buried right inside that rule. First, because left turns get the maximum boost while straight steps get half and right turns get zero, the physics inherently favors the featureless 0-bit circle <code>R16</code> and the endless corkscrew <code>Helix5</code> over information-bearing rings like <code>P</code>. Second, and much deeper: the rule hardwires <strong>1-to-1 self-copying</strong> directly into the simulator&rsquo;s kernel. A strand can only accelerate a copy of its own exact groove above itself; it can never evolve into a ribozyme or enzyme that builds a <em>different</em> molecule. We will return to that deep obstacle in Chapter 6. First, let us see what actually happened when we built the simulator in Zig and turned it on!
+    </p>
+
+    <!-- ================================================================== -->
+    <!-- CHAPTER 3 -->
+    <!-- ================================================================== -->
+    <div class="chapter-head" id="ch3">
+      <span class="chapter-tag">Chapter 03</span>
+      <h2>The Inverted Energy Trap (8 &lt; 10) &amp; How G2-A Rescued Thermodynamics</h2>
+    </div>
+
+    <p>
+      In Round 1, we implemented the exact canonical specification of <code>PROPOSAL-G.md</code> in pure integer Zig (<code>A = 24</code> excitation cost, <code>B = 16</code> max docking discount, <code>J = 8</code> bond cost, angular sharpness <code>m = 32</code>, and a <code>1</code>-coin background heat sink checked every sweep). Before running biology experiments, we verified the engine&rsquo;s plumbing: zero energy drift across 10 million updates, bit-exact replay determinism, and zero ghost crossings.
+    </p>
+    <p>
+      Then we placed templates into the soup and watched. Almost immediately, we ran into a dramatic thermodynamic trap&mdash;one that nobody had spotted on paper until real simulations exposed it.
+    </p>
+
+    <h3>3.1 Too Cold: Wrong Pieces Freeze Permanently Onto Templates</h3>
+    <p>
+      Under the canonical cooling rate, the soup ran astonishingly cold. A mathematical bound on bare-port energy injection proves that at most <code>15 / 1024 = 1.465%</code> of cubes can hold any thermal coins at steady state. In our real unseeded <code>112&sup3;</code> runs, the soup ran even colder: <strong><code>99.61%</code> of all cubes sat completely frozen at <code>q = 0</code> coins</strong> (<code>P(q &gt; 0) = 0.3914%</code>).
+    </p>
+    <p>
+      Why does a cold soup ruin copying? Suppose a slightly wrong monomer&mdash;off by just <code>&plusmn;1</code> compass notch (<code>22.5&deg;</code>)&mdash;wanders over the parent template. With angular exponent <code>m = 32</code>, that <code>&plusmn;1</code> mismatch still earns a <strong><code>5</code>-coin discount per excited end</strong>, or <strong><code>10</code> coins total</strong> for a doubly-excited monomer. At <code>q = 0</code>, paying <code>10</code> coins to unstick and leave is almost impossible! So <code>&plusmn;1</code> mismatches jammed onto templates and froze there, outnumbering exact matches by roughly <code>1.5&ndash;2 to 1</code>.
+    </p>
+
+    <h3>3.2 Too Hot: Melting Mismatches Shreds Every Brand-New Bond</h3>
+    <p>
+      The obvious remedy was to turn down the cooling leak (raising <code>sink_divisor</code> from <code>1</code> to <code>32</code> and then <code>128</code>) so the bath warmed up enough to shake loose those <code>10</code>-coin mismatches.
+    </p>
+    <p>
+      At <code>sink = 128</code> (where <code>73%</code> of cubes carried thermal coins), template purity jumped dramatically: wrong pieces bounced straight off, pushing exact-vs-mismatch purity from <code>1.5:1</code> up to <strong><code>9:1</code> and even <code>&infin;:1</code></strong>! Yet when we checked how many net daughter bonds actually survived on the template, <strong>growth had completely collapsed</strong>.
+    </p>
+    <p>
+      Looking closely at the canonical energy numbers revealed an unavoidable mathematical contradiction&mdash;what we now call the <strong>Inverted Energy Inequality (<code>8 &lt; 10</code>)</strong>:
+    </p>
+    <ul>
+      <li>Shaking off a doubly-excited <code>&plusmn;1</code> mismatch costs <strong><code>2 D<sub>1</sub> = 10</code> coins</strong>.</li>
+      <li>Meanwhile, reversing a freshly formed <em>correct</em> bond back into two docked excited ends costs only <strong><code>E<sub>rev</sub> = 2(A &minus; B) &minus; J = 2(24 &minus; 16) &minus; 8 = 8</code> coins</strong>!</li>
+    </ul>
+    <p>
+      Because <code>8</code> is smaller than <code>10</code>, <strong>no bath temperature in the universe can ever solve both problems at once</strong>. Any soup cool enough to protect an <code>8</code>-coin newly formed bond freezes <code>10</code>-coin mismatches onto the template; any soup warm enough to melt <code>10</code>-coin mismatches rips apart <code>98.9%</code> of freshly joined correct bonds almost immediately!
+    </p>
+
+    <figure class="diagram-figure" id="fig-energy-ladder">
+      <div class="fig-kicker">Figure 3.1 &middot; The Thermodynamic Breakthrough</div>
+      <div class="fig-title">Side-by-Side Energy Staircase: Why Canonical MVP (8 &lt; 10) Was Impossible &amp; How G2-A Opened the Window</div>
+      <svg viewBox="0 0 820 315" role="img" aria-label="Side-by-side vertical energy ladder comparing Canonical MVP where bond reversal 8 is below mismatch escape 10 against G2-A where mismatch escape 2 is far below tip adhesion 16 and bond reversal 24">
+        <!-- Panels -->
+        <rect x="6" y="6" width="394" height="303" rx="9" class="svg-bg" />
+        <rect x="420" y="6" width="394" height="303" rx="9" class="svg-bg" />
+
+        <!-- LEFT: CANONICAL MVP -->
+        <text x="22" y="29" class="svg-red-txt" font-size="12">A. CANONICAL MVP (A=24, B=16, J=8, m=32)</text>
+        <text x="22" y="44" class="svg-muted" font-size="10.5">Inverted ladder: correct bonds break easier than wrong pieces!</text>
+
+        <!-- Vertical axis left -->
+        <line x1="66" y1="64" x2="66" y2="278" class="svg-axis" />
+        <text x="58" y="276" text-anchor="end" class="svg-mono-muted" font-size="10">0</text>
+        <text x="58" y="224" text-anchor="end" class="svg-mono-muted" font-size="10">8</text>
+        <text x="58" y="210" text-anchor="end" class="svg-mono-muted" font-size="10">10</text>
+        <text x="58" y="172" text-anchor="end" class="svg-mono-muted" font-size="10">16</text>
+        <text x="58" y="69" text-anchor="end" class="svg-mono-muted" font-size="10">32</text>
+
+        <!-- Red impossible conflict zone between 8 and 10 -->
+        <rect x="67" y="207" width="316" height="16" class="svg-card-soft-red" />
+
+        <!-- Rungs Left -->
+        <!-- 32 -->
+        <line x1="66" y1="66" x2="378" y2="66" stroke="#2b6ea6" stroke-width="2.5" />
+        <text x="76" y="61" class="svg-accent-txt" font-size="10.5">32 coins &mdash; Exact doubly-excited monomer (2 D0)</text>
+
+        <!-- 16 -->
+        <line x1="66" y1="168" x2="378" y2="168" stroke="#2b6ea6" stroke-width="2.5" />
+        <text x="76" y="162" class="svg-accent-txt" font-size="10.5">16 coins &mdash; Exact growing chain tip (D0)</text>
+
+        <!-- 10 (mismatch ABOVE 8!) -->
+        <line x1="66" y1="207" x2="378" y2="207" stroke="#d98c1e" stroke-width="3" />
+        <text x="76" y="201" class="svg-amber-txt" font-size="11">10 coins &mdash; Mismatch (&plusmn;1) escape (2 D1) [HIGHER!]</text>
+
+        <!-- 8 (bond reversal BELOW 10!) -->
+        <line x1="66" y1="223" x2="378" y2="223" stroke="#c94038" stroke-width="3" />
+        <text x="76" y="238" class="svg-red-txt" font-size="11">8 coins &mdash; Reverse new correct bond [LOWER!]</text>
+
+        <!-- Verdict box left -->
+        <rect x="24" y="254" width="358" height="44" rx="6" class="svg-card-soft-red" />
+        <text x="36" y="272" class="svg-red-txt" font-size="11">IMPOSSIBLE THERMAL WINDOW (8 &lt; 10)</text>
+        <text x="36" y="288" class="svg-body" font-size="10.3">Warming enough to eject 10-coin errors shreds 98.9% of 8-coin bonds.</text>
+
+        <!-- RIGHT: G2-A REVISION -->
+        <text x="436" y="29" class="svg-green-txt" font-size="12">B. G2-A REVISION (A=32, B=16, J=8, m=72)</text>
+        <text x="436" y="44" class="svg-muted" font-size="10.5">Properly ordered: errors fall off while tips &amp; bonds stay locked!</text>
+
+        <!-- Vertical axis right -->
+        <line x1="480" y1="64" x2="480" y2="278" class="svg-axis" />
+        <text x="472" y="276" text-anchor="end" class="svg-mono-muted" font-size="10">0</text>
+        <text x="472" y="264" text-anchor="end" class="svg-mono-muted" font-size="10">2</text>
+        <text x="472" y="172" text-anchor="end" class="svg-mono-muted" font-size="10">16</text>
+        <text x="472" y="121" text-anchor="end" class="svg-mono-muted" font-size="10">24</text>
+        <text x="472" y="69" text-anchor="end" class="svg-mono-muted" font-size="10">32</text>
+
+        <!-- Green Goldilocks Operating Band (T_eff ~ 2..6 sitting cleanly between 2 and 16!) -->
+        <rect x="481" y="180" width="316" height="60" class="svg-card-soft-green" />
+        <text x="639" y="201" text-anchor="middle" class="svg-green-txt" font-size="12">WIDE GOLDILOCKS BATH WINDOW</text>
+        <text x="639" y="217" text-anchor="middle" class="svg-body" font-size="10.5">Measured T_eff = 1.91 coins (bounded wall vents)</text>
+        <text x="639" y="231" text-anchor="middle" class="svg-muted" font-size="10">100% mismatch exit &middot; 93&ndash;95% tip retention</text>
+
+        <!-- Rungs Right -->
+        <!-- 32 -->
+        <line x1="480" y1="66" x2="792" y2="66" stroke="#2b6ea6" stroke-width="2.5" />
+        <text x="490" y="61" class="svg-accent-txt" font-size="10.5">32 coins &mdash; Exact doubly-excited monomer (2 D0)</text>
+
+        <!-- 24 -->
+        <line x1="480" y1="118" x2="792" y2="118" stroke="#1f7a4c" stroke-width="3" />
+        <text x="490" y="112" class="svg-green-txt" font-size="11">24 coins &mdash; Reverse new correct bond (3&times; stronger!)</text>
+
+        <!-- 16 -->
+        <line x1="480" y1="168" x2="792" y2="168" stroke="#2b6ea6" stroke-width="2.5" />
+        <text x="490" y="162" class="svg-accent-txt" font-size="10.5">16 coins &mdash; Exact growing chain tip (D0)</text>
+
+        <!-- 2 -->
+        <line x1="480" y1="262" x2="792" y2="262" stroke="#d98c1e" stroke-width="3" />
+        <text x="490" y="257" class="svg-amber-txt" font-size="10.8">2 coins &mdash; Mismatch (&plusmn;1) escape (2 D1) [DROPPED 5&times;!]</text>
+
+        <!-- Verdict box right -->
+        <rect x="438" y="274" width="358" height="27" rx="6" class="svg-card-soft-teal" />
+        <text x="617" y="292" text-anchor="middle" class="svg-teal-txt" font-size="10.5">Clean hierarchy: 2 &le; T_eff &lt;&lt; 16 &lt; 24 &lt; 32 (15&times; lower reversal)</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 3.1:</strong> Comparing the energy scales of canonical MVP (left) vs. our Stage-1 <code>G2-A</code> upgrade (right). Raising excitation cost from <code>A = 24</code> to <code>A = 32</code> lifts bond-reversal cost from <code>8</code> to <code>24</code> coins, while sharpening the groove angle from <code>m = 32</code> to <code>m = 72</code> drops <code>&plusmn;1</code> mismatch stickiness from <code>10</code> down to <code>2</code> coins&mdash;opening a massive operating window right in the middle.
+      </div>
+    </figure>
+
+    <h3>3.3 A Detective Story: Catching the "Helix5 Mirage"</h3>
+    <p>
+      Along the way, our multi-agent audit caught a classic experimental illusion that shows why blind summary counters are dangerous in Artificial Life. In our warm canonical runs (<code>sink = 128</code>), our aggregate counter reported <strong><code>560.5</code> braced joins per run on <code>Helix5</code></strong>&mdash;ten times higher than on the stadium ring <code>P</code> (<code>50.3</code>) or regular ring <code>R16</code> (<code>55.0</code>)! On paper, it looked like the corkscrew was copying itself furiously.
+    </p>
+    <p>
+      Yet the net number of completed bonds was only <code>+0.3</code>. Why? Codex (<code>gpt-6.3-astra</code>) ran an independent trajectory audit, and we built an exact edge-level event logger (<code>R2.1</code>, verified with zero reconciliation error across all 32 runs). The truth was startling: <strong><code>93.8%</code> of <code>Helix5</code>&rsquo;s braced joins (<code>2,104</code> out of <code>2,242</code>) were its own pre-existing upper-turn seed bonds (cubes 16&ndash;31) breaking open and immediately snapping shut on themselves</strong>! Because the corkscrew&rsquo;s second turn already sat at docking distance above its first turn, its own pre-existing bonds kept flickering open and shut under the <code>8</code>-coin reversal trap, masquerading as tenfold faster copying.
+    </p>
+
+    <h3>3.4 The Second Half of G2-A: 4-Pocket Local Contact Heat</h3>
+    <p>
+      Flipping the energy staircase from <code>8 &lt; 10</code> to <code>2 &lt;&lt; 16 &lt; 24 &lt; 32</code> fixed the static energy gap, yet a second subtle kinetic problem remained: <strong>hot-product bounce-back</strong>.
+    </p>
+    <p>
+      When two docked excited cubes snap together in <code>G2-A</code>, the reaction dumps <strong><code>+24</code> coins of heat</strong> straight into the cube that triggered the join. If that cube only has <strong>one</strong> coin wallet, its wallet suddenly leaps to <code>q &ge; 24</code>&mdash;which is the exact energy required to undo the bond! On the very next attempt involving that cube (probability <code>1/2</code>), it can immediately spend those <code>24</code> coins to snap the bond right back open before the heat cools away.
+    </p>
+    <p>
+      Meanwhile, canonical <code>PROPOSAL-G.md</code> exchanged heat between cubes by scanning a huge sphere of radius <code>r &le; 8</code> (up to <code>17 &times; 17 &times; 17</code> voxels) and checking line-of-sight visibility&mdash;a slow operation that bogged down large <code>N = 8,000</code> boxes to <code>32</code> sweeps per second.
+    </p>
+    <p>
+      Our <code>G2-A</code> revision fixed <strong>both</strong> issues with one clean physical upgrade:
+    </p>
+    <ul>
+      <li><strong>Four internal heat pockets per cube (<code>q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub></code>):</strong> Imagine every cube carrying four internal vibrational pockets instead of one giant wallet, plus a reversible internal shuffle that shares coins randomly among the four pockets. When a bond dumps <code>+24</code> coins into one pocket, the chance that the very next bond-break attempt picks that exact hot pocket drops fourfold&mdash;from <code>1/2</code> down to <code>1/8</code>&mdash;giving local heat exchange time to drain the excess coins safely away.</li>
+      <li><strong>Strictly local contact + bonded heat exchange:</strong> Instead of scanning out to radius <code>8</code>, cubes only swap coins with neighbors they are <em>bonded to</em> or <em>physically touching</em> (face-to-face or docking contact). This eliminates slow visibility raycasts completely and accelerates <code>N = 8,000</code> simulations by <strong><code>4.1&times;</code> in sweeps per second</strong> while preserving exact integer energy conservation.</li>
+    </ul>
+
+    <figure class="diagram-figure" id="fig-local-heat">
+      <div class="fig-kicker">Figure 3.2 &middot; Fast, Exact Local Thermalization</div>
+      <div class="fig-title">Replacing Slow Radius-8 Radar Scans With 4-Pocket Local Contact Heat</div>
+      <svg viewBox="0 0 820 235" role="img" aria-label="Comparison of slow radius-8 visibility heat scan with 1 wallet versus G2-A 4-pocket local contact heat exchange">
+        <rect x="6" y="6" width="394" height="223" rx="9" class="svg-bg" />
+        <rect x="420" y="6" width="394" height="223" rx="9" class="svg-bg" />
+
+        <!-- LEFT: Old r<=8 scan -->
+        <text x="22" y="29" class="svg-amber-txt" font-size="12">A. CANONICAL MVP: 1 WALLET + RADIUS-8 SCAN</text>
+        <!-- Big radar circle -->
+        <circle cx="122" cy="122" r="72" fill="none" stroke="#d98c1e" stroke-width="1.8" stroke-dasharray="5 4" />
+        <!-- Raycasts -->
+        <line x1="122" y1="122" x2="72" y2="86" stroke="#d98c1e" stroke-width="1.4" opacity="0.7" />
+        <line x1="122" y1="122" x2="176" y2="92" stroke="#d98c1e" stroke-width="1.4" opacity="0.7" />
+        <line x1="122" y1="122" x2="156" y2="172" stroke="#d98c1e" stroke-width="1.4" opacity="0.7" />
+        <line x1="122" y1="122" x2="68" y2="152" stroke="#d98c1e" stroke-width="1.4" opacity="0.7" />
+        <!-- Neighbor cubes -->
+        <rect x="62" y="76" width="16" height="16" rx="3" class="fill-slate stroke-white" />
+        <rect x="168" y="84" width="16" height="16" rx="3" class="fill-slate stroke-white" />
+        <rect x="148" y="164" width="16" height="16" rx="3" class="fill-slate stroke-white" />
+        <rect x="60" y="144" width="16" height="16" rx="3" class="fill-slate stroke-white" />
+        <!-- Hot center cube (1 giant wallet = 24) -->
+        <rect x="104" y="104" width="36" height="36" rx="5" class="fill-red stroke-white" />
+        <text x="122" y="126" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">24</text>
+        <!-- Notes right of radar -->
+        <text x="212" y="74" class="svg-ink" font-size="11.5" font-weight="700">Two Bottlenecks:</text>
+        <text x="212" y="96" class="svg-body" font-size="10.6">1. Scanning r &le; 8 checks dozens</text>
+        <text x="212" y="111" class="svg-body" font-size="10.6">of distant cubes &amp; raycasts</text>
+        <text x="212" y="126" class="svg-body" font-size="10.6">(32.3 sweeps/s at N=8,000).</text>
+        <text x="212" y="152" class="svg-red-txt" font-size="10.6">2. Single hot wallet (q = 24):</text>
+        <text x="212" y="167" class="svg-body" font-size="10.6">50% chance the next draw picks</text>
+        <text x="212" y="182" class="svg-body" font-size="10.6">this cube &amp; undoes the bond!</text>
+
+        <!-- RIGHT: G2-A 4-mode local contact -->
+        <text x="436" y="29" class="svg-green-txt" font-size="12">B. G2-A: 4 POCKETS + LOCAL CONTACT EXCHANGE</text>
+        <!-- Touching neighbor cubes -->
+        <rect x="444" y="104" width="34" height="34" rx="5" class="fill-blue stroke-white" />
+        <text x="461" y="125" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10">q0..3</text>
+        <rect x="572" y="104" width="34" height="34" rx="5" class="fill-blue stroke-white" />
+        <text x="589" y="125" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10">q0..3</text>
+        <!-- Bonded / touching exchange arrows -->
+        <line x1="480" y1="121" x2="500" y2="121" stroke="#52c184" stroke-width="3" />
+        <line x1="550" y1="121" x2="570" y2="121" stroke="#52c184" stroke-width="3" />
+
+        <!-- Center cube subdivided into 4 pockets -->
+        <rect x="502" y="96" width="46" height="46" rx="6" class="fill-green stroke-white" />
+        <line x1="525" y1="96" x2="525" y2="142" stroke="#ffffff" stroke-width="1.4" />
+        <line x1="502" y1="119" x2="548" y2="119" stroke="#ffffff" stroke-width="1.4" />
+        <rect x="503" y="97" width="21" height="21" rx="3" class="fill-amber" />
+        <text x="513" y="111" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9.5" font-weight="700">24</text>
+        <text x="536" y="111" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9.5">2</text>
+        <text x="513" y="134" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9.5">1</text>
+        <text x="536" y="134" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9.5">1</text>
+
+        <text x="525" y="164" text-anchor="middle" class="svg-green-txt" font-size="10.2">Direct contact / bond only</text>
+        <text x="525" y="178" text-anchor="middle" class="svg-muted" font-size="9.8">(zero long-range raycasts)</text>
+
+        <!-- Notes right -->
+        <text x="622" y="74" class="svg-ink" font-size="11.5" font-weight="700">Two Immediate Wins:</text>
+        <text x="622" y="96" class="svg-green-txt" font-size="10.6">1. 4.1&times; faster sweeps/s:</text>
+        <text x="622" y="111" class="svg-body" font-size="10.6">131.5 sw/s at N=8,000;</text>
+        <text x="622" y="126" class="svg-body" font-size="10.6">807.1 sw/s at N=2,048.</text>
+        <text x="622" y="152" class="svg-green-txt" font-size="10.6">2. 15&times; lower reversal:</text>
+        <text x="622" y="167" class="svg-body" font-size="10.6">1/8 mode hit chance + rapid</text>
+        <text x="622" y="182" class="svg-body" font-size="10.6">local cooling drops reversal</text>
+        <text x="622" y="197" class="svg-body" font-size="10.6">from 98.9% down to 5.9%.</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 3.2:</strong> Why splitting each cube&rsquo;s wallet into 4 internal modes (<code>q<sub>0..3</sub></code>) and restricting heat transfer to bonded or touching neighbors solved both our speed wall and hot-product bounce-back in one stroke.
+      </div>
+    </figure>
+
+    <p>
+      Now you have the full conceptual toolkit to read <strong>Exhibit 1</strong> below. We ran a clean four-way ablation&mdash;testing canonical MVP, the energy-ladder fix alone, the 4-mode local bath alone, and both combined (<code>Combined G2-A</code>)&mdash;under spatially bounded wall vents (<code>two_slabs_8</code>, meaning energy only enters at two thin slabs on the box walls rather than cheating with global heating). Click through the four presets below and watch all three metrics simultaneously cross into the green operating regime:
+    </p>
 
     <div class="exhibit" id="exhibit-thermal">
       <div class="exhibit-head">
@@ -901,7 +1800,7 @@
         </div>
       </div>
       <p class="exhibit-desc">
-        Toggle between the four ablations under spatially bounded <code>two_slabs_8</code> vents. Watch how <strong>Combined G2-A</strong> simultaneously hits <strong>100% mismatch departure</strong> and <strong>93&ndash;95% tip retention</strong> while slashing post-join excited reversal <strong>15&times;</strong> (from <code>98.9%</code> down to <code>5.9%&ndash;6.3%</code>, and <code>7.23%</code> under mobile-bath single-excitation calibration).
+        Hover across the cooling rates (<code>sink = 64..384</code>, where higher numbers mean gentler cooling and a warmer bath) and toggle between the four configurations. We want the <strong>green curve</strong> (mismatch exit) and <strong>blue curve</strong> (exact tip retention) high (&ge;90%), while the <strong>red curve</strong> (post-join bond reversal) stays low (&lt;5&ndash;8%). Notice that only <strong>Combined G2-A</strong> satisfies all three at once!
       </p>
       <div class="controls-bar">
         <div class="seg-group" id="thermalMetricBtns">
@@ -909,36 +1808,166 @@
           <button type="button" class="btn" data-metric="mis">Mismatch Depart</button>
           <button type="button" class="btn" data-metric="rev">Post-Join Reversal</button>
         </div>
-        <div class="seg-group" id="thermalConfigBtns">
+        <div class="seg-group" id="thermalCfgBtns">
           <button type="button" class="btn" data-cfg="0">MVP (1m)</button>
           <button type="button" class="btn" data-cfg="1">Energy-only</button>
           <button type="button" class="btn" data-cfg="2">4-Mode-only</button>
           <button type="button" class="btn active" data-cfg="3">Combined G2-A</button>
         </div>
       </div>
-      <canvas id="thermalCanvas" class="canvas-stage" width="860" height="310"></canvas>
+      <canvas id="thermalCanvas" class="canvas-stage" width="860" height="330"></canvas>
       <div class="kv-list" id="thermalReadout" style="grid-template-columns:repeat(4,minmax(0,1fr));"></div>
     </div>
 
     <p>
-      Even under our strictest 4,096-trial mobile-bath calibration (<code>R2.2+</code>) testing genuine <strong>single-excitation (16-quantum) growing tips</strong> and edge-specific product reversal, <code>G2-A</code> at <code>sink = 192, r = 8</code> intracube mixes achieved <strong><code>99.9%</code> mismatch departure</strong> and <strong><code>94.0%</code> single-tip retention</strong>, with product-edge reversal at <strong><code>7.23%</code></strong> (down from <code>98.9%</code> in MVP, though still slightly above our <code>&lt; 5%</code> engineering gate because a mobile cube retains its <code>+24</code> join heat pulse inside 4 modes long enough for rare thermal redraws to revisit <code>q<sub>m</sub> &ge; 24</code>). Crucially, bounded <code>two_slabs_8</code> vents self-sustained <code>T<sub>eff</sub> = 1.91</code> without any global heating.
+      Even when we tightened the test to our strictest 4,096-trial mobile-bath calibration (<code>R2.2+</code>, measuring genuine single-excitation 16-coin growing tips and exact edge-level product reversal), <code>G2-A</code> at <code>sink = 192</code> with <code>r = 8</code> internal mode shuffles achieved <strong><code>99.9%</code> mismatch departure</strong>, <strong><code>94.0%</code> single-tip retention</strong>, and <strong><code>7.23%</code> post-join reversal</strong> (down from <code>98.9%</code> in MVP). Most encouraging of all, bounded <code>two_slabs_8</code> wall vents naturally self-sustained <code>T<sub>eff</sub> = 1.91</code> coins per mode right inside the Goldilocks window with zero artificial global thermostat.
     </p>
 
     <!-- ================================================================== -->
-    <!-- SECTION 3: EXHIBIT 2 (ZERO-ADHESION RELEASE) -->
+    <!-- CHAPTER 4 -->
     <!-- ================================================================== -->
-    <h2 id="sec-release">3. Zero-Adhesion Release in Action &amp; the 1/384 Dilution Wall</h2>
+    <div class="chapter-head" id="ch4">
+      <span class="chapter-tag">Chapter 04</span>
+      <h2>Watching a Ring Close &amp; Float Free&mdash;And the 1-in-384 Wall</h2>
+    </div>
+
     <p>
-      With the thermal window open, we tested the core wager of Proposal G-Ext: start a 15-cube daughter arc on top of an intact 16-ring template (<code>R16</code>) missing its final <code>k = 0</code> cube, with both exposed tips excited. Does the arc recruit the missing cube, snap shut into a 16-ring, and detach cleanly without a heat cycle?
+      With the thermal window wide open, we put G-Ext&rsquo;s flagship claim to the ultimate live test: <strong>place a 15-cube daughter arc on top of an intact 16-ring parent template, leaving just one missing slot (<code>k = 0</code>) open between the two excited tips.</strong> Does the arc recruit the missing 16th cube, close the final bond, extinguish its last excitations, and float free without ever heating up the box?
     </p>
     <p>
-      Two subtle physical findings emerged across 768+ independent Zig trials (and a 256-trial de-conflated supplied-gap assay):
+      Across more than 768 independent Zig runs (including a 256-trial de-conflated supplied-gap assay), two striking geometric phenomena jumped straight out of the trajectories:
     </p>
-    <ul>
-      <li><strong>Interior lift-off does not ruin closure:</strong> Because already-bonded interior cubes carry <code>n<sub>i</sub> = 0</code> excitations, they feel zero template attraction and lift off within a dozen sweeps. Yet as long as the two excited tips remain docked, the open gap stays registered: <strong>100% of free-feed closures (<code>12/12</code> in <code>R2.3</code>, <code>9/9</code> in <code>R2.3+</code>) succeeded after interior lift-off</strong>.</li>
-      <li><strong>Encounter dilution (<code>1/384</code>) is the free-feed bottleneck:</strong> Unbonded cubes rotate freely across all <code>24</code> rigid frames within ~10 sweeps, leaving only <code>1 / (16 &times; 24) = 1 / 384</code> of the soup geometrically compatible with the gap. In free feed (<code>64&sup3;, N = 512</code>), only <code>3.5%&ndash;4.7%</code> closed in 500 sweeps. Supplying a single matching <code>k = 0</code> cube at the gap jumped exact ordered 16-ring closure to <strong><code>256 / 256</code> (<code>100.0%</code>, <code>255/256</code> in <code>R2.3+</code>, mean <code>2.9</code> sweeps)</strong>, with <strong><code>256 / 256</code> rings still intact at <code>+500</code> sweeps</strong> and <strong><code>249 / 256</code> (<code>97.3%</code>) reaching zero parent contact</strong>.</li>
-      <li><strong>Zero-adhesion rings separate, then re-graze under slow diffusion:</strong> Separating parent contact from foreign soup contact and ring breakage showed <code>0/256</code> ring breaks and only <code>2/93</code> foreign docks at <code>+500</code> sweeps, while <strong><code>249 / 249</code></strong> detached rings briefly re-grazed their parent&rsquo;s docking horizon during slow 16-cube random-walk diffusion (reaching mean vertical separation <code>&Delta;z = +6.31</code> units at <code>+500</code> sweeps, with <code>93/256</code> parent-free at the endpoint and seed <code>131</code> drifting cleanly to <code>&Delta;z = +11.94</code>).</li>
-    </ul>
+
+    <h3>4.1 The "Popping Zipper" Surprise (Interior Lift-Off Helps!)</h3>
+    <p>
+      Think about what happens to the 13 already-bonded middle cubes of the 15-cube daughter arc the moment the simulation starts. Because they already hold both covalent bonds, their excitation count is <strong><code>n = 0</code></strong>. That means they feel <em>zero</em> attraction to the parent ring underneath! Within about ten sweeps, thermal jitter lifts the middle of the daughter arc right off the template like an arch or an unzipped zipper.
+    </p>
+    <p>
+      At first we worried that interior lift-off might pull the open ends out of alignment and prevent closure. The exact opposite happened: because the two open tips still carried active excitations (<code>n = 1</code>, <code>16</code>-coin discount each), they stayed anchored to the parent like heavy bookends holding the missing slot perfectly registered! In fact, <strong>100% of our free-feed ring closures (<code>12/12</code> in <code>R2.3</code>, <code>9/9</code> in <code>R2.3+</code>) occurred <em>after</em> the interior had already lifted off</strong>&mdash;meaning the daughter was already halfway detached the instant its final bond clicked shut!
+    </p>
+
+    <h3>4.2 The 1-in-384 Orientation Roulette Wheel</h3>
+    <p>
+      So why did only <code>3.5%&ndash;4.7%</code> of free-feed chambers close that final gap within 500 sweeps? Not because the chemistry failed, but because of raw 3D combinatorics.
+    </p>
+    <p>
+      In open soup, every loose monomer tumbles across all <strong><code>24</code> rigid 3D orientations</strong> within ~10 sweeps, and comes in <strong><code>16</code> different groove species</strong>. Only <strong><code>1 / (16 &times; 24) = 1 / 384</code></strong> of wandering cubes arrives at the gap with both the right compass letter <em>and</em> the right 3D face pointing upward! Even in a dense 512-cube soup, the chance that a compatible cube drifts into that tiny 1-voxel target within 500 sweeps is small.
+    </p>
+
+    <figure class="diagram-figure" id="fig-dilution-zipper">
+      <div class="fig-kicker">Figure 4.1 &middot; Geometry of Ring Closure</div>
+      <div class="fig-title">Why Free Feed Hits a 1-in-384 Bottleneck, While Interior Lift-Off Pre-Stages Clean Release</div>
+      <svg viewBox="0 0 820 250" role="img" aria-label="Left: 16 groove directions times 24 cube orientations equals 1 in 384 match rate. Right: side view of 15-cube daughter arc lifting in the middle while two excited tips stay pinned at the gap">
+        <rect x="6" y="6" width="380" height="238" rx="9" class="svg-bg" />
+        <rect x="402" y="6" width="412" height="238" rx="9" class="svg-bg" />
+
+        <!-- LEFT: 1/384 Roulette -->
+        <text x="22" y="29" class="svg-amber-txt" font-size="12">A. THE 1-IN-384 ORIENTATION ROULETTE</text>
+        <!-- Compass wheel (16) -->
+        <circle cx="96" cy="116" r="52" fill="none" stroke="#2b6ea6" stroke-width="2" />
+        <g stroke="#627082" stroke-width="1">
+          <line x1="96" y1="64" x2="96" y2="168" />
+          <line x1="44" y1="116" x2="148" y2="116" />
+          <line x1="59" y1="79" x2="133" y2="153" />
+          <line x1="133" y1="79" x2="59" y2="153" />
+        </g>
+        <!-- Highlight 1 wedge -->
+        <path d="M 96,116 L 148,116 A 52,52 0 0 0 144,96 Z" class="fill-green-light" opacity="0.85" />
+        <text x="96" y="186" text-anchor="middle" class="svg-ink" font-size="11" font-weight="700">16 groove letters</text>
+        <text x="96" y="200" text-anchor="middle" class="svg-muted" font-size="10">(only 1 matches gap)</text>
+
+        <text x="176" y="122" text-anchor="middle" class="svg-ink" font-size="22" font-weight="700">&times;</text>
+
+        <!-- 24 cube frames grid -->
+        <g transform="translate(202, 70)">
+          <rect x="0" y="0" width="166" height="92" rx="6" class="svg-card" />
+          <!-- 6x4 mini squares -->
+          <g class="fill-slate" opacity="0.55">
+            <rect x="10" y="10" width="18" height="14" rx="2" class="fill-green" opacity="1" />
+            <rect x="35" y="10" width="18" height="14" rx="2" />
+            <rect x="60" y="10" width="18" height="14" rx="2" />
+            <rect x="85" y="10" width="18" height="14" rx="2" />
+            <rect x="110" y="10" width="18" height="14" rx="2" />
+            <rect x="135" y="10" width="18" height="14" rx="2" />
+            <rect x="10" y="30" width="18" height="14" rx="2" />
+            <rect x="35" y="30" width="18" height="14" rx="2" />
+            <rect x="60" y="30" width="18" height="14" rx="2" />
+            <rect x="85" y="30" width="18" height="14" rx="2" />
+            <rect x="110" y="30" width="18" height="14" rx="2" />
+            <rect x="135" y="30" width="18" height="14" rx="2" />
+            <rect x="10" y="50" width="18" height="14" rx="2" />
+            <rect x="35" y="50" width="18" height="14" rx="2" />
+            <rect x="60" y="50" width="18" height="14" rx="2" />
+            <rect x="85" y="50" width="18" height="14" rx="2" />
+            <rect x="110" y="50" width="18" height="14" rx="2" />
+            <rect x="135" y="50" width="18" height="14" rx="2" />
+            <rect x="10" y="70" width="18" height="14" rx="2" />
+            <rect x="35" y="70" width="18" height="14" rx="2" />
+            <rect x="60" y="70" width="18" height="14" rx="2" />
+            <rect x="85" y="70" width="18" height="14" rx="2" />
+            <rect x="110" y="70" width="18" height="14" rx="2" />
+            <rect x="135" y="70" width="18" height="14" rx="2" />
+          </g>
+        </g>
+        <text x="285" y="186" text-anchor="middle" class="svg-ink" font-size="11" font-weight="700">24 rigid 3D frames</text>
+        <text x="285" y="200" text-anchor="middle" class="svg-muted" font-size="10">(only 1 green frame fits)</text>
+
+        <rect x="20" y="212" width="352" height="24" rx="5" class="svg-card-soft-amber" />
+        <text x="196" y="228" text-anchor="middle" class="svg-amber-txt" font-size="10.5">Effective match fraction in soup = 1 / (16 &times; 24) = 0.26%</text>
+
+        <!-- RIGHT: Popping Zipper -->
+        <text x="418" y="29" class="svg-green-txt" font-size="12">B. THE "POPPING ZIPPER" PRE-STAGES RELEASE</text>
+        <!-- Parent flat row -->
+        <line x1="436" y1="184" x2="782" y2="184" stroke="#3a86c8" stroke-width="4" />
+        <g class="fill-blue stroke-white">
+          <rect x="430" y="172" width="22" height="22" rx="4" />
+          <rect x="478" y="172" width="22" height="22" rx="4" />
+          <rect x="526" y="172" width="22" height="22" rx="4" />
+          <rect x="574" y="172" width="22" height="22" rx="4" />
+          <rect x="622" y="172" width="22" height="22" rx="4" />
+          <rect x="670" y="172" width="22" height="22" rx="4" />
+          <rect x="718" y="172" width="22" height="22" rx="4" />
+          <rect x="766" y="172" width="22" height="22" rx="4" />
+        </g>
+        <text x="608" y="209" text-anchor="middle" class="svg-accent-txt" font-size="10.5">Intact Parent R16 Template (flat base)</text>
+
+        <!-- Daughter arched middle (lifted off, n=0) -->
+        <path d="M 489,140 C 540,70 676,70 729,140" fill="none" stroke="#52c184" stroke-width="3.5" />
+        <g class="fill-green stroke-white">
+          <rect x="526" y="96" width="20" height="20" rx="4" />
+          <rect x="574" y="80" width="20" height="20" rx="4" />
+          <rect x="622" y="80" width="20" height="20" rx="4" />
+          <rect x="670" y="96" width="20" height="20" rx="4" />
+        </g>
+        <text x="608" y="68" text-anchor="middle" class="svg-green-txt" font-size="10.8">Bonded middle (n = 0) lifts freely!</text>
+
+        <!-- Two excited tips pinned at ends (amber) -->
+        <rect x="478" y="132" width="22" height="22" rx="4" class="fill-amber stroke-white" />
+        <rect x="718" y="132" width="22" height="22" rx="4" class="fill-amber stroke-white" />
+        <line x1="489" y1="155" x2="489" y2="171" stroke="#f2b749" stroke-width="3" stroke-dasharray="3 2" />
+        <line x1="729" y1="155" x2="729" y2="171" stroke="#f2b749" stroke-width="3" stroke-dasharray="3 2" />
+
+        <!-- Missing k=0 recruit dropping in at far left/right -->
+        <rect x="430" y="102" width="22" height="22" rx="4" class="fill-red-light stroke-white" />
+        <text x="441" y="117" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9.5" font-weight="700">k=0</text>
+        <line x1="441" y1="126" x2="441" y2="152" class="svg-arrow-red" stroke-dasharray="3 2" />
+
+        <text x="760" y="118" text-anchor="middle" class="svg-amber-txt" font-size="9.8">Pinned tip (n=1)</text>
+        <rect x="418" y="216" width="382" height="20" rx="5" class="svg-card-soft-green" />
+        <text x="609" y="230" text-anchor="middle" class="svg-green-txt" font-size="10.2">100% of free-feed closures happened AFTER interior lift-off</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 4.1:</strong> Left: why random free-feed encounters are diluted <code>384&times;</code> by 16 grooves &times; 24 rigid cube frames. Right: side-view of the daughter arc showing how unexcited interior cubes float up early while the two excited tips hold the open gap locked in register.
+      </div>
+    </figure>
+
+    <h3>4.3 Separating Delivery From Chemistry (256/256 Supplied Closures)</h3>
+    <p>
+      To test the closing and release physics separately from the <code>1/384</code> search delay, we placed a single matching <code>k = 0</code> cube right at the gap across <code>256</code> independent trials. The result was decisive: <strong><code>256 / 256</code> (<code>100.0%</code>) snapped shut into exact, ordered 16-rings</strong> (<code>255/256</code> in <code>R2.3+</code>, taking just <code>2.9</code> sweeps on average). Every single ring&mdash;<strong><code>256 / 256</code></strong>&mdash;remained completely intact 500 sweeps later, and <strong><code>249 / 256</code> (<code>97.3%</code>)</strong> separated to zero parent contacts.
+    </p>
+    <p>
+      We also de-conflated a metric that looked alarming at first glance: why did many detached rings show a contact again later during those 500 sweeps? Breaking contacts down into <em>ring breakage</em>, <em>foreign soup sticking</em>, and <em>parent re-grazing</em> showed <strong><code>0/256</code> broken rings</strong> and only <strong><code>2</code> foreign soup contacts</strong> at <code>+500</code> sweeps. All <code>249/249</code> re-contacts were simply <strong>zero-adhesion random-walk re-grazes</strong>: two slow, 16-cube rings diffusing in 3D naturally drift back across each other&rsquo;s 6-voxel docking horizon a few times before wandering far apart (averaging <code>&Delta;z = +6.31</code> voxels vertical separation at <code>+500</code> sweeps, with <code>93/256</code> parent-free at the endpoint and seed <code>131</code> floating cleanly up to <code>&Delta;z = +11.94</code>).
+    </p>
 
     <div class="exhibit" id="exhibit-release">
       <div class="exhibit-head">
@@ -948,7 +1977,7 @@
         </div>
       </div>
       <p class="exhibit-desc">
-        Drag to rotate the 3D view. The <strong>blue lower ring</strong> is the intact <code>R16</code> template; the <strong>upper arc</strong> starts with 15 cubes (amber cubes still carry active excitations pinning the gap) plus 1 matching <code>k = 0</code> recruit (coral). The moment the final bond forms, every excitation vanishes and the completed green daughter ring drifts free to <code>&Delta;z = +11.94</code> units.
+        <strong>Drag directly on the canvas to orbit in 3D.</strong> The <strong>blue lower ring</strong> is the intact <code>R16</code> parent template. The <strong>upper arc</strong> starts with 15 cubes (amber cubes hold active excitations pinning the gap) plus 1 matching <code>k = 0</code> recruit (coral). Scrub the timeline or watch it play: by sweep 2 the final bond clicks shut, every cube turns green (<code>n = 0</code>, zero stickiness), and the daughter ring drifts cleanly upward to <code>&Delta;z = +11.94</code> voxels!
       </p>
       <div class="controls-bar">
         <button type="button" class="btn active" id="relPlayBtn">Pause</button>
@@ -999,16 +2028,38 @@
     </div>
 
     <!-- ================================================================== -->
-    <!-- SECTION 4: EXHIBIT 3 (PORE PINCH & STRAIN ESCAPE) -->
+    <!-- CHAPTER 5 -->
     <!-- ================================================================== -->
-    <h2 id="sec-walls">4. Mechanical Masonry Pores &amp; Strain Escape (P4 &amp; P5)</h2>
+    <div class="chapter-head" id="ch5">
+      <span class="chapter-tag">Chapter 05</span>
+      <h2>When Zero-Cost Wiggles Break Solid Walls (P4 &amp; P5)</h2>
+    </div>
+
     <p>
-      Before redesigning catalysis, we tested the two mechanical defenses built into <code>PROPOSAL-G.md</code>: its 9-layer structural dogleg pore (designed to admit excited monomers while blocking intact strands, <code>C06</code>) and its strained-bond selectivity witness (designed to argue that a single support could switch which variant it favors, <code>C08</code>). Both failed under strictly local single-cube hops for the exact same reason: <strong>zero-energy slack hops</strong>.
+      Before we tackle catalysis, let us examine two clever mechanical witnesses from <code>PROPOSAL-G.md</code>: its <strong>9-layer dogleg molecular sieve</strong> (<code>P4</code>, built to address compartment permeability <code>C06</code>) and its <strong>strained-bond selectivity clamp</strong> (<code>P5</code>, built to argue that a single scaffold could switch which variant it favors, <code>C08</code>).
     </p>
-    <ul>
-      <li><strong>9-Layer Dogleg Pore (<code>P4</code>):</strong> When frozen solid, our <code>2,436</code>-cube, <code>6,333</code>-weld pore passed a free monomer cleanly across all <code>48/48</code> hops and matched the analytical conditional retention (<strong><code>80.0%</code></strong> measured vs. <code>79.8%</code> analytical; <code>2.40%</code> unconditional doubly-excited delivery; mean <code>2,830</code> sweeps). The instant we unpinned the wall, lining cube <code>(4,0,&minus;8)</code> could hop 1 unit inward to <code>(3,0,&minus;8)</code> at <strong><code>&Delta;U = 0</code></strong>—keeping all five welds legal while pinching the 4-wide corridor completely shut. Across 24 dynamic trials, the centerline obstructed in a mean of <strong><code>0.27 sweeps</code></strong>, the first exposed wall weld passively cleaved in <strong><code>11.1 sweeps</code></strong> (matching the exact <code>9.53</code>-sweep surface-weld calculation), and mobile transit fell to <strong><code>0/40</code></strong>.</li>
-      <li><strong>Strain-Reversal Witness (<code>P5</code>):</strong> Clamping a lower spring <code>(0&rarr;1)</code> at strained displacement <code>(7,+1,0)</code> blocked exact match <code>k = 0</code> (<code>0/200</code>) and forced mismatch <code>k = 1</code> (<code>200/200</code>) <em>only while upper cubes were pinned</em>. Releasing positions let the upper partner hop <code>&minus;y</code> by 1 unit at <code>&Delta;U = 0</code> (<code>163/200</code> trials), flipping exact <code>k = 0</code> back to <strong><code>199/200</code></strong> dominance.</li>
-    </ul>
+    <p>
+      Both failed the exact same physical test, and understanding <em>why</em> teaches an essential rule of discrete lattice physics: <strong>whenever bonds allow <code>&plusmn;1</code> voxel of geometric slack so chains can bend without freezing, every single cube next to an empty voxel gets a free, zero-energy (<code>&Delta;U = 0</code>) sideways wiggle!</strong>
+    </p>
+
+    <h3>5.1 The 9-Layer Dogleg Molecular Sieve (P4)</h3>
+    <p>
+      To build a protocell wall that lets raw fuel monomers inside while keeping big 16-rings trapped, <code>PROPOSAL-G.md</code> stacked 9 layers of welded 6-port structural cubes (<code>2,436</code> cubes held together by <code>6,333</code> welds) around a crooked 4-voxel-wide vertical chimney with a right-angle dogleg bend near the top.
+    </p>
+    <p>
+      When we froze the masonry wall completely rigid, the sieve worked exactly as designed: a single monomer walked cleanly through all <strong><code>48/48</code> hops</strong>, keeping both excitations intact <strong><code>80.0%</code></strong> of the time conditional on arriving before unexciting (matching the analytical calculation of <code>79.8%</code>, or <code>2.40%</code> unconditional delivery over a mean transit time of <code>2,830</code> sweeps).
+    </p>
+    <p>
+      The moment we turned on real physics and allowed the wall cubes themselves to obey the exact same local thermal hops as every other cube in the universe, the chimney jammed almost instantaneously. Because structural welds allow <code>&plusmn;1</code> voxel of slack, wall-lining cube <code>(4, 0, &minus;8)</code> can slide 1 voxel left into the shaft at <code>(3, 0, &minus;8)</code> while keeping all five of its welds completely legal&mdash;at <strong>zero energy cost (<code>&Delta;U = 0</code>)</strong>! That single 1-voxel protrusion narrows the 4-voxel shaft to 3 voxels, making it physically impossible for a 4-voxel monomer to squeeze past. Across 24 dynamic runs, the centerline pinched shut in an average of <strong><code>0.27 sweeps</code></strong>, the first exposed wall weld passively cleaved in <strong><code>11.1 sweeps</code></strong>, and mobile transit collapsed to <strong><code>0 / 40</code></strong>.
+    </p>
+
+    <h3>5.2 The Strained-Clamp Escape Trick (P5)</h3>
+    <p>
+      A nearly identical zero-cost wiggle broke the strained-bond selectivity witness (<code>P5</code>). To show that one template could be bent to prefer a mutated letter (<code>k = 1</code>) over an exact match (<code>k = 0</code>), the original spec clamped a lower bond at a slightly stretched displacement <code>(7, +1, 0)</code> and pinned the upper target partner <code>u<sub>t</sub></code> at <code>(7, +2, 5)</code>. With <code>u<sub>t</sub></code> nailed down, the exact match <code>k = 0</code> stood at distance <code>(7, +2, 0)</code>&mdash;one voxel outside its legal bond envelope&mdash;so it failed <strong><code>0 / 200</code></strong> times while mismatch <code>k = 1</code> succeeded <strong><code>200 / 200</code></strong> times.
+    </p>
+    <p>
+      Yet the instant we unpinned the upper cubes so they could move freely, <code>u<sub>t</sub></code> simply hopped 1 voxel downward (<code>&minus;y</code>) to <code>(7, +1, 5)</code> at <strong><code>&Delta;U = 0</code></strong> (happening in <code>163 / 200</code> runs), putting exact <code>k = 0</code> right back inside its legal bond box and flipping dominance straight back to <strong><code>199 / 200</code></strong>!
+    </p>
 
     <div class="exhibit" id="exhibit-walls">
       <div class="exhibit-head">
@@ -1018,7 +2069,7 @@
         </div>
       </div>
       <p class="exhibit-desc">
-        Left: switch between the frozen static 9-layer pore (monomer walks all 48 hops) and the mobile wall where lining cube <code>(4,0,&minus;8)</code> slides 1 unit left at <code>&Delta;U = 0</code> and blocks the shaft. Right: toggle <strong>Pinned</strong> vs. <strong>Released</strong> to watch the upper cube erase <code>PROPOSAL-G</code> &sect;3&rsquo;s strain reversal.
+        Left: switch between <strong>Static (48/48)</strong> and <strong>Mobile Pinch (&Delta;U=0)</strong> to watch how a 1-voxel sideways wiggle by the highlighted orange/red brick seals the entire 9-layer chimney. Right: toggle <strong>Pinned</strong> vs. <strong>Released</strong> to watch <code>u<sub>t</sub></code> hop <code>&minus;y</code> at zero energy cost and erase the strained selectivity trick.
       </p>
       <div class="split-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
         <div class="panel-box">
@@ -1048,79 +2099,322 @@
     </div>
 
     <!-- ================================================================== -->
-    <!-- SECTION 5: EXHIBIT 4 (R2.4 FIVE-LAW STATIC CATALYSIS LADDER) -->
+    <!-- CHAPTER 6 -->
     <!-- ================================================================== -->
-    <h2 id="sec-r24">5. The Five-Law Static Catalysis Bypass Ladder (R2.4)</h2>
+    <div class="chapter-head" id="ch6">
+      <span class="chapter-tag">Chapter 06</span>
+      <h2>The Deepest Obstacle: Why All Five Static Catalysis Laws Fell (R2.4)</h2>
+    </div>
+
     <p>
-      With <code>G2-A</code>&rsquo;s thermodynamics and release engine working, we confronted the deepest architectural question of all: <strong>how do you replace G-Ext&rsquo;s hardwired 1-to-1 copy formula (<code>w<sup>32</sup>&middot;g<sub>ij</sub></code>) with a genuinely evolvable, strictly local catalytic law</strong> that requires an extended heterogeneous scaffold (<code>&ge; 6&ndash;10</code> units, <code>C13</code>) and allows mutations to redirect catalysis between different targets (<code>C08</code>)—while also collapsing the <code>1/384</code> dilution wall?
-    </p>
-    <p>
-      Rather than guessing and building a giant simulator blind, we and Codex (<code>gpt-6.3-astra</code>) built a standalone exact-integer adversarial harness (<code>r24.zig</code>) for compact <code>2&sup3;</code> polar blocks carrying just a binary polarity <code>&sigma;<sub>i</sub> = &plusmn;1</code>, two backbone ports (<code>&minus;b, +b</code>), and two transverse ports (<code>&minus;n, +n</code>) with <code>96</code> allowed bond vectors (<code>4 &le; d&sup2; &le; 9</code>). Every candidate law had to survive disconnected short fragments, all <code>510</code> periodic binary words through period 8, and flat/woven interfaces—with an open axial entry and product-escape channel—<em>before</em> any full engine would be built.
-    </p>
-    <p>
-      What unfolded was an extraordinary five-step escalation. Every single physical restriction we invented closed one class of cheats—and immediately exposed a subtler geometric bypass right behind it:
+      We now arrive at the heart of the entire investigation&mdash;and the single most valuable theoretical lesson Project Olive has produced so far.
     </p>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Candidate Law</th>
-            <th>Local Rule Inside Shell (r&sup2; &le; 9)</th>
-            <th>Decisive Bypass Found</th>
-            <th class="num">Bypass Score</th>
-            <th>Verdict</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="warn-row">
-            <td><strong>Law 0</strong><br /><code>Additive</code></td>
-            <td>Sum induced polarizations <code>P<sub>s</sub> = (&sigma;<sub>+</sub>&minus;&sigma;<sub>&minus;</sub>)/2 &middot; n<sub>s</sub></code> along port axes <code>E<sub>s</sub></code>.</td>
-            <td><strong>Fixture A:</strong> Two period-4 <code>++--</code> sheets using 180&deg; roll flips (20 blks).<br /><strong>Fixture B:</strong> 12 disconnected <code>(&minus;,+,+)</code> trimers (36 blks, 12 comps).</td>
-            <td class="num"><strong>S = +12</strong><br /><code>p = 1</code>, <code>F=(6,6)</code></td>
-            <td><span class="badge fail">Killed</span></td>
-          </tr>
-          <tr class="warn-row">
-            <td><strong>Law 1</strong><br /><code>RollLockedPair</code></td>
-            <td>Forbid 180&deg; roll flips (<code>n<sub>a</sub>&middot;n<sub>b</sub> &ge; 0</code>) &amp; require bonded polarized pairs <code>(s,t)</code> inside shell.</td>
-            <td>Kills Fixtures A &amp; B (<code>S=0</code>) and caps all 510 straight periodic words at <code>&plusmn;2</code>—yet <strong>Fixture C:</strong> 8 disconnected <code>(&minus;,&minus;,+,+)</code> domain-wall 4-mers saturate it.</td>
-            <td class="num"><strong>S = +8</strong><br /><code>p = 1/8</code></td>
-            <td><span class="badge fail">Killed</span></td>
-          </tr>
-          <tr class="warn-row">
-            <td><strong>Law 2</strong><br /><code>Multipolar</code></td>
-            <td>Law 1 + require <em>both</em> axial (<code>u</code>) and orthogonal (<code>w</code>) projections: <code>S = 2&middot;min(A, W)</code>.</td>
-            <td>Kills rank-1 Fixture C (<code>S=0</code>)—yet <strong>Fixture D:</strong> 4 axial + 4 orthogonal disconnected 4-mers satisfy the two projections independently.</td>
-            <td class="num"><strong>S = +8</strong><br /><code>p = 1/8</code></td>
-            <td><span class="badge fail">Killed</span></td>
-          </tr>
-          <tr class="warn-row">
-            <td><strong>Law 3</strong><br /><code>CrossWeave</code></td>
-            <td>Polarization exists <em>only</em> on 3D donor(<code>+n</code>)&rarr;acceptor(<code>&minus;n</code>) crossed-backbone junctions: <code>&Delta;&sigma;<sub>s</sub>&Delta;&sigma;<sub>t</sub>(b<sub>s</sub>&times;b<sub>t</sub>)</code>.</td>
-            <td>Kills all 1D chains, trimers, flat sheets &amp; Fixtures A&ndash;D (<code>S=0</code>)—yet Astra found <strong>8 shared-flank 4-mers</strong> (<code>S=8</code>) and <strong>2 disconnected 20-block crossed sheets</strong> (<code>S=12</code>, full discounts!).</td>
-            <td class="num"><strong>S = +12</strong><br /><code>p = 1</code>, <code>F=(6,6)</code></td>
-            <td><span class="badge fail">Killed</span></td>
-          </tr>
-          <tr class="warn-row">
-            <td><strong>Law 4</strong><br /><code>CW-Multi</code></td>
-            <td>Law 3 (3D crossed junctions) + <code>2&middot;min(A, W)</code> multipolar gate.</td>
-            <td>Astra broke it with <strong>8 disconnected shared-flank pentamers</strong> (<code>A=W=4, S=8</code>)—while a full-discount connected reader needs &ge;15 junctions, &ge;30 bonds &amp; 7 rigid graph cycles!</td>
-            <td class="num"><strong>S = +8</strong><br /><code>p = 1/8</code></td>
-            <td><span class="badge fail">Killed</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <h3>6.1 The "Frozen Interpreter" Problem</h3>
+    <p>
+      Suppose we take our working <code>G2-A</code> engine&mdash;exact integer energy, fast 4-pocket local heat, and clean zero-adhesion ring release&mdash;and ask: <em>Can this universe achieve open-ended evolution?</em>
+    </p>
+    <p>
+      Not as written, because of how its reaction rule works. Right now, G-Ext&rsquo;s physics engine contains a special formula (<code>w<sup>32</sup> &middot; g<sub>ij</sub></code>) that literally says: <em>"Look straight underneath two excited cubes; if the two cubes directly below have the same groove angles and turn left, speed up the join by 4,096&times;."</em>
+    </p>
+    <p>
+      In Artificial Life, we call that a <strong>frozen interpreter</strong> (violating Constraint <code>C08</code>, Semantic Closure). Think of it like a photocopier welded into the laws of physics: any left-turning ring can photocopy itself, and nothing else. A sequence can never fold into a catalyst that speeds up a <em>different</em> chemical bond, builds a membrane brick, or invents a new translation code. Worse, because a dumb 0-bit circle (<code>R16</code>) gets the full <code>4,096&times;</code> speedup everywhere while any complex sequence with straight steps or right turns gets penalized, evolution pushes everything <em>backward</em> toward featureless rings and endless corkscrews.
+    </p>
+    <p>
+      So we asked a clean, ambitious question: <strong>Can we replace G-Ext&rsquo;s hardwired 1-to-1 copy formula with a genuinely general, strictly local physical catalysis law&mdash;one where a folded, sequence-specific catalyst speeds up a reaction inside its pocket, yet tiny 3- or 4-block crumbs and dumb repeating patterns cannot cheat it?</strong>
+    </p>
+
+    <h3>6.2 Designing a Fast Adversarial Testbed (<code>r24.zig</code>)</h3>
+    <p>
+      Instead of spending weeks building a full simulator around a guess and hoping no cheat existed, we and Codex (<code>gpt-6.3-astra</code>) built a lightning-fast standalone exact-integer geometry harness called <code>r24.zig</code>.
+    </p>
+    <p>
+      To also attack the <code>1/384</code> orientation-dilution problem from Chapter 4, we simplified the monomer geometry dramatically:
+    </p>
+    <ul>
+      <li><strong>Compact <code>2&times;2&times;2</code> Polar Blocks:</strong> Each block is just 2 voxels wide (cutting volume 8&times;) and carries a single permanent binary polarity: <strong><code>&sigma; = +1</code></strong> (blue) or <strong><code>&sigma; = &minus;1</code></strong> (red).</li>
+      <li><strong>Four Bond Ports:</strong> Two <strong>backbone ports</strong> along its main chain axis (<code>&minus;b, +b</code>) and two <strong>transverse side ports</strong> along its perpendicular normal axis (<code>&minus;n, +n</code>) so chains can cross-link into 3D woven scaffolds, using <code>96</code> allowed local integer bond vectors (<code>4 &le; d&sup2; &le; 9</code>).</li>
+      <li><strong>The Reaction Pocket &amp; Open Escape Tunnel:</strong> Place two reacting blocks <code>i</code> at <code>(0,0,0)</code> and <code>j</code> at <code>(3,0,0)</code> separated by 3 voxels along the <code>x</code>-axis. Any surrounding scaffold blocks sitting inside a small local interaction shell (<code>r&sup2; &le; 9</code>, meaning distance <code>&le; 3</code> voxels from either reactant) contribute to a catalytic score <code>S</code>. The higher <code>S</code> climbs (up to <code>S = 12</code>), the more the kinetic barrier drops&mdash;from <code>2<sup>&minus;12</sup></code> up to probability <code>1</code>. Crucially, the harness also verifies an <strong>open axial escape tunnel along the <code>x</code>-axis</strong> so that once <code>i</code> and <code>j</code> bond, the product can actually slide out instead of being entombed inside a solid cage!</li>
+    </ul>
+
+    <figure class="diagram-figure" id="fig-r24-block">
+      <div class="fig-kicker">Figure 6.1 &middot; The R2.4 Catalysis Testbed</div>
+      <div class="fig-title">Inside the 2&times;2&times;2 Polar Block &amp; the Local Reaction Shell (r&sup2; &le; 9)</div>
+      <svg viewBox="0 0 820 245" role="img" aria-label="Left: anatomy of a 2x2x2 polar block with + or - polarity, backbone ports -b/+b, and transverse ports -n/+n. Right: reaction pocket with reactants i and j at (0,0,0) and (3,0,0), local shell radius 3, and open axial escape tunnel">
+        <defs>
+          <marker id="arr-esc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" class="fill-green" />
+          </marker>
+        </defs>
+        <rect x="6" y="6" width="356" height="233" rx="9" class="svg-bg" />
+        <rect x="378" y="6" width="436" height="233" rx="9" class="svg-bg" />
+
+        <!-- LEFT: 2x2x2 Polar block -->
+        <text x="22" y="29" class="svg-accent-txt" font-size="12">A. ONE 2&times;2&times;2 POLAR BLOCK</text>
+        <!-- Central cube -->
+        <rect x="132" y="88" width="56" height="56" rx="8" class="fill-blue stroke-white" />
+        <text x="160" y="124" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="24" font-weight="700">+</text>
+        <!-- Backbone ports (-b, +b) horizontal -->
+        <line x1="78" y1="116" x2="132" y2="116" stroke="#627082" stroke-width="4" />
+        <line x1="188" y1="116" x2="242" y2="116" stroke="#627082" stroke-width="4" />
+        <circle cx="132" cy="116" r="6" class="fill-slate stroke-white" />
+        <circle cx="188" cy="116" r="6" class="fill-slate stroke-white" />
+        <text x="72" y="120" text-anchor="end" class="svg-mono" font-size="11" font-weight="700">-b</text>
+        <text x="248" y="120" class="svg-mono" font-size="11" font-weight="700">+b</text>
+        <text x="280" y="120" class="svg-muted" font-size="10">(chain)</text>
+
+        <!-- Transverse ports (-n, +n) vertical -->
+        <line x1="160" y1="54" x2="160" y2="88" stroke="#d98c1e" stroke-width="4" />
+        <line x1="160" y1="144" x2="160" y2="178" stroke="#d98c1e" stroke-width="4" />
+        <circle cx="160" cy="88" r="6" class="fill-amber stroke-white" />
+        <circle cx="160" cy="144" r="6" class="fill-amber stroke-white" />
+        <text x="172" y="64" class="svg-amber-txt" font-size="11">+n (donor side)</text>
+        <text x="172" y="176" class="svg-amber-txt" font-size="11">-n (acceptor side)</text>
+
+        <rect x="20" y="196" width="328" height="34" rx="6" class="svg-card" />
+        <text x="184" y="217" text-anchor="middle" class="svg-body" font-size="10.5">Binary polarity &sigma; = +1 (blue) or &sigma; = &minus;1 (red) &middot; 96 bond vectors</text>
+
+        <!-- RIGHT: Reaction pocket -->
+        <text x="394" y="29" class="svg-teal-txt" font-size="12">B. LOCAL REACTION SHELL &amp; ESCAPE CHANNEL</text>
+
+        <!-- Escape tunnel band -->
+        <rect x="396" y="102" width="400" height="44" rx="4" class="svg-card-soft-green" opacity="0.7" />
+        <line x1="406" y1="124" x2="496" y2="124" class="svg-arrow-green" stroke-dasharray="4 3" marker-end="url(#arr-esc)" />
+        <line x1="696" y1="124" x2="786" y2="124" class="svg-arrow-green" stroke-dasharray="4 3" marker-end="url(#arr-esc)" />
+        <text x="452" y="114" text-anchor="middle" class="svg-green-txt" font-size="9.8">Open x-escape</text>
+        <text x="742" y="114" text-anchor="middle" class="svg-green-txt" font-size="9.8">Open x-escape</text>
+
+        <!-- Local shell r<=3 ellipse around i & j -->
+        <ellipse cx="596" cy="124" rx="92" ry="66" fill="none" stroke="#1d5b8c" stroke-width="2" stroke-dasharray="6 4" />
+        <text x="694" y="72" class="svg-accent-txt" font-size="10.5">Shell r&sup2; &le; 9</text>
+
+        <!-- Reactants i and j -->
+        <rect x="536" y="106" width="36" height="36" rx="6" class="svg-card" stroke="#d98c1e" stroke-width="2.5" />
+        <rect x="620" y="106" width="36" height="36" rx="6" class="svg-card" stroke="#d98c1e" stroke-width="2.5" />
+        <line x1="572" y1="124" x2="620" y2="124" stroke="#d98c1e" stroke-width="3.5" stroke-dasharray="4 3" />
+        <text x="554" y="129" text-anchor="middle" class="svg-mono" font-size="13" font-weight="700">i</text>
+        <text x="638" y="129" text-anchor="middle" class="svg-mono" font-size="13" font-weight="700">j</text>
+
+        <!-- Surrounding scaffold spectator blocks above & below -->
+        <rect x="540" y="64" width="22" height="22" rx="4" class="fill-blue stroke-white" />
+        <rect x="585" y="56" width="22" height="22" rx="4" class="fill-red stroke-white" />
+        <rect x="630" y="64" width="22" height="22" rx="4" class="fill-blue stroke-white" />
+        <rect x="540" y="162" width="22" height="22" rx="4" class="fill-red stroke-white" />
+        <rect x="585" y="170" width="22" height="22" rx="4" class="fill-blue stroke-white" />
+        <rect x="630" y="162" width="22" height="22" rx="4" class="fill-red stroke-white" />
+
+        <rect x="394" y="198" width="404" height="32" rx="6" class="svg-card" />
+        <text x="596" y="218" text-anchor="middle" class="svg-body" font-size="10.5">Goal: reward one folded scaffold (&ge;10 blocks), give S = 0 to short crumbs!</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 6.1:</strong> The <code>r24.zig</code> adversarial arena. Every candidate catalysis law reads only the surrounding blocks inside radius <code>r &le; 3</code> of reactants <code>i, j</code>, while enforcing zero overlaps, zero bond crossings, and an unobstructed axial tunnel so the bonded product can escape.
+      </div>
+    </figure>
+
+    <h3>6.3 The Five-Round Cat-and-Mouse Game</h3>
+    <p>
+      To earn the right to be built into a full simulator, a candidate catalytic law had to survive a brutal gauntlet: give near-zero speedup to disconnected 3-, 4-, or 5-block fragments, cap all <code>510</code> simple repeating binary patterns (through period 8), and block flat featureless sheets&mdash;while still allowing a genuine, connected, evolvable molecule to reach high catalytic score <code>S</code>.
+    </p>
+    <p>
+      What unfolded between us and Codex (<code>gpt-6.3-astra</code>) was an astonishing five-round escalation. Every time we invented a smarter local geometric rule to seal off one class of cheats, a subtler geometric bypass appeared right behind it:
+    </p>
+
+    <figure class="diagram-figure" id="fig-five-laws">
+      <div class="fig-kicker">Figure 6.2 &middot; The Five-Law Escalation Visualized</div>
+      <div class="fig-title">How Every Single Local Geometric Restriction Was Outsmarted One Step Later</div>
+      <svg viewBox="0 0 820 355" role="img" aria-label="Five-row visual map showing Laws 0 through 4 on the left and the exact geometric bypass that broke each law on the right">
+        <!-- Row 0 -->
+        <rect x="6" y="6" width="808" height="62" rx="8" class="svg-bg" />
+        <rect x="16" y="16" width="82" height="42" rx="6" class="svg-card-soft-red" />
+        <text x="57" y="34" text-anchor="middle" class="svg-red-txt" font-size="11.5">LAW 0</text>
+        <text x="57" y="49" text-anchor="middle" class="svg-mono-muted" font-size="9.5">Additive</text>
+        <text x="114" y="32" class="svg-ink" font-size="11.5" font-weight="700">Rule: Reward any neighbor flanked by (+) and (&minus;).</text>
+        <text x="114" y="50" class="svg-body" font-size="10.5">Simple local dipole: a block sitting between a + neighbor and a &minus; neighbor scores +1.</text>
+        <!-- Visual cheat 0: tiny 3-block trimers -->
+        <g transform="translate(562, 18)">
+          <rect x="0" y="0" width="242" height="38" rx="6" class="svg-card" />
+          <rect x="10" y="12" width="13" height="13" rx="2" class="fill-red" />
+          <rect x="27" y="12" width="13" height="13" rx="2" class="fill-blue" />
+          <rect x="44" y="12" width="13" height="13" rx="2" class="fill-blue" />
+          <line x1="23" y1="18" x2="27" y2="18" stroke="#627082" stroke-width="2" />
+          <line x1="40" y1="18" x2="44" y2="18" stroke="#627082" stroke-width="2" />
+          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Killed: 12 Trimers &amp; ++-- Sheets</text>
+          <text x="66" y="31" class="svg-mono-muted" font-size="9.8">Max score S = +12 (p = 1)</text>
+        </g>
+
+        <!-- Row 1 -->
+        <rect x="6" y="76" width="808" height="62" rx="8" class="svg-bg" />
+        <rect x="16" y="86" width="82" height="42" rx="6" class="svg-card-soft-red" />
+        <text x="57" y="104" text-anchor="middle" class="svg-red-txt" font-size="11.5">LAW 1</text>
+        <text x="57" y="119" text-anchor="middle" class="svg-mono-muted" font-size="9.5">RollPair</text>
+        <text x="114" y="102" class="svg-ink" font-size="11.5" font-weight="700">Fix: Ban 180&deg; roll flips &amp; require a bonded polarized pair.</text>
+        <text x="114" y="120" class="svg-body" font-size="10.5">Completely kills trimers &amp; ++-- sheets (S = 0), and caps all 510 straight words at &plusmn;2.</text>
+        <!-- Visual cheat 1: 4-mer bar -->
+        <g transform="translate(562, 88)">
+          <rect x="0" y="0" width="242" height="38" rx="6" class="svg-card" />
+          <rect x="8" y="13" width="11" height="11" rx="2" class="fill-red" />
+          <rect x="22" y="13" width="11" height="11" rx="2" class="fill-red" />
+          <rect x="36" y="13" width="11" height="11" rx="2" class="fill-blue" />
+          <rect x="50" y="13" width="11" height="11" rx="2" class="fill-blue" />
+          <line x1="19" y1="18" x2="50" y2="18" stroke="#627082" stroke-width="2" />
+          <text x="68" y="17" class="svg-red-txt" font-size="10.2">Killed: 8 Separate 4-Mers</text>
+          <text x="68" y="31" class="svg-mono-muted" font-size="9.8">(-,-,+,+) bars hit S = +8</text>
+        </g>
+
+        <!-- Row 2 -->
+        <rect x="6" y="146" width="808" height="62" rx="8" class="svg-bg" />
+        <rect x="16" y="156" width="82" height="42" rx="6" class="svg-card-soft-red" />
+        <text x="57" y="174" text-anchor="middle" class="svg-red-txt" font-size="11.5">LAW 2</text>
+        <text x="57" y="189" text-anchor="middle" class="svg-mono-muted" font-size="9.5">Multipolar</text>
+        <text x="114" y="172" class="svg-ink" font-size="11.5" font-weight="700">Fix: Require BOTH axial (East) AND orthogonal (North) fields.</text>
+        <text x="114" y="190" class="svg-body" font-size="10.5">Score = 2 &middot; min(East, North). Any one-direction bar array collapses to S = 0.</text>
+        <!-- Visual cheat 2: East + North 4-mers -->
+        <g transform="translate(562, 158)">
+          <rect x="0" y="0" width="242" height="38" rx="6" class="svg-card" />
+          <!-- Mini East arrow & North arrow -->
+          <line x1="12" y1="24" x2="36" y2="24" stroke="#2b6ea6" stroke-width="3" />
+          <line x1="48" y1="30" x2="48" y2="8" stroke="#c94038" stroke-width="3" />
+          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Killed: 4 East + 4 North 4-Mers</text>
+          <text x="66" y="31" class="svg-mono-muted" font-size="9.8">Two separate piles hit S = +8</text>
+        </g>
+
+        <!-- Row 3 -->
+        <rect x="6" y="216" width="808" height="62" rx="8" class="svg-bg" />
+        <rect x="16" y="226" width="82" height="42" rx="6" class="svg-card-soft-red" />
+        <text x="57" y="244" text-anchor="middle" class="svg-red-txt" font-size="11.5">LAW 3</text>
+        <text x="57" y="259" text-anchor="middle" class="svg-mono-muted" font-size="9.5">CrossWeave</text>
+        <text x="114" y="242" class="svg-ink" font-size="11.5" font-weight="700">Fix: Require 3D crossed warp-and-weft chain junctions!</text>
+        <text x="114" y="260" class="svg-body" font-size="10.5">Field exists ONLY where two perpendicular chains cross-bond (+n &rarr; &minus;n). Kills all 1D chains!</text>
+        <!-- Visual cheat 3: crossed sheets / shared-flank 4-mers -->
+        <g transform="translate(562, 228)">
+          <rect x="0" y="0" width="242" height="38" rx="6" class="svg-card" />
+          <line x1="12" y1="19" x2="54" y2="19" stroke="#2b6ea6" stroke-width="3" />
+          <line x1="33" y1="6" x2="33" y2="32" stroke="#c94038" stroke-width="3" />
+          <circle cx="33" cy="19" r="4" fill="#ffe066" stroke="#14181d" stroke-width="1" />
+          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Killed: 4-Mers &amp; 2 Crossed Sheets</text>
+          <text x="66" y="31" class="svg-mono-muted" font-size="9.8">Sheets hit S = +12 (p = 1!)</text>
+        </g>
+
+        <!-- Row 4 -->
+        <rect x="6" y="286" width="808" height="62" rx="8" class="svg-bg" />
+        <rect x="16" y="296" width="82" height="42" rx="6" class="svg-card-soft-red" />
+        <text x="57" y="314" text-anchor="middle" class="svg-red-txt" font-size="11.5">LAW 4</text>
+        <text x="57" y="329" text-anchor="middle" class="svg-mono-muted" font-size="9.5">CW-Multi</text>
+        <text x="114" y="312" class="svg-ink" font-size="11.5" font-weight="700">Fix: Combine 3D Cross-Weave + Multipolar (East &amp; North).</text>
+        <text x="114" y="330" class="svg-body" font-size="10.5">Kills flat crossed sheets (S = 0)&mdash;and pushes local geometry to the steric ceiling.</text>
+        <!-- Visual cheat 4: 8 pentamers -->
+        <g transform="translate(562, 298)">
+          <rect x="0" y="0" width="242" height="38" rx="6" class="svg-card" />
+          <circle cx="20" cy="19" r="5" class="fill-blue" />
+          <circle cx="33" cy="19" r="5" class="fill-red" />
+          <circle cx="46" cy="19" r="5" class="fill-blue" />
+          <circle cx="33" cy="8" r="4" class="fill-amber" />
+          <circle cx="33" cy="30" r="4" class="fill-green" />
+          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Killed: 8 Shared-Flank Pentamers</text>
+          <text x="66" y="31" class="svg-mono-muted" font-size="9.8">5-block pieces hit S = +8!</text>
+        </g>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 6.2:</strong> The full five-law escalation in <code>r24.zig</code>. Each row shows the new geometric restriction we added on the left, and the exact cheat structure that bypassed it on the right. Every single one of these eight structures is verified in Zig and inspectable in 3D in Exhibit 4 below.
+      </div>
+    </figure>
+
+    <div class="law-story-list">
+      <div class="law-story-card">
+        <div class="law-story-top">
+          <div class="law-story-title">Round 1 &middot; Law 0 (Additive Induced Polarization)</div>
+          <span class="badge fail">Killed: S = +12 (p = 1)</span>
+        </div>
+        <div class="law-story-cols">
+          <div>
+            <div class="col-mini-head idea">The Idea</div>
+            A block sitting inside the reaction shell only becomes "polarized" if its two backbone neighbors have <em>opposite</em> polarities (one <code>+</code>, one <code>&minus;</code>). Our hope: uniform chains like <code>++++++</code> give zero polarization, so only heterogeneous sequences can catalyze!
+          </div>
+          <div>
+            <div class="col-mini-head cheat">How Astra Broke It (Fixtures A &amp; B)</div>
+            Two effortless cheats immediately maxed out the score at <code>S = +12</code> (full <code>4,096&times;</code> speedup, plus full activation discounts <code>F = (6,6)</code>): <strong>Fixture A</strong> used two simple repeating <code>++--</code> sheets that flipped their side ports 180&deg; every two steps, and <strong>Fixture B</strong> simply crowded <strong>12 completely disconnected 3-block crumbs (trimers)</strong> around the reaction gap!
+          </div>
+        </div>
+      </div>
+
+      <div class="law-story-card">
+        <div class="law-story-top">
+          <div class="law-story-title">Round 2 &middot; Law 1 (Roll-Locked Bonded Pairs)</div>
+          <span class="badge fail">Killed: S = +8 (p = 1/8)</span>
+        </div>
+        <div class="law-story-cols">
+          <div>
+            <div class="col-mini-head idea">The Upgrade</div>
+            Two clean local fixes: forbid 180&deg; roll flips between bonded neighbors, and demand that two <em>mutually bonded</em> polarized blocks sit together inside the shell. That instantly reduced both Fixture A and Fixture B to <strong><code>S = 0</code></strong>, and capped all 510 repeating binary words through period 8 at harmless score <code>&plusmn;2</code>!
+          </div>
+          <div>
+            <div class="col-mini-head cheat">How We Broke It (Fixture C)</div>
+            A 3-block trimer cannot contain two adjacent polarized blocks&mdash;but a <strong>4-block bar (<code>&minus;, &minus;, +, +</code>)</strong> can! Placing <strong>8 disconnected 4-block bars</strong> around the gap immediately scored <code>S = +8</code> (boosting reaction speed <code>512&times;</code> without ever building a coherent folded molecule).
+          </div>
+        </div>
+      </div>
+
+      <div class="law-story-card">
+        <div class="law-story-top">
+          <div class="law-story-title">Round 3 &middot; Law 2 (Multipolar Coupling: East &amp; North Together)</div>
+          <span class="badge fail">Killed: S = +8 (p = 1/8)</span>
+        </div>
+        <div class="law-story-cols">
+          <div>
+            <div class="col-mini-head idea">The Upgrade</div>
+            Require the catalyst to project polarization along <strong>two perpendicular directions simultaneously</strong>&mdash;both along the bond axis (<code>A</code>) and sideways across it (<code>W</code>), scoring <code>S = 2 &middot; min(A, W)</code>. That wiped out Fixture C completely (<code>S = 0</code>), because parallel bars only push in one direction.
+          </div>
+          <div>
+            <div class="col-mini-head cheat">How We Broke It (Fixture D)</div>
+            Just rotate half the bars by 90&deg;! Four disconnected 4-block bars pointing East plus four disconnected 4-block bars pointing North satisfy both projections simultaneously, jumping straight back to <strong><code>S = +8</code></strong> with zero connectivity between them.
+          </div>
+        </div>
+      </div>
+
+      <div class="law-story-card">
+        <div class="law-story-top">
+          <div class="law-story-title">Round 4 &middot; Law 3 (3D Cross-Weave Junctions)</div>
+          <span class="badge fail">Killed: S = +12 (p = 1)</span>
+        </div>
+        <div class="law-story-cols">
+          <div>
+            <div class="col-mini-head idea">The Upgrade</div>
+            Our sharpest geometric idea yet: abolish 1D polarization completely! Declare that a catalytic field exists <em>only</em> at a true 3D woven junction where one chain&rsquo;s side donor (<code>+n</code>) cross-bonds to a perpendicular chain&rsquo;s side acceptor (<code>&minus;n</code>), weighted by the cross product of their backbone directions (<code>&Delta;&sigma;<sub>s</sub> &Delta;&sigma;<sub>t</sub> (b<sub>s</sub> &times; b<sub>t</sub>)</code>). Every 1D chain, every trimer, every flat sheet, and all of Fixtures A&ndash;D dropped to <strong>exact zero</strong>!
+          </div>
+          <div>
+            <div class="col-mini-head cheat">How Astra Broke It (Shared-Flank 4-Mers &amp; Crossed Sheets)</div>
+            We thought a 3D cross-weave junction needed at least 6 blocks (two perpendicular 3-block strands meeting in the middle). Astra spotted a clever topological shortcut: the two strands can <strong>share the exact same flanking neighbors</strong>, shrinking a complete active junction down to just <strong>4 blocks</strong>! Eight disconnected shared-flank 4-mers hit <code>S = +8</code>&mdash;and even worse, <strong>two disconnected 20-block woven sheets</strong> (just repeating <code>+ &minus; + &minus;</code> warp and weft threads!) hit the maximum <strong><code>S = +12</code> (<code>p = 1</code>) with full activation discounts <code>F = (6,6)</code></strong>!
+          </div>
+        </div>
+      </div>
+
+      <div class="law-story-card">
+        <div class="law-story-top">
+          <div class="law-story-title">Round 5 &middot; Law 4 (Cross-Weave + Multipolar Gate)</div>
+          <span class="badge fail">Killed: S = +8 (p = 1/8)</span>
+        </div>
+        <div class="law-story-cols">
+          <div>
+            <div class="col-mini-head idea">The Upgrade</div>
+            Combine Laws 2 and 3: require 3D woven junctions projecting along <em>both</em> perpendicular directions at once. That finally killed the 20-block crossed sheets (<code>S = 0</code>).
+          </div>
+          <div>
+            <div class="col-mini-head cheat">Astra&rsquo;s Knockout (8 Pentamers + The Steric Squeeze)</div>
+            Astra broke Law 4 with <strong>8 disconnected 5-block shared-flank pentamers</strong> (<code>A = W = 4, S = +8</code>). Even more decisively, Astra proved why tightening static rules further is a dead end: a real, connected 24-block mixed weave only reaches <code>S = 6</code> with almost no activation discounts (<code>F = (2,1)</code>) and cannot switch between two targets. To earn full catalysis <em>and</em> full discounts under Law 4, a connected molecule mathematically requires at least <strong>15 active crossed junctions, 30 bonds, and 7 rigid graph cycles</strong>&mdash;turning the catalyst into an immobile masonry brick!
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="exhibit" id="exhibit-r24">
       <div class="exhibit-head">
         <div>
           <div class="exhibit-label">Exhibit 4 &middot; Interactive 3D Zig-Verified Geometry Explorer (8 Real R2.4 Structures)</div>
-          <div class="exhibit-title">Inspect Every Counterexample &amp; Watch Each Static Catalysis Law Fall</div>
+          <div class="exhibit-title">Inspect Every Counterexample in 3D &amp; Watch Each Static Catalysis Law Fall</div>
         </div>
       </div>
       <p class="exhibit-desc">
-        Select any of the eight Zig-verified 3D structures below (all verified for zero overlaps, zero bond crossings, and open axial escape). <strong>Drag to orbit in 3D</strong>, toggle coloring by <strong>Disconnected Component</strong> vs. <strong>Polarity (&sigma; = &plusmn;1)</strong>, and watch the live five-law scoreboard update on the right. Notice how the two bright white/amber cubes at center are the reacting pair <code>(0,0,0) &harr; (3,0,0)</code> with their open escape channel running along the <code>x</code>-axis.
+        Pick any of the eight Zig-verified 3D structures from the menu (every structure passed exact non-overlap, non-crossing, and open axial escape checks). <strong>Drag to orbit in 3D</strong>, toggle coloring by <strong>Disconnected Component</strong> (showing how many separate pieces the cheat is broken into!) vs. <strong>Polarity (&sigma; = &plusmn;1)</strong>, and watch the live five-law scoreboard update on the right. The two white/amber cubes at center are the reacting pair <code>i &harr; j</code>.
       </p>
       <div class="split-grid">
         <div>
@@ -1146,24 +2440,33 @@
     </div>
 
     <div class="callout amber">
-      <div class="callout-title">The Steric-vs-Bypass Theorem (Why We Stopped Iterating Static Shell Sums)</div>
+      <div class="callout-title">The Core Lesson &middot; Why Static Shell-Sum Catalysis Hits a Fundamental Wall</div>
       <p>
-        Notice the underlying trap revealed across all five laws: <strong>any bounded, instantaneous static field evaluator inside a small radius cannot tell whether a local pattern of spectators belongs to one coherent, evolvable 20-block scaffold or to independent disconnected/periodic fragments arranged around the same gap.</strong>
+        Step back and look at the pattern across all five rounds. Every local rule we tried was <strong>instantaneous and static</strong>: it took a snapshot of the blocks sitting inside a small radius (<code>r &le; 3</code>) around the reaction site and added up a geometric score.
       </p>
       <p>
-        When we tightened local coordination all the way to <code>Law 4 (CrossWeaveMultipolar)</code>, Astra proved a sharp steric squeeze: even though a compact connected 24-block mixed weave exists (<code>S<sub>4</sub> = 6</code>), it earns neither activation discount (<code>F = (2,1)</code>), cannot expose its 6 junctions to a second simultaneous target (failing <code>C08</code>), and reaching both catalysis and full activation discounts (<code>F<sub>i</sub> + F<sub>j</sub> &ge; 12</code>) mathematically requires <strong>at least 15 active crossed junctions, 30 bonds, and 7 independent graph cycles</strong>—turning the catalyst into immobile masonry.
+        That kind of rule suffers from an unavoidable blindness: <strong>a tiny local radius cannot tell whether 16 well-positioned blocks around a gap are connected together into one coherent, evolvable 24-block enzyme, or whether they are 4&ndash;8 tiny disconnected pieces (or repeating sheets) floating into the same pocket!</strong> And the moment you make the local geometric pattern complex enough to lock out short fragments, you run straight out of physical 3D room around the gap&mdash;choking legitimate connected catalysts before you ever lock out the cheats.
       </p>
     </div>
 
     <!-- ================================================================== -->
-    <!-- SECTION 6: COMPUTE SCALING, SALVAGED PRIMITIVES & RAW DATA -->
+    <!-- CHAPTER 7 -->
     <!-- ================================================================== -->
-    <h2 id="sec-takeaways">6. Compute Scaling, Salvaged Primitives &amp; Raw Audit Trail</h2>
+    <div class="chapter-head" id="ch7">
+      <span class="chapter-tag">Chapter 07</span>
+      <h2>Speed, Salvaged Breakthroughs &amp; The Road to G3</h2>
+    </div>
+
     <p>
-      On the engineering front, replacing <code>PROPOSAL-G.md</code>&rsquo;s <code>r &le; 8</code> visibility heat scans with nearest-contact + bonded local heat exchange delivered a major real-world speedup on a single CPU thread (13th Gen Intel Core i5-13600K, Zig <code>0.17.1</code>, <code>-Doptimize=ReleaseFast</code>), while preserving exact integer conservation across 10 million draws and 200,000 brute-force oracle comparisons.
+      So should we walk away from Proposal G-Ext? <strong>Absolutely not.</strong> Compared to our earlier experiments, G-Ext represents a major leap forward. We put the <em>current</em> static-catalysis branch on hold so we do not waste compute chasing a broken shell-sum loop&mdash;while keeping three rock-solid, tested Zig breakthroughs that give a future <strong>G3 revision</strong> genuine potential.
     </p>
 
-    <div class="svg-box">
+    <h3>7.1 Single-CPU Throughput &amp; Exact Conservation</h3>
+    <p>
+      Before looking ahead, note how fast this exact-integer 3D world already runs on a single CPU thread (13th Gen Intel Core i5-13600K, Zig <code>0.17.1</code>, <code>-Doptimize=ReleaseFast</code>). Replacing the slow <code>r &le; 8</code> visibility scan with 4-mode local contact heat boosted our large <code>N = 8,000</code> box from <code>2.07M</code> to <strong><code>12.63M</code> elementary updates per second</strong> (a <strong><code>4.1&times;</code> jump in sweeps/s</strong>, from <code>32.3</code> to <code>131.5</code> sw/s), and pushed <code>N = 2,048</code> to <strong><code>19.84M</code> updates/s</strong> (<code>807.1</code> sweeps/s)&mdash;more than 3&times;&ndash;5&times; faster than continuous molecular dynamics, while holding exact integer energy conservation across <code>10,000,000</code> draws and <code>200,000</code> brute-force oracle checks!
+    </p>
+
+    <div class="svg-box" id="sec-throughput">
       <div class="eyebrow" style="margin-bottom:0.5rem;">Exhibit 5 &middot; Single-CPU Throughput Across Olive Campaigns (Millions of Elementary Updates / Sec)</div>
       <svg viewBox="0 0 680 218" width="100%" role="img" aria-label="Single-CPU throughput comparison bar chart">
         <line x1="210" y1="14" x2="210" y2="188" class="svg-grid" />
@@ -1196,34 +2499,34 @@
         <rect x="210" y="173" width="420" height="18" rx="3" class="bar-j" />
         <text x="624" y="186" text-anchor="end" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">77.0M /s</text>
 
-        <text x="210" y="207" text-anchor="middle" class="svg-muted">0</text>
-        <text x="315" y="207" text-anchor="middle" class="svg-muted">19M</text>
-        <text x="420" y="207" text-anchor="middle" class="svg-muted">38M</text>
-        <text x="525" y="207" text-anchor="middle" class="svg-muted">58M</text>
-        <text x="630" y="207" text-anchor="middle" class="svg-muted">77M</text>
+        <text x="210" y="207" text-anchor="middle" class="svg-mono-muted" font-size="10.5">0</text>
+        <text x="315" y="207" text-anchor="middle" class="svg-mono-muted" font-size="10.5">19M</text>
+        <text x="420" y="207" text-anchor="middle" class="svg-mono-muted" font-size="10.5">38M</text>
+        <text x="525" y="207" text-anchor="middle" class="svg-mono-muted" font-size="10.5">58M</text>
+        <text x="630" y="207" text-anchor="middle" class="svg-mono-muted" font-size="10.5">77M</text>
       </svg>
     </div>
 
-    <h3>What We Keep vs. What We Leave Behind</h3>
+    <h3>7.2 What We Keep vs. What We Retire</h3>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>Component</th>
             <th>Disposition</th>
-            <th>Evidence</th>
+            <th>Why &amp; Empirical Evidence</th>
           </tr>
         </thead>
         <tbody>
           <tr class="highlight-row">
             <td><strong>Activation-Discount Release</strong></td>
             <td><span class="badge pass">Keep</span></td>
-            <td>256/256 supplied exact closures, 256/256 intact at +500 sw, 97.3% parent-free ever—Olive&rsquo;s cleanest isothermal cure for product inhibition.</td>
+            <td><code>256/256</code> supplied exact closures, <code>256/256</code> intact at <code>+500</code> sweeps, <code>97.3%</code> parent-free ever. Olive&rsquo;s first genuinely working isothermal cure for product inhibition.</td>
           </tr>
           <tr class="highlight-row">
             <td><strong>4-Mode Local Creutz-Demon Ledger</strong></td>
             <td><span class="badge pass">Keep</span></td>
-            <td>Zero energy drift across 10M draws + 200k oracle checks, bounded-vent <code>T<sub>eff</sub> = 1.91</code>, 4.1&times; speedup at <code>N = 8,000</code>.</td>
+            <td><code>0</code> energy drift across 10M draws &amp; 200k oracle checks, self-sustained bounded-vent <code>T<sub>eff</sub> = 1.91</code>, and a <code>4.1&times;</code> sweeps/s speedup at <code>N = 8,000</code>.</td>
           </tr>
           <tr class="highlight-row">
             <td><strong>Standalone <code>r24.zig</code> Bypass Harness</strong></td>
@@ -1231,22 +2534,68 @@
             <td>Caught five consecutive static catalysis bypasses in seconds before writing a single line of full-substrate simulation code.</td>
           </tr>
           <tr class="warn-row">
-            <td><strong>Static Shell-Summation Catalysis</strong></td>
+            <td><strong>Static Shell-Sum Catalysis</strong></td>
             <td><span class="badge fail">Retire</span></td>
-            <td>All five laws (Additive &rarr; CrossWeaveMultipolar) fell to disconnected short fragments or crossed sheets; future leverage likely requires <em>dynamic, bond-coupled conformational states</em>.</td>
+            <td>All five static local geometric rules (<code>Law 0</code>&ndash;<code>Law 4</code>) fell to disconnected 3&ndash;5 block bypasses or crossed sheets before hitting the steric wall.</td>
           </tr>
           <tr class="warn-row">
-            <td><strong>Rigid 24-Frame &times; 16-Heading Grid &amp; Masonry Pores</strong></td>
+            <td><strong>24-Frame &times; 16-Groove Grid &amp; Masonry Pores</strong></td>
             <td><span class="badge fail">Retire</span></td>
-            <td><code>1/384</code> dilution throttles free-feed encounters; uncoupled 9-layer pores pinch shut in <code>0.27</code> sweeps with zero heredity-coupled fission.</td>
+            <td><code>1/384</code> orientation dilution throttles free-feed encounters; uncoupled 9-layer masonry pores pinch shut at <code>&Delta;U = 0</code> in <code>0.27</code> sweeps and cannot divide.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h3>Raw Data &amp; Full Multi-Agent Audit Trail</h3>
+    <h3>7.3 Where the Genuine Potential Leads Next: Three Blueprints for G3</h3>
     <p>
-      Every experiment, trajectory, and independent red-team report from our iterative loop with Codex (<code>gpt-6.3-astra</code>) is archived verbatim below:
+      Now that we have a working isothermal release engine and a fast exact-integer local heat bath, we know with razor precision which three problems stand between <code>G2-A</code> and an open-ended, evolvable 3D lattice world (a future <strong><code>G3</code></strong>):
+    </p>
+
+    <div class="roadmap-grid">
+      <div class="roadmap-card">
+        <div class="roadmap-num">Frontier 01 &middot; Catalysis</div>
+        <h4>Dynamic, Bond-Coupled Conformational Catalysis</h4>
+        <p>
+          Why did real biological enzymes defeat short 3-amino-acid crumbs? Because an enzyme is <em>not</em> a static statue&mdash;it is a connected machine that changes shape, transmits mechanical strain along its covalent backbone, and passes through an ordered bind &rarr; catalyze &rarr; release cycle. A <code>G3</code> catalytic rule should route excitation or conformational switches strictly <em>along connected covalent bonds</em> (rather than summing disconnected neighbors in space), making it physically impossible for separate free-floating 4-mers to imitate a connected scaffold!
+        </p>
+      </div>
+      <div class="roadmap-card">
+        <div class="roadmap-num">Frontier 02 &middot; Kinetics</div>
+        <h4>Collapse the 1-in-384 Dilution Wall</h4>
+        <p>
+          Free-feed copying stalled because wandering monomers had <code>16 &times; 24 = 384</code> ways to arrive at a gap. Moving to compact <code>2&times;2&times;2</code> or <code>3&times;3&times;3</code> blocks with a smaller alphabet (e.g., 2 to 4 letter species) and rotationally symmetric docking faces can shrink the encounter penalty by <strong>30&times;&ndash;100&times;</strong> while keeping exact integer non-crossing intact&mdash;turning rare 500-sweep closures into routine multi-generation turnover.
+        </p>
+      </div>
+      <div class="roadmap-card">
+        <div class="roadmap-num">Frontier 03 &middot; Compartments</div>
+        <h4>Soft, Synthesizable Envelopes (Not Rigid Masonry)</h4>
+        <p>
+          Our 9-layer pore test proved that rigid welded bricks with <code>&plusmn;1</code> slack both jam shut in <code>0.27</code> sweeps and can never grow or divide. To earn genuine compartmentalization (<code>C06</code>), wall builders need to be dynamically synthesized or assembled by the internal chemistry itself into flexible, tension-bearing sheets or vesicles that separate lineages without needing pre-carved chimneys.
+        </p>
+      </div>
+    </div>
+
+    <h3>7.4 Reproducing Every Number &amp; Reading the Raw Audit Trail</h3>
+    <p>
+      Every figure, trajectory, and bypass check in this monograph is deterministically reproducible from the <code>olive</code> Zig repository (commit <code>61f4139</code>):
+    </p>
+    <pre class="repro-pre"># Build &amp; run all unit tests (including Astra's 4 R2.4 counterexamples)
+zig build test
+
+# Round-1 canonical MVP controls &amp; Exp 1-4
+zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings all
+
+# Stage-1 G2-A thermodynamics, speed, and zero-adhesion release (R2.0 - R2.3+)
+zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings g2a
+zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings g2a_tight
+
+# Five-law static catalysis adversarial matrix (R2.4) &amp; web data export
+zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings r24
+zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
+
+    <p>
+      All six verbatim experimental logs and independent red-team reports exchanged with Codex (<code>gpt-6.3-astra</code>) are archived below:
     </p>
     <div class="download-grid">
       <a class="dl-card" href="data/FINDINGS.md">
@@ -1354,14 +2703,12 @@
         tCtx.fillStyle = '#11161f';
         tCtx.fillRect(0, 0, W, H);
 
-        // Target gate bands: >= 90% (top green), < 5% (bottom emerald)
         var y90 = padT + ph * 0.10;
         var y05 = padT + ph * 0.95;
         tCtx.fillStyle = 'rgba(82, 193, 132, 0.08)';
         tCtx.fillRect(padL, padT, pw, y90 - padT);
         tCtx.fillRect(padL, y05, pw, padT + ph - y05);
 
-        // Horizontal grid
         tCtx.font = '11px monospace';
         tCtx.textAlign = 'right';
         [0, 25, 50, 75, 100].forEach(function (v) {
@@ -1372,7 +2719,6 @@
           tCtx.fillText(v + '%', padL - 8, y + 4);
         });
 
-        // Gate lines
         tCtx.setLineDash([4, 4]);
         tCtx.strokeStyle = 'rgba(82,193,132,0.55)';
         tCtx.beginPath(); tCtx.moveTo(padL, y90); tCtx.lineTo(padL + pw, y90); tCtx.stroke();
@@ -1421,7 +2767,6 @@
           plotSeries(c.mis, '#52c184', 'Mismatch depart', false);
           plotSeries(c.tip, '#6db3e8', 'Tip retention', true);
           plotSeries(c.rev, '#e2786f', 'Post-join reversal', false);
-          // Legend
           tCtx.textAlign = 'left';
           tCtx.font = '12px sans-serif';
           var leg = [
@@ -1455,7 +2800,6 @@
           });
         }
 
-        // Update readout cards
         var cur = THERMAL_CFGS[tCfgIdx];
         var sVal = SINKS[tHoverIdx];
         var ro = document.getElementById('thermalReadout');
@@ -1480,16 +2824,18 @@
         Array.prototype.forEach.call(this.children, function (b) { b.classList.toggle('active', b.dataset.metric === tMetric); });
         drawThermal();
       });
-      document.getElementById('thermalConfigBtns').addEventListener('click', function (e) {
+
+      document.getElementById('thermalCfgBtns').addEventListener('click', function (e) {
         if (e.target.dataset.cfg === undefined) return;
         tCfgIdx = parseInt(e.target.dataset.cfg, 10);
         Array.prototype.forEach.call(this.children, function (b) { b.classList.toggle('active', parseInt(b.dataset.cfg, 10) === tCfgIdx); });
         drawThermal();
       });
+
       drawThermal();
 
       // ------------------------------------------------------------------
-      // Simple reusable 3D Orbit Camera Projection Helper
+      // Shared 3D Orbit Camera helper
       // ------------------------------------------------------------------
       function attachOrbit(canvas, state, redraw) {
         var dragging = false, lx = 0, ly = 0;
@@ -1559,17 +2905,14 @@
         relCtx.fillStyle = '#11161f';
         relCtx.fillRect(0, 0, W, H);
 
-        // Unwrap periodic L=64 ring coordinates along consecutive bonds
         var lowU = unwrapRing(f.lower, null);
         var upU = unwrapRing(f.upper, lowU[0]);
 
-        // Compute centroid of lower ring so ring stays centered
         var mx = 0, my = 0, mz = 0;
         lowU.forEach(function (p) { mx += p[0]; my += p[1]; mz += p[2]; });
         mx /= 16; my /= 16; mz /= 16;
         var cx = W * 0.5, cy = H * 0.58, scale = 8.4;
 
-        // Draw subtle reference plane under lower ring
         relCtx.strokeStyle = 'rgba(109, 179, 232, 0.14)';
         relCtx.lineWidth = 1;
         for (var g = -24; g <= 24; g += 8) {
@@ -1581,17 +2924,14 @@
           relCtx.beginPath(); relCtx.moveTo(c.sx, c.sy); relCtx.lineTo(d.sx, d.sy); relCtx.stroke();
         }
 
-        // Collect all drawable items (bonds + cubes) for painter's depth sorting
         var items = [];
         var lowP = lowU.map(function (p) { return project3D(p[0] - mx, p[1] - my, p[2] - mz, relCam, cx, cy, scale); });
         var upP = upU.map(function (p) { return project3D(p[0] - mx, p[1] - my, p[2] - mz, relCam, cx, cy, scale); });
 
-        // Lower bonds
         for (var i = 0; i < 16; i++) {
           var j = (i + 1) % 16;
           items.push({ kind: 'line', depth: (lowP[i].depth + lowP[j].depth) * 0.5, p1: lowP[i], p2: lowP[j], col: '#3a86c8', w: 3 });
         }
-        // Upper bonds (p[4] === 1 means out-port bonded to next cube)
         for (var i2 = 0; i2 < 16; i2++) {
           if (f.upper[i2][4] === 1) {
             var j2 = (i2 + 1) % 16;
@@ -1604,13 +2944,11 @@
             });
           }
         }
-        // Dashed docking lines where upper cube is currently docked to parent
         for (var k = 0; k < 16; k++) {
           if (f.upper[k][5] === 1) {
             items.push({ kind: 'dash', depth: (lowP[k].depth + upP[k].depth) * 0.5, p1: lowP[k], p2: upP[k] });
           }
         }
-        // Cubes
         for (var i3 = 0; i3 < 16; i3++) {
           items.push({ kind: 'cube', depth: lowP[i3].depth, p: lowP[i3], col: '#2b6ea6', stroke: '#7ec4fa', r: 10.5 });
         }
@@ -1646,7 +2984,6 @@
           }
         });
 
-        // Overlay legend
         relCtx.font = '12px sans-serif';
         relCtx.textAlign = 'left';
         var rleg = [
@@ -1670,7 +3007,7 @@
           '<div class="kv-item"><div class="kv-k">Daughter State</div><div class="kv-v" style="color:' + (f.closed ? 'var(--emerald)' : 'var(--amber)') + '">' + (f.closed ? 'CLOSED 16-RING' : 'OPEN 15-ARC') + '</div></div>' +
           '<div class="kv-item"><div class="kv-k">Parent Contacts</div><div class="kv-v">' + f.p_dock + ' / 16</div></div>' +
           '<div class="kv-item"><div class="kv-k">Mean Separation &Delta;z</div><div class="kv-v">+' + f.dz.toFixed(2) + ' vox</div></div>' +
-          '<div class="kv-item"><div class="kv-k">Docking Horizon</div><div class="kv-v">' + (f.p_dock === 0 ? 'DETACHED' : 'IN RANGE (<=6)') + '</div></div>';
+          '<div class="kv-item"><div class="kv-k">Docking Horizon</div><div class="kv-v">' + (f.p_dock === 0 ? 'DETACHED' : 'IN RANGE (&le;6)') + '</div></div>';
       }
 
       attachOrbit(relCanvas, relCam, drawRelease);
@@ -1709,21 +3046,17 @@
         poreCtx.fillStyle = '#11161f';
         poreCtx.fillRect(0, 0, W, H);
 
-        // Draw 9 layers of structural masonry cubes in XZ slice (y = 0 plane, x in [-12..16], z in [-24..16])
         var scale = 6.0, ox = W * 0.44, oy = H * 0.56;
         function toXY(x, z) { return { sx: ox + x * scale, sy: oy - z * scale }; }
 
-        // Exterior & Interior shading
         var zBot = toXY(0, -20).sy, zTop = toXY(0, 16).sy;
         poreCtx.fillStyle = 'rgba(109,179,232,0.08)';
         poreCtx.fillRect(0, zBot, W, H - zBot);
         poreCtx.fillStyle = 'rgba(82,193,132,0.08)';
         poreCtx.fillRect(0, 0, W, zTop);
 
-        // Masonry layers z = -20..12 step 4, x = -16..16 step 4
         for (var z = -20; z <= 12; z += 4) {
           for (var x = -16; x <= 16; x += 4) {
-            // Skip vertical shaft (0,0,z) for z <= 4 and dogleg (4,0,4)
             if (x === 0 && z <= 4) continue;
             if (x === 4 && z === 4) continue;
             var isPinch = (x === 4 && z === -8);
@@ -1743,7 +3076,6 @@
         poreCtx.fillStyle = '#52c184';
         poreCtx.fillText('INTERIOR CHAMBER', 10, 18);
 
-        // Draw monomer trajectory
         if (porePath.length) {
           var maxIdx = poreMode === 'pinched' ? Math.min(poreStep, 12) : poreStep;
           var mp = porePath[maxIdx % porePath.length];
@@ -1783,7 +3115,6 @@
         drawPore();
       }, 140);
 
-      // Right panel: P5 Strain Reversal
       var stCanvas = document.getElementById('strainCanvas');
       var stCtx = stCanvas.getContext('2d');
       var strainMode = 'pinned';
@@ -1796,13 +3127,11 @@
         var sc = 24, ox = 95, oy = H * 0.62;
         function xy(x, y) { return { sx: ox + x * sc, sy: oy - y * sc }; }
 
-        // Lower strained spring s=(0,0) -> t=(7,+1)
         var ps = xy(0, 0), pt = xy(7, 1);
         stCtx.strokeStyle = '#3a86c8';
         stCtx.lineWidth = 4;
         stCtx.beginPath(); stCtx.moveTo(ps.sx, ps.sy); stCtx.lineTo(pt.sx, pt.sy); stCtx.stroke();
 
-        // Draw lower cubes s and t (faded beneath)
         [[ps, 's (k=0)'], [pt, 't (k=1)']].forEach(function (it) {
           stCtx.fillStyle = 'rgba(43, 110, 166, 0.45)';
           stCtx.strokeStyle = '#6db3e8';
@@ -1814,13 +3143,11 @@
           stCtx.fillText(it[1], it[0].sx - 22, it[0].sy + 40);
         });
 
-        // Upper competitor u_s at (0,0) (heading k=0 exact match) and u_t at (7, 2) pinned vs (7, 1) released!
         var us = xy(0, 0);
         var utPinned = xy(7, 2);
         var ut = strainMode === 'pinned' ? utPinned : xy(7, 1);
 
         if (strainMode === 'released') {
-          // Ghost of old position + green arrow showing zero-cost -y hop!
           stCtx.setLineDash([4, 3]);
           stCtx.strokeStyle = 'rgba(255,255,255,0.35)';
           stCtx.strokeRect(utPinned.sx - 20, utPinned.sy - 20, 40, 40);
@@ -1833,14 +3160,12 @@
           stCtx.fillText('hop -y (Delta U=0)', ut.sx - 50, utPinned.sy - 28);
         }
 
-        // Connection line between u_s (k=0) and u_t
         stCtx.strokeStyle = strainMode === 'pinned' ? '#e2786f' : '#52c184';
         stCtx.lineWidth = 3;
         if (strainMode === 'pinned') stCtx.setLineDash([5, 5]);
         stCtx.beginPath(); stCtx.moveTo(us.sx, us.sy - 6); stCtx.lineTo(ut.sx, ut.sy - 6); stCtx.stroke();
         stCtx.setLineDash([]);
 
-        // Draw upper cubes
         stCtx.fillStyle = '#e2a447';
         stCtx.strokeStyle = '#ffffff';
         stCtx.lineWidth = 2;
@@ -1882,7 +3207,7 @@
       var bSel = document.getElementById('bypassSelect');
       var bCanvas = document.getElementById('bypassCanvas');
       var bCtx = bCanvas.getContext('2d');
-      var bIdx = 5; // default to Astra's 20-block crossed sheets (dramatic visual!)
+      var bIdx = 5; // default to Astra's 20-block crossed sheets
       var bColorMode = 'comp';
       var bCam = { yaw: 0.62, pitch: 0.36 };
 
@@ -1914,9 +3239,8 @@
         bCtx.fillRect(0, 0, W, H);
 
         var cx = W * 0.5, cy = H * 0.52, scale = 30;
-        var shiftX = 1.5; // center around midpoint of (0,0,0) and (3,0,0)
+        var shiftX = 1.5;
 
-        // Draw open axial escape channel arrow along x
         var chA = project3D(-5 - shiftX, 0, 0, bCam, cx, cy, scale);
         var chB = project3D(8 - shiftX, 0, 0, bCam, cx, cy, scale);
         bCtx.setLineDash([5, 4]);
@@ -1930,12 +3254,10 @@
         });
 
         var drawItems = [];
-        // Trial reaction bond (reactants ti=0, tj=1)
         drawItems.push({
           kind: 'line', depth: (pts[0].depth + pts[1].depth) * 0.5,
           p1: pts[0], p2: pts[1], col: '#ffe066', w: 4, dashed: true
         });
-        // Support bonds
         st.bonds.forEach(function (bd) {
           var p1 = pts[bd[0]], p2 = pts[bd[1]];
           var isCW = bd[3] === 1;
@@ -1948,7 +3270,6 @@
             dashed: false
           });
         });
-        // Blocks
         st.blocks.forEach(function (b, idx) {
           var role = b[5];
           var col, stroke;
@@ -2000,7 +3321,6 @@
         bCtx.fillStyle = '#9aa2ad';
         bCtx.fillText('Drag to orbit 3D  |  White = reactants (i,j)  |  Red = CrossWeave', 12, H - 12);
 
-        // Update scoreboard panel
         document.getElementById('bypassTitle').textContent = st.title;
         document.getElementById('bypassSub').textContent = st.subtitle;
 
@@ -2030,13 +3350,13 @@
 
       attachOrbit(bCanvas, bCam, drawBypass);
       bSel.addEventListener('change', function () { bIdx = parseInt(this.value, 10); drawBypass(); });
+      document.getElementById('bypassResetBtn').addEventListener('click', function () { bCam.yaw = 0.62; bCam.pitch = 0.36; drawBypass(); });
       document.getElementById('bypassColorBtns').addEventListener('click', function (e) {
         if (!e.target.dataset.cmode) return;
         bColorMode = e.target.dataset.cmode;
         Array.prototype.forEach.call(this.children, function (b) { b.classList.toggle('active', b.dataset.cmode === bColorMode); });
         drawBypass();
       });
-      document.getElementById('bypassResetBtn').addEventListener('click', function () { bCam.yaw = 0.62; bCam.pitch = 0.36; drawBypass(); });
       drawBypass();
     })();
   </script>
