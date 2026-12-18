@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Project Olive Round 6 report covering Proposal M (Steric-Clamp 3D, Stage-0 analytical NO-GO) and Proposal N (Coop-Reader 16, N0 + N0-Stack + n0_sweep): exact bit-level 2^(-dU) Metropolis at 28.9M attempted hops/s, clean 1.64x stacking mobility, and the sharp 6.75-bit/bp duplex melting-vs-trapping cliff." />
+  <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
+  <title>Steric Clamps, Cooperative Readers &amp; the 6.75-Bit Phase Cliff — Olive Round 6 | CraftLinks</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --nav-bg: #f3efe6;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
+      --canvas-bg: #11161f;
+      --ink: #1d2228;
+      --ink-strong: #14181d;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1d5b8c;
+      --accent-soft: #f0f6fb;
+      --accent-underline: #b8d0e4;
+      --accent-hover: #b83227;
+      --crimson: #b83227;
+      --crimson-soft: #fdf2f1;
+      --emerald: #1f7a4c;
+      --emerald-soft: #eef8f2;
+      --amber: #b36b00;
+      --amber-soft: #fef8eb;
+      --teal: #0f7b72;
+      --teal-soft: #ebf7f6;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --nav-bg: #1a1d21;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --canvas-bg: #0c1017;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-soft: #1b2836;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+        --crimson: #e2786f;
+        --crimson-soft: #2e1d1d;
+        --emerald: #52c184;
+        --emerald-soft: #182b22;
+        --amber: #e2a447;
+        --amber-soft: #2d2416;
+        --teal: #4fd1c5;
+        --teal-soft: #142a29;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --nav-bg: #1a1d21;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --canvas-bg: #0c1017;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-soft: #1b2836;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
+      --crimson: #e2786f;
+      --crimson-soft: #2e1d1d;
+      --emerald: #52c184;
+      --emerald-soft: #182b22;
+      --amber: #e2a447;
+      --amber-soft: #2d2416;
+      --teal: #4fd1c5;
+      --teal-soft: #142a29;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16.5px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .site-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .site-nav-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .breadcrumbs a { color: var(--ink-muted); text-decoration: none; border-bottom: 1px solid transparent; }
+    .breadcrumbs a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+    .breadcrumbs a.brand { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink-strong); font-weight: 700; }
+    .breadcrumbs img { width: 18px; height: 18px; display: block; }
+
+    .nav-right { display: flex; align-items: center; gap: 0.55rem; }
+
+    .nav-jump {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: none;
+      padding: 0.26rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .nav-jump:hover { color: var(--accent); border-color: var(--accent); }
+
+    .theme-toggle {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.28rem 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.6rem 1.5rem 5.5rem;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.05rem, 4.2vw, 2.85rem);
+      line-height: 1.14;
+      color: var(--ink-strong);
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      max-width: 65ch;
+      margin: 0 0 1.6rem;
+      line-height: 1.62;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.48rem, 2.6vw, 1.8rem);
+      line-height: 1.24;
+      color: var(--ink-strong);
+      margin: 3.4rem 0 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      line-height: 1.32;
+      color: var(--ink-strong);
+      margin: 2rem 0 0.55rem;
+    }
+
+    p { margin: 0 0 1.12rem; max-width: 68ch; }
+    ul, ol { margin: 0 0 1.2rem; padding-left: 1.35rem; max-width: 68ch; }
+    li { margin-bottom: 0.5rem; }
+    strong { color: var(--ink-strong); }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-underline);
+    }
+    a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.08em 0.34em;
+      border-radius: 4px;
+    }
+
+    .two-col-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.3rem 0 1.8rem;
+    }
+
+    @media (max-width: 660px) {
+      .two-col-compare { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .compare-card.good { border-top: 3px solid var(--emerald); background: var(--emerald-soft); }
+    .compare-card.caution { border-top: 3px solid var(--amber); background: var(--amber-soft); }
+    .compare-card.bad { border-top: 3px solid var(--crimson); background: var(--crimson-soft); }
+
+    .compare-big {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-strong);
+      margin-bottom: 0.3rem;
+    }
+
+    .compare-card.good .compare-big { color: var(--emerald); }
+    .compare-card.caution .compare-big { color: var(--amber); }
+    .compare-card.bad .compare-big { color: var(--crimson); }
+
+    .compare-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-strong);
+      margin-bottom: 0.5rem;
+    }
+
+    .compare-card p, .compare-card ul { font-size: 0.9rem; line-height: 1.58; margin-bottom: 0.45rem; }
+    .compare-card p:last-child, .compare-card ul:last-child { margin-bottom: 0; }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 9px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.5rem 0 1.9rem;
+    }
+    .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.crimson { border-left-color: var(--crimson); background: var(--crimson-soft); }
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-strong);
+      margin-bottom: 0.45rem;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.4rem 0 2.2rem;
+    }
+
+    @media (max-width: 720px) {
+      .verdict-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.05rem 1.1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .verdict-card.keep { border-top: 3px solid var(--emerald); }
+    .verdict-card.drop { border-top: 3px solid var(--crimson); }
+    .verdict-card.next { border-top: 3px solid var(--teal); }
+    .verdict-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.4rem;
+    }
+    .verdict-card.keep .verdict-label { color: var(--emerald); }
+    .verdict-card.drop .verdict-label { color: var(--crimson); }
+    .verdict-card.next .verdict-label { color: var(--teal); }
+    .verdict-card h3 { margin: 0 0 0.45rem; font-size: 1.05rem; }
+    .verdict-card p:last-child { margin-bottom: 0; }
+
+    /* Illustrated Figures */
+    .diagram-figure {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 1.05rem 1.15rem 1rem;
+      margin: 1.65rem 0 2.1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .fig-kicker {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.22rem;
+    }
+
+    .fig-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0 0 0.75rem;
+    }
+
+    .diagram-figure svg { display: block; width: 100%; height: auto; border-radius: 7px; }
+
+    .fig-caption {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Semantic SVG classes */
+    .svg-bg { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1; }
+    .svg-card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.2; }
+    .svg-card-soft-blue { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
+    .svg-card-soft-green { fill: var(--emerald-soft); stroke: var(--emerald); stroke-width: 1.3; }
+    .svg-card-soft-red { fill: var(--crimson-soft); stroke: var(--crimson); stroke-width: 1.3; }
+    .svg-card-soft-amber { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.3; }
+    .svg-card-soft-teal { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.3; }
+    .svg-ink { fill: var(--ink-strong); font-family: var(--sans); }
+    .svg-body { fill: var(--ink); font-family: var(--sans); }
+    .svg-muted { fill: var(--ink-muted); font-family: var(--sans); }
+    .svg-mono { fill: var(--ink-strong); font-family: var(--mono); }
+    .svg-mono-muted { fill: var(--ink-muted); font-family: var(--mono); }
+    .svg-accent-txt { fill: var(--accent); font-family: var(--sans); font-weight: 700; }
+    .svg-green-txt { fill: var(--emerald); font-family: var(--sans); font-weight: 700; }
+    .svg-red-txt { fill: var(--crimson); font-family: var(--sans); font-weight: 700; }
+    .svg-amber-txt { fill: var(--amber); font-family: var(--sans); font-weight: 700; }
+    .svg-teal-txt { fill: var(--teal); font-family: var(--sans); font-weight: 700; }
+    .svg-grid { stroke: var(--border); stroke-width: 1; }
+    .svg-axis { stroke: var(--border-strong); stroke-width: 1.5; }
+    .fill-blue { fill: #2b6ea6; }
+    .fill-sky { fill: #44b2e8; }
+    .fill-green { fill: #2f9e66; }
+    .fill-amber { fill: #e0983a; }
+    .fill-red { fill: #c94038; }
+    .fill-violet { fill: #8f5fd3; }
+    .fill-teal { fill: #138a7e; }
+    .fill-slate { fill: #627082; }
+    .stroke-white { stroke: #ffffff; stroke-width: 1.4; }
+
+    /* Interactive Exhibit */
+    .exhibit {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.15rem 1.2rem 1.25rem;
+      margin: 1.65rem 0 2.15rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .exhibit-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .exhibit-title {
+      font-family: var(--serif);
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0.12rem 0 0.45rem;
+    }
+
+    .exhibit-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0 0 0.9rem;
+      max-width: none;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.7rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    .btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-strong);
+      border-radius: 6px;
+      padding: 0.34rem 0.72rem;
+      font-family: var(--sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .seg-group .btn { border: none; border-radius: 0; border-right: 1px solid var(--border); }
+    .seg-group .btn:last-child { border-right: none; }
+
+    .canvas-stage {
+      width: 100%;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      display: block;
+    }
+
+    .kv-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem 0.8rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 680px) {
+      .kv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kv-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.42rem 0.6rem; }
+    .kv-k { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; color: var(--ink-muted); }
+    .kv-v { font-family: var(--mono); font-size: 0.84rem; font-weight: 700; color: var(--ink-strong); }
+
+    /* LAYER 2: TECHNICAL APPENDIX DRAWERS */
+    .appendix-divider {
+      margin: 4.5rem 0 1.4rem;
+      padding: 1.35rem 1.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .appendix-divider-kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .appendix-divider h2 {
+      margin: 0 0 0.45rem;
+      padding: 0;
+      border: none;
+      font-size: 1.55rem;
+    }
+
+    .appendix-divider p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      max-width: 72ch;
+    }
+
+    .audit-note-banner {
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 7px;
+      border: 1px solid var(--amber);
+      background: var(--amber-soft);
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.52;
+    }
+
+    .appendix-controls {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .app-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      margin: 0 0 1rem;
+      overflow: hidden;
+    }
+
+    .app-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      transition: background-color 0.15s ease;
+    }
+
+    .app-drawer summary::-webkit-details-marker { display: none; }
+    .app-drawer summary:hover { background: var(--surface-alt); }
+    .app-drawer[open] summary { background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+
+    .app-sum-left { display: flex; flex-direction: column; gap: 0.15rem; }
+    .app-tag { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); }
+    .app-title { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; color: var(--ink-strong); }
+    .app-sub { font-size: 0.83rem; color: var(--ink-muted); }
+
+    .app-toggle {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .app-body {
+      padding: 1.25rem 1.35rem 1.4rem;
+    }
+
+    .app-body > p:first-child { margin-top: 0; }
+    .app-body > :last-child { margin-bottom: 0; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.15rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; line-height: 1.46; }
+    th, td { padding: 0.56rem 0.68rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    tr.highlight-row td { background: var(--emerald-soft); font-weight: 600; }
+    tr.warn-row td { background: var(--crimson-soft); }
+    tr.caution-row td { background: var(--amber-soft); }
+
+    .badge { display: inline-block; font-family: var(--mono); font-size: 0.69rem; font-weight: 700; padding: 0.12rem 0.46rem; border-radius: 4px; text-transform: uppercase; }
+    .badge.pass { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald); }
+    .badge.fail { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson); }
+    .badge.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+
+    .repro-pre {
+      background: var(--canvas-bg);
+      color: #e6e2d8;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      margin: 0.9rem 0 1.5rem;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 1rem 0 0.5rem;
+    }
+    @media (max-width: 620px) {
+      .download-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .dl-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.68rem 0.82rem; text-decoration: none; }
+    .dl-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .dl-name { font-family: var(--mono); font-size: 0.77rem; font-weight: 700; color: var(--accent); }
+    .dl-desc { font-size: 0.76rem; color: var(--ink-muted); margin-top: 0.15rem; line-height: 1.38; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 3.5rem;
+      padding-top: 1.4rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 700px) {
+      main { padding: 1.6rem 1rem 3.5rem; }
+      .nav-jump { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav-inner">
+      <div class="breadcrumbs">
+        <a class="brand" href="../../"><img src="../../alabs.svg" alt="" />CraftLinks</a>
+        <span>/</span>
+        <a href="../">Olive Ledger</a>
+        <span>/</span>
+        <span>Round 6: M &amp; N (Coop-Reader 16)</span>
+      </div>
+      <div class="nav-right">
+        <a class="nav-jump" href="#appendix">Technical Appendix &darr;</a>
+        <button type="button" class="theme-toggle" id="themeToggle">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="kicker">Project Olive &middot; Round 6 &middot; Proposals M &amp; N &middot; Conceptual Essay + Technical Appendix</div>
+    <h1>Steric Clamps, Cooperative Readers &amp; the 6.75-Bit Phase Cliff</h1>
+    <p class="subtitle">
+      Why a 20-bead 3D steric clamp died on paper before a single line of Zig was written, how a 16-site cooperative reader with base-pair stacking cured polymer clumping at 28.9 million hops per second, and how sweeping binding strength exposed a razor-sharp melting-versus-trapping cliff at 6.75 bits per base pair.
+    </p>
+
+    <!-- SECTION 1 -->
+    <h2 id="sec-question">1. The Round 6 Question</h2>
+    <p>
+      In Round 5, <a href="../voxel-fold/">Proposal H (Voxel-Fold)</a> gave Project Olive a verified 3D <em>Bond-Fluctuation Model</em> (BFM) kernel&mdash;a polymer lattice where every bead fills a solid <code>2&times;2&times;2</code> cube and flexible covalent bonds span <code>108</code> exact integer vectors (<code>B<sub>108</sub></code>) so chains diffuse without ever crossing. That same kernel also sustained living, unpinned 3D bilayers that held <code>9/9</code> long chains inside while blocking <code>24/24</code> trimers over <code>64,000</code> sweeps.
+    </p>
+    <p>
+      Yet one foundational barrier remained completely unsolved across every Olive campaign from Round 1 through Round 5: <strong>constructive structural leverage</strong> (Constraint <code>C13</code>). How can an extended, sequence-specific, freely diffusing 3D polymer earn a genuine catalytic advantage over tiny fragments and periodic slabs&mdash;while remaining mobile under realistic crowding (<code>25%</code> volume occupancy) and using only strictly local, microscopically reversible physics?
+    </p>
+    <p>
+      Round 6 attacked that bottleneck in two acts: first by testing a folded 3D steric clamp on paper (<strong>Proposal M</strong>), and then by building and benchmarking the one cooperative 16-site reader architecture that survived pre-code adversarial screening (<strong>Proposal N</strong>).
+    </p>
+
+    <!-- SECTION 2: ACT I -->
+    <h2 id="sec-act1">2. Act I &mdash; Why &ldquo;Steric Walls + Repulsion&rdquo; (Proposal M) Died on Paper</h2>
+    <p>
+      Our first Round 6 design, <strong>Proposal M (Steric-Clamp 3D)</strong>, stripped every catalyst flag out of the chemical reaction law. Instead of rewarding a folded shape with a hardcoded rate multiplier, it proposed a symmetric <em>inline S<sub>N</sub>2 exchange</em>&mdash;a backside-attack bond swap where a free monomer <code>B</code> approaches an activated dimer <code>A&ndash;F</code> along a straight line opposite the leaving group <code>F</code> (<code>d&sup2;(F,A) = 4</code>, <code>d&sup2;(A,B) = 4</code>, <code>d&sup2;(F,B) = 16</code>) to form <code>A&ndash;B + F</code> with exact energy release <code>&Delta;U = &minus;16</code>.
+    </p>
+    <p>
+      To force that alignment without hardcoding an enzyme, Proposal M added short-range repulsion (<code>+7</code> energy units) between <code>A</code> and <code>B</code>, plus saturable valency-1 hydrogen bonds (each bead binds at most one partner, preventing the unlimited pairwise clumping that slowed <code>H0.2</code> by <code>3.23&times;</code>). A 20-bead folded cup (<code>Cup20</code>) would block five of the six faces around its active sites, leaving only one open cleft where <code>A</code> and <code>B</code> were forced face-to-face; on an exposed 3-bead trimer, repulsion would push <code>B</code> onto an opposite face where no reaction could happen.
+    </p>
+    <p>
+      Before writing any simulation code, we froze <code>M0_PLAN.md</code> for independent adversarial audit by Astra (<code>M0_ASTRA_AUDIT.md</code>). Exact lattice enumeration uncovered three decisive counterexamples that killed Proposal M on the drawing board:
+    </p>
+
+    <figure class="diagram-figure" id="fig-m0-killers">
+      <div class="fig-kicker">Figure 1 &middot; Proposal M Stage-0 Analytical Counterexamples</div>
+      <div class="fig-title">Three Exact Lattice Proofs That Killed Steric-Clamp 3D Before Coding</div>
+      <svg viewBox="0 0 820 278" role="img" aria-label="Three-panel schematic of Astra's Stage-0 counterexamples to Proposal M: axial lattice pinning on d^2<=6 H-bonds, a 7-bead linear oligomer reproducing the complete steric mask at 2.86x site density, and a 1,097x Boltzmann backfire when repulsion deforms the clamp">
+        <rect x="6" y="6" width="258" height="266" rx="9" class="svg-bg" />
+        <rect x="281" y="6" width="258" height="266" rx="9" class="svg-bg" />
+        <rect x="556" y="6" width="258" height="266" rx="9" class="svg-bg" />
+
+        <!-- PANEL A: Lattice Pinning -->
+        <text x="18" y="27" class="svg-red-txt" font-size="11.2">1. LATTICE PINNING (d&sup2; &le; 6)</text>
+        <text x="18" y="43" class="svg-muted" font-size="9.8">Any intact x-axis H-bond locks x forever</text>
+        <!-- Grid lines -->
+        <g stroke="rgba(130,145,165,0.22)" stroke-width="1">
+          <line x1="36" y1="64" x2="36" y2="178" /><line x1="80" y1="64" x2="80" y2="178" />
+          <line x1="124" y1="64" x2="124" y2="178" /><line x1="168" y1="64" x2="168" y2="178" />
+          <line x1="212" y1="64" x2="212" y2="178" />
+          <line x1="28" y1="84" x2="238" y2="84" /><line x1="28" y1="126" x2="238" y2="126" />
+          <line x1="28" y1="168" x2="238" y2="168" />
+        </g>
+        <!-- S and T beads -->
+        <line x1="80" y1="126" x2="168" y2="126" stroke="#4fd1c5" stroke-width="4" stroke-dasharray="4 3" />
+        <rect x="62" y="108" width="36" height="36" rx="6" class="fill-blue stroke-white" />
+        <rect x="150" y="108" width="36" height="36" rx="6" class="fill-teal stroke-white" />
+        <text x="80" y="130" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">S</text>
+        <text x="168" y="130" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">T</text>
+        <!-- Illegal left/right arrows on T -->
+        <line x1="146" y1="126" x2="124" y2="126" stroke="#c94038" stroke-width="2.5" />
+        <text x="124" y="114" text-anchor="middle" class="svg-red-txt" font-size="9.5">d&sup2;=1 &times;</text>
+        <line x1="190" y1="126" x2="220" y2="126" stroke="#c94038" stroke-width="2.5" />
+        <text x="218" y="114" text-anchor="middle" class="svg-red-txt" font-size="9.5">d&sup2;=9 &times;</text>
+        <!-- Legal vertical slide -->
+        <line x1="168" y1="104" x2="168" y2="84" stroke="#2f9e66" stroke-width="2.5" />
+        <text x="168" y="75" text-anchor="middle" class="svg-green-txt" font-size="9.5">d&sup2;=5 &check; (shear only)</text>
+        <!-- Summary pill -->
+        <rect x="18" y="196" width="234" height="64" rx="6" class="svg-card-soft-red" />
+        <text x="135" y="213" text-anchor="middle" class="svg-red-txt" font-size="10.2">Exact Kinematic Invariant</text>
+        <text x="135" y="229" text-anchor="middle" class="svg-body" font-size="9.6">Allowed vectors: (&plusmn;2, a, b), |a|,|b| &le; 1</text>
+        <text x="135" y="244" text-anchor="middle" class="svg-muted" font-size="9.3">d&sup2;=4 docking pins all 3 axes solid</text>
+
+        <!-- PANEL B: 7-Bead Wall -->
+        <text x="293" y="27" class="svg-amber-txt" font-size="11.2">2. 7-BEAD COMPLETE WALL</text>
+        <text x="293" y="43" class="svg-muted" font-size="9.8">One BFM bead blocks two faces at once</text>
+        <!-- Backbone path for Z-X-Y-R-P-Q-M -->
+        <polyline points="328,126 378,126 428,126 482,110 404,76 404,168 404,172" fill="none" stroke="#8b95a5" stroke-width="2.5" stroke-dasharray="3 2" />
+        <line x1="328" y1="126" x2="428" y2="126" stroke="#2b6ea6" stroke-width="4.5" />
+        <!-- Active triad Z, X, Y -->
+        <rect x="313" y="111" width="30" height="30" rx="5" class="fill-violet stroke-white" />
+        <rect x="363" y="111" width="30" height="30" rx="5" class="fill-blue stroke-white" />
+        <rect x="413" y="111" width="30" height="30" rx="5" class="fill-blue stroke-white" />
+        <text x="328" y="130" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">Z</text>
+        <text x="378" y="130" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">X</text>
+        <text x="428" y="130" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">Y</text>
+        <!-- 4 neutral blockers R, P, Q, M -->
+        <rect x="467" y="95" width="30" height="30" rx="5" class="fill-amber stroke-white" />
+        <text x="482" y="114" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">R</text>
+        <rect x="389" y="61" width="30" height="30" rx="5" class="fill-amber stroke-white" />
+        <text x="404" y="80" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">P</text>
+        <rect x="389" y="153" width="30" height="30" rx="5" class="fill-amber stroke-white" />
+        <text x="404" y="172" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">M</text>
+        <rect x="454" y="148" width="30" height="30" rx="5" class="fill-slate stroke-white" />
+        <text x="469" y="167" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">Q</text>
+        <text x="404" y="56" text-anchor="middle" class="svg-amber-txt" font-size="9">blocks X+y &amp; Y+y</text>
+        <text x="469" y="189" text-anchor="middle" class="svg-muted" font-size="8.8">Q behind (-z)</text>
+        <!-- Summary pill -->
+        <rect x="293" y="196" width="234" height="64" rx="6" class="svg-card-soft-amber" />
+        <text x="410" y="213" text-anchor="middle" class="svg-amber-txt" font-size="10.2">2.86&times; Potential Site Density</text>
+        <text x="410" y="229" text-anchor="middle" class="svg-body" font-size="9.6">7 beads match Cup20&rsquo;s 5-face steric mask</text>
+        <text x="410" y="244" text-anchor="middle" class="svg-muted" font-size="9.3">Inline prob/bead: 2.52&times; higher than Cup20</text>
+
+        <!-- PANEL C: 1,097x Repulsion Backfire -->
+        <text x="568" y="27" class="svg-red-txt" font-size="11.2">3. 1,097&times; REPULSION BACKFIRE</text>
+        <text x="568" y="43" class="svg-muted" font-size="9.8">All 7 H-bonds stay intact while clamp slips</text>
+        <!-- Native inline row (top) -->
+        <text x="572" y="66" class="svg-muted" font-size="9.2">Native inline: d&sup2;(A,B)=4 &rarr; U = &minus;40</text>
+        <rect x="574" y="73" width="24" height="24" rx="4" class="fill-amber stroke-white" />
+        <rect x="614" y="73" width="24" height="24" rx="4" class="fill-red stroke-white" />
+        <rect x="654" y="73" width="24" height="24" rx="4" class="fill-green stroke-white" />
+        <text x="586" y="89" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">F</text>
+        <text x="626" y="89" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">A</text>
+        <text x="666" y="89" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">B</text>
+        <text x="742" y="89" text-anchor="middle" class="svg-red-txt" font-size="10">+7 repulsion</text>
+        <!-- Down arrow -->
+        <line x1="685" y1="103" x2="685" y2="122" stroke="#c94038" stroke-width="2" />
+        <polygon points="685,126 680,118 690,118" fill="#c94038" />
+        <text x="746" y="117" text-anchor="middle" class="svg-muted" font-size="9">0-cost H-bond slip</text>
+        <!-- Distorted inactive row (bottom) -->
+        <text x="572" y="138" class="svg-red-txt" font-size="9.2">Slipped X&ndash;Y (d&sup2;=10): d&sup2;(A,B)=14 &rarr; U = &minus;47</text>
+        <rect x="574" y="146" width="24" height="24" rx="4" class="fill-amber stroke-white" />
+        <rect x="614" y="146" width="24" height="24" rx="4" class="fill-red stroke-white" />
+        <rect x="708" y="156" width="24" height="24" rx="4" class="fill-green stroke-white" />
+        <text x="586" y="162" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">F</text>
+        <text x="626" y="162" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">A</text>
+        <text x="720" y="172" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">B</text>
+        <line x1="640" y1="160" x2="706" y2="168" stroke="#2f9e66" stroke-width="1.8" stroke-dasharray="3 2" />
+        <text x="772" y="172" text-anchor="middle" class="svg-green-txt" font-size="10">0 rep!</text>
+        <!-- Summary pill -->
+        <rect x="568" y="196" width="234" height="64" rx="6" class="svg-card-soft-red" />
+        <text x="685" y="213" text-anchor="middle" class="svg-red-txt" font-size="10.2">w(inactive) / w(inline) = e&#8311; = 1,096.6&times;</text>
+        <text x="685" y="229" text-anchor="middle" class="svg-body" font-size="9.6">Repulsion actively rewards clamp deformation</text>
+        <text x="685" y="244" text-anchor="middle" class="svg-muted" font-size="9.3">Plus degenerate misfold (U=&minus;42) buries X</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 1:</strong> Exact Stage-0 counterexamples from <code>M0_ASTRA_AUDIT.md</code>. All three failures follow directly from 3D <code>B<sub>108</sub></code> geometry and Boltzmann weights: tight H-bonds freeze axial translation, seven beads pack the complete steric wall, and short-range <code>A&ndash;B</code> repulsion pays a <code>1,097&times;</code> bonus to warp the cup into a dead side-docked state while keeping every structural contact intact.
+      </div>
+    </figure>
+
+    <p>
+      Worse, a two-chain saturated <code>60</code>-bead slab packed six complete active sites versus three for three <code>Cup20</code> folds, and a sequence-identical misfold buried active bead <code>X</code> completely at the exact same structural energy (<code>U = &minus;42</code>). Meanwhile, product release turned out to carry a full <code>+7</code> activation barrier because separate elementary moves cannot unbind <code>B</code> and stretch the <code>A&ndash;B</code> bond simultaneously.
+    </p>
+
+    <h3>Pre-Code Triage of Three Follow-Up Candidates</h3>
+    <p>
+      Rather than patching Proposal M blindly, we drafted three alternative Round 6 directions (<code>R6_DESIGN_OPTIONS.md</code>) and put them through the same pre-code audit (<code>R6_ASTRA_VERDICT.md</code>). Two died immediately on exact geometry:
+    </p>
+    <ul>
+      <li><strong>4-Site Oligomer Ligase (Candidate A):</strong> Extending structural H-bonds across full <code>B<sub>108</sub></code> (<code>d&sup2; &le; 10</code>) fixed isolated-pair pinning, yet still admitted an exact 6-bead closed loop (<code>L6</code>) with <code>0/36</code> legal intact hops. Meanwhile, a bare 4-bead U-shaped template (<code>U4</code>) reproduced all four substrate contacts plus inline <code>F</code> at <code>5&times;</code> the site density of an <code>L=20</code> fold.</li>
+      <li><strong>24-Bead Transmembrane Porin (Candidate B):</strong> Building a continuous 6-voxel-high polar tunnel through the <code>H0.3</code> bilayer requires at least <code>24</code> inner <code>P</code> beads&mdash;and <code>72</code> beads once clad in a full hydrophobic <code>H</code> jacket. Four short <code>L=6</code> hairpins (<code>P&ndash;P&ndash;P&ndash;H&ndash;H&ndash;H</code>) already reproduce the minimalist shaft. Most fatally, any straight shaft wide enough for a monomer permits exact <strong>trimer reptation</strong> (<code>4,2,0 &rarr; 5,2,0 &rarr; 5,3,0 &rarr; 5,3,1</code>) with zero steric exclusion.</li>
+      <li><strong>Independent Directional Patches (Candidate C):</strong> Giving beads orientable faces actually helped short trimers most, supplying the exact face selection that large steric walls were meant to earn.</li>
+    </ul>
+    <p>
+      One surviving element from Proposal M carried straight forward: the strictly local, catalyst-agnostic inline S<sub>N</sub>2 exchange with conserved material leaving group <code>F</code>. Combined with distributed sequence recognition across <code>16</code> sites and a direct chemical release coupling, it became <strong>Proposal N</strong>.
+    </p>
+
+    <!-- SECTION 3: ACT II -->
+    <h2 id="sec-act2">3. Act II &mdash; Proposal N (Coop-Reader 16): Cooperative Reading &amp; Reversible Unpeeling</h2>
+    <p>
+      <strong>Proposal N (Coop-Reader 16)</strong> abandoned single-dimer catalysis altogether. Instead of trying to beat tiny trimers at joining two generic monomers, it asked a cleaner physical question: <em>Can a 16-bead heterogeneous reader use local nearest-neighbor cooperativity to selectively ligate two matching 8-bead oligomers in a 50/50 soup of single-letter decoys, while the ligation reaction itself directly weakens the newly formed central product contacts?</em>
+    </p>
+    <p>
+      Because <code>16</code> recognition sites cannot fit inside a single <code>L &le; 10</code> fragment, any short reader necessarily misses part of the target word, and splitting the reader into two separate <code>8+8</code> halves breaks the cooperative bridge right across the reaction junction. Four clean physical primitives define the model:
+    </p>
+    <ol>
+      <li><strong>Exact arbitrary-bit <code>2<sup>&minus;&Delta;U</sup></code> Metropolis (<code>&beta; = ln 2</code>):</strong> Setting inverse temperature to <code>&beta; = ln 2</code> makes every integer energy unit equal to exactly one binary bit: uphill transitions of cost <code>&Delta;U &gt; 0</code> are accepted with exact probability <code>2<sup>&minus;&Delta;U</sup></code> by drawing unbiased random bits. This eliminates the 53-bit floating-point threshold truncation found in <code>H0</code> (where <code>&lfloor;2<sup>53</sup> e<sup>&minus;42</sup>&rfloor; = 0</code> silently zeroed legal reverse moves).</li>
+      <li><strong>Saturable valency-1 recognition across full <code>B<sub>108</sub></code>:</strong> Every recognition bead carries a polarity (<code>reader</code> or <code>substrate</code>) and a 2-bit letter (<code>0, 1, 2, 3</code>). Opposite polarities with matching letters form reversible 1-to-1 contacts: energy <code>&minus;2</code> when tight (<code>d&sup2; = 4</code>) and <code>+4</code> when stretched (<code>d&sup2; &isin; {5, 6, 9, 10}</code>), so chains can slide and shear without axial pinning.</li>
+      <li><strong>Nearest-neighbor cooperativity&mdash;Velcro vs. Base-Pair Stacking:</strong> In the frozen baseline (<code>N0</code>, <code>stack = false</code>), every covalently adjacent pair of occupied reader sites earned a <code>&minus;4</code> cooperative bonus regardless of whether the two bound substrate beads belonged to the same strand. In our diagnostic variant (<code>N0-Stack</code>, <code>stack = true</code>), that bonus applies only when the two bound substrate beads are also covalently bonded to each other&mdash;true Watson&ndash;Crick nearest-neighbor base-pair stacking.</li>
+      <li><strong>Chemical energy spent on central release (<code>U<sub>release</sub> = +8</code> per ligated junction contact):</strong> The reader sequence <code>2101033233221010</code> matches left oligomer <code>21010332&ndash;F</code> and right oligomer <code>33221010</code>. When the catalyst-agnostic inline S<sub>N</sub>2 swap converts the activated <code>+12</code> <code>A&ndash;F</code> bond into a <code>&minus;4</code> <code>A&ndash;B</code> bond (<code>&minus;16</code> chemical energy), forming the new covalent link screens both central docking ports, adding <code>+8</code> each when those two beads remain bound to a reader. A doubly docked reaction spends all <code>16</code> units of chemical energy weakening its own central grip (<code>&Delta;U<sub>rxn</sub> = &minus;16 + 8 + 8 = 0</code>), turning central contact breaking into a low-barrier <code>+2</code> / <code>&minus;2</code> step.</li>
+    </ol>
+
+    <figure class="diagram-figure" id="fig-n0-arch">
+      <div class="fig-kicker">Figure 2 &middot; Proposal N Architecture &amp; Reversible Central Unpeeling</div>
+      <div class="fig-title">The Kinked 16-Letter Reader, Base-Pair Stacking &amp; the +2 / &minus;2 Central Bubble</div>
+      <svg viewBox="0 0 820 318" role="img" aria-label="Two-part diagram of Proposal N: top shows the 16-letter kinked cooperative reader 2101033233221010 with inline F-A-B geometry and covalent base-pair stacking; bottom contrasts cross-chain Velcro against base-pair stacking and maps the +2/-2 central bubble opening pathway">
+        <!-- Top panel: 16-mer kinked complex -->
+        <rect x="6" y="6" width="808" height="160" rx="9" class="svg-bg" />
+        <text x="20" y="26" class="svg-accent-txt" font-size="11.5">A. 16-LETTER COOPERATIVE READER (2101033233221010) &amp; KINKED INLINE S_N2 GEOMETRY</text>
+
+        <!-- Reader backbone (bottom row, kink at 6->7) -->
+        <polyline points="56,118 96,118 136,118 176,118 216,118 256,118 296,118 336,130 376,130 416,130 456,130 496,130 536,130 576,130 616,130 656,130" fill="none" stroke="#4a95d1" stroke-width="4" />
+        <!-- Left 8-mer substrate (top left, 0..7) -->
+        <polyline points="56,66 96,66 136,66 176,66 216,66 256,66 296,66 336,78" fill="none" stroke="#2f9e66" stroke-width="4" />
+        <!-- Leaving group F inline behind A (q7) -->
+        <line x1="298" y1="88" x2="336" y2="78" stroke="#e0983a" stroke-width="3.5" />
+        <!-- Right 8-mer substrate (top right, 8..15) -->
+        <polyline points="376,78 416,78 456,78 496,78 536,78 576,78 616,78 656,78" fill="none" stroke="#2f9e66" stroke-width="4" />
+        <!-- Proposed A-B ligation dashed line -->
+        <line x1="348" y1="78" x2="364" y2="78" stroke="#c94038" stroke-width="3.2" stroke-dasharray="3 2" />
+
+        <!-- Vertical base-pair rungs -->
+        <g stroke="#138a7e" stroke-width="2.4">
+          <line x1="56" y1="76" x2="56" y2="108" /><line x1="96" y1="76" x2="96" y2="108" />
+          <line x1="136" y1="76" x2="136" y2="108" /><line x1="176" y1="76" x2="176" y2="108" />
+          <line x1="216" y1="76" x2="216" y2="108" /><line x1="256" y1="76" x2="256" y2="108" />
+          <line x1="296" y1="76" x2="296" y2="108" />
+          <line x1="416" y1="88" x2="416" y2="120" /><line x1="456" y1="88" x2="456" y2="120" />
+          <line x1="496" y1="88" x2="496" y2="120" /><line x1="536" y1="88" x2="536" y2="120" />
+          <line x1="576" y1="88" x2="576" y2="120" /><line x1="616" y1="88" x2="616" y2="120" />
+          <line x1="656" y1="88" x2="656" y2="120" />
+        </g>
+        <!-- Central junction rungs (highlighted) -->
+        <line x1="336" y1="88" x2="336" y2="120" stroke="#c94038" stroke-width="3" stroke-dasharray="4 2" />
+        <line x1="376" y1="88" x2="376" y2="120" stroke="#c94038" stroke-width="3" stroke-dasharray="4 2" />
+
+        <!-- Leaving group F bead -->
+        <rect x="284" y="81" width="20" height="20" rx="4" class="fill-amber stroke-white" />
+        <text x="294" y="95" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10" font-weight="700">F</text>
+
+        <!-- 16 substrate beads (letters 21010332 | 33221010) -->
+        <g font-family="monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <rect x="46" y="56" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="56" y="70">2</text>
+          <rect x="86" y="56" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="96" y="70">1</text>
+          <rect x="126" y="56" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="136" y="70">0</text>
+          <rect x="166" y="56" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="176" y="70">1</text>
+          <rect x="206" y="56" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="216" y="70">0</text>
+          <rect x="246" y="56" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="256" y="70">3</text>
+          <rect x="286" y="56" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="296" y="70">3</text>
+          <rect x="326" y="68" width="20" height="20" rx="4" class="fill-red stroke-white" /><text x="336" y="82">A</text>
+          <rect x="366" y="68" width="20" height="20" rx="4" class="fill-red stroke-white" /><text x="376" y="82">B</text>
+          <rect x="406" y="68" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="416" y="82">3</text>
+          <rect x="446" y="68" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="456" y="82">2</text>
+          <rect x="486" y="68" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="496" y="82">2</text>
+          <rect x="526" y="68" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="536" y="82">1</text>
+          <rect x="566" y="68" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="576" y="82">0</text>
+          <rect x="606" y="68" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="616" y="82">1</text>
+          <rect x="646" y="68" width="20" height="20" rx="4" class="fill-green stroke-white" /><text x="656" y="82">0</text>
+        </g>
+
+        <!-- 16 reader beads -->
+        <g font-family="monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <rect x="46" y="108" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="56" y="122">2</text>
+          <rect x="86" y="108" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="96" y="122">1</text>
+          <rect x="126" y="108" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="136" y="122">0</text>
+          <rect x="166" y="108" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="176" y="122">1</text>
+          <rect x="206" y="108" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="216" y="122">0</text>
+          <rect x="246" y="108" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="256" y="122">3</text>
+          <rect x="286" y="108" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="296" y="122">3</text>
+          <rect x="326" y="120" width="20" height="20" rx="4" class="fill-violet stroke-white" /><text x="336" y="134">2</text>
+          <rect x="366" y="120" width="20" height="20" rx="4" class="fill-violet stroke-white" /><text x="376" y="134">3</text>
+          <rect x="406" y="120" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="416" y="134">3</text>
+          <rect x="446" y="120" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="456" y="134">2</text>
+          <rect x="486" y="120" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="496" y="134">2</text>
+          <rect x="526" y="120" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="536" y="134">1</text>
+          <rect x="566" y="120" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="576" y="134">0</text>
+          <rect x="606" y="120" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="616" y="134">1</text>
+          <rect x="646" y="120" width="20" height="20" rx="4" class="fill-blue stroke-white" /><text x="656" y="134">0</text>
+        </g>
+
+        <!-- Right callout box inside top panel -->
+        <rect x="684" y="42" width="118" height="106" rx="7" class="svg-card" />
+        <text x="743" y="59" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="700">Prepared U = &minus;80</text>
+        <text x="743" y="75" text-anchor="middle" class="svg-muted" font-size="9">16 contacts (&minus;32)</text>
+        <text x="743" y="89" text-anchor="middle" class="svg-muted" font-size="9">15 stacks (&minus;60)</text>
+        <text x="743" y="103" text-anchor="middle" class="svg-amber-txt" font-size="9">A&ndash;F bond (+12)</text>
+        <line x1="696" y1="112" x2="790" y2="112" class="svg-grid" />
+        <text x="743" y="127" text-anchor="middle" class="svg-accent-txt" font-size="9">&beta; = ln 2</text>
+        <text x="743" y="140" text-anchor="middle" class="svg-mono-muted" font-size="8.6">P = 2^(&minus;&Delta;U) exact</text>
+
+        <text x="176" y="47" text-anchor="middle" class="svg-green-txt" font-size="9.5">Left 8-mer (21010332&ndash;F)</text>
+        <text x="516" y="59" text-anchor="middle" class="svg-green-txt" font-size="9.5">Right 8-mer (33221010)</text>
+        <text x="356" y="154" text-anchor="middle" class="svg-red-txt" font-size="9.4">d&sup2;=5 kink opens F pocket; ligation adds +8/+8 penalty here</text>
+
+        <!-- Bottom Left: Velcro vs Stacking -->
+        <rect x="6" y="178" width="394" height="134" rx="9" class="svg-bg" />
+        <text x="20" y="199" class="svg-teal-txt" font-size="11.2">B. VELCRO (N0) vs. BASE-PAIR STACKING (N0-STACK)</text>
+        <rect x="20" y="210" width="176" height="90" rx="6" class="svg-card-soft-red" />
+        <text x="108" y="227" text-anchor="middle" class="svg-red-txt" font-size="10">Frozen N0 (stack=false)</text>
+        <text x="108" y="244" text-anchor="middle" class="svg-body" font-size="9.3">Any 2 adjacent occupied sites</text>
+        <text x="108" y="258" text-anchor="middle" class="svg-body" font-size="9.3">earn &minus;4, even from 2 random chains</text>
+        <text x="108" y="276" text-anchor="middle" class="svg-red-txt" font-size="9.5">Shuffled binds 6.53/R (Velcro)</text>
+        <text x="108" y="291" text-anchor="middle" class="svg-muted" font-size="9">2.69&times; slower &middot; 6.3% stuck</text>
+
+        <rect x="210" y="210" width="176" height="90" rx="6" class="svg-card-soft-green" />
+        <text x="298" y="227" text-anchor="middle" class="svg-green-txt" font-size="10">N0-Stack (stack=true)</text>
+        <text x="298" y="244" text-anchor="middle" class="svg-body" font-size="9.3">Bonus &minus;4 requires BOTH bound</text>
+        <text x="298" y="258" text-anchor="middle" class="svg-body" font-size="9.3">substrate beads covalently linked</text>
+        <text x="298" y="276" text-anchor="middle" class="svg-green-txt" font-size="9.5">Eliminates cross-chain clumping</text>
+        <text x="298" y="291" text-anchor="middle" class="svg-muted" font-size="9">1.64&times; slowdown &middot; 0.0% stuck</text>
+
+        <!-- Bottom Right: Central Unpeeling Pathway -->
+        <rect x="414" y="178" width="400" height="134" rx="9" class="svg-bg" />
+        <text x="428" y="199" class="svg-amber-txt" font-size="11.2">C. CENTRAL UNPEELING PATHWAY (N0.5)</text>
+        <rect x="428" y="216" width="106" height="52" rx="6" class="svg-card" />
+        <text x="481" y="235" text-anchor="middle" class="svg-ink" font-size="9.5" font-weight="700">Ligated Duplex</text>
+        <text x="481" y="250" text-anchor="middle" class="svg-mono" font-size="9.2">U_bind = &minus;76</text>
+        <text x="481" y="262" text-anchor="middle" class="svg-red-txt" font-size="8.6">(+8/+8 strained)</text>
+
+        <line x1="536" y1="242" x2="562" y2="242" stroke="#b36b00" stroke-width="2" />
+        <polygon points="565,242 558,238 558,246" fill="#b36b00" />
+        <text x="549" y="234" text-anchor="middle" class="svg-amber-txt" font-size="9.2">+2</text>
+
+        <rect x="567" y="216" width="102" height="52" rx="6" class="svg-card-soft-amber" />
+        <text x="618" y="235" text-anchor="middle" class="svg-ink" font-size="9.5" font-weight="700">1 Central Open</text>
+        <text x="618" y="250" text-anchor="middle" class="svg-mono" font-size="9.2">U_bind = &minus;74</text>
+        <text x="618" y="262" text-anchor="middle" class="svg-amber-txt" font-size="8.6">P = 2^(&minus;2) = 1/4</text>
+
+        <line x1="671" y1="242" x2="697" y2="242" stroke="#1f7a4c" stroke-width="2" />
+        <polygon points="700,242 693,238 693,246" fill="#1f7a4c" />
+        <text x="684" y="234" text-anchor="middle" class="svg-green-txt" font-size="9.2">&minus;2</text>
+
+        <rect x="702" y="216" width="100" height="52" rx="6" class="svg-card-soft-green" />
+        <text x="752" y="235" text-anchor="middle" class="svg-green-txt" font-size="9.5">Central Bubble</text>
+        <text x="752" y="250" text-anchor="middle" class="svg-mono" font-size="9.2">U_bind = &minus;76</text>
+        <text x="752" y="262" text-anchor="middle" class="svg-green-txt" font-size="8.6">Med: 160 MCS</text>
+
+        <text x="614" y="294" text-anchor="middle" class="svg-muted" font-size="9.5">Opens 24/24 times fast&mdash;yet complete escape still depends on the two 7-bp outer arms</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 2:</strong> Proposal N&rsquo;s 16-site reader architecture (<code>R6_ASTRA_VERDICT.md</code> &sect;5). A single <code>d&sup2; = 5</code> kink between sites <code>6</code> and <code>7</code> opens space for leaving group <code>F</code> behind <code>A</code>. Base-pair stacking cures cross-chain Velcro, and the <code>+8/+8</code> ligation penalty pops the center open in <code>160</code> MCS (versus <code>13,610</code> MCS without weakening).
+      </div>
+    </figure>
+
+    <!-- SECTION 4: ACT III -->
+    <h2 id="sec-act3">4. Act III &mdash; The Interactive 6.75-Bit Phase Cliff (N0, N0-Stack &amp; Sweep)</h2>
+    <p>
+      We implemented Proposal N in Zig (<code>proposals/n_coop_reader/</code>) and ran the entire six-gate pre-screen (<code>N0.1</code>&ndash;<code>N0.6</code>) at exact matched crowding (<code>25.78%</code> volume fraction: <code>1,056</code> beads in <code>32&sup3;</code> and <code>8,448</code> beads in <code>64&sup3;</code>). Three clean, sharp measurements emerged immediately:
+    </p>
+    <ul>
+      <li><strong>Frozen <code>N0</code> failed mobility and selectivity through cross-chain Velcro:</strong> Because unstacked cooperativity rewarded binding any two neighboring beads from any chains, shuffled 16-mers bound <code>6.53</code> beads per reader (almost matching target readers at <code>6.97</code>), slowing crowded <code>L=16</code> readers by <code>2.69&times;</code> (<code>6.3%</code> trapped) and sequestering substrates so tightly that target yield dropped to <code>0.13</code>&mdash;three times worse than inert background (<code>0.38</code>).</li>
+      <li><strong>Base-pair stacking (<code>N0-Stack</code>) cured mobility cleanly:</strong> Requiring cooperating substrate beads to share a covalent bond eliminated cross-chain Velcro, cutting crowded slowdown from <code>2.69&times;</code> down to <strong><code>1.64&times;</code></strong> with <strong><code>0.0%</code></strong> trapped chains (and <code>1.50&times; / 0.0%</code> for product-loaded readers).</li>
+      <li><strong>Sweeping stacking energy revealed the exact 3D BFM conformational entropy cliff:</strong> Every flexible backbone step in <code>B<sub>108</sub></code> chooses among <code>108</code> legal vectors. Zipping one base pair onto a floppy 3D coil therefore costs conformational entropy <code>&Delta;S<sub>zip</sub> &approx; log<sub>2</sub>(108) &approx; 6.75</code> bits per base pair. At <code>&beta; = ln 2</code>, total binding energy per stacked base pair is <code>&minus;e<sub>tight</sub> &minus; e<sub>coop</sub></code> bits. Sweeping across <code>6.0</code>, <code>7.0</code>, and <code>8.0</code> bits/bp pinned down the exact phase boundary:</li>
+    </ul>
+
+    <div class="exhibit" id="exhibit-r6">
+      <div class="exhibit-label">Interactive Data Exhibit &middot; Proposal N Pre-Screen (N0, N0-Stack &amp; n0_sweep)</div>
+      <div class="exhibit-title">Explore the 6.75-Bit Phase Cliff, Stacking Mobility &amp; Competitive Ligation</div>
+      <p class="exhibit-desc">
+        Switch views below to inspect all three empirical gates from <code>N0_RESULTS.md</code>: the exact <code>log<sub>2</sub>(108) &approx; 6.75</code> bits/bp melting-versus-trapping cliff, the Velcro-to-stacking mobility cure at <code>25.78%</code> crowding, and the 13-arm competitive bypass contest.
+      </p>
+      <div class="controls-bar">
+        <div class="seg-group" id="r6ChartMode" role="group" aria-label="Choose Round 6 data view">
+          <button type="button" class="btn active" data-mode="cliff">1. 6.75-Bit Phase Cliff (N0.5 vs N0.3)</button>
+          <button type="button" class="btn" data-mode="mobility">2. Velcro vs. Stacking Mobility (N0.2)</button>
+          <button type="button" class="btn" data-mode="compete">3. Competitive Ligation vs. Bypasses (N0.3)</button>
+        </div>
+      </div>
+      <canvas id="r6Canvas" class="canvas-stage" width="840" height="340"></canvas>
+      <div class="kv-list" id="r6Stats"></div>
+    </div>
+
+    <div class="two-col-compare">
+      <div class="compare-card caution">
+        <div class="compare-title">Below 6.75 bits/bp (e_coop = &minus;4 &rarr; 6.0 b/bp)</div>
+        <div class="compare-big">91.7% Release &middot; Melted</div>
+        <p>Prepared 16-mer duplexes unpeel and escape cleanly (<code>22/24</code> released within <code>16,384</code> MCS, <code>0.33/16</code> end contacts vs. <code>5.75/16</code> control)&mdash;precisely because random 8-mer halves sit above their melting temperature (<code>Bound/R = 2.82/16</code>) and fail to assemble on the reader.</p>
+      </div>
+      <div class="compare-card bad">
+        <div class="compare-title">Above 6.75 bits/bp (7.0 &amp; 8.0 b/bp)</div>
+        <div class="compare-big">16.7% &rarr; 0.0% Release</div>
+        <p>Just <code>+0.25</code> bits/bp above the cliff, target binding doubles over shuffled controls (<code>5.93</code> vs. <code>2.90</code>, rising to <code>7.75</code> at <code>8.0</code> b/bp). The central bubble still opens <code>12/12</code> times, yet the two <code>7+7</code> outer stacked arms lock permanently (<code>13.42/16</code> contacts trapped at <code>8.0</code> b/bp).</p>
+      </div>
+    </div>
+
+    <div class="callout crimson">
+      <div class="callout-title">A Second Kinetic Bottleneck: Untethered Leaving Group F</div>
+      <p>
+        Even below the melting temperature (<code>7.0</code> and <code>8.0</code> bits/bp), competitive <code>L16</code> target formation stayed at <code>0.00&ndash;0.25</code>&mdash;still below inert background (<code>0.25&ndash;0.38</code>), <code>split 8+8</code> (<code>0.75</code>), and <code>L10</code> (<code>0.75</code>). The replay fixture revealed why: because the leaving group <code>F</code> has no docking contact of its own, it immediately flops away from the exact inline <code>(&minus;2,0,0)</code> position across roughly <code>80</code> legal <code>B<sub>108</sub></code> vectors around <code>A</code>. Across <code>12</code> pre-aligned 16-mer complexes simulated for <code>1,500</code> MCS, only <code>5</code> inline S<sub>N</sub>2 exchanges occurred.
+      </p>
+    </div>
+
+    <!-- SECTION 5: VERDICT -->
+    <h2 id="sec-verdict">5. What We Kept vs. What Broke (Setting Up the Next Pivot)</h2>
+    <p>
+      Under our pre-committed kill rules, <strong>Proposal N stops at <code>N0</code></strong>: isothermal cooperative templating on floppy 3D <code>B<sub>108</sub></code> chains is pinched cleanly from both sides by the <code>6.75</code>-bit/bp conformational entropy cliff, while untethered leaving-group geometry starves reactive encounters. At the same time, Round 6 delivered our two cleanest reusable engineering wins in the entire 3D BFM series and sharpened the exact physical problem we will bring into our next design audit with Astra.
+    </p>
+
+    <div class="verdict-grid">
+      <div class="verdict-card keep">
+        <div class="verdict-label">Keep</div>
+        <h3>Exact 2<sup>&minus;&Delta;U</sup> Kernel &amp; Stacking Mobility</h3>
+        <p>The integer <code>&beta; = ln 2</code> bit-exact Metropolis + <code>O(1)</code> hop engine runs at <strong><code>3,419 MCS/s</code></strong> (<code>28.9M</code> attempted hops/s) on <code>8,448</code> crowded beads with active chemistry (<code>8 min</code> per <code>100 &times; 16k</code> MCS on 1 core), and Watson&ndash;Crick base-pair stacking achieves <strong><code>1.64&times;</code></strong> crowded mobility with <strong><code>0.0%</code></strong> trapped chains.</p>
+      </div>
+      <div class="verdict-card drop">
+        <div class="verdict-label">Leave Behind</div>
+        <h3>Steric Walls, Velcro &amp; Isothermal 16-Mer Zipping</h3>
+        <p>Static steric clamps fall to 7-bead walls and <code>1,097&times;</code> repulsion backfire; unstacked cooperativity clumps shuffled chains into Velcro; and local central weakening cannot unstick two <code>7+7</code> stacked arms once binding crosses <code>6.75</code> bits/bp.</p>
+      </div>
+      <div class="verdict-card next">
+        <div class="verdict-label">Next Pivot Question</div>
+        <h3>Breaking the 6.75-Bit Isothermal Pinch</h3>
+        <p>To earn genuine <code>C13</code> leverage without locking duplexes, the next design must separate binding from release: either via <strong>stiffer backbones</strong> (shrinking <code>&Delta;S<sub>zip</sub></code>), <strong>driven strand displacement / thermal cycling</strong> across the <code>6.75</code>-bit cliff, or a <strong>tethered / fuel-gated catalytic cycle</strong> that avoids floppy untethered <code>F</code> starvation.</p>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- LAYER 2: TECHNICAL APPENDIX -->
+    <!-- ================================================================== -->
+    <section class="appendix-divider" id="appendix">
+      <div class="appendix-divider-kicker">Layer 2 &middot; Complete Experimental Tables, Counterexamples &amp; Raw Logs</div>
+      <h2>Technical Appendix: M0 &amp; R6 Stage-0 Audits + Full N0 / N0-Stack / Sweep Data</h2>
+      <p>
+        Exact numerical records from <code>M0_ASTRA_AUDIT.md</code>, <code>R6_ASTRA_VERDICT.md</code>, and <code>N0_RESULTS.md</code>, including every counterexample witness, canonical Boltzmann ratio, mobility curve, 13-arm competitive table, phase-boundary sweep, and Zig reproduction command.
+      </p>
+      <div class="audit-note-banner">
+        <strong>Audit Status Notice:</strong> The Stage-0 analytical audits of Proposal M (<code>M0_ASTRA_AUDIT.md</code>) and the Round 6 architecture options (<code>R6_ASTRA_VERDICT.md</code>) are complete independent audits by Astra. The empirical Proposal N results below (<code>N0</code>, <code>N0-Stack</code>, and <code>n0_sweep</code>) have <strong>not yet undergone Astra&rsquo;s post-run audit</strong>&mdash;this report publishes the raw laboratory record first to prepare directly for that audit and our next strategic pivot.
+      </div>
+      <div class="appendix-controls">
+        <button type="button" class="btn" id="expandAllApp">Expand all appendices</button>
+        <button type="button" class="btn" id="collapseAllApp">Collapse all</button>
+      </div>
+    </section>
+
+    <!-- APPENDIX A -->
+    <details class="app-drawer" id="app-a">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix A &middot; Proposal M &amp; R6 Stage-0 Analytical Audits</span>
+          <span class="app-title">M0 Counterexamples, Boltzmann Bypass Table &amp; R6 Candidate Killings (U4, L6 Jam, 72-Bead Porin)</span>
+          <span class="app-sub">Complete audited Stage-0 scorecard, restricted inline probabilities, B_108 hop-graph connectivity, and exact trimer reptation.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <h3>1. Proposal M (<code>Steric-Clamp 3D</code>) Restricted Equilibrium Comparison (<code>M0_ASTRA_AUDIT.md</code> &sect;5)</h3>
+        <p>
+          At nominal dilute activities <code>r = 60 / 32,768 = 0.001831</code> for <code>B</code> and <code>r / 108</code> per <code>A&ndash;F</code> orientation (<code>E_dA = 6, E_dB = 7, E_dF = 4, E_rep = 7, &beta; = 1</code>), exact finite binding enumeration over fixed geometries gives:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fixed Geometry</th>
+                <th class="num">Inline Prob</th>
+                <th class="num">Inline Prob / Bead (&times;10<sup>6</sup>)</th>
+                <th class="num">Relative to Cup20</th>
+                <th>Key Analytical Property</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Open <code>Cup20</code> witness (<code>20</code> beads)</td>
+                <td class="num">0.00015719</td>
+                <td class="num">7.86</td>
+                <td class="num">1.00&times;</td>
+                <td>Degenerate buried-<code>X</code> misfold at <code>U = &minus;42</code>; intact-H-bond slip gives <code>1,096.63&times;</code> dead state (<code>U = &minus;47</code> vs <code>&minus;40</code>).</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Straight <code>Z&ndash;X&ndash;Y</code> trimer (<code>3</code> beads)</strong></td>
+                <td class="num">0.00005717</td>
+                <td class="num">19.06</td>
+                <td class="num"><strong>2.42&times;</strong></td>
+                <td>Bare conformational preorganization is <code>24 / 10,272 = 0.002336</code> (caveat supporting preorganization in principle).</td>
+              </tr>
+              <tr>
+                <td>Seven-bead prefix <code>L4</code> / <code>L5</code> / <code>L6</code></td>
+                <td class="num">0.00007289&ndash;0.00011331</td>
+                <td class="num">18.08&ndash;18.89</td>
+                <td class="num">2.30&ndash;2.40&times;</td>
+                <td>Partial steric masking already beats <code>Cup20</code> per bead at fixed geometry.</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Complete <code>L7</code> wall (<code>Z-X-Y-R-P-Q-M</code>)</strong></td>
+                <td class="num">0.00013839</td>
+                <td class="num"><strong>19.77</strong></td>
+                <td class="num"><strong>2.52&times;</strong></td>
+                <td><code>2.857&times;</code> potential site density; periodic repeat <code>t = (6,&minus;2,0)</code> fits cleanly without crossing.</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Braced <code>L10</code> mini-cup (<code>2</code> H-bonds)</strong></td>
+                <td class="num">0.00014016</td>
+                <td class="num">14.02</td>
+                <td class="num"><strong>1.78&times;</strong></td>
+                <td><code>2.0&times;</code> site density, <code>&minus;12</code> structural stabilization; replaces M0&rsquo;s partial <code>L10</code> control.</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Two-chain saturated <code>60</code>-bead slab</strong></td>
+                <td class="num">&mdash;</td>
+                <td class="num">&mdash;</td>
+                <td class="num"><strong>2.00&times; sites</strong></td>
+                <td><code>6</code> complete inline sites vs. <code>3</code> for three <code>Cup20</code>; <code>20</code> vertical H-bonds (<code>&minus;120</code>), <code>100%</code> saturated rails.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Additional <code>M0</code> Stage-0 defects caught:</strong> (1) <em>Sabatier barrier:</em> unbinding <code>Y&ndash;B</code> at <code>d&sup2;=4</code> before stretching <code>A&ndash;B</code> to <code>d&sup2;=10</code> pays a full <code>+7</code> barrier (isolated mean break times: <code>Z&ndash;F = 54.6</code>, <code>X&ndash;A = 403.4</code>, <code>Y&ndash;B = 1,096.6</code> MCS). (2) <em>Numerical reversibility:</em> <code>&lfloor;2<sup>53</sup> e<sup>&minus;42</sup>&rfloor; = 0</code> in <code>world.zig</code>&rsquo;s 53-bit table zeroes legal uphill hops. (3) <em>M0.4 crowding mismatch:</em> <code>200</code> <code>Cup20</code> + <code>2,000 A&ndash;F</code> + <code>2,000 B</code> = <code>10,000</code> beads (<code>30.52%</code> occupancy in <code>64&sup3;</code>), vs. <code>240</code> beads (<code>5.86%</code>) in <code>M0.3</code> (<code>32&sup3;</code>).
+        </p>
+
+        <h3>2. Round 6 Candidate Killings (<code>R6_ASTRA_VERDICT.md</code> &sect;1&ndash;&sect;3)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate / Witness</th>
+                <th>Exact Analytical Result</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>B<sub>108</sub></code> Isolated-Pair Hop Graph</strong></td>
+                <td><code>d&sup2; &le; 6</code>: <code>54</code> vectors in <strong>6 disconnected components</strong> of 9 (axial pinning). <code>d&sup2; &le; 9</code> (<code>84</code> vectors) and <code>B<sub>108</sub></code> (<code>108</code> vectors): <strong>1 connected component</strong>.</td>
+                <td><span class="badge pass">Fixes isolated pair</span></td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong><code>L6</code> Closed Intact-Jam Witness</strong></td>
+                <td>Anchors <code>(0,0,0), (2,2,1), (1,4,&minus;1), (&minus;2,4,&minus;2), (&minus;4,2,&minus;3), (&minus;3,0,&minus;1)</code> with cyclic edge lengths <code>9,9,10,9,9,10</code>: disjoint, non-crossing, and exactly <strong><code>0 / 36</code> legal single-bead axial hops</strong> while the closing H-bond stays intact.</td>
+                <td><span class="badge warn">Mandatory regression</span></td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Candidate A &mdash; <code>U4</code> 4-Site Bypass</strong></td>
+                <td>Anchors <code>(0,2,0)&ndash;(0,0,0)&ndash;(2,0,0)&ndash;(2,2,0)</code> dock <code>A1,A2,B1,B2</code> above at <code>z=2</code> with inline <code>F=(&minus;2,0,2)</code> (<code>U<sub>dock</sub>=&minus;20</code>). Periodic repeat <code>t=(2,4,0)</code> gives <strong><code>5&times;</code></strong> the site density of an <code>L=20</code> fold; <code>60</code>-bead slab fits <code>6</code> four-site cradles. Free <code>L=4</code> enumeration: <code>935,688</code> legal ordered shapes (<code>144</code> piercing removed), <code>P(U4) = 24 / 935,688 = 2.565&times;10<sup>&minus;5</sup></code> (<code>10.57 k<sub>B</sub>T</code> vs. <code>20</code> docking energy).</td>
+                <td><span class="badge fail">KILL Candidate A</span></td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Candidate B &mdash; Porin Bounds &amp; Trimer Reptation</strong></td>
+                <td>6-voxel continuous straight channel costs <strong><code>12</code></strong> beads (4 open-corner faces), <strong><code>24</code></strong> beads (complete <code>P</code> square annulus), or <strong><code>72</code></strong> beads (complete <code>P</code> annulus + <code>H</code> jacket; <code>96</code> across both head planes). Four <code>L=6</code> <code>P-P-P-H-H-H</code> hairpins (<code>24</code> beads) build the minimalist shaft. Any straight monomer track admits exact <strong>trimer reptation</strong>: <code>(4,2,0) &rarr; (5,2,0) &rarr; (5,3,0) &rarr; (5,3,1)</code> with all bonds in <code>B<sub>108</sub></code>.</td>
+                <td><span class="badge fail">KILL Candidate B</span></td>
+              </tr>
+              <tr>
+                <td><strong>Candidate C &mdash; Independent Patches</strong></td>
+                <td>Orienting <code>Z,X,Y</code> patches in <code>+z</code> directly supplies inline selection on a bare 3-bead trimer (<code>1/36</code> pair alignment), strengthening the short-chain bypass rather than requiring an extended fold.</td>
+                <td><span class="badge fail">KILL independent patches</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- APPENDIX B -->
+    <details class="app-drawer" id="app-b">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix B &middot; N0.1 Kernel Verification &amp; N0.6 Scale</span>
+          <span class="app-title">10<sup>6</sup> Oracle, Exact 2<sup>&minus;&Delta;U</sup> Boltzmann Ratios, Replay Caveat &amp; 64&sup3; Throughput</span>
+          <span class="app-sub">Un-audited raw Zig measurements from N0_RESULTS.md preparing for Astra&rsquo;s post-run audit.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <h3>1. <code>N0.1</code> Geometry, Exact Canonical Ratios &amp; Section V Checks</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Check (<code>N0.1</code>)</th>
+                <th>Measured Result</th>
+                <th>Target / Exact Theory</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td>Piercing &amp; Jam Unit Tests (<code>zig build test</code>)</td>
+                <td><code>P(2,2,1)</code> &amp; <code>P(3,1,0)</code> rejected (<code>error.BondPiercing</code>); <code>L6</code> loop <code>0/36</code> hops; kinked 16-mer prepared <code>U = &minus;80</code></td>
+                <td>Exact match to <code>R6_ASTRA_VERDICT.md</code> &sect;1.2 &amp; &sect;5.4</td>
+                <td><span class="badge pass">PASS</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Dense <code>16&sup3;</code> Oracle (<code>128</code> beads, <code>25%</code>, <code>10<sup>6</sup></code> proposals)</td>
+                <td><code>crossing_err = 0</code>, <code>overlap_err = 0</code>, <code>inv_err = 0</code></td>
+                <td><code>0 / 1,000,000</code></td>
+                <td><span class="badge pass">PASS</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Forced Inline S<sub>N</sub>2 Inverse (2 tight contacts)</td>
+                <td>Forward &amp; reverse exact <code>&Delta;U = &minus;16 + 8 + 8 = 0</code>; global <code>U: 4 &rarr; 4 &rarr; 4</code></td>
+                <td>Exact 1-to-1 inverse &amp; energy conservation</td>
+                <td><span class="badge pass">PASS</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Canonical Boltzmann Ratio 1: isolated <code>d&sup2;=4</code> pair (<code>E = &minus;2</code>)</td>
+                <td class="num"><strong>79.84%</strong> (50,000 toggles)</td>
+                <td class="num"><code>4 / 5 = 80.00%</code></td>
+                <td><span class="badge pass">PASS</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Canonical Boltzmann Ratio 2: +1 coop neighbor (<code>E = &minus;6</code>)</td>
+                <td class="num"><strong>98.40%</strong> (50,000 toggles)</td>
+                <td class="num"><code>64 / 65 = 98.46%</code></td>
+                <td><span class="badge pass">PASS</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Canonical Boltzmann Ratio 3: product-weakened (<code>c=1, E = +6</code>)</td>
+                <td class="num"><strong>1.49%</strong> (50,000 toggles)</td>
+                <td class="num"><code>1 / 65 = 1.54%</code></td>
+                <td><span class="badge pass">PASS</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Continuous <code>EnergyLedger</code> (<code>zero_temp = true</code>)</td>
+                <td>Hot quench <code>E: 0 &rarr; &minus;16</code>; cold complex <code>E: &minus;80 &rarr; &minus;80</code>; <code>continuous_ok = true</code></td>
+                <td>Monotonic non-increasing energy</td>
+                <td><span class="badge pass">PASS</span></td>
+              </tr>
+              <tr class="caution-row">
+                <td>Active Replay Hash (<code>ON == OFF == REPEAT</code>)</td>
+                <td><code>6aeaf2c3ea3a64d3</code> (<code>N0</code>) &amp; <code>f0f22057c6e6b301</code> (<code>N0-Stack</code>); <strong><code>exch = 5</code></strong> across 12 complexes / 1,500 MCS</td>
+                <td>Bit-exact hash PASS; event-starved vs. <code>&ge; 20</code> target</td>
+                <td><span class="badge warn">CAVEAT</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Replay event-starvation caveat:</strong> Although the replay hash matches bit-identically with observers on, off, and repeated, the fixture achieved only <code>5</code> inline S<sub>N</sub>2 exchanges (below the preregistered <code>&ge; 20</code> target) because untethered <code>F</code> diffuses away from <code>(&minus;2,0,0)</code> over roughly <code>80</code> legal <code>B<sub>108</sub></code> vectors around <code>A</code>, leaving exact inline alignment <code>d&sup2;(F,A)=4, d&sup2;(F,B)=16</code> rare (<code>~1%</code>).
+        </p>
+
+        <h3>2. <code>N0.6</code> Ecological-Scale Throughput (<code>64&sup3;</code>, <code>8,448</code> Beads = <code>25.78%</code>, Active Chemistry)</h3>
+        <p>
+          Material composition matches <code>R6_ASTRA_VERDICT.md</code> &sect;8 exactly: <code>256</code> <code>L=16</code> readers (<code>4,096</code> beads) + <code>256</code> activated left <code>8</code>-mers with <code>F</code> (<code>2,304</code> beads) + <code>256</code> right <code>8</code>-mers (<code>2,048</code> beads) = <code>8,448</code> beads in <code>64&sup3;</code> (<code>&phi; = 8 &times; 8,448 / 262,144 = 25.78125%</code>), single CPU core <code>ReleaseFast</code> with live contact toggles and S<sub>N</sub>2 exchange proposals enabled:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kernel Variant (<code>64&sup3;</code>, <code>8,448</code> beads)</th>
+                <th class="num">MCS / sec</th>
+                <th class="num">Attempted Hops / sec</th>
+                <th class="num">Hop Accept %</th>
+                <th class="num">100 &times; 16,384 MCS Wall Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td>Frozen <code>N0</code> (<code>stack = false</code>)</td>
+                <td class="num">3,394.0</td>
+                <td class="num">28.67M</td>
+                <td class="num">23.5%</td>
+                <td class="num"><strong>0.13 hr (8 min)</strong></td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Diagnostic <code>N0-Stack</code> (<code>stack = true</code>)</td>
+                <td class="num"><strong>3,418.6</strong></td>
+                <td class="num"><strong>28.88M</strong></td>
+                <td class="num"><strong>24.2%</strong></td>
+                <td class="num"><strong>0.13 hr (8 min)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- APPENDIX C -->
+    <details class="app-drawer" id="app-c">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix C &middot; N0.2 Crowded Mobility Series</span>
+          <span class="app-title">Complete 10-Row Mobility Comparison (stack=false vs. stack=true at 25.78% Crowding)</span>
+          <span class="app-sub">Multi-origin MSD across L=4..32 plus free, substrate-loaded, and product-loaded L16 readers in 32&sup3; (1,056 beads).</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <p>
+          Measured in <code>32&sup3;</code> at exact <code>25.78%</code> volume occupancy (<code>1,056</code> beads) using multi-origin center-of-mass MSD and pathwise first-passage tracking (percentage of chains never exceeding <code>2</code> voxels displacement). Pre-registered <code>N0.2</code> pass gate: crowded slowdown <code>&le; 2.0&times;</code> matched athermal <code>L=16</code> coils and <code>&lt; 2%</code> never exceeding <code>2</code> voxels.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Regime (<code>32&sup3;</code>, <code>25.78%</code>)</th>
+                <th class="num"><code>L</code></th>
+                <th class="num"><code>D(L)</code> (<code>stack=false</code>)</th>
+                <th class="num"><code>Bound/R</code> (<code>false</code>)</th>
+                <th class="num">Never&gt;2% (<code>false</code>)</th>
+                <th class="num"><code>D(L)</code> (<code>stack=true</code>)</th>
+                <th class="num"><code>Bound/R</code> (<code>true</code>)</th>
+                <th class="num">Never&gt;2% (<code>true</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Athermal inert</td><td class="num">4</td><td class="num">0.00710</td><td class="num">0.00</td><td class="num">0.0%</td><td class="num">0.00710</td><td class="num">0.00</td><td class="num">0.0%</td></tr>
+              <tr><td>Athermal inert</td><td class="num">8</td><td class="num">0.00267</td><td class="num">0.00</td><td class="num">0.0%</td><td class="num">0.00267</td><td class="num">0.00</td><td class="num">0.0%</td></tr>
+              <tr><td>Athermal inert</td><td class="num">12</td><td class="num">0.00164</td><td class="num">0.00</td><td class="num">0.0%</td><td class="num">0.00164</td><td class="num">0.00</td><td class="num">0.0%</td></tr>
+              <tr><td>Athermal inert (baseline)</td><td class="num">16</td><td class="num">0.00126</td><td class="num">0.00</td><td class="num">0.0%</td><td class="num">0.00126</td><td class="num">0.00</td><td class="num">0.0%</td></tr>
+              <tr><td>Athermal inert</td><td class="num">20</td><td class="num">0.00098</td><td class="num">0.00</td><td class="num">0.0%</td><td class="num">0.00098</td><td class="num">0.00</td><td class="num">0.0%</td></tr>
+              <tr><td>Athermal inert</td><td class="num">24</td><td class="num">0.00071</td><td class="num">0.00</td><td class="num">0.0%</td><td class="num">0.00071</td><td class="num">0.00</td><td class="num">0.0%</td></tr>
+              <tr><td>Athermal inert</td><td class="num">32</td><td class="num">0.00059</td><td class="num">0.00</td><td class="num">0.0%</td><td class="num">0.00059</td><td class="num">0.00</td><td class="num">0.0%</td></tr>
+              <tr><td>Free <code>L16</code> reader</td><td class="num">16</td><td class="num">0.00128</td><td class="num">0.00</td><td class="num">0.0%</td><td class="num">0.00128</td><td class="num">0.00</td><td class="num">0.0%</td></tr>
+              <tr class="highlight-row">
+                <td><strong>Sub-loaded <code>L16</code> reader</strong></td>
+                <td class="num">16</td>
+                <td class="num"><strong>0.00047</strong> (<code>2.69&times;</code>)</td>
+                <td class="num">5.68</td>
+                <td class="num"><strong>6.3%</strong></td>
+                <td class="num"><strong>0.00077</strong> (<code>1.64&times;</code>)</td>
+                <td class="num">2.51</td>
+                <td class="num"><strong>0.0%</strong></td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Prod-loaded <code>L16</code> reader</strong></td>
+                <td class="num">16</td>
+                <td class="num"><strong>0.00061</strong> (<code>2.07&times;</code>)</td>
+                <td class="num">4.61</td>
+                <td class="num"><strong>3.1%</strong></td>
+                <td class="num"><strong>0.00084</strong> (<code>1.50&times;</code>)</td>
+                <td class="num">2.14</td>
+                <td class="num"><strong>0.0%</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- APPENDIX D -->
+    <details class="app-drawer" id="app-d">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix D &middot; N0.3 &amp; N0.4 Competitive Bypass Suite</span>
+          <span class="app-title">Full 13-Arm Equal-Material Ligation Table (Frozen N0 vs. N0-Stack at e_coop=&minus;4)</span>
+          <span class="app-sub">32&sup3; box, 512 reader beads + 544 substrate beads (1,056 total), 50/50 target/decoy feed, 8 seeds &times; 32,768 MCS.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <p>
+          Every arm received exactly <code>512</code> reader beads (or inert replacement beads in the background control) plus <code>32</code> left 8-mers with <code>F</code> and <code>32</code> right 8-mers (50% exact target, 50% single-letter substitution decoys), averaged across <code>8</code> independent seeds over <code>32,768</code> MCS. Values show mean distinct target and decoy products formed (<code>T_form / D_form</code>) and persistently released (<code>T_rel / D_rel</code>, catalyst-free for <code>&ge; 200</code> consecutive MCS).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arm (<code>512</code> reader beads)</th>
+                <th class="num"><code>N0</code>: <code>T_form / D_form</code></th>
+                <th class="num"><code>N0</code>: <code>T_rel / D_rel</code></th>
+                <th class="num"><code>N0</code>: <code>Bound/R</code></th>
+                <th class="num"><code>N0-Stack</code>: <code>T_form / D_form</code></th>
+                <th class="num"><code>N0-Stack</code>: <code>T_rel / D_rel</code></th>
+                <th class="num"><code>N0-Stack</code>: <code>Bound/R</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="warn-row">
+                <td><strong><code>L16</code> target (random)</strong></td>
+                <td class="num">0.13 / 1.25</td>
+                <td class="num"><strong>0.00 / 0.00</strong></td>
+                <td class="num">6.97</td>
+                <td class="num">0.25 / 1.13</td>
+                <td class="num">0.25 / 1.00</td>
+                <td class="num">2.82</td>
+              </tr>
+              <tr>
+                <td><code>L16 ALT</code> (<code>C08</code> redirection)</td>
+                <td class="num">0.13 / 0.38</td>
+                <td class="num">0.00 / 0.00</td>
+                <td class="num">7.08</td>
+                <td class="num">0.13 / 1.13</td>
+                <td class="num">0.88 / 1.13</td>
+                <td class="num">2.69</td>
+              </tr>
+              <tr class="caution-row">
+                <td><strong><code>inert background</code></strong></td>
+                <td class="num"><strong>0.38 / 2.13</strong></td>
+                <td class="num"><strong>0.38 / 2.13</strong></td>
+                <td class="num">0.00</td>
+                <td class="num">0.38 / 2.13</td>
+                <td class="num">0.38 / 2.13</td>
+                <td class="num">0.00</td>
+              </tr>
+              <tr>
+                <td><code>170&times; L3</code> junction</td>
+                <td class="num">0.38 / 1.50</td>
+                <td class="num">0.25 / 1.38</td>
+                <td class="num">0.52</td>
+                <td class="num">0.38 / 0.50</td>
+                <td class="num">0.38 / 0.50</td>
+                <td class="num">0.29</td>
+              </tr>
+              <tr>
+                <td><code>128&times; L4</code> junction</td>
+                <td class="num">0.25 / 1.25</td>
+                <td class="num">0.25 / 0.75</td>
+                <td class="num">0.77</td>
+                <td class="num">0.50 / 2.13</td>
+                <td class="num">0.50 / 2.00</td>
+                <td class="num">0.43</td>
+              </tr>
+              <tr>
+                <td><code>64&times; L8</code> junction</td>
+                <td class="num">0.25 / 1.13</td>
+                <td class="num">0.25 / 0.88</td>
+                <td class="num">2.04</td>
+                <td class="num">0.50 / 1.25</td>
+                <td class="num">0.50 / 1.25</td>
+                <td class="num">0.94</td>
+              </tr>
+              <tr class="caution-row">
+                <td><strong><code>32+32 split 8+8</code></strong></td>
+                <td class="num">0.25 / 1.38</td>
+                <td class="num">0.00 / 0.00</td>
+                <td class="num">3.16</td>
+                <td class="num"><strong>0.75 / 1.50</strong></td>
+                <td class="num"><strong>0.75 / 1.50</strong></td>
+                <td class="num">1.51</td>
+              </tr>
+              <tr class="caution-row">
+                <td><strong><code>51&times; L10</code> junction</strong></td>
+                <td class="num"><strong>0.63 / 1.25</strong></td>
+                <td class="num">0.25 / 0.63</td>
+                <td class="num">3.27</td>
+                <td class="num">0.63 / 1.50</td>
+                <td class="num">0.63 / 1.38</td>
+                <td class="num">1.57</td>
+              </tr>
+              <tr>
+                <td><code>32&times; periodic p=4</code></td>
+                <td class="num">0.50 / 0.50</td>
+                <td class="num">0.13 / 0.00</td>
+                <td class="num">4.82</td>
+                <td class="num">0.50 / 2.00</td>
+                <td class="num">0.50 / 1.88</td>
+                <td class="num">1.35</td>
+              </tr>
+              <tr>
+                <td><code>32&times; shuffled L16</code></td>
+                <td class="num">0.25 / 2.13</td>
+                <td class="num">0.00 / 0.38</td>
+                <td class="num"><strong>6.53</strong></td>
+                <td class="num">0.38 / 1.38</td>
+                <td class="num">0.38 / 1.38</td>
+                <td class="num">1.73</td>
+              </tr>
+              <tr>
+                <td><code>32&times; distal-KO L16</code></td>
+                <td class="num">0.13 / 1.13</td>
+                <td class="num">0.00 / 0.63</td>
+                <td class="num">4.52</td>
+                <td class="num">0.13 / 2.00</td>
+                <td class="num">0.13 / 1.75</td>
+                <td class="num">1.62</td>
+              </tr>
+              <tr>
+                <td><code>diag: no_coop (0)</code></td>
+                <td class="num">0.50 / 2.13</td>
+                <td class="num">0.38 / 2.13</td>
+                <td class="num">1.10</td>
+                <td class="num">0.50 / 2.13</td>
+                <td class="num">0.38 / 2.13</td>
+                <td class="num">1.10</td>
+              </tr>
+              <tr>
+                <td><code>diag: no_release (0)</code></td>
+                <td class="num">0.25 / 1.75</td>
+                <td class="num">0.00 / 0.13</td>
+                <td class="num">7.17</td>
+                <td class="num">0.63 / 1.88</td>
+                <td class="num">0.38 / 1.50</td>
+                <td class="num">2.93</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- APPENDIX E -->
+    <details class="app-drawer" id="app-e">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix E &middot; N0.5 Release, Phase-Boundary Sweep &amp; Raw Files</span>
+          <span class="app-title">Exact n0_sweep Table Across 6.75 Bits/bp, Zig CLI Commands &amp; All 7 Source Docs</span>
+          <span class="app-sub">Prepared 16-mer duplex unpeeling vs. outer-arm trapping across 6.0, 7.0, and 8.0 bits/bp plus verbatim markdown downloads.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <h3>1. <code>N0.5</code> Release Controls &amp; <code>n0_sweep</code> Phase Boundary (<code>stack = true</code>)</h3>
+        <p>
+          Prepared 16-mer duplex release runs over <code>16,384</code> MCS (<code>24</code> seeds at <code>6.0</code> b/bp, <code>12</code> seeds each at <code>7.0</code> and <code>8.0</code> b/bp, plus <code>12</code>-seed <code>e_release = 0</code> controls). Competitive binding and ligation runs at <code>7.0</code> and <code>8.0</code> b/bp use <code>4</code> seeds &times; <code>32,768</code> MCS in <code>32&sup3;</code>. Frozen <code>N0</code> (<code>stack=false, e_coop=&minus;4, e_rel=+8</code>) gave <code>24/24</code> central open (<code>med = 160</code> MCS vs. <code>13,610</code> ctrl), <code>20/24</code> (<code>83.3%</code>) persistent release, and <code>1.04/16</code> end contacts (vs. <code>1/12</code>, <code>6.25/16</code> ctrl).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Binding Strength (<code>stack=true</code>)</th>
+                <th class="num"><code>N0.5</code> Central Open</th>
+                <th class="num"><code>N0.5</code> Persistent Release</th>
+                <th class="num"><code>N0.5</code> End Contacts</th>
+                <th class="num"><code>N0.3</code> Target <code>Bound/R</code></th>
+                <th class="num"><code>N0.3</code> Shuffled <code>Bound/R</code></th>
+                <th class="num"><code>L16</code> <code>T_form / T_rel</code></th>
+                <th class="num">Inert <code>T_form / T_rel</code></th>
+                <th class="num"><code>L10</code> / <code>8+8</code> <code>T_form / T_rel</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong><code>6.0</code> b/bp</strong> (<code>e_coop=&minus;4, e_rel=+8</code>)</td>
+                <td class="num">24/24 (160 MCS)</td>
+                <td class="num"><strong>22/24 (91.7%)</strong></td>
+                <td class="num">0.33 / 16</td>
+                <td class="num">2.82</td>
+                <td class="num">1.73</td>
+                <td class="num">0.25 / 0.25</td>
+                <td class="num">0.38 / 0.38</td>
+                <td class="num">0.75 / 0.75</td>
+              </tr>
+              <tr class="caution-row">
+                <td><strong><code>7.0</code> b/bp</strong> (<code>e_coop=&minus;5, e_rel=+9</code>)</td>
+                <td class="num">12/12</td>
+                <td class="num"><strong>2/12 (16.7%)</strong></td>
+                <td class="num">7.17 / 16</td>
+                <td class="num"><strong>5.93</strong></td>
+                <td class="num">2.90</td>
+                <td class="num">0.00 / 0.00</td>
+                <td class="num">0.25 / 0.25</td>
+                <td class="num">0.75 / 0.75</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong><code>8.0</code> b/bp</strong> (<code>e_coop=&minus;6, e_rel=+10</code>)</td>
+                <td class="num">12/12</td>
+                <td class="num"><strong>0/12 (0.0%)</strong></td>
+                <td class="num"><strong>13.42 / 16</strong></td>
+                <td class="num"><strong>7.75</strong></td>
+                <td class="num">4.13</td>
+                <td class="num">0.25 / 0.00</td>
+                <td class="num">0.25 / 0.25</td>
+                <td class="num">0.75 / 0.50</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <em>Control note at <code>6.0</code> b/bp (<code>stack=true, e_release=0</code>):</em> Only <code>4/12</code> (<code>33.3%</code>) reached persistent release with <code>5.75/16</code> surviving end contacts, confirming that the <code>+8/+8</code> central weakening drives the jump to <code>91.7%</code> release when the outer arms sit below the <code>6.75</code>-bit/bp locking threshold.
+        </p>
+
+        <h3>2. Exact Zig CLI Reproduction Commands</h3>
+        <pre class="repro-pre">cd olive
+zig build test
+zig build -Doptimize=ReleaseFast
+./zig-out/bin/olive run n_coop_reader n0
+./zig-out/bin/olive run n_coop_reader n0_stack
+./zig-out/bin/olive run n_coop_reader n0_sweep</pre>
+
+        <h3>3. Verbatim Round 6 Source Documents</h3>
+        <div class="download-grid">
+          <a class="dl-card" href="data/M0_PLAN.md">
+            <div class="dl-name">M0_PLAN.md</div>
+            <div class="dl-desc">Proposal M (Steric-Clamp 3D) frozen Stage-0 specification, Hamiltonian, and bypass suite.</div>
+          </a>
+          <a class="dl-card" href="data/M0_ASTRA_AUDIT.md">
+            <div class="dl-name">M0_ASTRA_AUDIT.md</div>
+            <div class="dl-desc">Astra Stage-0 NO-GO audit: lattice pinning, 7-bead wall, 1,097&times; repulsion backfire, and buried Cup20.</div>
+          </a>
+          <a class="dl-card" href="data/R6_DESIGN_OPTIONS.md">
+            <div class="dl-name">R6_DESIGN_OPTIONS.md</div>
+            <div class="dl-desc">Round 6 architecture selection memo comparing Candidates A (4-site ligase), B (porin), and C (allostery).</div>
+          </a>
+          <a class="dl-card" href="data/R6_ASTRA_VERDICT.md">
+            <div class="dl-name">R6_ASTRA_VERDICT.md</div>
+            <div class="dl-desc">Astra Stage-0 verdict killing A/B/patches (U4, L6 jam, trimer reptation) and specifying Coop-Reader 16 (N0).</div>
+          </a>
+          <a class="dl-card" href="data/BRIEF.md">
+            <div class="dl-name">BRIEF.md</div>
+            <div class="dl-desc">Proposal N (Coop-Reader 16) compact implementation brief and frozen N0.1&ndash;N0.6 pre-screen gates.</div>
+          </a>
+          <a class="dl-card" href="data/N0_RESULTS.md">
+            <div class="dl-name">N0_RESULTS.md</div>
+            <div class="dl-desc">Full empirical results for frozen N0, N0-Stack, and the n0_sweep 6.75-bit/bp phase boundary.</div>
+          </a>
+          <a class="dl-card" href="data/FINDINGS.md">
+            <div class="dl-name">FINDINGS.md</div>
+            <div class="dl-desc">Concise summary scorecard and reusable 3D BFM learnings from Proposal N.</div>
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <footer>
+      <span><a href="../">&larr; Back to Olive Proposal Ledger</a> &nbsp;&middot;&nbsp; <a href="../voxel-fold/">&larr; Previous: Voxel-Fold (H0)</a></span>
+      <span>Olive Workbench &middot; Zig 0.17.1 &middot; Round 6 (Proposals M &amp; N)</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('themeToggle');
+      function isDark() {
+        var attr = document.documentElement.getAttribute('data-theme');
+        if (attr === 'dark') return true;
+        if (attr === 'light') return false;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function syncThemeBtn() {
+        toggle.textContent = isDark() ? 'Light mode' : 'Dark mode';
+      }
+      syncThemeBtn();
+      toggle.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+        syncThemeBtn();
+      });
+
+      var drawers = Array.prototype.slice.call(document.querySelectorAll('.app-drawer'));
+      function syncDrawerLabels() {
+        drawers.forEach(function (d) {
+          var badge = d.querySelector('.app-toggle');
+          if (badge) badge.textContent = d.open ? 'Collapse \u2191' : 'Expand \u2193';
+        });
+      }
+      drawers.forEach(function (d) { d.addEventListener('toggle', syncDrawerLabels); });
+      document.getElementById('expandAllApp').addEventListener('click', function () {
+        drawers.forEach(function (d) { d.open = true; });
+        syncDrawerLabels();
+      });
+      document.getElementById('collapseAllApp').addEventListener('click', function () {
+        drawers.forEach(function (d) { d.open = false; });
+        syncDrawerLabels();
+      });
+      function openHashDrawer() {
+        var id = window.location.hash.replace(/^#/, '');
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (!target) return;
+        var parentDrawer = target.closest('.app-drawer');
+        if (parentDrawer) parentDrawer.open = true;
+        if (target.classList && target.classList.contains('app-drawer')) target.open = true;
+        syncDrawerLabels();
+      }
+      window.addEventListener('hashchange', openHashDrawer);
+      openHashDrawer();
+
+      // ------------------------------------------------------------------
+      // Interactive Round 6 Exhibit (3 Views: Phase Cliff / Mobility / Bypass)
+      // ------------------------------------------------------------------
+      var canvas = document.getElementById('r6Canvas');
+      var ctx = canvas.getContext('2d');
+      var statsEl = document.getElementById('r6Stats');
+      var mode = 'cliff';
+
+      var CLIFF_PTS = [
+        { b: 6.0, rel: 91.7, endC: 0.33, tgtB: 2.82, shufB: 1.73, label: '6.0 b/bp (e_coop=-4)' },
+        { b: 7.0, rel: 16.7, endC: 7.17, tgtB: 5.93, shufB: 2.90, label: '7.0 b/bp (e_coop=-5)' },
+        { b: 8.0, rel: 0.0,  endC: 13.42, tgtB: 7.75, shufB: 4.13, label: '8.0 b/bp (e_coop=-6)' }
+      ];
+
+      var MOB_ROUSE = [
+        { L: 4, D: 0.00710 },
+        { L: 8, D: 0.00267 },
+        { L: 12, D: 0.00164 },
+        { L: 16, D: 0.00126 },
+        { L: 20, D: 0.00098 },
+        { L: 24, D: 0.00071 },
+        { L: 32, D: 0.00059 }
+      ];
+
+      var MOB_L16_BARS = [
+        { name: 'Free L16 reader', D: 0.00128, ratio: '0.98x', stuck: '0.0%', col: '#6db3e8' },
+        { name: 'Athermal inert L16', D: 0.00126, ratio: '1.00x', stuck: '0.0%', col: '#4a95d1' },
+        { name: 'N0-Stack Prod-loaded', D: 0.00084, ratio: '1.50x', stuck: '0.0%', col: '#52c184' },
+        { name: 'N0-Stack Sub-loaded', D: 0.00077, ratio: '1.64x', stuck: '0.0%', col: '#38d9a9' },
+        { name: 'Frozen N0 Prod-loaded', D: 0.00061, ratio: '2.07x', stuck: '3.1%', col: '#e2a447' },
+        { name: 'Frozen N0 Sub-loaded', D: 0.00047, ratio: '2.69x', stuck: '6.3%', col: '#e2786f' }
+      ];
+
+      var COMPETE_ARMS = [
+        { name: '32+32 split 8+8 (Stack 6b)', form: 0.75, rel: 0.75, role: 'bypass' },
+        { name: '51x L10 junction (Stack 6b)', form: 0.63, rel: 0.63, role: 'bypass' },
+        { name: 'L10 / 8+8 (Stack 7b)', form: 0.75, rel: 0.75, role: 'bypass' },
+        { name: '32x periodic p=4 (Stack 6b)', form: 0.50, rel: 0.50, role: 'bypass' },
+        { name: 'Inert background (0 reader)', form: 0.38, rel: 0.38, role: 'ctrl' },
+        { name: 'L16 Target (Stack 6.0 b/bp)', form: 0.25, rel: 0.25, role: 'l16' },
+        { name: 'L16 Target (Stack 8.0 b/bp)', form: 0.25, rel: 0.00, role: 'l16' },
+        { name: 'L16 Target (Frozen N0 Velcro)', form: 0.13, rel: 0.00, role: 'l16' },
+        { name: 'L16 Target (Stack 7.0 b/bp)', form: 0.00, rel: 0.00, role: 'l16' }
+      ];
+
+      function drawRoundRect(x, y, w, h, r) {
+        if (ctx.roundRect) {
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, r);
+          ctx.fill();
+        } else {
+          ctx.fillRect(x, y, w, h);
+        }
+      }
+
+      function drawCliff() {
+        var W = canvas.width, H = canvas.height;
+        var padL = 74, padR = 86, padT = 52, padB = 56;
+        var pw = W - padL - padR, ph = H - padT - padB;
+
+        function sx(b) { return padL + ((b - 5.65) / (8.35 - 5.65)) * pw; }
+        function syPct(p) { return padT + ph - (p / 100) * ph; }
+        function syBind(c) { return padT + ph - (c / 10) * ph; }
+
+        var xCliff = sx(6.75);
+
+        // Shaded regions left/right of 6.75 bits/bp
+        ctx.fillStyle = 'rgba(109, 179, 232, 0.07)';
+        ctx.fillRect(padL, padT, xCliff - padL, ph);
+        ctx.fillStyle = 'rgba(226, 120, 111, 0.09)';
+        ctx.fillRect(xCliff, padT, padL + pw - xCliff, ph);
+
+        // Title
+        ctx.font = 'bold 11.5px monospace';
+        ctx.fillStyle = '#9cccf0';
+        ctx.textAlign = 'left';
+        ctx.fillText('3D BFM MELTING-vs-RELEASE PHASE CLIFF (N0-STACK: n0_sweep ACROSS log2(108) = 6.75 BITS/BP)', 16, 22);
+
+        // Legend row
+        ctx.font = '11px sans-serif';
+        ctx.fillStyle = '#52c184'; ctx.fillRect(padL, 31, 11, 10);
+        ctx.fillStyle = '#e6e2d8'; ctx.fillText('N0.5 Persistent Release % (left axis)', padL + 16, 40);
+        ctx.fillStyle = '#6db3e8'; ctx.fillRect(padL + 236, 31, 11, 10);
+        ctx.fillStyle = '#e6e2d8'; ctx.fillText('N0.3 Target Bound/R (right axis)', padL + 252, 40);
+        ctx.fillStyle = '#9aa2ad'; ctx.fillRect(padL + 454, 31, 11, 10);
+        ctx.fillStyle = '#9aa2ad'; ctx.fillText('Shuffled Bound/R (right)', padL + 470, 40);
+
+        // Horizontal gridlines & dual axes
+        [0, 25, 50, 75, 100].forEach(function (pct) {
+          var y = syPct(pct);
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y); ctx.stroke();
+
+          ctx.fillStyle = '#52c184'; ctx.font = '10.5px monospace'; ctx.textAlign = 'right';
+          ctx.fillText(pct + '%', padL - 10, y + 4);
+
+          ctx.fillStyle = '#6db3e8'; ctx.textAlign = 'left';
+          ctx.fillText((pct / 10).toFixed(1) + '/16', padL + pw + 10, y + 4);
+        });
+
+        // Axis border lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph);
+        ctx.stroke();
+
+        // Vertical dashed 6.75 bits/bp line
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = '#e2a447';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(xCliff, padT); ctx.lineTo(xCliff, padT + ph); ctx.stroke();
+        ctx.restore();
+
+        // Zone labels
+        ctx.font = 'bold 10.5px monospace';
+        ctx.fillStyle = '#9cccf0'; ctx.textAlign = 'center';
+        ctx.fillText('MELTED ZONE (< 6.75 b/bp)', (padL + xCliff) / 2, padT + 18);
+        ctx.fillStyle = '#e2786f';
+        ctx.fillText('OUTER-ARM TRAPPED ZONE (> 6.75 b/bp)', (xCliff + padL + pw) / 2, padT + 18);
+        ctx.fillStyle = '#f2c063';
+        ctx.fillText('log2(108) = 6.75 bits/bp', xCliff, padT + ph + 38);
+
+        // X-axis ticks
+        CLIFF_PTS.forEach(function (p) {
+          var x = sx(p.b);
+          ctx.fillStyle = '#e6e2d8'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(p.b.toFixed(1) + ' b/bp', x, padT + ph + 19);
+        });
+
+        // Shuffled Bound/R dashed curve
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#8b95a5';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        CLIFF_PTS.forEach(function (p, i) {
+          var x = sx(p.b), y = syBind(p.shufB);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        // Target Bound/R curve
+        ctx.strokeStyle = '#6db3e8';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        CLIFF_PTS.forEach(function (p, i) {
+          var x = sx(p.b), y = syBind(p.tgtB);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Release % curve
+        ctx.strokeStyle = '#52c184';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        CLIFF_PTS.forEach(function (p, i) {
+          var x = sx(p.b), y = syPct(p.rel);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Dots & value labels
+        CLIFF_PTS.forEach(function (p) {
+          var x = sx(p.b);
+
+          // Shuffled dot
+          var ys = syBind(p.shufB);
+          ctx.fillStyle = '#8b95a5';
+          ctx.beginPath(); ctx.arc(x, ys, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#9aa2ad'; ctx.font = '10px monospace'; ctx.textAlign = 'left';
+          ctx.fillText(p.shufB.toFixed(2) + ' shuf', x + 9, ys + 13);
+
+          // Target dot
+          var yt = syBind(p.tgtB);
+          ctx.fillStyle = '#6db3e8';
+          ctx.beginPath(); ctx.arc(x, yt, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = '#9cccf0'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(p.tgtB.toFixed(2) + '/16', x, yt - 11);
+
+          // Release dot
+          var yr = syPct(p.rel);
+          ctx.fillStyle = p.rel > 50 ? '#52c184' : '#e2786f';
+          ctx.beginPath(); ctx.arc(x, yr, 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = p.rel > 50 ? '#74d6a2' : '#f09189';
+          ctx.font = 'bold 11px monospace';
+          ctx.textAlign = p.b === 8.0 ? 'right' : 'left';
+          var rxOff = p.b === 8.0 ? -12 : 11;
+          var ryOff = p.b === 8.0 ? -10 : (p.b === 6.0 ? 5 : -8);
+          ctx.fillText(p.rel.toFixed(1) + '% rel (' + p.endC.toFixed(2) + ' end)', x + rxOff, yr + ryOff);
+        });
+
+        statsEl.innerHTML =
+          '<div class="kv-item"><div class="kv-k">Entropy Threshold</div><div class="kv-v" style="color:var(--amber)">log<sub>2</sub>(108) = 6.75 b/bp</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Release (6 &rarr; 7 &rarr; 8 b)</div><div class="kv-v" style="color:var(--crimson)">91.7% &rarr; 16.7% &rarr; 0.0%</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Target Bound/R</div><div class="kv-v" style="color:var(--accent)">2.82 &rarr; 5.93 &rarr; 7.75</div></div>' +
+          '<div class="kv-item"><div class="kv-k">End Contacts (8 b/bp)</div><div class="kv-v" style="color:var(--crimson)">13.42 / 16 locked</div></div>';
+      }
+
+      function drawMobility() {
+        var W = canvas.width, H = canvas.height;
+        ctx.font = 'bold 11.5px monospace';
+        ctx.fillStyle = '#9cccf0';
+        ctx.textAlign = 'left';
+        ctx.fillText('N0.2 CROWDED MOBILITY (32^3, 25.78% OCCUPANCY): ATHERMAL ROUSE CURVE vs. VELCRO / STACKING', 16, 22);
+
+        // Left sub-panel: Athermal L=4..32 log-log Rouse curve
+        var lx0 = 58, ly0 = 52, lpw = 278, lph = 236;
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.strokeRect(lx0, ly0, lpw, lph);
+
+        ctx.fillStyle = '#e6e2d8'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('ATHERMAL ROUSE D(L), L=4..32', lx0 + lpw / 2, ly0 - 9);
+
+        var minX = Math.log10(3.5), maxX = Math.log10(38);
+        var minY = Math.log10(0.0004), maxY = Math.log10(0.01);
+        function sxL(L) { return lx0 + ((Math.log10(L) - minX) / (maxX - minX)) * lpw; }
+        function syD(D) { return ly0 + lph - ((Math.log10(D) - minY) / (maxY - minY)) * lph; }
+
+        [0.0005, 0.001, 0.002, 0.005, 0.01].forEach(function (dv) {
+          var y = syD(dv);
+          ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+          ctx.beginPath(); ctx.moveTo(lx0, y); ctx.lineTo(lx0 + lpw, y); ctx.stroke();
+          ctx.fillStyle = '#8b95a5'; ctx.font = '9.5px monospace'; ctx.textAlign = 'right';
+          ctx.fillText(dv.toFixed(4), lx0 - 6, y + 3);
+        });
+        [4, 8, 16, 32].forEach(function (lv) {
+          var x = sxL(lv);
+          ctx.fillStyle = '#8b95a5'; ctx.font = '9.5px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('L=' + lv, x, ly0 + lph + 15);
+        });
+
+        ctx.strokeStyle = '#6db3e8'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        MOB_ROUSE.forEach(function (p, i) {
+          var x = sxL(p.L), y = syD(p.D);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        MOB_ROUSE.forEach(function (p) {
+          var x = sxL(p.L), y = syD(p.D);
+          ctx.fillStyle = p.L === 16 ? '#52c184' : '#6db3e8';
+          ctx.beginPath(); ctx.arc(x, y, p.L === 16 ? 5.5 : 4, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2; ctx.stroke();
+        });
+
+        // Overlay N0-Stack & N0-Velcro points at L=16
+        var x16 = sxL(16);
+        var yStack = syD(0.00077), yVelcro = syD(0.00047);
+        ctx.fillStyle = '#38d9a9';
+        ctx.beginPath(); ctx.arc(x16, yStack, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e2786f';
+        ctx.beginPath(); ctx.arc(x16, yVelcro, 5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.font = '9.5px monospace'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#74d6a2'; ctx.fillText('Stack 1.64x', x16 + 8, yStack + 3);
+        ctx.fillStyle = '#f09189'; ctx.fillText('Velcro 2.69x', x16 + 8, yVelcro + 3);
+
+        // Right sub-panel: Horizontal bars for L=16 regimes
+        var rx0 = 514, ry0 = 52, rpw = 196, rph = 248;
+        ctx.fillStyle = '#e6e2d8'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'left';
+        ctx.fillText('L=16 READERS AT 25.78% CROWDING (D & STUCK %)', rx0 - 110, ry0 - 9);
+
+        var maxD = 0.00145;
+        var step = rph / MOB_L16_BARS.length;
+        // 2x slowdown gate line (D = 0.00063)
+        var xGate = rx0 + (0.00063 / maxD) * rpw;
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = '#e2a447';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(xGate, ry0); ctx.lineTo(xGate, ry0 + rph); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#e2a447'; ctx.font = '9.5px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('2.0x gate', xGate, ry0 + rph + 15);
+
+        MOB_L16_BARS.forEach(function (b, idx) {
+          var y = ry0 + idx * step + 7;
+          var bh = 22;
+          var bw = Math.max(4, (b.D / maxD) * rpw);
+
+          ctx.fillStyle = '#e6e2d8'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+          ctx.fillText(b.name, rx0 - 10, y + 15);
+
+          ctx.fillStyle = b.col;
+          drawRoundRect(rx0, y, bw, bh, 4);
+
+          ctx.fillStyle = '#f3efe6'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'left';
+          ctx.fillText(b.D.toFixed(5) + ' (' + b.ratio + ', ' + b.stuck + ')', rx0 + bw + 7, y + 15);
+        });
+
+        statsEl.innerHTML =
+          '<div class="kv-item"><div class="kv-k">Frozen N0 Velcro</div><div class="kv-v" style="color:var(--crimson)">2.69&times; slower &middot; 6.3% stuck</div></div>' +
+          '<div class="kv-item"><div class="kv-k">N0-Stack Sub-Loaded</div><div class="kv-v" style="color:var(--emerald)">1.64&times; slower &middot; 0.0% stuck</div></div>' +
+          '<div class="kv-item"><div class="kv-k">N0-Stack Prod-Loaded</div><div class="kv-v" style="color:var(--emerald)">1.50&times; slower &middot; 0.0% stuck</div></div>' +
+          '<div class="kv-item"><div class="kv-k">64&sup3; Kernel Speed</div><div class="kv-v" style="color:var(--accent)">3,419 MCS/s (28.9M/s)</div></div>';
+      }
+
+      function drawCompete() {
+        var W = canvas.width, H = canvas.height;
+        var padL = 236, padR = 132, padT = 50, padB = 34;
+        var pw = W - padL - padR, ph = H - padT - padB;
+        var step = ph / COMPETE_ARMS.length;
+        var maxV = 0.85;
+
+        ctx.font = 'bold 11.5px monospace';
+        ctx.fillStyle = '#9cccf0';
+        ctx.textAlign = 'left';
+        ctx.fillText('N0.3 COMPETITIVE TARGET LIGATION PER SEED (32^3, 512 READER BEADS, 32,768 MCS)', 16, 22);
+
+        // Legend
+        ctx.font = '11px sans-serif';
+        ctx.fillStyle = '#e2a447'; ctx.fillRect(padL, 30, 11, 9);
+        ctx.fillStyle = '#e6e2d8'; ctx.fillText('Target Formed (T_form)', padL + 16, 39);
+        ctx.fillStyle = '#52c184'; ctx.fillRect(padL + 168, 30, 11, 9);
+        ctx.fillStyle = '#e6e2d8'; ctx.fillText('Persistently Released (T_rel)', padL + 184, 39);
+        ctx.fillStyle = '#e2786f'; ctx.fillRect(padL + 364, 30, 11, 9);
+        ctx.fillStyle = '#e6e2d8'; ctx.fillText('L16 Reader (beaten across all regimes)', padL + 380, 39);
+
+        // Grid ticks
+        [0, 0.25, 0.50, 0.75].forEach(function (v) {
+          var gx = padL + (v / maxV) * pw;
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.beginPath(); ctx.moveTo(gx, padT - 4); ctx.lineTo(gx, H - padB); ctx.stroke();
+          ctx.fillStyle = '#8b95a5'; ctx.font = '10px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(v.toFixed(2), gx, H - 12);
+        });
+
+        // Inert reference vertical dashed line at 0.38
+        var xInert = padL + (0.38 / maxV) * pw;
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#9aa2ad';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(xInert, padT - 4); ctx.lineTo(xInert, H - padB); ctx.stroke();
+        ctx.restore();
+
+        COMPETE_ARMS.forEach(function (a, idx) {
+          var y0 = padT + idx * step + 3;
+          var bh = 9;
+
+          ctx.fillStyle = a.role === 'l16' ? '#f09189' : (a.role === 'ctrl' ? '#9cccf0' : '#e6e2d8');
+          ctx.font = (a.role === 'l16' ? 'bold ' : '') + '11px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(a.name, padL - 10, y0 + 13);
+
+          var fw = Math.max(a.form > 0 ? 4 : 2, (a.form / maxV) * pw);
+          ctx.fillStyle = a.role === 'l16' ? '#e2786f' : '#e2a447';
+          drawRoundRect(padL, y0, fw, bh, 3);
+
+          var rw = Math.max(a.rel > 0 ? 4 : 2, (a.rel / maxV) * pw);
+          ctx.fillStyle = a.role === 'l16' ? '#c94038' : (a.role === 'ctrl' ? '#6db3e8' : '#52c184');
+          drawRoundRect(padL, y0 + bh + 2, rw, bh, 3);
+
+          ctx.fillStyle = '#e6e2d8'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'left';
+          var xTxt = padL + Math.max(fw, rw) + 8;
+          ctx.fillText(a.form.toFixed(2) + ' / ' + a.rel.toFixed(2) + ' rel', xTxt, y0 + 13);
+        });
+
+        statsEl.innerHTML =
+          '<div class="kv-item"><div class="kv-k">L16 Target (All Regimes)</div><div class="kv-v" style="color:var(--crimson)">0.00&ndash;0.25 T_form</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Inert Background</div><div class="kv-v" style="color:var(--accent)">0.38 / 0.38 rel</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Split 8+8 &amp; L10</div><div class="kv-v" style="color:var(--amber)">0.75 / 0.75 rel</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Untethered F Replay</div><div class="kv-v" style="color:var(--crimson)">5 exch / 12 cmplx / 1.5k</div></div>';
+      }
+
+      function render() {
+        ctx.fillStyle = '#11161f';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (mode === 'cliff') drawCliff();
+        else if (mode === 'mobility') drawMobility();
+        else drawCompete();
+      }
+
+      document.getElementById('r6ChartMode').addEventListener('click', function (e) {
+        if (!e.target.dataset.mode) return;
+        mode = e.target.dataset.mode;
+        Array.prototype.forEach.call(this.children, function (b) {
+          b.classList.toggle('active', b.dataset.mode === mode);
+        });
+        render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

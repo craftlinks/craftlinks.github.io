@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Project Olive research ledger: fourteen open-ended Artificial Life substrate proposals, plain-English field guide to recurring physics traps, adversarial audits, and Zig MVP simulation reports." />
+  <meta name="description" content="Project Olive research ledger: sixteen open-ended Artificial Life substrate proposals across Rounds 1–6, plain-English field guide to recurring physics traps, adversarial audits, and Zig MVP simulation reports." />
   <link rel="icon" type="image/svg+xml" href="../alabs.svg" />
-  <title>The Olive Substrate Ledger — 14 Proposals &amp; Empirical Audits | CraftLinks</title>
+  <title>The Olive Substrate Ledger — 16 Proposals &amp; Empirical Audits | CraftLinks</title>
   <script>
     (function () {
       try {
@@ -61,10 +61,10 @@
 
 <main class="page">
   <header class="hero">
-    <span class="kicker">Project Olive &middot; Design-by-Elimination Ledger &middot; Rounds 1&ndash;5</span>
+    <span class="kicker">Project Olive &middot; Design-by-Elimination Ledger &middot; Rounds 1&ndash;6</span>
     <h1>The Olive Substrate Ledger</h1>
     <p class="deck">
-      Fourteen candidate Artificial Life worlds designed, stress-tested on paper against hard physical
+      Sixteen candidate Artificial Life worlds designed, stress-tested on paper against hard physical
       constraints, and systematically tested in minimal Zig simulations with independent audits to see
       which predictions hold in code.
     </p>
@@ -79,19 +79,19 @@
 
   <section class="stats-grid" aria-label="Ledger summary statistics">
     <div class="stat-card">
-      <div class="stat-val accent">14</div>
+      <div class="stat-val accent">16</div>
       <div class="stat-label">Proposals Audited</div>
-      <div class="stat-sub">A&ndash;L + <code>PROPOSAL-G.md</code> + G3</div>
+      <div class="stat-sub">A&ndash;N + <code>PROPOSAL-G.md</code> + G3</div>
     </div>
     <div class="stat-card">
-      <div class="stat-val crimson">14 / 14</div>
+      <div class="stat-val crimson">16 / 16</div>
       <div class="stat-label">Falsified / On Hold</div>
-      <div class="stat-sub">6 tested in Zig (D, F, H, J, G-Ext, G3)</div>
+      <div class="stat-sub">7 tested in Zig (D, F, H, J, G-Ext, G3, N)</div>
     </div>
     <div class="stat-card">
       <div class="stat-val emerald">6.5 / 10</div>
       <div class="stat-label">Peak Novelty</div>
-      <div class="stat-sub">Proposals D, H, J, G-Ext &amp; G3</div>
+      <div class="stat-sub">Proposals D, H, J, G-Ext, G3 &amp; N</div>
     </div>
     <div class="stat-card">
       <div class="stat-val">C01&ndash;C14</div>
@@ -106,7 +106,7 @@
     <p>
       Artificial Life draws from polymer physics, thermodynamics, and theoretical biology, so audits
       rapidly accumulate dense vocabulary. Here are the twelve concepts that keep reappearing across
-      all thirteen proposals, defined plainly before you dive in.
+      all sixteen proposals, defined plainly before you dive in.
     </p>
 
     <div class="guide-group">
@@ -187,12 +187,13 @@
     </p>
 
     <div class="filter-bar" role="group" aria-label="Filter proposals by round">
-      <button type="button" class="filter-pill active" data-filter="all">All (14)</button>
+      <button type="button" class="filter-pill active" data-filter="all">All (16)</button>
       <button type="button" class="filter-pill" data-filter="r1">Round 1 &middot; A&ndash;C</button>
       <button type="button" class="filter-pill" data-filter="r2">Round 2 &middot; D&ndash;F</button>
       <button type="button" class="filter-pill" data-filter="r3">Round 3 &middot; G&ndash;I</button>
       <button type="button" class="filter-pill" data-filter="r4">Round 4 &middot; J&ndash;L &amp; G-Ext</button>
       <button type="button" class="filter-pill" data-filter="r5">Round 5 &middot; G3</button>
+      <button type="button" class="filter-pill" data-filter="r6">Round 6 &middot; M &amp; N</button>
     </div>
 
     <div class="table-wrap">
@@ -319,6 +320,22 @@
             <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
             <td><span class="badge badge-kill">Pivot at R3.0</span><br /><a href="allosteric-lattice/" class="score-report-link" onclick="event.stopPropagation()">Visual Guide &rarr;</a></td>
             <td>6-block <code>A&ndash;C&ndash;B&ndash;B&ndash;C&ndash;A</code> flank ring beat extended <code>W20</code> by <code>9.2&times;</code> per block fixed (<code>76.8%</code> vs. <code>26.7%</code>), and unpinning every block collapsed <code>W20</code> to <code>0.80%</code> joins and <code>0/500</code> escaped products.</td>
+          </tr>
+          <tr class="clickable-row" data-round="r6" data-target="prop-m">
+            <td><strong>M</strong></td>
+            <td><strong>3D BFM Steric Clamp</strong><br /><em>&ldquo;Steric-Clamp 3D&rdquo;</em></td>
+            <td><span class="badge badge-round">R6</span></td>
+            <td class="score-cell">5.5 / 10<span class="score-bar"><span class="score-fill mid" style="width:55%"></span></span></td>
+            <td><span class="badge badge-kill">Stage-0 NO-GO</span><br /><a href="coop-reader/#sec-act1" class="score-report-link" onclick="event.stopPropagation()">Audit Summary &rarr;</a></td>
+            <td>Killed on paper before coding: <code>d&sup2; &le; 6</code> H-bonds pin axial motion, a 7-bead oligomer matches the complete steric wall (<code>2.86&times;</code> site density), and substrate repulsion backfires by <code>1,097&times;</code> into a deformed inactive trap.</td>
+          </tr>
+          <tr class="clickable-row" data-round="r6" data-target="prop-n">
+            <td><strong>N</strong></td>
+            <td><strong>Cooperative 16-Site Oligomer Reader</strong><br /><em>&ldquo;Coop-Reader 16&rdquo;</em></td>
+            <td><span class="badge badge-round">R6</span></td>
+            <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
+            <td><span class="badge badge-kill">Killed at N0</span><br /><a href="coop-reader/" class="score-report-link" onclick="event.stopPropagation()">Visual Guide &rarr;</a></td>
+            <td>Exact <code>2<sup>&minus;&Delta;U</sup></code> kernel hit <code>3,419 MCS/s</code> (<code>28.9M</code> hops/s) and base-pair stacking cured mobility (<code>1.64&times;</code>, <code>0.0%</code> stuck), <strong>yet</strong> sweeping stacking across <code>log<sub>2</sub>(108) = 6.75</code> bits/bp exposed a sharp melting-vs-trapping cliff (<code>91.7% &rarr; 16.7% &rarr; 0.0%</code> release).</td>
           </tr>
         </tbody>
       </table>
@@ -1716,6 +1733,180 @@
     </article>
   </section>
 
+  <!-- ==================== ROUND 6 ==================== -->
+  <section class="round-section" id="round-6" data-round-section="r6">
+    <h2><span class="sec-tag">ROUND 06</span>3D Steric Clamps &amp; Cooperative Readers (Proposals M &amp; N)</h2>
+    <div class="round-banner crimson">
+      <div class="round-banner-kicker">What Round 6 Taught Us &mdash; Pre-Code Kills &amp; the 6.75-Bit Phase Cliff</div>
+      <p>
+        Building directly on Proposal H&rsquo;s verified <code>B<sub>108</sub></code> 3D polymer kernel,
+        Round 6 confronted <code>C13</code> constructive leverage head-on. Independent Stage-0 red-teaming
+        killed Proposal M (<code>Steric-Clamp 3D</code>) plus two intermediate candidates (<code>U4</code>
+        4-site ligase and a 24-bead porin) on paper before any simulation code was written. We then
+        implemented the one surviving blueprint&mdash;Proposal N (<code>Coop-Reader 16</code>)&mdash;achieving
+        <code>28.9M</code> attempted hops/s with exact bit-level <code>2<sup>&minus;&Delta;U</sup></code>
+        Metropolis and clean <code>1.64&times;</code> base-pair stacking mobility, while discovering a
+        razor-sharp isothermal duplex melting-versus-trapping cliff right at
+        <code>log<sub>2</sub>(108) &approx; 6.75</code> bits/bp.
+      </p>
+    </div>
+
+    <article class="proposal-card" id="prop-m" data-round="r6">
+      <div class="card-head">
+        <div class="card-title-group">
+          <span class="card-id">M</span>
+          <span class="card-name">3D BFM Steric Clamp</span>
+          <span class="card-nick">&ldquo;Steric-Clamp 3D&rdquo;</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge-round">Stage-0 Audited</span>
+          <span class="score-cell">Novelty 5.5 / 10</span>
+          <span class="badge badge-kill">KILLED ON PAPER</span>
+        </div>
+      </div>
+
+      <div class="card-plain">
+        <div class="plain-grid">
+          <div class="plain-col">
+            <div class="plain-col-label idea">The Idea in Plain English</div>
+            <p>Strip every catalyst flag out of the chemical rule and use a strictly symmetric inline <code>S<sub>N</sub>2</code> swap (<code>A&ndash;F + B &harr; A&ndash;B + F</code>) with short-range <code>A&ndash;B</code> repulsion (<code>+7</code>) and saturable valency-1 H-bonds. A folded 20-bead cup (<code>Cup20</code>) would block five faces of its active sites so substrates can only dock face-to-face, while exposed trimers push <code>B</code> onto an opposite face.</p>
+          </div>
+          <div class="plain-col">
+            <div class="plain-col-label break">Why Stage-0 Killed It Before Coding</div>
+            <p>Astra&rsquo;s pre-code audit proved three exact counterexamples: (1) tight <code>d&sup2; &le; 6</code> H-bonds create an axial <strong>lattice pin</strong> forbidding translation; (2) a <strong>7-bead linear oligomer</strong> reproduces the complete 5-face steric mask at <code>2.86&times;</code> site density (and a 60-bead two-chain slab packs <code>6</code> sites vs. <code>3</code>); and (3) a legal zero-cost register slip keeping all 7 H-bonds intact lets repulsion reward an inactive side-docked state by <strong><code>e<sup>7</sup> = 1,097&times;</code></strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer-strip">
+        <span>Stage-0 spec &amp; audit: <code>olive/proposals/m_steric_clamp/</code> (zero simulation code written)</span>
+        <span>Status: rejected at Stage-0 (<a href="coop-reader/#sec-act1">Round 6 report &rarr;</a>)</span>
+      </div>
+
+      <details class="audit-drawer">
+        <summary>
+          <span>Read full Stage-0 counterexamples &amp; R6 candidate triage</span>
+          <span class="audit-toggle-hint">Expand &darr;</span>
+        </summary>
+        <div class="audit-body">
+          <div class="spec-box">
+            <div class="spec-label">Frozen Stage-0 Specification (<code>M0_PLAN.md</code>)</div>
+            <ul>
+              <li><strong>Mechanics:</strong> Floppy linear <code>B<sub>108</sub></code> chains, saturable valency-1 structural H-bonds (<code>4 &le; d&sup2; &le; 6</code>, <code>E_H = 6</code>), tight docking H-bonds (<code>d&sup2; = 4</code>, <code>E_dA=6, E_dB=7, E_dF=4</code>), coordinate-only repulsion <code>E_rep = +7</code> for <code>4 &le; d&sup2;(A,B) &le; 9</code>, and catalyst-agnostic inline <code>S<sub>N</sub>2</code> exchange (<code>&Delta;U = &minus;16</code>).</li>
+            </ul>
+          </div>
+          <h3>Decisive Pre-Code Counterexamples (<code>M0_ASTRA_AUDIT.md</code>)</h3>
+          <ol class="holes-list">
+            <li><strong>Exact Axial Lattice Pinning <span class="c-tag">C03</span> <span class="c-tag">C14a</span>:</strong> Every legal <code>d&sup2; &le; 6</code> vector is a permutation of <code>(&plusmn;2, a, b)</code> with <code>|a|,|b| &le; 1</code>. Moving along the magnitude-2 axis gives <code>d&sup2;=1</code> (overlap) or <code>d&sup2;=9</code> (broken), freezing axial translation while intact; <code>d&sup2;=4</code> docking immobilizes all 3 axes.</li>
+            <li><strong>1,097&times; Repulsion Backfire &amp; Degenerate Buried Fold <span class="c-tag">C13</span> <span class="c-tag">C05</span>:</strong> An energy-degenerate misfold (<code>U = &minus;42</code>) completely buries active site <code>X</code>. Worse, sliding 10 beads one voxel in <code>+x</code> and shifting <code>X&ndash;Y</code> to <code>d&sup2;=10</code> preserves all 7 H-bonds while docking <code>B</code> at <code>d&sup2;(A,B)=14</code> (zero repulsion), giving <code>w_inactive / w_inline = e<sup>7</sup> = 1,096.63&times;</code>.</li>
+            <li><strong>7-Bead Wall, Braced L10 &amp; 60-Bead Saturated Slab <span class="c-tag">C13</span>:</strong> Because each BFM bead blocks two neighboring faces simultaneously, a 7-bead chain (<code>Z&ndash;X&ndash;Y&ndash;R&ndash;P&ndash;Q&ndash;M</code>) achieves <code>2.52&times;</code> higher inline Boltzmann probability per bead than <code>Cup20</code>; a 60-bead two-chain slab packs <code>6</code> sites vs. <code>3</code> with 100% saturated rails.</li>
+            <li><strong>Follow-Up Triage (<code>R6_ASTRA_VERDICT.md</code>):</strong> Candidate A&rsquo;s 4-site ligase fell to a bare <code>U4</code> template (<code>5&times;</code> site density) and exposed an immobile intact <code>L6</code> closed loop (<code>0/36</code> hops); Candidate B&rsquo;s 24-bead porin needed <code>72</code> beads for a full <code>P+H</code> jacket and allowed exact trimer reptation through any straight monomer track.</li>
+          </ol>
+          <div class="sub-grid">
+            <div class="sub-box salvage">
+              <div class="sub-box-title">Retained Into Proposal N</div>
+              <ul>
+                <li>Strictly local, catalyst-agnostic inline <code>S<sub>N</sub>2</code> exchange with conserved material leaving group <code>F</code>.</li>
+                <li>Full <code>B<sub>108</sub></code> contact range (eliminating isolated-pair axial pinning) + arbitrary-bit <code>2<sup>&minus;&Delta;U</sup></code> Metropolis.</li>
+              </ul>
+            </div>
+            <div class="sub-box">
+              <div class="sub-box-title">Saved Engineering Cost</div>
+              <ul>
+                <li>Stage-0 auditing caught five fatal geometric and thermodynamic flaws before writing a single line of Zig code.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </article>
+
+    <article class="proposal-card ext-highlight" id="prop-n" data-round="r6">
+      <div class="card-head">
+        <div class="card-title-group">
+          <span class="card-id">N</span>
+          <span class="card-name">Cooperative 16-Site Oligomer Reader</span>
+          <span class="card-nick">&ldquo;Coop-Reader 16&rdquo;</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge-ext">N0 + N0-Stack + Sweep</span>
+          <span class="score-cell">Novelty 6.5 / 10</span>
+          <span class="badge badge-kill">KILLED AT N0</span>
+        </div>
+      </div>
+
+      <div class="card-plain">
+        <div class="plain-grid">
+          <div class="plain-col">
+            <div class="plain-col-label idea">The Idea in Plain English</div>
+            <p>Drop single-dimer catalysis and test a 16-letter heterogeneous <code>B<sub>108</sub></code> reader (<code>2101033233221010</code>) that cooperatively aligns two 8-bead oligomers in a 50/50 soup of single-letter decoys. Exact bit-level <code>2<sup>&minus;&Delta;U</sup></code> Metropolis (<code>&beta; = ln 2</code>) guarantees zero truncation errors, and covalent ligation spends its <code>&minus;16</code> chemical energy directly weakening the two central contacts (<code>+8</code> each) to pop open a central unpeeling bubble.</p>
+          </div>
+          <div class="plain-col">
+            <div class="plain-col-label break">Why We Killed N0 &amp; What We Learned</div>
+            <p>Frozen <code>N0</code> failed mobility (<code>2.69&times;</code> slower, <code>6.3%</code> stuck) and catalysis through cross-chain Velcro. Adding covalent base-pair stacking (<code>N0-Stack</code>) cured mobility cleanly (<code>1.64&times;</code>, <code>0.0%</code> stuck) at <strong><code>3,419 MCS/s</code></strong> on <code>8,448</code> beads, <strong>yet</strong> sweeping binding energy exposed a sharp 3D BFM phase cliff at <code>log<sub>2</sub>(108) &approx; 6.75</code> bits/bp: below it, halves melt (<code>91.7%</code> release, <code>Bound/R=2.82</code>); just above it, <code>7+7</code> outer stacked arms lock permanently (<code>16.7% &rarr; 0.0%</code> release), while untethered <code>F</code> flops across ~80 vectors and starves inline exchange.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="empirical-box">
+        <img src="coop-reader/img/r6_coop_reader_thumb.png" alt="Schematic of the 16-mer cooperative duplex with +8/+8 central unpeeling bubble, locked 7+7 outer arms, and the 6.75 bits/bp melting-vs-release phase cliff" class="empirical-img" width="168" height="168" />
+        <div>
+          <div class="empirical-kicker">Round 6 Zig Pre-Screen &mdash; N0, N0-Stack &amp; n0_sweep (Pre-Audit Results)</div>
+          <ul class="empirical-list">
+            <li><strong>Exact Kernel &amp; Scale (<code>N0.1 / N0.6</code>):</strong> <code>0/10<sup>6</sup></code> dense oracle errors, exact Boltzmann ratios (<code>79.84% / 98.40% / 1.49%</code>), and <strong><code>3,418.6 MCS/s</code></strong> (<code>28.88M</code> att hops/s) on <code>8,448</code> crowded beads in <code>64&sup3;</code> (<code>8 min</code> per <code>100 &times; 16k</code> MCS on 1 core).</li>
+            <li><strong>Stacking Cures Velcro Mobility (<code>N0.2</code>):</strong> Requiring cooperating substrate partners to share a covalent bond cut <code>25.78%</code> crowded slowdown from <code>2.69&times;</code> (<code>6.3%</code> stuck) down to <strong><code>1.64&times;</code> (<code>0.0%</code> stuck)</strong>.</li>
+            <li><strong>Sharp 6.75-Bit Phase Cliff (<code>N0.5</code> vs <code>N0.3</code>):</strong> Sweeping <code>6.0 &rarr; 7.0 &rarr; 8.0</code> bits/bp plunged 16-mer release from <strong><code>91.7% &rarr; 16.7% &rarr; 0.0%</code></strong> (<code>13.42/16</code> trapped contacts) right as target binding rose <code>2.82 &rarr; 5.93 &rarr; 7.75</code>; competitive <code>L16</code> (<code>0.00&ndash;0.25</code>) never beat inert (<code>0.38</code>) or <code>split 8+8</code> / <code>L10</code> (<code>0.75</code>).</li>
+          </ul>
+          <div class="report-cta-row">
+            <a href="coop-reader/" class="report-cta-btn">Read complete visual guide &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer-strip">
+        <span>Zig pre-screen folder: <code>olive/proposals/n_coop_reader/</code> (<code>N0.1</code>&ndash;<code>N0.6</code> + <code>n0_sweep</code>)</span>
+        <span>Empirical verification: complete, awaiting Astra post-run audit (<a href="coop-reader/">visual report</a>)</span>
+      </div>
+
+      <details class="audit-drawer">
+        <summary>
+          <span>Read full N0 / N0-Stack / phase-sweep gate summary</span>
+          <span class="audit-toggle-hint">Expand &darr;</span>
+        </summary>
+        <div class="audit-body">
+          <div class="spec-box">
+            <div class="spec-label">Blueprint &amp; Hamiltonian (<code>R6_ASTRA_VERDICT.md</code> &sect;5&ndash;&sect;9)</div>
+            <ul>
+              <li><strong>Exact Integer Energy (<code>&beta; = ln 2</code>):</strong> Four-letter complementary recognition (<code>polarity &isin; {reader, substrate}</code>, <code>letter &isin; {0,1,2,3}</code>), valency-1 full-<code>B<sub>108</sub></code> contacts (<code>&minus;2</code> at <code>d&sup2;=4</code>, <code>+4</code> stretched), nearest-neighbor cooperativity <code>e_coop = &minus;4</code> (swept to <code>&minus;5, &minus;6</code>), inline <code>S<sub>N</sub>2</code> exchange (<code>&Delta;U_cov = &minus;16</code>), and central ligated product weakening <code>U_release = +8</code> per central contact (<code>&Delta;U_rxn = &minus;16 + 8h_A + 8h_B</code>).</li>
+              <li><strong>Matched Crowding (<code>25.78%</code>):</strong> <code>32&sup3;</code> pilot (<code>1,056</code> beads: <code>32</code> readers + <code>32</code> left 8-mers+F + <code>32</code> right 8-mers) and <code>64&sup3;</code> scale run (<code>8,448</code> beads, identical composition).</li>
+            </ul>
+          </div>
+          <h3>Empirical Kill Reasons (<code>N0_RESULTS.md</code>)</h3>
+          <ol class="holes-list">
+            <li><strong>Non-Specific Velcro in Frozen <code>N0</code> <span class="c-tag">C14a</span> <span class="c-tag">C13</span>:</strong> Without requiring the two bound substrate partners to be covalently adjacent, shuffled <code>L16</code> bound <code>6.53</code> beads/reader (vs. <code>6.97</code> target), slowing diffusion <code>2.69&times;</code> (<code>6.3%</code> stuck) and dropping target yield to <code>0.13</code> (3&times; below inert background <code>0.38</code>).</li>
+            <li><strong>Isothermal <code>log<sub>2</sub>(108) = 6.75</code> bits/bp Phase Cliff <span class="c-tag">C05</span> <span class="c-tag">C13</span>:</strong> With Watson&ndash;Crick base-pair stacking enabled (<code>stack=true</code>), central bubble opening succeeds <code>24/24</code> times in <code>160</code> MCS, yet complete 16-mer escape collapses from <code>91.7%</code> (<code>6.0</code> b/bp, melted) to <code>16.7%</code> (<code>7.0</code> b/bp) and <code>0.0%</code> (<code>8.0</code> b/bp, <code>13.42/16</code> contacts trapped on the <code>7+7</code> outer stacked arms).</li>
+            <li><strong>Untethered Leaving-Group Starvation <span class="c-tag">C04</span>:</strong> With <code>F</code> free to wander across ~<code>80</code> legal <code>B<sub>108</sub></code> vectors around <code>A</code>, even <code>12</code> pre-aligned complexes produced only <code>5</code> inline exchanges over <code>1,500</code> MCS, leaving <code>L16</code> below inert (<code>0.25&ndash;0.38</code>), <code>split 8+8</code> (<code>0.75</code>), and <code>L10</code> (<code>0.63&ndash;0.75</code>) at every tested stacking energy.</li>
+          </ol>
+          <div class="sub-grid">
+            <div class="sub-box salvage">
+              <div class="sub-box-title">Reusable Engineering Wins</div>
+              <ul>
+                <li>Exact bit-level <code>2<sup>&minus;&Delta;U</sup></code> Metropolis + <code>O(1)</code> 3D BFM kernel at <code>3,419 MCS/s</code> (<code>28.9M</code> att hops/s) on <code>8,448</code> crowded beads.</li>
+                <li>Covalent nearest-neighbor base-pair stacking (<code>1.64&times;</code> crowded mobility, <code>0.0%</code> stuck).</li>
+              </ul>
+            </div>
+            <div class="sub-box">
+              <div class="sub-box-title">Next Audit Agenda</div>
+              <ul>
+                <li>Submit <code>N0_RESULTS.md</code> to Astra for post-run audit and explore breaking the <code>6.75</code>-bit isothermal pinch via stiffer backbones, driven displacement, or thermal cycling.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </article>
+  </section>
+
   <!-- ==================== SYNTHESIS ==================== -->
   <section class="round-section" id="synthesis">
     <h2><span class="sec-tag">SYNTHESIS</span>What Survived &amp; Why We Are Building MVPs Next</h2>
@@ -1771,7 +1962,7 @@
   </section>
 
   <footer>
-    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Substrate Ledger (Rounds 1&ndash;5)</span>
+    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Substrate Ledger (Rounds 1&ndash;6)</span>
     <span>
       <a href="../">&larr; Home</a>
       &nbsp;&middot;&nbsp;
