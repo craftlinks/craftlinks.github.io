@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="An illustrated, ground-up guide to Olive Experiment G-Ext (Chiral Ring Templates in a 3D Lattice Gas): how activation-discount binding solves product inhibition, how G2-A fixed thermodynamics, why mobile masonry pores pinch shut, and why all five static local catalysis laws fell in our multi-agent red-team campaign." />
+  <meta name="description" content="Can a ring help build a copy and let it go? Try the Chiral Rings experiments, compare a supplied final piece with a random search and see why release alone falls short of reproduction." />
   <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
-  <title>Chiral Rings &amp; the Static Catalysis Wall — A Complete Illustrated Guide | CraftLinks</title>
+  <title>Chiral Rings · Can a ring make a copy and let it go? | Olive Ledger</title>
   <script>
     (function () {
       try {
@@ -978,6 +978,44 @@
       justify-content: space-between;
       gap: 0.75rem;
     }
+    .gap-comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:1.1rem 0 1.35rem;max-width:64ch;line-height:1.45}
+    .gap-comparison strong {display:block;font: bold 1.9rem/1.2 var(--serif);color:var(--teal);margin-bottom:.28rem}
+    .reading-note {font-size:.92rem;margin:1rem 0 .45rem;color:var(--ink);max-width:78ch}
+    .exhibit,#release-counts {scroll-margin-top:5.5rem}
+    .sink-picker {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.6rem 0;font-size:.86rem}
+    .sink-picker span {color:var(--ink-muted)}
+    #moments {margin:.8rem 0}
+    .kv-v,.dl-name,.law-story-title,.btn {overflow-wrap:anywhere}
+    @media(max-width:700px){
+      .toc ol,.download-grid {grid-template-columns:minmax(0,1fr)}
+      #thermalReadout,#releaseStats {grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+      .chapter-head,.exhibit,#release-counts {scroll-margin-top:7rem}
+      .panel-box,.seg-group,.controls-bar,.exhibit-head>* {min-width:0}
+      .gap-comparison {gap:1rem;font-size:.91rem}
+      .gap-comparison strong {font-size:1.55rem}
+      #bypassSelect {max-width:100%;min-width:0}
+    }
+    .seg-group {flex-wrap:wrap; max-width:100%}
+    .seg-group .btn {white-space:normal; flex:1 1 auto}
+    .frame-readout {white-space:normal; overflow-wrap:anywhere}
+    .sink-picker select {appearance:auto}
+    .law-row {grid-template-columns: minmax(0,1.3fr) minmax(1.5rem,1fr) minmax(5.2rem,auto)}
+    .law-row > div:first-child {overflow-wrap:anywhere}
+    .diagram-figure svg,.svg-box svg {overflow:hidden}
+    .law-story-top {flex-wrap:wrap}
+    @media(max-width:700px){
+      main {padding:1.55rem 1rem 3rem}
+      .site-nav {padding:.6rem 1rem}
+      .site-nav-inner {gap:.4rem}
+      .exhibit,.panel-box,.callout,.diagram-figure,.toc {padding:.9rem}
+      .controls-bar {padding:.45rem}
+      .seg-group .btn {flex:1 1 43%;padding:.46rem .38rem}
+      .law-row {grid-template-columns:minmax(0,1fr) auto}
+      .law-bar-track {grid-row:2;grid-column:1 / -1}
+      .scrubber-wrap {min-width:100%}
+      .gap-comparison strong {font-size:clamp(1.1rem,5.6vw,1.6rem)}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -988,7 +1026,7 @@
         <span>/</span>
         <a href="../">Olive Ledger</a>
         <span>/</span>
-        <span>Chiral Rings (G-Ext)</span>
+        <span>Chiral Rings</span>
       </div>
       <button type="button" class="theme-toggle" id="themeToggle">Dark mode</button>
     </div>
@@ -998,145 +1036,87 @@
     <!-- ================================================================== -->
     <!-- HERO & PROLOGUE -->
     <!-- ================================================================== -->
-    <div class="kicker">Olive Illustrated Monograph &middot; Experiment G-Ext (MVP, G2-A &amp; R2.4 Red-Team)</div>
-    <h1>Chiral Rings &amp; the Static Catalysis Wall</h1>
-    <p class="subtitle">
-      A ground-up illustrated guide to our most promising Artificial Life candidate so far: how a clever thermodynamic trick finally solved sticky duplexes at constant temperature, how we accelerated an exact-integer 3D world by fourfold, and why five consecutive attempts to build an evolvable geometric catalyst ran headfirst into a fundamental wall.
-    </p>
-
-    <div class="meta-pills">
-      <span class="pill emerald">Isothermal release: PROVEN (256/256 supplied)</span>
-      <span class="pill teal">Local heat speedup: 4.1&times; sweeps/s at N=8,000</span>
-      <span class="pill crimson">Static catalysis: 5 / 5 laws bypassed</span>
-      <span class="pill amber">Status: ON HOLD (high potential for G3)</span>
-    </div>
-
+    <div class="kicker">Olive · Illustrated guide · Experiment G-Ext</div>
+    <h1>Chiral Rings</h1>
+    <p class="subtitle">Can a ring help build a copy of itself and then let it go?</p>
+    <p>Imagine a necklace that doubles as a pattern for a second necklace. Each bead holds a matching bead in place while the new beads link up. When the last link closes, what pulls the two necklaces apart?</p>
+    <p>That puzzle matters for artificial life. A copy stuck to its parent may never get a turn to make another copy. And for evolution to get going, a small change in the pattern must sometimes survive the copying process and help the next generation do something useful.</p>
     <div class="callout teal">
-      <div class="callout-title">Prologue &middot; Why We Spent Three Rounds on This One World</div>
-      <p>
-        In Artificial Life, it is surprisingly easy to write a simulation that looks alive for five minutes&mdash;colorful gliders, flocking dots, swirling reaction-diffusion blobs&mdash;and surprisingly hard to build a physical universe where molecules genuinely <strong>copy information, separate from their parents, and evolve new machinery from scratch</strong>.
-      </p>
-      <p>
-        Earlier in Project Olive, we built and tested three complete worlds in Zig (<a href="../phonon-matter/">Phonon-Matter</a>, <a href="../tensegrity-chemistry/">Tensegrity Chemistry</a>, and <a href="../photon-loom/">Photon-Loom</a>). Across more than <strong>6,400 simulated reaction chambers</strong>, none of them produced a single reliable, sequence-faithful eight-unit copy. Again and again, the same stubborn obstacle stopped replication cold: <strong>product inhibition</strong>. If a parent strand grips loose building blocks tightly enough to line them up in the right order, it grips the finished daughter strand just as tightly&mdash;gluing parent and copy together into an inert, double-stranded brick.
-      </p>
-      <p>
-        <strong>Proposal G-Ext</strong> (adapted from an external mathematical specification, <code>PROPOSAL-G.md</code>) attacked product inhibition with a genuinely original idea called <strong>activation-discount binding</strong>. Instead of making molecules sticky all the time, docking on a parent template simply discounts the energy cost of carrying a chemical charge. The moment the daughter strand finishes bonding and spends its last two charges, its stickiness vanishes to <strong>exact zero</strong>&mdash;and it drifts away at constant temperature.
-      </p>
-      <p>
-        Because that mechanism worked in real Zig simulations, we did not stop after one round. Together with an independent adversarial reviewer (Codex <code>gpt-6.3-astra</code>), we ran a three-round engineering and red-team campaign: first testing the canonical spec, then fixing its thermodynamics and speed (<code>G2-A</code>), and finally stress-testing five candidate rules for <strong>evolvable catalysis</strong> (<code>R2.4</code>). This guide walks through the entire story from first principles, defining every term and illustrating every mechanism before asking you to read a single table or chart.
-      </p>
+      <div class="callout-title">Try the last step first</div>
+      <p>If no copy appears, how can we tell whether the pieces failed to arrive or failed to join? We isolated the last step. We built <strong>15 of the 16 pieces</strong> of a second ring and left one gap. In one set of trials the missing piece had to find its way through a crowd. In another we put a matching piece in the gap, facing the right way and ready to react.</p>
+      <div class="gap-comparison">
+        <div><strong>9 / 256</strong> rings closed when the piece had to find the gap.</div>
+        <div><strong>255 / 256</strong> rings closed when we supplied the piece.</div>
+      </div>
+      <p>We could finish a nearly complete ring. Could it get clear of its parent? <a href="#exhibit-release">Watch one ring try</a>, then <a href="#release-counts">check how typical it was</a>.</p>
     </div>
-
-    <div class="stat-strip">
-      <div class="stat-box">
-        <div class="stat-num emerald">0 drift</div>
-        <div class="stat-label">Exact Integer Energy</div>
-        <div class="stat-sub">Verified across 10M draws &amp; 200k brute-force oracle checks</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num teal">256 / 256</div>
-        <div class="stat-label">Supplied Ring Closures</div>
-        <div class="stat-sub">100% intact after +500 sweeps; 97.3% fully parent-free ever</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num amber">4.1&times;</div>
-        <div class="stat-label">Local Heat Speedup</div>
-        <div class="stat-sub">12.63M updates/s (131.5 sweeps/s) on 1 CPU core at N=8,000</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num crimson">5 / 5 killed</div>
-        <div class="stat-label">Static Catalysis Laws</div>
-        <div class="stat-sub">Every local geometric rule fell to short fragments or sheets</div>
-      </div>
-    </div>
-
-    <nav class="toc" aria-label="Table of Chapters">
-      <div class="toc-title">Table of Chapters</div>
+    <p><strong>Why we paused this design.</strong> We found a way for a finished ring to lose its attraction to its parent. We still need a ring that assembles a whole working copy from loose pieces. We also found that simple fragments could do a job we hoped would reward more elaborate structures.</p>
+    <nav class="toc" aria-label="Table of chapters">
+      <div class="toc-title">Follow the experiments</div>
       <ol>
-        <li>
-          <a href="#ch1">Chapter 1 &middot; The Toy Universe From Scratch</a>
-          <span class="toc-sub">4&times;4&times;4 cubes, etched grooves, integer coin wallets, and the three test shapes.</span>
-        </li>
-        <li>
-          <a href="#ch2">Chapter 2 &middot; Zero-Adhesion Release &amp; Left-Turn Bracing</a>
-          <span class="toc-sub">How activation-discount binding cures sticky duplexes&mdash;and where its hardwired bias hides.</span>
-        </li>
-        <li>
-          <a href="#ch3">Chapter 3 &middot; The Inverted Energy Trap (8 &lt; 10) &amp; G2-A</a>
-          <span class="toc-sub">Why the original world froze or shredded itself, the Helix5 mirage, and the 4-pocket heat fix.</span>
-        </li>
-        <li>
-          <a href="#ch4">Chapter 4 &middot; Watching a Ring Close &amp; Float Free</a>
-          <span class="toc-sub">The popping zipper, the 1-in-384 roulette wheel, and our live 3D Zig trajectory replay.</span>
-        </li>
-        <li>
-          <a href="#ch5">Chapter 5 &middot; When Zero-Cost Wiggles Break Solid Walls</a>
-          <span class="toc-sub">How lattice slack lets a 9-layer pore pinch shut in 0.27 sweeps and erases strained clamps.</span>
-        </li>
-        <li>
-          <a href="#ch6">Chapter 6 &middot; The Five-Law Static Catalysis Wall (R2.4)</a>
-          <span class="toc-sub">Our cat-and-mouse red-team ladder with Astra, all 8 counterexamples, and the steric squeeze.</span>
-        </li>
-        <li>
-          <a href="#ch7">Chapter 7 &middot; Speed, Salvaged Breakthroughs &amp; Road to G3</a>
-          <span class="toc-sub">Why this candidate still has genuine potential&mdash;and the exact three upgrades needed next.</span>
-        </li>
+        <li><a href="#ch1">What makes a ring worth copying?</a><span class="toc-sub">Build a ring from cubes and see why we compare a circle, a stadium and a spiral.</span></li>
+        <li><a href="#ch2">How can a template hold a piece and then let go?</a><span class="toc-sub">Follow the energy as two loose ends form a bond.</span></li>
+        <li><a href="#ch3">Can we dislodge mistakes without undoing good bonds?</a><span class="toc-sub">Try four versions of the same experiment and see which target we missed.</span></li>
+        <li><a href="#ch4">What happens when just one piece is missing?</a><span class="toc-sub">Compare a random search with a hand-placed piece, then watch the rings part and meet again.</span></li>
+        <li><a href="#ch5">Does the design still work when everything can move?</a><span class="toc-sub">Unfreeze a wall and a clamp to see what the experimenter was holding in place.</span></li>
+        <li><a href="#ch6">Why build a long chain if short pieces can do the job?</a><span class="toc-sub">Try to fool five proposed rules for speeding up a reaction.</span></li>
+        <li><a href="#ch7">What would count as progress toward artificial life?</a><span class="toc-sub">Decide what to keep, what to change and how to test the next design.</span></li>
       </ol>
     </nav>
 
     <details class="glossary-drawer">
       <summary>
-        <span>Plain-English Pocket Glossary (Every Term &amp; Symbol Defined)</span>
+        <span>A pocket glossary for the experiments</span>
         <span class="drawer-hint">Expand reference &darr;</span>
       </summary>
       <div class="glossary-grid">
         <div class="g-item">
           <div class="g-term">Voxel &amp; Lattice Gas</div>
-          A <strong>voxel</strong> is a single 1&times;1&times;1 unit cell on a 3D integer grid (like a Minecraft block). A <strong>lattice gas</strong> is a physics simulation where particles live strictly on integer grid coordinates and hop one unit at a time, eliminating floating-point rounding errors.
+          A voxel is one little box on a three-dimensional grid. A particle can occupy many voxels. Moving one grid step is a hop.
         </div>
         <div class="g-item">
           <div class="g-term">Sweep</div>
-          One standard unit of simulated time: enough random move attempts so that, on average, every particle in the box gets a turn to try moving, rotating, exchanging heat, or reacting once.
+          A unit of simulated time. In the original model one sweep is eight random update attempts per cube on average. Later versions include extra attempts to redistribute heat. A cube may get several turns or miss a turn.
         </div>
         <div class="g-item">
           <div class="g-term">Product Inhibition</div>
-          The classic replication trap: when a parent template sticks strongly enough to loose monomers to assemble a copy, the finished daughter strand stays permanently glued to the parent instead of swimming away.
+          A finished product gets in the way of making the next one. Here a copy can cover the very sites its parent needs to start again.
         </div>
         <div class="g-item">
           <div class="g-term">Isothermal Release</div>
-          Separating a finished daughter copy from its parent at a <strong>single constant temperature</strong>&mdash;without needing an external day/night boiling cycle (like PCR in a lab) to melt them apart.
+          The two rings can separate without an external heating and cooling cycle. Local temperatures can still fluctuate.
         </div>
         <div class="g-item">
           <div class="g-term">Excitation &amp; Activation Discount</div>
-          An unbonded chain end can carry a temporary chemical charge (an <strong>excitation</strong>) that costs energy <code>A</code>. Docking above a matching template lowers that cost by a <strong>discount</strong> <code>D</code>. When the bond forms, the excitation disappears, so the discount&mdash;and all stickiness&mdash;vanishes.
+          An open bonding site can store energy. An excited site costs less energy when it lines up with a matching cube on the parent. That saving disappears when the site forms a bond.
         </div>
         <div class="g-item">
           <div class="g-term">Creutz Demon (Thermal Coin Wallet)</div>
-          Instead of a floating-point thermostat, every cube holds a non-negative integer count <code>q</code> of local heat quanta ("coins"). Uphill moves spend coins from the cube&rsquo;s own wallet; downhill moves drop coins back in. Total energy is conserved bit-for-bit.
+          A cube keeps track of heat in whole units, called coins here. A move that costs energy has to find the coins locally. Energy released by a move goes back into local storage.
         </div>
         <div class="g-item">
           <div class="g-term">Chiral / Left-Turn Bracing (<code>g<sub>ij</sub></code>)</div>
-          <strong>Chirality</strong> means handedness (like left vs. right gloves). In G-Ext, two bonded parent cubes below accelerate joining above them by up to <code>4,096&times;</code> on a left turn, half on a straight step, and zero on a right turn.
+          Chiral means handed. In this world left and right turns get different treatment. In the best alignment, a left turn makes a bond 4,096 times as likely per attempt as the background rate. A straight step gives a 64-fold boost. A right turn gives no boost.
         </div>
         <div class="g-item">
           <div class="g-term">Recrossing (Immediate Reversal)</div>
-          When a brand-new chemical bond dumps reaction heat right into the cubes that just bonded, one of those hot cubes can immediately use that fresh heat to break the bond back open before the heat cools away.
+          A bond can form and then break again. Repeating that cycle can produce an impressive count of reactions with very little lasting growth.
         </div>
         <div class="g-item">
           <div class="g-term">Semantic Closure (Evolvable Interpreter)</div>
-          Constraint <code>C08</code>: in real biology, the machinery that reads genes (ribosomes, polymerases) is itself made of evolvable matter. If the simulator hardwires "copy whatever lies below" directly into its physics code, evolution can never invent new catalysts.
+          Olive asks whether structures that evolve inside the simulation can change which reactions happen faster. This goal is called C08 in the project notes.
         </div>
         <div class="g-item">
           <div class="g-term">Trimer / Tetramer / Pentamer Bypass</div>
-          Short, disconnected 3-, 4-, or 5-block fragments that accidentally trigger a catalytic rule just as strongly as a complex 20-block folded molecule&mdash;allowing lazy parasites to outbreed real complexity (violating <code>C13</code>).
+          A trimer has three blocks, a tetramer four and a pentamer five. A bypass occurs when groups of short fragments get a benefit intended to reward an elaborate connected structure.
         </div>
         <div class="g-item">
           <div class="g-term">Static Shell-Sum Catalysis</div>
-          A local catalytic law that looks at the instantaneous 3D positions and polarities of nearby blocks inside a small radius (<code>r &le; 3</code>) and adds up a score to decide whether to speed up a reaction.
+          A catalyst speeds a reaction. These five rules decide how much help to give by adding up contributions from a snapshot of the nearby blocks.
         </div>
         <div class="g-item">
-          <div class="g-term">Steric Crowding &amp; Axial Escape</div>
-          <strong>Steric crowding</strong> is physical traffic-jamming between solid blocks that cannot overlap. <strong>Axial escape</strong> checks whether a finished molecule sitting inside a catalytic pocket actually has an open tunnel to slide out once it forms.
+          <div class="g-term">Steric Crowding &amp; Exit path</div>
+          Solid blocks take up space. A proposed catalyst must leave room for the product to leave. The test looks for a clear straight path along the line through the reacting pair.
         </div>
       </div>
     </details>
@@ -1146,28 +1126,28 @@
     <!-- ================================================================== -->
     <div class="chapter-head" id="ch1">
       <span class="chapter-tag">Chapter 01</span>
-      <h2>Building the Universe From Scratch: Cubes, Grooves &amp; Coins</h2>
+      <h2>What makes a ring worth copying?</h2>
     </div>
 
     <p>
-      Before we look at a single experiment, let us build a clear mental picture of what lives inside this simulated box. Most physics simulations treat atoms as smooth floating-point spheres pulled around by springs. That looks natural, yet it hides two nasty traps: floating-point rounding quietly creates or destroys tiny amounts of energy over millions of steps, and fast-moving chains can sometimes clip through each other like ghosts.
+      To test copying, we need to know what counts as a letter, how letters fit together and who pays for a bond. We chose solid cubes on a grid so we can check all three by counting. We can check every contact and account for every unit of energy. Otherwise a copying trick might work only because the simulation accidentally supplied free energy.
     </p>
     <p>
-      Proposal G-Ext avoids both traps by building a <strong>3D integer lattice gas</strong>. Space is a periodic cubic grid&mdash;typically <code>112 &times; 112 &times; 112</code> voxels (meaning if a particle walks off the right wall, it wraps around seamlessly to the left wall, like the classic Asteroids screen). Inside this box float <code>2,048</code> to <code>8,000</code> solid particles.
+      Picture a box of tiny grid cells called <strong>voxels</strong>. A cube can hop one voxel at a time. Cross the right edge of the box and you return at the left. That way even a long trip need never end at an artificial wall.
     </p>
 
-    <h3>1.1 What a Single Particle Looks Like</h3>
+    <h3>1.1 How a cube carries a letter</h3>
     <p>
-      Every particle in G-Ext is a rigid <strong>4&times;4&times;4 solid cube</strong>. Why four voxels wide instead of one? Because giving each cube a finite 4-voxel body gives bonds room to flex slightly without letting two cubes pass through one another, and gives every cube distinct faces, edges, and orientations in 3D space.
+      Each cube is four voxels wide. This gives us room for a useful compromise. A bond can flex by one voxel, yet two cubes still cannot pass through one another. Keep that small amount of play in mind when we build a wall in Chapter 5.
     </p>
     <p>
-      Each strand-building cube carries four physical properties:
+      Here is what to look for in the drawing.
     </p>
     <ul>
-      <li><strong>A 3D Orientation (24 Frames):</strong> Just like a real six-sided die resting flat on a table, a cube in 3D space can sit in exactly <code>24</code> distinct proper rotations (6 choices for which face points "up", times 4 ways to spin it around that vertical axis). Unbonded cubes tumble freely among these 24 orientations.</li>
-      <li><strong>A Permanent Groove Direction (<code>k = 0..15</code>):</strong> Imagine an arrow permanently carved into the top face of the cube, pointing along one of <code>16</code> evenly spaced compass angles around a circle (every <code>22.5&deg;</code>, traced by integer vectors of radius roughly <code>7</code> voxels: <code>(7,0), (6,3), (5,5), (3,6), (0,7)...</code>). This carved groove is the cube&rsquo;s <em>immutable species</em>&mdash;like a letter in an alphabet, it never mutates on its own during a run.</li>
-      <li><strong>Two Chain Ports (<code>in</code> and <code>out</code>):</strong> Each cube can hold at most two permanent covalent bonds&mdash;one coming in, one going out&mdash;so cubes link head-to-tail into 1D chains, closed rings, or spirals. When two cubes bond, their 3D frames must match, their groove headings can differ by at most <code>&plusmn;1</code> compass notch (<code>&plusmn;22.5&deg;</code>), and their center-to-center vector must land within <code>&plusmn;1</code> voxel of the outgoing cube&rsquo;s ideal groove step. Every bond is treated as a real geometric line segment: an exact 64-bit integer check forbids any moving cube from slicing through a bond, and forbids any new bond from crossing an existing one.</li>
-      <li><strong>An Integer Thermal Coin Wallet (<code>q &ge; 0</code>):</strong> Rather than attaching a floating-point thermometer that magically injects or deletes energy, every cube carries a small integer wallet of heat quanta&mdash;think of them as indivisible <strong>thermal coins</strong> (in physics, a <em>Creutz demon</em>). If a cube wants to make an uphill move that costs <code>16</code> coins, it must actually have at least <code>16</code> coins in its wallet; if it does, those <code>16</code> coins are deducted. If a chemical bond snaps shut and releases <code>24</code> coins of energy, those exact <code>24</code> coins drop straight into a participant&rsquo;s wallet.</li>
+      <li><strong>Which way is it facing?</strong> Like a die on a table, the cube has six choices of top face and four ways to turn that face. That gives 24 orientations.</li>
+      <li><strong>Which letter is it?</strong> A permanent groove points in one of 16 compass directions, numbered 0 to 15. We call that number <em>k</em>. Tumbling changes the way the cube faces, but its engraved letter stays the same.</li>
+      <li><strong>What can it join?</strong> Two connection points, or ports, let a cube link head to tail. Neighbors need the same orientation and their grooves can differ by at most one notch. The next cube must sit within one grid step of the position the groove points to. We also check that bonds cannot cross.</li>
+      <li><strong>Can it afford the move?</strong> Each cube holds heat in whole units. Think of these as coins in a wallet, labeled <em>q</em>. If a move costs 16 coins and the chosen wallet has 15, the move fails. A move that releases energy puts coins back.</li>
     </ul>
 
     <figure class="diagram-figure" id="fig-cube-anatomy">
@@ -1281,22 +1261,23 @@
         <text x="438" y="178" class="svg-green-txt" font-size="11.5">EXACT CONSERVATION IDENTITY (ZERO DRIFT)</text>
         <text x="438" y="200" class="svg-mono" font-size="12.5" font-weight="700">E(t) + Q_out(t)  =  E(0) + I_in(t)</text>
         <text x="438" y="220" class="svg-body" font-size="10.8">Where E = sum of all wallets + excitation costs + bond costs.</text>
-        <text x="438" y="236" class="svg-muted" font-size="10.5">If vents turn off, total energy can only drop monotonically to zero:</text>
-        <text x="438" y="250" class="svg-muted" font-size="10.5">perpetual-motion bugs and hidden Maxwell demons are impossible.</text>
+        <text x="438" y="236" class="svg-muted" font-size="10.5">With the vents off, no new energy enters the box.</text>
+        <text x="438" y="250" class="svg-muted" font-size="10.5">Each accepted move must balance the energy ledger.</text>
       </svg>
       <div class="fig-caption">
-        <strong>Figure 1.1:</strong> Every particle is a solid <code>4&times;4&times;4</code> voxel block carrying one permanent compass groove (<code>k &isin; 0..15</code>), two chain ports, one of 24 rigid 3D orientations, and an integer wallet of thermal coins (<code>q</code>). Because every move and chemical bond trades exact integers, energy conservation holds to the single coin across tens of millions of updates.
+        <strong>Figure 1.1.</strong> The groove is the letter we want to copy. The orientation determines whether that letter fits here and now. The coins determine whether the cube can afford to move.
       </div>
     </figure>
 
-    <h3>1.2 How Local Grooves Fold Into Three Test Shapes</h3>
+    <h3>1.2 Why compare three shapes?</h3>
     <p>
-      Because every bonded neighbor can either keep the same groove direction (<code>0</code>, straight step), turn one notch counter-clockwise (<code>+1</code>, left turn of <code>22.5&deg;</code>), or turn one notch clockwise (<code>&minus;1</code>, right turn), chains naturally curve into crisp 3D shapes. Three benchmark shapes play starring roles throughout our experiments:
+      One notch to the left turns the chain by about 22.5°. Repeat that step 16 times and you have a circle. The direction matters because this world favors left turns over right ones. That handedness gives <em>Chiral Rings</em> its name.</p>
+    <p>Our goal is to copy a <strong>pattern of choices</strong>. A rule that always says “turn left” can finish the circle without reading anything about the parent. So we need other shapes to tell us what the rule is really doing.
     </p>
 
     <figure class="diagram-figure" id="fig-shapes">
       <div class="fig-kicker">Figure 1.2 &middot; The Three Canonical Competitors</div>
-      <div class="fig-title">Why a Circle Carries Zero Information, a Stadium Carries Bits, and a Corkscrew Cheats</div>
+      <div class="fig-title">The same building blocks can test three different explanations</div>
       <svg viewBox="0 0 820 265" role="img" aria-label="Comparison of R16 regular 16-ring, P 20-cube stadium ring, and Helix5 pitch-5 corkscrew helix">
         <!-- 3 panels -->
         <rect x="6" y="6" width="260" height="253" rx="9" class="svg-bg" />
@@ -1329,7 +1310,7 @@
         <text x="136" y="124" text-anchor="middle" class="svg-mono" font-size="11" font-weight="700">g = 1.00</text>
         <text x="136" y="138" text-anchor="middle" class="svg-muted" font-size="10">everywhere</text>
         <rect x="20" y="198" width="232" height="50" rx="6" class="svg-card" />
-        <text x="30" y="215" class="svg-red-txt" font-size="10.5">0-bit "Grey Goo" Competitor</text>
+        <text x="30" y="215" class="svg-red-txt" font-size="10.5">One instruction repeated 16 times</text>
         <text x="30" y="230" class="svg-muted" font-size="10">Every step is identical (+1): carries no</text>
         <text x="30" y="242" class="svg-muted" font-size="10">arbitrary sequence, yet gets max boost.</text>
 
@@ -1396,17 +1377,17 @@
         </g>
         <text x="684" y="80" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="700">Turn spacing: &Delta;z = +5</text>
         <rect x="568" y="198" width="232" height="50" rx="6" class="svg-card" />
-        <text x="578" y="215" class="svg-amber-txt" font-size="10.5">Self-Docking Endless Spiral</text>
-        <text x="578" y="230" class="svg-muted" font-size="10">Upper turn docks straight onto its own</text>
-        <text x="578" y="242" class="svg-muted" font-size="10">lower turn&mdash;grows forever without closing!</text>
+        <text x="578" y="215" class="svg-amber-txt" font-size="10.5">A spiral above itself</text>
+        <text x="578" y="230" class="svg-muted" font-size="10">Each turn can sit in docking range</text>
+        <text x="578" y="242" class="svg-muted" font-size="10">of the turn directly below it.</text>
       </svg>
       <div class="fig-caption">
-        <strong>Figure 1.2:</strong> Three molecules made from the exact same <code>4&times;4&times;4</code> cubes. <code>R16</code> is a 0-bit circle; <code>P</code> splices 4 straight steps into the circle to store sequence bits; <code>Helix5</code> uses the <code>&plusmn;1</code> vertical slack on 5 bonds per turn so every turn rises by exactly <code>+5</code> voxels&mdash;landing right inside its own docking zone.
+        <strong>Figure 1.2.</strong> <strong>R16</strong> is the simplest case, all left turns. The stadium <strong>P</strong> adds four straight steps. A copy must put those steps in the right places. <strong>Helix5</strong> rises five voxels per turn, so one part can sit directly above another. Could a spiral look like a fast copier simply by repairing itself?
       </div>
     </figure>
 
     <p>
-      Finally, the original <code>PROPOSAL-G.md</code> adds a second type of particle: <strong>6-port structural masonry cubes</strong>. These are simple bricks that weld face-to-face on a rigid 4-voxel grid (<code>&plusmn;4</code> along <code>x, y, z</code>) to build walls and molecular-sieve pores separating an "inside" chamber from the outside soup. We will test whether those masonry walls actually survive real thermal motion in Chapter 5.
+      The circles and the stadiums are potential templates, meaning patterns that guide assembly. Later we also test cubes with six ports as wall builders. First we need to know how a template can give up its copy.
     </p>
 
     <!-- ================================================================== -->
@@ -1414,37 +1395,38 @@
     <!-- ================================================================== -->
     <div class="chapter-head" id="ch2">
       <span class="chapter-tag">Chapter 02</span>
-      <h2>The Cleverest Idea in G-Ext: Zero-Adhesion Release</h2>
+      <h2>How can a template hold a piece and then let go?</h2>
     </div>
 
     <p>
-      Before we critique anything, it is worth appreciating <strong>why Proposal G-Ext deserves serious attention</strong>. In almost every Artificial Life chemistry ever tried, replication hits a brick wall called <strong>product inhibition</strong>.
+      Suppose each bead on our necklace has a magnet. Stronger magnets give loose beads more time to find their neighbors and link up. They also give the finished copy a reason to stay put. This is <strong>product inhibition</strong>.
     </p>
     <p>
-      Imagine trying to copy a Lego necklace. To make sure loose Lego bricks snap onto the right spots along the parent necklace, you put strong magnets on the top of the parent bricks and on the bottom of the loose bricks. That works great while you are building the copy! Loose bricks snap neatly into place, line up in the right order, and link together into a brand-new daughter necklace.
+      We could keep heating the whole box to separate the necklaces and cooling it to begin again. Then an outside clock would decide when every copy should let go. We want each copy to be able to finish on its own schedule.
     </p>
     <p>
-      <strong>Now try to pull the two necklaces apart.</strong> All sixteen magnets are still glued shut! Pulling off a single loose brick took 1 magnet&rsquo;s worth of heat; pulling off the finished 16-brick daughter necklace takes <em>16 magnets&rsquo; worth of heat all at once</em>. In real life, molecular biologists solve this in PCR machines by boiling the tube to 95&deg;C every few minutes, then cooling it back down. Without an external oven cycling the whole universe hot and cold, ordinary sticky templates simply freeze into dead double-stranded bricks.
+      What if each bead could switch off its magnet as soon as both of its links were complete?
     </p>
 
-    <h3>2.1 Turning Stickiness Upside Down: Activation-Discount Binding</h3>
+    <h3>2.1 Make the attraction depend on an unfinished bond</h3>
     <p>
-      Drawing on thermodynamic insights from Juritz, Poulton, and Ouldridge, Proposal G-Ext flips the magnet metaphor completely upside down. <strong>In G-Ext, ordinary unexcited cubes have ZERO magnetic attraction to each other.</strong> Two finished rings sitting on top of one another feel nothing at all&mdash;they just bump and drift apart like billiard balls.
+      Drawing on work by Juritz, Poulton and Ouldridge, we tried a simple rule. A loose end can store energy. We call an end in this state <strong>excited</strong>. Lining it up with a matching cube on the parent lowers the energy it needs to store. To leave while still excited, it has to pay back that saving. This is what holds it in place.
     </p>
     <p>
-      So how does a parent template line up loose building blocks? Through <strong>chemical excitations</strong> on open chain ends:
+      <strong>Why a ring?</strong> On an open chain the last two tips can still cling to the template. Closing a loop uses up both tips in one event. The shape itself gives us a signal that assembly is finished.</p>
+    <p>Follow two ends through one join. We’ll use the numbers from the revised model, called <strong>G2-A</strong>.
     </p>
     <ul>
-      <li>An unbonded port (either end of a loose monomer, or the growing tip of an open chain) can absorb energy from the wall vents and enter an <strong>excited state</strong>. Think of an excited end as a compressed spring that is ready to snap into a covalent bond.</li>
-      <li>Carrying an excited end out in open space is expensive: it costs <strong><code>A</code> coins</strong> of energy (in our revised <code>G2-A</code> physics, <code>A = 32</code> coins per excited end).</li>
-      <li>However, if an excited cube docks directly above a parent cube with the <strong>same 3D orientation and matching groove angle</strong> (at offset <code>(0, 0, 5) &plusmn; 1</code>), the parent shields that excited end and grants an <strong>energy discount of <code>D = round(B &middot; w)</code> coins</strong> (up to <code>16</code> coins per excited end when the grooves align perfectly, where <code>w = ((1 + cos &Delta;&theta;) / 2)<sup>m</sup></code> drops steeply if the groove angle mismatches).</li>
-      <li>That discount creates a powerful alignment force <em>only while the piece is still excited and unbonded</em>! An excited monomer saves <code>32</code> coins by sitting cleanly on top of a matching parent cube, and a growing chain tip saves <code>16</code> coins by staying docked on the template.</li>
-      <li>The magic happens the instant two docked neighbors snap together into a covalent bond. Forming the bond <strong>consumes both excitations</strong> (the two bonded ports drop back to <code>n = 0</code>, unexcited) and pays a small permanent bond energy <code>J = 8</code>, dumping the leftover energy as heat into the local coin wallets. Once every link in the daughter ring closes, <strong>zero excitations remain anywhere on the ring</strong>. Zero excitations means zero discount, which means <strong>exact zero adhesion</strong>. The finished daughter ring simply floats away at constant temperature!</li>
+      <li><strong>Load the ends.</strong> Vents supply energy to the box. In open space each excited end stores 32 coins.</li>
+      <li><strong>Line them up.</strong> Above a matching parent cube an end needs only 16 coins. A loose cube can have two excited ends, so leaving can cost it 32 coins. This saving is the <em>activation discount</em>.</li>
+      <li><strong>Join the neighbors.</strong> The two aligned ends hold 16 coins each. Their new bond stores 8. The other 24 go back into the surroundings as local heat.</li>
+      <li><strong>Let go.</strong> Joining uses up the two excitations. Once the ring closes, it has no open ends left to earn a discount. Its bonds still hold the ring together.</li>
+      <li><strong>Wait for motion.</strong> The attraction has vanished, but the two rings are still side by side. They have to move apart. We’ll measure how long they stay apart in Chapter 4.</li>
     </ul>
 
     <figure class="diagram-figure" id="fig-activation-discount">
-      <div class="fig-kicker">Figure 2.1 &middot; The Core Breakthrough</div>
-      <div class="fig-title">How Activation-Discount Binding Copies a Ring &amp; Lets Go at Constant Temperature</div>
+      <div class="fig-kicker">Figure 2.1 · A bond in four stages</div>
+      <div class="fig-title">Why the last link switches off attraction to the parent</div>
       <svg viewBox="0 0 820 265" role="img" aria-label="Four-panel storyboard showing activation-discount binding: expensive free excited monomer, discounted docked monomer, bond closing and spending excitation, and zero-adhesion liftoff">
         <defs>
           <marker id="arr-ink2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -1540,24 +1522,24 @@
         <text x="719" y="238" text-anchor="middle" class="svg-muted" font-size="9.8">Parent is open to copy again</text>
       </svg>
       <div class="fig-caption">
-        <strong>Figure 2.1:</strong> The four-step cycle of activation-discount release. Because template binding only discounts <em>active excitations</em> rather than rewarding ground-state contact, completing the final bond switches adhesion off automatically&mdash;curing product inhibition without needing a heating/cooling cycle.
+        <strong>Figure 2.1.</strong> Watch which contacts disappear. The links around the new ring remain. The attraction between the two rings vanishes as each open end is used up.
       </div>
     </figure>
 
-    <h3>2.2 The Catch Hidden Inside G-Ext&rsquo;s Bracing Rule</h3>
+    <h3>2.2 Why give left turns a head start?</h3>
     <p>
-      To stop loose monomers from randomly clumping together in open space (forming useless background tar), Proposal G-Ext sets a high kinetic barrier against spontaneous bonding: in open space, two excited cubes only bond with probability <code>2<sup>&minus;12</sup> = 1 / 4,096</code> per attempt.
+      Now picture the same excited pieces meeting far from a parent. If every collision made a bond, loose pieces would join in random order before a template got a chance to use them. We therefore made an unaided join rare, just one chance in 4,096 per eligible attempt.
     </p>
     <p>
-      When two excited cubes sit directly above two already-bonded parent cubes <code>s &rarr; t</code>, the parent cubes "brace" the reaction and lift that rate by up to <code>4,096&times;</code> (probability <code>1</code>). Specifically, the speed boost depends on a geometric chirality factor <code>g<sub>ij</sub></code>:
+      A pair of bonded parent cubes beneath the pieces can speed up the reaction. We call that help <strong>bracing</strong>. To give a simple ring the best chance to grow, the original rule rewards a left turn most. With the grooves aligned perfectly, here is how often a join succeeds.
     </p>
     <ul>
-      <li><strong>Left turn (<code>+1</code> notch):</strong> Full bracing (<code>g = 1</code>, rate <code>1</code>&mdash;a full <code>4,096&times;</code> speedup).</li>
-      <li><strong>Straight step (<code>0</code>):</strong> Half bracing (<code>g = 0.5</code>, rate <code>2<sup>&minus;6</sup> = 1/64</code>).</li>
-      <li><strong>Right turn (<code>&minus;1</code> notch):</strong> Zero bracing (<code>g = 0</code>, rate <code>2<sup>&minus;12</sup></code>&mdash;no help at all).</li>
+      <li><strong>Left turn</strong> · Every eligible attempt.</li>
+      <li><strong>Straight step</strong> · One in 64.</li>
+      <li><strong>Right turn</strong> · One in 4,096, the same as in open space.</li>
     </ul>
     <p>
-      Notice two subtle flaws buried right inside that rule. First, because left turns get the maximum boost while straight steps get half and right turns get zero, the physics inherently favors the featureless 0-bit circle <code>R16</code> and the endless corkscrew <code>Helix5</code> over information-bearing rings like <code>P</code>. Second, and much deeper: the rule hardwires <strong>1-to-1 self-copying</strong> directly into the simulator&rsquo;s kernel. A strand can only accelerate a copy of its own exact groove above itself; it can never evolve into a ribozyme or enzyme that builds a <em>different</em> molecule. We will return to that deep obstacle in Chapter 6. First, let us see what actually happened when we built the simulator in Zig and turned it on!
+      Now compare the circle with the stadium again. The circle gets help at every turn. The stadium pays a penalty at every straight step that makes its pattern distinctive. This is a risk for evolution. A simpler competitor might win precisely because it has less to copy. We return to this in Chapter 6.
     </p>
 
     <!-- ================================================================== -->
@@ -1565,45 +1547,45 @@
     <!-- ================================================================== -->
     <div class="chapter-head" id="ch3">
       <span class="chapter-tag">Chapter 03</span>
-      <h2>The Inverted Energy Trap (8 &lt; 10) &amp; How G2-A Rescued Thermodynamics</h2>
+      <h2>Can we dislodge mistakes without undoing good bonds?</h2>
     </div>
 
     <p>
-      In Round 1, we implemented the exact canonical specification of <code>PROPOSAL-G.md</code> in pure integer Zig (<code>A = 24</code> excitation cost, <code>B = 16</code> max docking discount, <code>J = 8</code> bond cost, angular sharpness <code>m = 32</code>, and a <code>1</code>-coin background heat sink checked every sweep). Before running biology experiments, we verified the engine&rsquo;s plumbing: zero energy drift across 10 million updates, bit-exact replay determinism, and zero ghost crossings.
+      Before asking a whole ring to copy itself, try a much smaller test. Put a single piece on a template. If its groove is wrong, it should leave. If it is the right tip of a growing chain, it should stay. And when the right neighbors link up, their new bond should last.
     </p>
     <p>
-      Then we placed templates into the soup and watched. Almost immediately, we ran into a dramatic thermodynamic trap&mdash;one that nobody had spotted on paper until real simulations exposed it.
-    </p>
-
-    <h3>3.1 Too Cold: Wrong Pieces Freeze Permanently Onto Templates</h3>
-    <p>
-      Under the canonical cooling rate, the soup ran astonishingly cold. A mathematical bound on bare-port energy injection proves that at most <code>15 / 1024 = 1.465%</code> of cubes can hold any thermal coins at steady state. In our real unseeded <code>112&sup3;</code> runs, the soup ran even colder: <strong><code>99.61%</code> of all cubes sat completely frozen at <code>q = 0</code> coins</strong> (<code>P(q &gt; 0) = 0.3914%</code>).
-    </p>
-    <p>
-      Why does a cold soup ruin copying? Suppose a slightly wrong monomer&mdash;off by just <code>&plusmn;1</code> compass notch (<code>22.5&deg;</code>)&mdash;wanders over the parent template. With angular exponent <code>m = 32</code>, that <code>&plusmn;1</code> mismatch still earns a <strong><code>5</code>-coin discount per excited end</strong>, or <strong><code>10</code> coins total</strong> for a doubly-excited monomer. At <code>q = 0</code>, paying <code>10</code> coins to unstick and leave is almost impossible! So <code>&plusmn;1</code> mismatches jammed onto templates and froze there, outnumbering exact matches by roughly <code>1.5&ndash;2 to 1</code>.
+      Why test these separately? A chamber in which everything sticks would look excellent on the second measure. A chamber in which nothing sticks would look excellent on the first. We need the same rules to do well on all three.
     </p>
 
-    <h3>3.2 Too Hot: Melting Mismatches Shreds Every Brand-New Bond</h3>
+    <h3>3.1 What if we cool the box quickly?</h3>
     <p>
-      The obvious remedy was to turn down the cooling leak (raising <code>sink_divisor</code> from <code>1</code> to <code>32</code> and then <code>128</code>) so the bath warmed up enough to shake loose those <code>10</code>-coin mismatches.
+      We started with the original model, labeled <strong>MVP</strong> in the charts. Energy enters the system, and a cooling rule removes heat. At the original cooling rate, 99.61% of cubes in a box without templates had empty heat wallets. They could still make free moves, but could rarely pay to leave a docking site.
     </p>
     <p>
-      At <code>sink = 128</code> (where <code>73%</code> of cubes carried thermal coins), template purity jumped dramatically: wrong pieces bounced straight off, pushing exact-vs-mismatch purity from <code>1.5:1</code> up to <strong><code>9:1</code> and even <code>&infin;:1</code></strong>! Yet when we checked how many net daughter bonds actually survived on the template, <strong>growth had completely collapsed</strong>.
+      Even a cube whose groove is one notch off earns a discount of five coins per excited end. If both ends are excited, it costs ten coins to leave. In the cold runs, these near misses occupied about 1.5 to 2 times as many sites as exact matches. They were blocking the places a correct piece needed.
+    </p>
+
+    <h3>3.2 Would a little more warmth free those sites?</h3>
+    <p>
+      We removed heat less often. The chart calls this setting <strong>sink</strong>. A larger number means a longer wait between opportunities to cool. That gives a misplaced cube more chances to save up the cost of leaving.
     </p>
     <p>
-      Looking closely at the canonical energy numbers revealed an unavoidable mathematical contradiction&mdash;what we now call the <strong>Inverted Energy Inequality (<code>8 &lt; 10</code>)</strong>:
+      As the box warmed, the balance shifted toward exact matches. Yet the new chains made little lasting progress. To understand why, compare the prices of two moves in the original model.
+    </p>
+    <p>
+      Imagine a heat wallet with nine coins. Which of these moves can it buy?
     </p>
     <ul>
-      <li>Shaking off a doubly-excited <code>&plusmn;1</code> mismatch costs <strong><code>2 D<sub>1</sub> = 10</code> coins</strong>.</li>
-      <li>Meanwhile, reversing a freshly formed <em>correct</em> bond back into two docked excited ends costs only <strong><code>E<sub>rev</sub> = 2(A &minus; B) &minus; J = 2(24 &minus; 16) &minus; 8 = 8</code> coins</strong>!</li>
+      <li><strong>Remove a wrong piece.</strong> Two excited ends give up five coins each. Cost <strong>10</strong>.</li>
+      <li><strong>Undo a correct join.</strong> Each end costs 24 coins in open space, discounted by 16 on the template. Restoring both ends costs 16, and the old bond gives back 8. Net cost <strong>8</strong>.</li>
     </ul>
     <p>
-      Because <code>8</code> is smaller than <code>10</code>, <strong>no bath temperature in the universe can ever solve both problems at once</strong>. Any soup cool enough to protect an <code>8</code>-coin newly formed bond freezes <code>10</code>-coin mismatches onto the template; any soup warm enough to melt <code>10</code>-coin mismatches rips apart <code>98.9%</code> of freshly joined correct bonds almost immediately!
+      Nine coins can undo the good work while leaving the mistake in place. We changed two prices in G2-A. A sharper preference for matching grooves cut the cost of removing a mistake to <strong>2</strong>. Raising the energy stored by an excited end from 24 to 32 raised the cost of reversing a good join to <strong>24</strong>. Now the same nine coins buy exactly the move we want.
     </p>
 
     <figure class="diagram-figure" id="fig-energy-ladder">
-      <div class="fig-kicker">Figure 3.1 &middot; The Thermodynamic Breakthrough</div>
-      <div class="fig-title">Side-by-Side Energy Staircase: Why Canonical MVP (8 &lt; 10) Was Impossible &amp; How G2-A Opened the Window</div>
+      <div class="fig-kicker">Figure 3.1 · The cost of two competing moves</div>
+      <div class="fig-title">Which costs more, correcting a mistake or undoing a good bond?</div>
       <svg viewBox="0 0 820 315" role="img" aria-label="Side-by-side vertical energy ladder comparing Canonical MVP where bond reversal 8 is below mismatch escape 10 against G2-A where mismatch escape 2 is far below tip adhesion 16 and bond reversal 24">
         <!-- Panels -->
         <rect x="6" y="6" width="394" height="303" rx="9" class="svg-bg" />
@@ -1611,7 +1593,7 @@
 
         <!-- LEFT: CANONICAL MVP -->
         <text x="22" y="29" class="svg-red-txt" font-size="12">A. CANONICAL MVP (A=24, B=16, J=8, m=32)</text>
-        <text x="22" y="44" class="svg-muted" font-size="10.5">Inverted ladder: correct bonds break easier than wrong pieces!</text>
+        <text x="22" y="44" class="svg-muted" font-size="10.5">A mistake costs more to remove than a good bond.</text>
 
         <!-- Vertical axis left -->
         <line x1="66" y1="64" x2="66" y2="278" class="svg-axis" />
@@ -1643,12 +1625,12 @@
 
         <!-- Verdict box left -->
         <rect x="24" y="254" width="358" height="44" rx="6" class="svg-card-soft-red" />
-        <text x="36" y="272" class="svg-red-txt" font-size="11">IMPOSSIBLE THERMAL WINDOW (8 &lt; 10)</text>
-        <text x="36" y="288" class="svg-body" font-size="10.3">Warming enough to eject 10-coin errors shreds 98.9% of 8-coin bonds.</text>
+        <text x="36" y="272" class="svg-red-txt" font-size="11">THE GOOD BOND IS CHEAPER TO UNDO</text>
+        <text x="36" y="288" class="svg-body" font-size="10.3">With 9 coins a cube can pay 8, but cannot pay 10.</text>
 
         <!-- RIGHT: G2-A REVISION -->
         <text x="436" y="29" class="svg-green-txt" font-size="12">B. G2-A REVISION (A=32, B=16, J=8, m=72)</text>
-        <text x="436" y="44" class="svg-muted" font-size="10.5">Properly ordered: errors fall off while tips &amp; bonds stay locked!</text>
+        <text x="436" y="44" class="svg-muted" font-size="10.5">A good bond now costs more to undo than a mistake.</text>
 
         <!-- Vertical axis right -->
         <line x1="480" y1="64" x2="480" y2="278" class="svg-axis" />
@@ -1660,9 +1642,9 @@
 
         <!-- Green Goldilocks Operating Band (T_eff ~ 2..6 sitting cleanly between 2 and 16!) -->
         <rect x="481" y="180" width="316" height="60" class="svg-card-soft-green" />
-        <text x="639" y="201" text-anchor="middle" class="svg-green-txt" font-size="12">WIDE GOLDILOCKS BATH WINDOW</text>
-        <text x="639" y="217" text-anchor="middle" class="svg-body" font-size="10.5">Measured T_eff = 1.91 coins (bounded wall vents)</text>
-        <text x="639" y="231" text-anchor="middle" class="svg-muted" font-size="10">100% mismatch exit &middot; 93&ndash;95% tip retention</text>
+        <text x="639" y="201" text-anchor="middle" class="svg-green-txt" font-size="12">THE MISTAKE IS CHEAPER TO REMOVE</text>
+        <text x="639" y="217" text-anchor="middle" class="svg-body" font-size="10.5">Now a wallet with 9 coins can pay 2, but cannot pay 24.</text>
+        <text x="639" y="231" text-anchor="middle" class="svg-muted" font-size="10">The next test checks how often each move occurs.</text>
 
         <!-- Rungs Right -->
         <!-- 32 -->
@@ -1671,7 +1653,7 @@
 
         <!-- 24 -->
         <line x1="480" y1="118" x2="792" y2="118" stroke="#1f7a4c" stroke-width="3" />
-        <text x="490" y="112" class="svg-green-txt" font-size="11">24 coins &mdash; Reverse new correct bond (3&times; stronger!)</text>
+        <text x="490" y="112" class="svg-green-txt" font-size="11">24 coins · Undo a correct join</text>
 
         <!-- 16 -->
         <line x1="480" y1="168" x2="792" y2="168" stroke="#2b6ea6" stroke-width="2.5" />
@@ -1679,41 +1661,41 @@
 
         <!-- 2 -->
         <line x1="480" y1="262" x2="792" y2="262" stroke="#d98c1e" stroke-width="3" />
-        <text x="490" y="257" class="svg-amber-txt" font-size="10.8">2 coins &mdash; Mismatch (&plusmn;1) escape (2 D1) [DROPPED 5&times;!]</text>
+        <text x="490" y="257" class="svg-amber-txt" font-size="10.8">2 coins · Release a near match</text>
 
         <!-- Verdict box right -->
         <rect x="438" y="274" width="358" height="27" rx="6" class="svg-card-soft-teal" />
-        <text x="617" y="292" text-anchor="middle" class="svg-teal-txt" font-size="10.5">Clean hierarchy: 2 &le; T_eff &lt;&lt; 16 &lt; 24 &lt; 32 (15&times; lower reversal)</text>
+        <text x="617" y="292" text-anchor="middle" class="svg-teal-txt" font-size="10.5">A better ordering of costs. Will the bonds last?</text>
       </svg>
       <div class="fig-caption">
-        <strong>Figure 3.1:</strong> Comparing the energy scales of canonical MVP (left) vs. our Stage-1 <code>G2-A</code> upgrade (right). Raising excitation cost from <code>A = 24</code> to <code>A = 32</code> lifts bond-reversal cost from <code>8</code> to <code>24</code> coins, while sharpening the groove angle from <code>m = 32</code> to <code>m = 72</code> drops <code>&plusmn;1</code> mismatch stickiness from <code>10</code> down to <code>2</code> coins&mdash;opening a massive operating window right in the middle.
+        <strong>Figure 3.1.</strong> The letters identify the settings. A is the cost of an excited end, B the largest discount, J the energy stored in a bond and m the sharpness of the preference for a matching groove. The heights show energy costs. How often a cube can pay them depends on where heat goes.
       </div>
     </figure>
 
-    <h3>3.3 A Detective Story: Catching the "Helix5 Mirage"</h3>
+    <h3>3.3 Did the spiral really grow ten times faster?</h3>
     <p>
-      Along the way, our multi-agent audit caught a classic experimental illusion that shows why blind summary counters are dangerous in Artificial Life. In our warm canonical runs (<code>sink = 128</code>), our aggregate counter reported <strong><code>560.5</code> braced joins per run on <code>Helix5</code></strong>&mdash;ten times higher than on the stadium ring <code>P</code> (<code>50.3</code>) or regular ring <code>R16</code> (<code>55.0</code>)! On paper, it looked like the corkscrew was copying itself furiously.
+      Before comparing versions, we had to check what our counter called progress. In the warmer original runs the spiral averaged 560.5 assisted joins, against 55 for the circle. Yet the spiral gained only 0.3 bonds on average. Where did the other joins go?
     </p>
     <p>
-      Yet the net number of completed bonds was only <code>+0.3</code>. Why? Codex (<code>gpt-6.3-astra</code>) ran an independent trajectory audit, and we built an exact edge-level event logger (<code>R2.1</code>, verified with zero reconciliation error across all 32 runs). The truth was startling: <strong><code>93.8%</code> of <code>Helix5</code>&rsquo;s braced joins (<code>2,104</code> out of <code>2,242</code>) were its own pre-existing upper-turn seed bonds (cubes 16&ndash;31) breaking open and immediately snapping shut on themselves</strong>! Because the corkscrew&rsquo;s second turn already sat at docking distance above its first turn, its own pre-existing bonds kept flickering open and shut under the <code>8</code>-coin reversal trap, masquerading as tenfold faster copying.
+      We gave each cube an identity and checked which two cubes joined. The spiral’s upper turn already sat above its lower turn. Of 2,242 assisted joins, <strong>2,104 restored links that were present at the start</strong>. The counter was mostly watching repairs. That is why the ring test in Chapter 4 checks the identity and order of each piece.
     </p>
 
-    <h3>3.4 The Second Half of G2-A: 4-Pocket Local Contact Heat</h3>
+    <h3>3.4 Where should the heat of a join go?</h3>
     <p>
-      Flipping the energy staircase from <code>8 &lt; 10</code> to <code>2 &lt;&lt; 16 &lt; 24 &lt; 32</code> fixed the static energy gap, yet a second subtle kinetic problem remained: <strong>hot-product bounce-back</strong>.
+      The new prices solve only part of the problem. Remember the 24 coins released by making a good bond? That is also exactly what it costs to undo it.
     </p>
     <p>
-      When two docked excited cubes snap together in <code>G2-A</code>, the reaction dumps <strong><code>+24</code> coins of heat</strong> straight into the cube that triggered the join. If that cube only has <strong>one</strong> coin wallet, its wallet suddenly leaps to <code>q &ge; 24</code>&mdash;which is the exact energy required to undo the bond! On the very next attempt involving that cube (probability <code>1/2</code>), it can immediately spend those <code>24</code> coins to snap the bond right back open before the heat cools away.
+      If the reacting cube keeps all 24 coins in one wallet, the next reaction can spend them straight away. We tried giving each cube four pockets instead. A reaction uses one pocket at a time, and the cube can shuffle heat among them. This gives the heat a chance to spread before the same bond is tested again.
     </p>
     <p>
-      Meanwhile, canonical <code>PROPOSAL-G.md</code> exchanged heat between cubes by scanning a huge sphere of radius <code>r &le; 8</code> (up to <code>17 &times; 17 &times; 17</code> voxels) and checking line-of-sight visibility&mdash;a slow operation that bogged down large <code>N = 8,000</code> boxes to <code>32</code> sweeps per second.
+      We also wanted to follow many trials for long enough to see rare events. Our first method searched up to eight grid steps away for heat exchange partners and checked for obstacles in between. Much of the computer’s time went into those searches.
     </p>
     <p>
-      Our <code>G2-A</code> revision fixed <strong>both</strong> issues with one clean physical upgrade:
+      For the revised heat model we asked two questions.
     </p>
     <ul>
-      <li><strong>Four internal heat pockets per cube (<code>q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub></code>):</strong> Imagine every cube carrying four internal vibrational pockets instead of one giant wallet, plus a reversible internal shuffle that shares coins randomly among the four pockets. When a bond dumps <code>+24</code> coins into one pocket, the chance that the very next bond-break attempt picks that exact hot pocket drops fourfold&mdash;from <code>1/2</code> down to <code>1/8</code>&mdash;giving local heat exchange time to drain the excess coins safely away.</li>
-      <li><strong>Strictly local contact + bonded heat exchange:</strong> Instead of scanning out to radius <code>8</code>, cubes only swap coins with neighbors they are <em>bonded to</em> or <em>physically touching</em> (face-to-face or docking contact). This eliminates slow visibility raycasts completely and accelerates <code>N = 8,000</code> simulations by <strong><code>4.1&times;</code> in sweeps per second</strong> while preserving exact integer energy conservation.</li>
+      <li><strong>Can heat spread within a cube?</strong> The four pockets share coins without changing their total. A hot pocket can still form again, so we have to measure how often bonds reopen.</li>
+      <li><strong>Can heat leave the cube?</strong> We let bonded or touching neighbors exchange coins directly. This saves the long searches, but a neighbor might move away before it carries off much heat.</li>
     </ul>
 
     <figure class="diagram-figure" id="fig-local-heat">
@@ -1746,8 +1728,8 @@
         <text x="212" y="111" class="svg-body" font-size="10.6">of distant cubes &amp; raycasts</text>
         <text x="212" y="126" class="svg-body" font-size="10.6">(32.3 sweeps/s at N=8,000).</text>
         <text x="212" y="152" class="svg-red-txt" font-size="10.6">2. Single hot wallet (q = 24):</text>
-        <text x="212" y="167" class="svg-body" font-size="10.6">50% chance the next draw picks</text>
-        <text x="212" y="182" class="svg-body" font-size="10.6">this cube &amp; undoes the bond!</text>
+        <text x="212" y="167" class="svg-body" font-size="10.6">Enough heat in one place</text>
+        <text x="212" y="182" class="svg-body" font-size="10.6">to undo the new bond.</text>
 
         <!-- RIGHT: G2-A 4-mode local contact -->
         <text x="436" y="29" class="svg-green-txt" font-size="12">B. G2-A: 4 POCKETS + LOCAL CONTACT EXCHANGE</text>
@@ -1774,53 +1756,63 @@
         <text x="525" y="178" text-anchor="middle" class="svg-muted" font-size="9.8">(zero long-range raycasts)</text>
 
         <!-- Notes right -->
-        <text x="622" y="74" class="svg-ink" font-size="11.5" font-weight="700">Two Immediate Wins:</text>
-        <text x="622" y="96" class="svg-green-txt" font-size="10.6">1. 4.1&times; faster sweeps/s:</text>
+        <text x="622" y="74" class="svg-ink" font-size="11.5" font-weight="700">What changed?</text>
+        <text x="622" y="96" class="svg-green-txt" font-size="10.6">1. Faster sweeps</text>
         <text x="622" y="111" class="svg-body" font-size="10.6">131.5 sw/s at N=8,000;</text>
         <text x="622" y="126" class="svg-body" font-size="10.6">807.1 sw/s at N=2,048.</text>
-        <text x="622" y="152" class="svg-green-txt" font-size="10.6">2. 15&times; lower reversal:</text>
-        <text x="622" y="167" class="svg-body" font-size="10.6">1/8 mode hit chance + rapid</text>
-        <text x="622" y="182" class="svg-body" font-size="10.6">local cooling drops reversal</text>
-        <text x="622" y="197" class="svg-body" font-size="10.6">from 98.9% down to 5.9%.</text>
+        <text x="622" y="152" class="svg-green-txt" font-size="10.6">2. Fewer reversals</text>
+        <text x="622" y="167" class="svg-body" font-size="10.6">With both changes at sink 256</text>
+        <text x="622" y="182" class="svg-body" font-size="10.6">the reversal rate fell from</text>
+        <text x="622" y="197" class="svg-body" font-size="10.6">98.9% to 6.3% (target below 5%).</text>
       </svg>
       <div class="fig-caption">
-        <strong>Figure 3.2:</strong> Why splitting each cube&rsquo;s wallet into 4 internal modes (<code>q<sub>0..3</sub></code>) and restricting heat transfer to bonded or touching neighbors solved both our speed wall and hot-product bounce-back in one stroke.
+        <strong>Figure 3.2.</strong> The four pockets change where the heat is stored. The contact rule changes who can take it away. Both preserve the total number of coins once we include energy in the bonds and excited ends, input and cooling.
       </div>
     </figure>
 
     <p>
-      Now you have the full conceptual toolkit to read <strong>Exhibit 1</strong> below. We ran a clean four-way ablation&mdash;testing canonical MVP, the energy-ladder fix alone, the 4-mode local bath alone, and both combined (<code>Combined G2-A</code>)&mdash;under spatially bounded wall vents (<code>two_slabs_8</code>, meaning energy only enters at two thin slabs on the box walls rather than cheating with global heating). Click through the four presets below and watch all three metrics simultaneously cross into the green operating regime:
+      <strong>Why four versions?</strong> If we changed the prices and heat model together, we would never know which change helped. We tried the original, each change separately, and both together. Energy entered through two narrow regions of the box so it had to travel to the rest of the chamber.
     </p>
 
     <div class="exhibit" id="exhibit-thermal">
       <div class="exhibit-head">
         <div>
-          <div class="exhibit-label">Exhibit 1 &middot; Real Zig Benchmark (1,024 &amp; 4,096 Independent Pair Trials / Point)</div>
-          <div class="exhibit-title">Breaking the Inverted 8 &lt; 10 Trap: MVP vs. G2-A Across Cooling Rates</div>
+          <div class="exhibit-label">Exhibit 1 · First test · 1,024 trials per setting</div>
+          <div class="exhibit-title">What did each change buy us?</div>
         </div>
       </div>
       <p class="exhibit-desc">
-        Hover across the cooling rates (<code>sink = 64..384</code>, where higher numbers mean gentler cooling and a warmer bath) and toggle between the four configurations. We want the <strong>green curve</strong> (mismatch exit) and <strong>blue curve</strong> (exact tip retention) high (&ge;90%), while the <strong>red curve</strong> (post-join bond reversal) stays low (&lt;5&ndash;8%). Notice that only <strong>Combined G2-A</strong> satisfies all three at once!
+        Start at <strong>sink 256</strong> with <strong>All three measures</strong> selected. Choose <strong>Original</strong>, then <strong>New prices</strong>. Watch the green line for wrong pieces leaving. Now choose <strong>Both</strong> and follow the red line for new bonds reopening. We wanted at least 90% of mistakes to leave, at least 90% of correct tips to stay and fewer than 5% of joins to reverse.
       </p>
       <div class="controls-bar">
         <div class="seg-group" id="thermalMetricBtns">
-          <button type="button" class="btn active" data-metric="all">All 3 Metrics</button>
-          <button type="button" class="btn" data-metric="mis">Mismatch Depart</button>
-          <button type="button" class="btn" data-metric="rev">Post-Join Reversal</button>
+          <button type="button" class="btn active" data-metric="all">All three measures</button>
+          <button type="button" class="btn" data-metric="mis">Mistakes leaving</button>
+          <button type="button" class="btn" data-metric="rev">Bonds reopening</button>
         </div>
         <div class="seg-group" id="thermalCfgBtns">
-          <button type="button" class="btn" data-cfg="0">MVP (1m)</button>
-          <button type="button" class="btn" data-cfg="1">Energy-only</button>
-          <button type="button" class="btn" data-cfg="2">4-Mode-only</button>
-          <button type="button" class="btn active" data-cfg="3">Combined G2-A</button>
+          <button type="button" class="btn" data-cfg="0">Original</button>
+          <button type="button" class="btn" data-cfg="1">New prices</button>
+          <button type="button" class="btn" data-cfg="2">New heat model</button>
+          <button type="button" class="btn active" data-cfg="3">Both · G2-A</button>
         </div>
       </div>
-      <canvas id="thermalCanvas" class="canvas-stage" width="860" height="330"></canvas>
+      <label class="sink-picker">Cooling setting
+        <select id="sinkChoice" class="btn" aria-label="Cooling setting">
+          <option>64</option><option>128</option><option>192</option><option selected>256</option><option>384</option>
+        </select>
+        <span>Further right means gentler cooling.</span>
+      </label>
+      <canvas id="thermalCanvas" class="canvas-stage" width="860" height="330" aria-label="Thermal trial results. Select a setting to read the values below."></canvas>
+      <div id="thermalSummary" class="reading-note" aria-live="polite"></div>
       <div class="kv-list" id="thermalReadout" style="grid-template-columns:repeat(4,minmax(0,1fr));"></div>
     </div>
 
     <p>
-      Even when we tightened the test to our strictest 4,096-trial mobile-bath calibration (<code>R2.2+</code>, measuring genuine single-excitation 16-coin growing tips and exact edge-level product reversal), <code>G2-A</code> at <code>sink = 192</code> with <code>r = 8</code> internal mode shuffles achieved <strong><code>99.9%</code> mismatch departure</strong>, <strong><code>94.0%</code> single-tip retention</strong>, and <strong><code>7.23%</code> post-join reversal</strong> (down from <code>98.9%</code> in MVP). Most encouraging of all, bounded <code>two_slabs_8</code> wall vents naturally self-sustained <code>T<sub>eff</sub> = 1.91</code> coins per mode right inside the Goldilocks window with zero artificial global thermostat.
+      At sink 256 the price change alone raised mistake removal from 76.8% to 100%. But 39.9% of new bonds still reopened. With both changes, that fell to 6.3%. <strong>No setting in this chart met all three targets.</strong>
+    </p>
+    <p>We then made the test closer to a growing chain. We let nearby cubes move away, tested a tip carrying just one excitation and tracked the specific new bond for 100 sweeps. At the best of the four settings for keeping bonds intact, 99.9% of mistakes left and 94.0% of tips stayed, but <strong>7.23% of bonds reopened</strong> across 4,096 trials. We missed the 5% target.</p>
+    <p>Does that miss prevent even the last step of copying? A whole ring might finish before a bond gets a chance to reopen. We needed to watch one try.
     </p>
 
     <!-- ================================================================== -->
@@ -1828,41 +1820,41 @@
     <!-- ================================================================== -->
     <div class="chapter-head" id="ch4">
       <span class="chapter-tag">Chapter 04</span>
-      <h2>Watching a Ring Close &amp; Float Free&mdash;And the 1-in-384 Wall</h2>
+      <h2>What happens when just one piece is missing?</h2>
     </div>
 
     <p>
-      With the thermal window wide open, we put G-Ext&rsquo;s flagship claim to the ultimate live test: <strong>place a 15-cube daughter arc on top of an intact 16-ring parent template, leaving just one missing slot (<code>k = 0</code>) open between the two excited tips.</strong> Does the arc recruit the missing 16th cube, close the final bond, extinguish its last excitations, and float free without ever heating up the box?
+      If a ring fails to grow from scratch, there are many possible reasons. We took away most of the work. On top of a complete 16-cube parent, we placed a second chain with 15 cubes already linked in order. It needed one new cube and <strong>two new bonds</strong> to become a ring.
     </p>
     <p>
-      Across more than 768 independent Zig runs (including a 256-trial de-conflated supplied-gap assay), two striking geometric phenomena jumped straight out of the trajectories:
-    </p>
-
-    <h3>4.1 The "Popping Zipper" Surprise (Interior Lift-Off Helps!)</h3>
-    <p>
-      Think about what happens to the 13 already-bonded middle cubes of the 15-cube daughter arc the moment the simulation starts. Because they already hold both covalent bonds, their excitation count is <strong><code>n = 0</code></strong>. That means they feel <em>zero</em> attraction to the parent ring underneath! Within about ten sweeps, thermal jitter lifts the middle of the daughter arc right off the template like an arch or an unzipped zipper.
-    </p>
-    <p>
-      At first we worried that interior lift-off might pull the open ends out of alignment and prevent closure. The exact opposite happened: because the two open tips still carried active excitations (<code>n = 1</code>, <code>16</code>-coin discount each), they stayed anchored to the parent like heavy bookends holding the missing slot perfectly registered! In fact, <strong>100% of our free-feed ring closures (<code>12/12</code> in <code>R2.3</code>, <code>9/9</code> in <code>R2.3+</code>) occurred <em>after</em> the interior had already lifted off</strong>&mdash;meaning the daughter was already halfway detached the instant its final bond clicked shut!
+      We allowed 500 sweeps for the gap to close. A sweep is a block of random attempts to move, exchange energy and react. We counted a success only if all 15 original cubes stayed in order and a distinct cube with the missing groove completed the loop. Then we watched for another 500 sweeps.
     </p>
 
-    <h3>4.2 The 1-in-384 Orientation Roulette Wheel</h3>
+    <h3>4.1 If the middle lifts away, is the attempt over?</h3>
     <p>
-      So why did only <code>3.5%&ndash;4.7%</code> of free-feed chambers close that final gap within 500 sweeps? Not because the chemistry failed, but because of raw 3D combinatorics.
+      The 13 inner cubes of the arc have used both their ports. Their attraction to the parent has already vanished. Only the two tips still have an excited end. Imagine lifting the middle of a ribbon while keeping its ends pinned to a table.
     </p>
     <p>
-      In open soup, every loose monomer tumbles across all <strong><code>24</code> rigid 3D orientations</strong> within ~10 sweeps, and comes in <strong><code>16</code> different groove species</strong>. Only <strong><code>1 / (16 &times; 24) = 1 / 384</code></strong> of wandering cubes arrives at the gap with both the right compass letter <em>and</em> the right 3D face pointing upward! Even in a dense 512-cube soup, the chance that a compatible cube drifts into that tiny 1-voxel target within 500 sweeps is small.
+      We thought the loose middle might pull the ends away. In fact, in all nine successful trials with loose pieces, more than half the middle had already lifted before the gap closed. A loose middle was compatible with closure. We still needed to explain why so few rings closed.
+    </p>
+
+    <h3>4.2 How hard is it to find the last piece?</h3>
+    <p>
+      Consider a loose cube passing near the gap. Is it the right letter? Does it face the right way? Can it reach the site while its ends are excited and both tips are still waiting?
+    </p>
+    <p>
+      There are 16 groove letters and 24 ways to face. If all combinations were equally likely, just <strong>one in 384</strong> would have the exact letter and orientation. That count gives a sense of the search problem. It cannot tell us the chance of success in 500 sweeps. A cube can turn, visit several times or never reach the gap.
     </p>
 
     <figure class="diagram-figure" id="fig-dilution-zipper">
       <div class="fig-kicker">Figure 4.1 &middot; Geometry of Ring Closure</div>
-      <div class="fig-title">Why Free Feed Hits a 1-in-384 Bottleneck, While Interior Lift-Off Pre-Stages Clean Release</div>
-      <svg viewBox="0 0 820 250" role="img" aria-label="Left: 16 groove directions times 24 cube orientations equals 1 in 384 match rate. Right: side view of 15-cube daughter arc lifting in the middle while two excited tips stay pinned at the gap">
+      <div class="fig-title">A waiting pair of tips and 384 possible arrivals</div>
+      <svg viewBox="0 0 820 250" role="img" aria-label="Left: 16 groove directions times 24 cube orientations gives 384 possible combinations. Right: side view of 15-cube daughter arc lifting in the middle while two excited tips stay pinned at the gap">
         <rect x="6" y="6" width="380" height="238" rx="9" class="svg-bg" />
         <rect x="402" y="6" width="412" height="238" rx="9" class="svg-bg" />
 
         <!-- LEFT: 1/384 Roulette -->
-        <text x="22" y="29" class="svg-amber-txt" font-size="12">A. THE 1-IN-384 ORIENTATION ROULETTE</text>
+        <text x="22" y="29" class="svg-amber-txt" font-size="12">A. WHICH PIECE FITS THE GAP?</text>
         <!-- Compass wheel (16) -->
         <circle cx="96" cy="116" r="52" fill="none" stroke="#2b6ea6" stroke-width="2" />
         <g stroke="#627082" stroke-width="1">
@@ -1913,10 +1905,10 @@
         <text x="285" y="200" text-anchor="middle" class="svg-muted" font-size="10">(only 1 green frame fits)</text>
 
         <rect x="20" y="212" width="352" height="24" rx="5" class="svg-card-soft-amber" />
-        <text x="196" y="228" text-anchor="middle" class="svg-amber-txt" font-size="10.5">Effective match fraction in soup = 1 / (16 &times; 24) = 0.26%</text>
+        <text x="196" y="228" text-anchor="middle" class="svg-amber-txt" font-size="10.5">One exact combination out of 16 × 24 = 384</text>
 
         <!-- RIGHT: Popping Zipper -->
-        <text x="418" y="29" class="svg-green-txt" font-size="12">B. THE "POPPING ZIPPER" PRE-STAGES RELEASE</text>
+        <text x="418" y="29" class="svg-green-txt" font-size="12">B. THE MIDDLE CAN LIFT BEFORE CLOSURE</text>
         <!-- Parent flat row -->
         <line x1="436" y1="184" x2="782" y2="184" stroke="#3a86c8" stroke-width="4" />
         <g class="fill-blue stroke-white">
@@ -1954,33 +1946,36 @@
 
         <text x="760" y="118" text-anchor="middle" class="svg-amber-txt" font-size="9.8">Pinned tip (n=1)</text>
         <rect x="418" y="216" width="382" height="20" rx="5" class="svg-card-soft-green" />
-        <text x="609" y="230" text-anchor="middle" class="svg-green-txt" font-size="10.2">100% of free-feed closures happened AFTER interior lift-off</text>
+        <text x="609" y="230" text-anchor="middle" class="svg-green-txt" font-size="10.2">All 9 free-feed closures followed lift-off in the stricter test.</text>
       </svg>
       <div class="fig-caption">
-        <strong>Figure 4.1:</strong> Left: why random free-feed encounters are diluted <code>384&times;</code> by 16 grooves &times; 24 rigid cube frames. Right: side-view of the daughter arc showing how unexcited interior cubes float up early while the two excited tips hold the open gap locked in register.
+        <strong>Figure 4.1.</strong> The parent can still hold the two tips while the middle moves away. To find out whether the final joins themselves are difficult, we can give the tips the piece they need.
       </div>
     </figure>
 
-    <h3>4.3 Separating Delivery From Chemistry (256/256 Supplied Closures)</h3>
+    <h3>4.3 Give the gap exactly what it needs</h3>
     <p>
-      To test the closing and release physics separately from the <code>1/384</code> search delay, we placed a single matching <code>k = 0</code> cube right at the gap across <code>256</code> independent trials. The result was decisive: <strong><code>256 / 256</code> (<code>100.0%</code>) snapped shut into exact, ordered 16-rings</strong> (<code>255/256</code> in <code>R2.3+</code>, taking just <code>2.9</code> sweeps on average). Every single ring&mdash;<strong><code>256 / 256</code></strong>&mdash;remained completely intact 500 sweeps later, and <strong><code>249 / 256</code> (<code>97.3%</code>)</strong> separated to zero parent contacts.
+      Each chamber had 512 cubes. In the <strong>free-feed</strong> trials, any of 481 loose cubes could move toward the gap. In the <strong>supplied</strong> trials we scattered 480 cubes and put a matching cube directly in the gap, correctly oriented with both ends excited. It still had to form both bonds.
     </p>
     <p>
-      We also de-conflated a metric that looked alarming at first glance: why did many detached rings show a contact again later during those 500 sweeps? Breaking contacts down into <em>ring breakage</em>, <em>foreign soup sticking</em>, and <em>parent re-grazing</em> showed <strong><code>0/256</code> broken rings</strong> and only <strong><code>2</code> foreign soup contacts</strong> at <code>+500</code> sweeps. All <code>249/249</code> re-contacts were simply <strong>zero-adhesion random-walk re-grazes</strong>: two slow, 16-cube rings diffusing in 3D naturally drift back across each other&rsquo;s 6-voxel docking horizon a few times before wandering far apart (averaging <code>&Delta;z = +6.31</code> voxels vertical separation at <code>+500</code> sweeps, with <code>93/256</code> parent-free at the endpoint and seed <code>131</code> floating cleanly up to <code>&Delta;z = +11.94</code>).
+      The difference was large. <strong>9 of 256</strong> rings closed with free feed, compared with <strong>255 of 256</strong> with the missing piece supplied. Among successes the average wait fell from 169 sweeps to about 3. The last two joins can work well when everything is ready. This comparison changes the letter, position, orientation and stored energy together, so we cannot assign the delay to orientation alone.
+    </p>
+    <h3>4.4 Does a closed ring stay away?</h3>
+    <p>To answer that, we ran another 256 supplied trials with a new set of random starts. This time we recorded contact with the parent separately from contact with other cubes. We wanted to tell the difference between breaking a ring, brushing against a stranger and meeting the parent again.
     </p>
 
     <div class="exhibit" id="exhibit-release">
       <div class="exhibit-head">
         <div>
-          <div class="exhibit-label">Exhibit 2 &middot; Live 3D Zig Simulation Replay (G2-A, K=0, seed 131)</div>
-          <div class="exhibit-title">Watch a 15-Cube Arc Recruit Its Final Piece, Snap Shut &amp; Float Free</div>
+          <div class="exhibit-label">Exhibit 2 · Recorded supplied trial 131 · G2-A</div>
+          <div class="exhibit-title">Can you spot when the two rings come back into range?</div>
         </div>
       </div>
       <p class="exhibit-desc">
-        <strong>Drag directly on the canvas to orbit in 3D.</strong> The <strong>blue lower ring</strong> is the intact <code>R16</code> parent template. The <strong>upper arc</strong> starts with 15 cubes (amber cubes hold active excitations pinning the gap) plus 1 matching <code>k = 0</code> recruit (coral). Scrub the timeline or watch it play: by sweep 2 the final bond clicks shut, every cube turns green (<code>n = 0</code>, zero stickiness), and the daughter ring drifts cleanly upward to <code>&Delta;z = +11.94</code> voxels!
+        The lower blue ring is the parent. The coral cube is already in the gap. Choose <strong>Closed</strong> and check the parent contacts. There are still 14. A contact means a cube is close enough to dock, even if it feels no attraction. Now try <strong>Apart</strong>, then <strong>Back in range</strong>. The new ring stays closed even as its contact count changes. Drag to turn the view or press Play for the whole run.
       </p>
       <div class="controls-bar">
-        <button type="button" class="btn active" id="relPlayBtn">Pause</button>
+        <button type="button" class="btn" id="relPlayBtn">Play</button>
         <button type="button" class="btn" id="relResetView">Reset 3D Angle</button>
         <div class="scrubber-wrap">
           <input type="range" id="relScrub" min="0" max="27" value="0" aria-label="Replay frame scrubber" />
@@ -1988,104 +1983,93 @@
         <span class="frame-readout" id="relReadout">sw=0</span>
       </div>
       <canvas id="releaseCanvas" class="canvas-stage" width="860" height="390" style="cursor:grab;"></canvas>
+      <div class="controls-bar" id="moments" aria-label="Replay highlights">
+        <button type="button" class="btn" data-sw="0">Start · 0</button>
+        <button type="button" class="btn" data-sw="2">Closed · 2</button>
+        <button type="button" class="btn" data-sw="135">Apart · 135</button>
+        <button type="button" class="btn" data-sw="160">Back in range · 160</button>
+        <button type="button" class="btn" data-sw="500">Finish · 500</button>
+      </div>
       <div class="kv-list" id="releaseStats" style="grid-template-columns:repeat(4,minmax(0,1fr));"></div>
+      <p class="reading-note" id="frameNote" aria-live="polite"></p>
     </div>
 
+    <h3 id="release-counts">How typical was that replay?</h3>
+    <p>Of the rings that spent 100 consecutive sweeps clear of the parent and also finished clear, trial 131 ended with the largest vertical gap. That is why we chose it for the replay. It is an unusually easy example to see. Here is what happened across that second set of supplied trials.</p>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Gap-Closure Assay (G2-A, K=0, 256 trials)</th>
-            <th class="num">Exact 16-Ring Closed</th>
-            <th class="num">Intact @+500</th>
-            <th class="num">Parent-Free Ever</th>
-            <th class="num">Sustained 100 sw</th>
-            <th class="num">Parent-Free @+500</th>
-            <th class="num">Mean &Delta;z @+500</th>
-          </tr>
-        </thead>
+        <thead><tr><th>What we checked</th><th class="num">Out of 256</th><th>Why it matters</th></tr></thead>
         <tbody>
-          <tr>
-            <td>Free-feed (<code>64&sup3;, N=512</code>, 24-frame drift)</td>
-            <td class="num">9 / 256 (3.5%)</td>
-            <td class="num">9 / 9</td>
-            <td class="num">9 / 9 (100%)</td>
-            <td class="num">2 / 9 (22.2%)</td>
-            <td class="num">3 / 9 (33.3%)</td>
-            <td class="num">&mdash;</td>
-          </tr>
-          <tr class="highlight-row">
-            <td>Supplied-gap (de-conflated, <code>+1 k=0</code> at gap)</td>
-            <td class="num">256 / 256 (100%)</td>
-            <td class="num">256 / 256</td>
-            <td class="num">249 / 256 (97.3%)</td>
-            <td class="num">17 / 256 (6.6%)</td>
-            <td class="num">93 / 256 (36.3%)</td>
-            <td class="num">+6.31 (seed 131: +11.94)</td>
-          </tr>
+          <tr><td>Closed in order</td><td class="num">256</td><td>All finished in this repeat. The first supplied test had 255.</td></tr>
+          <tr><td>Intact 500 sweeps after closure</td><td class="num">256</td><td>We checked that the ring still held together at the end.</td></tr>
+          <tr><td>Clear of the parent at least once</td><td class="num">249</td><td>Almost every ring moved out of docking range.</td></tr>
+          <tr><td>Clear for 100 sweeps in a row</td><td class="num">17</td><td>Few had a long uninterrupted spell apart.</td></tr>
+          <tr><td>Clear at the last check</td><td class="num">93</td><td>A snapshot misses earlier departures and returns.</td></tr>
         </tbody>
       </table>
     </div>
+    <p>All 249 rings that cleared the parent came back into range at least once. With the attraction switched off, random motion can still bring two rings together. Out of the 93 clear of the parent at the end, two were in docking range of other cubes.</p>
+    <p><strong>What remains to be shown?</strong> We provided almost an entire second ring. A test of reproduction would start with loose pieces, follow a whole new ring as it forms and show that it can make the next one.</p>
 
     <!-- ================================================================== -->
     <!-- CHAPTER 5 -->
     <!-- ================================================================== -->
     <div class="chapter-head" id="ch5">
       <span class="chapter-tag">Chapter 05</span>
-      <h2>When Zero-Cost Wiggles Break Solid Walls (P4 &amp; P5)</h2>
+      <h2>Does the design still work when everything can move?</h2>
     </div>
 
     <p>
-      Before we tackle catalysis, let us examine two clever mechanical witnesses from <code>PROPOSAL-G.md</code>: its <strong>9-layer dogleg molecular sieve</strong> (<code>P4</code>, built to address compartment permeability <code>C06</code>) and its <strong>strained-bond selectivity clamp</strong> (<code>P5</code>, built to argue that a single scaffold could switch which variant it favors, <code>C08</code>).
+      A ring that can separate still needs a supply of fresh pieces and a way to pass useful differences to its descendants. We tried a wall to regulate supply and a clamp to change which letter gets copied. Both depended on an assumption about movement. What if a structure works only because we hold its parts still?
     </p>
     <p>
-      Both failed the exact same physical test, and understanding <em>why</em> teaches an essential rule of discrete lattice physics: <strong>whenever bonds allow <code>&plusmn;1</code> voxel of geometric slack so chains can bend without freezing, every single cube next to an empty voxel gets a free, zero-energy (<code>&Delta;U = 0</code>) sideways wiggle!</strong>
-    </p>
-
-    <h3>5.1 The 9-Layer Dogleg Molecular Sieve (P4)</h3>
-    <p>
-      To build a protocell wall that lets raw fuel monomers inside while keeping big 16-rings trapped, <code>PROPOSAL-G.md</code> stacked 9 layers of welded 6-port structural cubes (<code>2,436</code> cubes held together by <code>6,333</code> welds) around a crooked 4-voxel-wide vertical chimney with a right-angle dogleg bend near the top.
-    </p>
-    <p>
-      When we froze the masonry wall completely rigid, the sieve worked exactly as designed: a single monomer walked cleanly through all <strong><code>48/48</code> hops</strong>, keeping both excitations intact <strong><code>80.0%</code></strong> of the time conditional on arriving before unexciting (matching the analytical calculation of <code>79.8%</code>, or <code>2.40%</code> unconditional delivery over a mean transit time of <code>2,830</code> sweeps).
-    </p>
-    <p>
-      The moment we turned on real physics and allowed the wall cubes themselves to obey the exact same local thermal hops as every other cube in the universe, the chimney jammed almost instantaneously. Because structural welds allow <code>&plusmn;1</code> voxel of slack, wall-lining cube <code>(4, 0, &minus;8)</code> can slide 1 voxel left into the shaft at <code>(3, 0, &minus;8)</code> while keeping all five of its welds completely legal&mdash;at <strong>zero energy cost (<code>&Delta;U = 0</code>)</strong>! That single 1-voxel protrusion narrows the 4-voxel shaft to 3 voxels, making it physically impossible for a 4-voxel monomer to squeeze past. Across 24 dynamic runs, the centerline pinched shut in an average of <strong><code>0.27 sweeps</code></strong>, the first exposed wall weld passively cleaved in <strong><code>11.1 sweeps</code></strong>, and mobile transit collapsed to <strong><code>0 / 40</code></strong>.
+      Remember the one grid step of play in a bond? It lets a chain bend. It can also let a cube change position without breaking a link or spending a coin. The diagrams mark such a move <strong>ΔU = 0</strong>, meaning the stored energy stays the same.
     </p>
 
-    <h3>5.2 The Strained-Clamp Escape Trick (P5)</h3>
+    <h3>5.1 Can a wall let food in and keep a ring inside?</h3>
     <p>
-      A nearly identical zero-cost wiggle broke the strained-bond selectivity witness (<code>P5</code>). To show that one template could be bent to prefer a mutated letter (<code>k = 1</code>) over an exact match (<code>k = 0</code>), the original spec clamped a lower bond at a slightly stretched displacement <code>(7, +1, 0)</code> and pinned the upper target partner <code>u<sub>t</sub></code> at <code>(7, +2, 5)</code>. With <code>u<sub>t</sub></code> nailed down, the exact match <code>k = 0</code> stood at distance <code>(7, +2, 0)</code>&mdash;one voxel outside its legal bond envelope&mdash;so it failed <strong><code>0 / 200</code></strong> times while mismatch <code>k = 1</code> succeeded <strong><code>200 / 200</code></strong> times.
+      A wall could keep related rings together, but a sealed box would soon run out of building blocks. We tried a bent passage through nine layers of bricks. The passage was four voxels wide, just wide enough for a single cube. The bend was meant to keep linked pieces from following it through.
     </p>
     <p>
-      Yet the instant we unpinned the upper cubes so they could move freely, <code>u<sub>t</sub></code> simply hopped 1 voxel downward (<code>&minus;y</code>) to <code>(7, +1, 5)</code> at <strong><code>&Delta;U = 0</code></strong> (happening in <code>163 / 200</code> runs), putting exact <code>k = 0</code> right back inside its legal bond box and flipping dominance straight back to <strong><code>199 / 200</code></strong>!
+      First we froze the wall. Could a cube fit at all? It could take all 48 steps along the planned route. We then let it wander randomly. Of 500 starts, only 15 made it through. Of those, 12 kept both ends excited. That is why the same wall can show <strong>80% retention among arrivals</strong> and only <strong>2.4% useful deliveries overall</strong>.
+    </p>
+    <p>
+      Then we let the wall move. A brick could slide one step into the passage while keeping all five of its links. A four-voxel cube cannot pass a three-voxel opening. Across 24 trials the path first pinched shut after just 0.27 sweeps on average. In a separate 40 attempts, no cube made it through with both ends excited. The wall could block the supply long before a link broke.
+    </p>
+
+    <h3>5.2 Can a bend make the template prefer a different letter?</h3>
+    <p>
+      For evolution, a change in shape should sometimes change what a structure makes. We stretched a lower bond slightly and held an upper neighbor in place like a clamp. Would the usual letter, <strong>0</strong>, still fit? In separate tests it joined 0 times in 200 trials, while the neighboring letter, <strong>1</strong>, joined in all 200 trials.
+    </p>
+    <p>
+      When we released the upper cubes, the neighbor could hop back one step for free. We saw that hop in 163 of 200 runs. Letter 0 now joined in 199 of 200 trials and letter 1 in 167 of 200. The clamp had imposed a preference that the moving structure could not maintain.
     </p>
 
     <div class="exhibit" id="exhibit-walls">
       <div class="exhibit-head">
         <div>
-          <div class="exhibit-label">Exhibit 3 &middot; Exact Geometry Replays (Exp 4 &amp; Exp 1B)</div>
-          <div class="exhibit-title">Two Zero-Cost Hop Failures: Pore Pinching (0.27 sw) &amp; Strain Escape (0 &rarr; 199/200)</div>
+          <div class="exhibit-label">Exhibit 3 · Two geometry demonstrations</div>
+          <div class="exhibit-title">What can change in a single hop?</div>
         </div>
       </div>
       <p class="exhibit-desc">
-        Left: switch between <strong>Static (48/48)</strong> and <strong>Mobile Pinch (&Delta;U=0)</strong> to watch how a 1-voxel sideways wiggle by the highlighted orange/red brick seals the entire 9-layer chimney. Right: toggle <strong>Pinned</strong> vs. <strong>Released</strong> to watch <code>u<sub>t</sub></code> hop <code>&minus;y</code> at zero energy cost and erase the strained selectivity trick.
+        In the wall view, choose <strong>Mobile</strong> and look for the protruding brick. In the top view of the clamp, choose <strong>Released</strong> and watch the upper neighbor move into reach of letter 0. The drawings show the moves that explain the trial counts.
       </p>
       <div class="split-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
         <div class="panel-box">
-          <div class="eyebrow">A. 9-Layer Structural Pore (XZ Cross-Section)</div>
+          <div class="eyebrow">A. A passage the width of one cube</div>
           <div class="controls-bar" style="margin-bottom:0.65rem;">
             <div class="seg-group" id="poreModeBtns">
-              <button type="button" class="btn active" data-mode="static">Static (48/48)</button>
-              <button type="button" class="btn" data-mode="pinched">Mobile Pinch (&Delta;U=0)</button>
+              <button type="button" class="btn active" data-mode="static">Fixed · 48 steps fit</button>
+              <button type="button" class="btn" data-mode="pinched">Mobile · pinched</button>
             </div>
             <button type="button" class="btn active" id="porePlayBtn">Pause</button>
           </div>
           <canvas id="poreCanvas" class="canvas-stage" width="400" height="310"></canvas>
-          <div class="frame-readout" id="poreReadout" style="margin-top:0.45rem;">Static wall: 80.0% cond. retention, 2.40% uncond.</div>
+          <div class="frame-readout" id="poreReadout" style="margin-top:0.45rem;">Fixed wall · 12 of 500 starts delivered a fully excited cube.</div>
         </div>
         <div class="panel-box">
-          <div class="eyebrow">B. P5 Strain-Reversal Collapse (XY Top View)</div>
+          <div class="eyebrow">B. A neighbor held just out of reach</div>
           <div class="controls-bar" style="margin-bottom:0.65rem;">
             <div class="seg-group" id="strainModeBtns">
               <button type="button" class="btn active" data-mode="pinned">Pinned (0/200 k=0)</button>
@@ -2103,43 +2087,44 @@
     <!-- ================================================================== -->
     <div class="chapter-head" id="ch6">
       <span class="chapter-tag">Chapter 06</span>
-      <h2>The Deepest Obstacle: Why All Five Static Catalysis Laws Fell (R2.4)</h2>
+      <h2>Why build a long chain if short pieces can do the job?</h2>
     </div>
 
     <p>
-      We now arrive at the heart of the entire investigation&mdash;and the single most valuable theoretical lesson Project Olive has produced so far.
+      The clamp lost its preference when we let go. Could a longer chain hold a useful shape by itself?</p>
+    <p>Imagine two builders. One has to assemble a long chain in a particular order before it can help make a bond. The other can get the same help from a handful of short scraps. What advantage would pay for keeping the long pattern intact from one generation to the next?
     </p>
 
-    <h3>6.1 The "Frozen Interpreter" Problem</h3>
+    <h3>6.1 Give a complicated pattern a job</h3>
     <p>
-      Suppose we take our working <code>G2-A</code> engine&mdash;exact integer energy, fast 4-pocket local heat, and clean zero-adhesion ring release&mdash;and ask: <em>Can this universe achieve open-ended evolution?</em>
+      A <strong>catalyst</strong> speeds up a reaction. We want a change in the sequence of a chain to change its shape, and that shape to change which reaction it speeds up. Then a useful difference could be passed on and selected over generations.
     </p>
     <p>
-      Not as written, because of how its reaction rule works. Right now, G-Ext&rsquo;s physics engine contains a special formula (<code>w<sup>32</sup> &middot; g<sub>ij</sub></code>) that literally says: <em>"Look straight underneath two excited cubes; if the two cubes directly below have the same groove angles and turn left, speed up the join by 4,096&times;."</em>
+      The earlier ring test gave us a shortcut. We wrote into the rules that a matching pair sitting above a left turn gets special help. We had already decided which pattern does which job. The circle enjoys that help at every link, even though its instructions just repeat.
     </p>
     <p>
-      In Artificial Life, we call that a <strong>frozen interpreter</strong> (violating Constraint <code>C08</code>, Semantic Closure). Think of it like a photocopier welded into the laws of physics: any left-turning ring can photocopy itself, and nothing else. A sequence can never fold into a catalyst that speeds up a <em>different</em> chemical bond, builds a membrane brick, or invents a new translation code. Worse, because a dumb 0-bit circle (<code>R16</code>) gets the full <code>4,096&times;</code> speedup everywhere while any complex sequence with straight steps or right turns gets penalized, evolution pushes everything <em>backward</em> toward featureless rings and endless corkscrews.
+      Could a chain acquire a new job instead? Picture a chain folded around two loose blocks. The right folds might help those blocks join. Change one part of the chain and the pocket might favor a different pair. This is the idea behind Olive’s requirement that the machinery for reading a pattern can itself evolve.
     </p>
     <p>
-      So we asked a clean, ambitious question: <strong>Can we replace G-Ext&rsquo;s hardwired 1-to-1 copy formula with a genuinely general, strictly local physical catalysis law&mdash;one where a folded, sequence-specific catalyst speeds up a reaction inside its pocket, yet tiny 3- or 4-block crumbs and dumb repeating patterns cannot cheat it?</strong>
+      We set a second requirement. The useful effect should depend on the connected chain. If separate fragments arranged around the same pair give the same help, we call that a <strong>bypass</strong>.
     </p>
 
-    <h3>6.2 Designing a Fast Adversarial Testbed (<code>r24.zig</code>)</h3>
+    <h3>6.2 Why test a frozen arrangement after seeing walls fail?</h3>
     <p>
-      Instead of spending weeks building a full simulator around a guess and hoping no cheat existed, we and Codex (<code>gpt-6.3-astra</code>) built a lightning-fast standalone exact-integer geometry harness called <code>r24.zig</code>.
+      This time a still picture can answer the first question. To refute the claim that only a long chain can earn a large speedup, we need just one legal arrangement of short pieces that earns it too. We can look for that example before spending time simulating its motion.
     </p>
     <p>
-      To also attack the <code>1/384</code> orientation-dilution problem from Chapter 4, we simplified the monomer geometry dramatically:
+      We built a separate geometry test called <strong>R2.4</strong>. We changed the pieces to make it easier to try many arrangements. The following results concern those pieces, separate from the ring trials.
     </p>
     <ul>
-      <li><strong>Compact <code>2&times;2&times;2</code> Polar Blocks:</strong> Each block is just 2 voxels wide (cutting volume 8&times;) and carries a single permanent binary polarity: <strong><code>&sigma; = +1</code></strong> (blue) or <strong><code>&sigma; = &minus;1</code></strong> (red).</li>
-      <li><strong>Four Bond Ports:</strong> Two <strong>backbone ports</strong> along its main chain axis (<code>&minus;b, +b</code>) and two <strong>transverse side ports</strong> along its perpendicular normal axis (<code>&minus;n, +n</code>) so chains can cross-link into 3D woven scaffolds, using <code>96</code> allowed local integer bond vectors (<code>4 &le; d&sup2; &le; 9</code>).</li>
-      <li><strong>The Reaction Pocket &amp; Open Escape Tunnel:</strong> Place two reacting blocks <code>i</code> at <code>(0,0,0)</code> and <code>j</code> at <code>(3,0,0)</code> separated by 3 voxels along the <code>x</code>-axis. Any surrounding scaffold blocks sitting inside a small local interaction shell (<code>r&sup2; &le; 9</code>, meaning distance <code>&le; 3</code> voxels from either reactant) contribute to a catalytic score <code>S</code>. The higher <code>S</code> climbs (up to <code>S = 12</code>), the more the kinetic barrier drops&mdash;from <code>2<sup>&minus;12</sup></code> up to probability <code>1</code>. Crucially, the harness also verifies an <strong>open axial escape tunnel along the <code>x</code>-axis</strong> so that once <code>i</code> and <code>j</code> bond, the product can actually slide out instead of being entombed inside a solid cage!</li>
+      <li><strong>Smaller pieces.</strong> Two-voxel blocks leave more room around the reacting pair. Each has one of two markings, + or −. With only two letters it is easy to test simple repeats.</li>
+      <li><strong>Side connections.</strong> Two ports link blocks along a chain and two more let chains join sideways. This lets us test whether crossing two chains creates a useful pocket.</li>
+      <li><strong>A clear way out.</strong> We place two reacting blocks, called i and j, three steps apart. Each rule scores neighbors within three steps of either one. We reject overlaps, crossings and arrangements that block a straight exit for the product.</li>
     </ul>
 
     <figure class="diagram-figure" id="fig-r24-block">
-      <div class="fig-kicker">Figure 6.1 &middot; The R2.4 Catalysis Testbed</div>
-      <div class="fig-title">Inside the 2&times;2&times;2 Polar Block &amp; the Local Reaction Shell (r&sup2; &le; 9)</div>
+      <div class="fig-kicker">Figure 6.1 · The geometry test</div>
+      <div class="fig-title">Which blocks are close enough to help?</div>
       <svg viewBox="0 0 820 245" role="img" aria-label="Left: anatomy of a 2x2x2 polar block with + or - polarity, backbone ports -b/+b, and transverse ports -n/+n. Right: reaction pocket with reactants i and j at (0,0,0) and (3,0,0), local shell radius 3, and open axial escape tunnel">
         <defs>
           <marker id="arr-esc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -2204,24 +2189,24 @@
         <rect x="630" y="162" width="22" height="22" rx="4" class="fill-red stroke-white" />
 
         <rect x="394" y="198" width="404" height="32" rx="6" class="svg-card" />
-        <text x="596" y="218" text-anchor="middle" class="svg-body" font-size="10.5">Goal: reward one folded scaffold (&ge;10 blocks), give S = 0 to short crumbs!</text>
+        <text x="596" y="218" text-anchor="middle" class="svg-body" font-size="10.5">Can the pocket tell one long chain from many short pieces?</text>
       </svg>
       <div class="fig-caption">
-        <strong>Figure 6.1:</strong> The <code>r24.zig</code> adversarial arena. Every candidate catalysis law reads only the surrounding blocks inside radius <code>r &le; 3</code> of reactants <code>i, j</code>, while enforcing zero overlaps, zero bond crossings, and an unobstructed axial tunnel so the bonded product can escape.
+        <strong>Figure 6.1.</strong> The outlined region shows what the rule can see. Follow a chain out of that region. Can the rule tell whether it continues around the pocket or ends just out of view?
       </div>
     </figure>
 
-    <h3>6.3 The Five-Round Cat-and-Mouse Game</h3>
+    <h3>6.3 Five ways to test for a connected chain</h3>
     <p>
-      To earn the right to be built into a full simulator, a candidate catalytic law had to survive a brutal gauntlet: give near-zero speedup to disconnected 3-, 4-, or 5-block fragments, cap all <code>510</code> simple repeating binary patterns (through period 8), and block flat featureless sheets&mdash;while still allowing a genuine, connected, evolvable molecule to reach high catalytic score <code>S</code>.
+      Read the score <strong>S</strong> as a change in the chance of a reaction on an eligible attempt. The usual chance is 1 in 4,096. A score of 8 raises it to 1 in 8, a 512-fold boost. At 12 the reaction is certain. Even a score below the maximum can give short fragments a substantial advantage.
     </p>
     <p>
-      What unfolded between us and Codex (<code>gpt-6.3-astra</code>) was an astonishing five-round escalation. Every time we invented a smarter local geometric rule to seal off one class of cheats, a subtler geometric bypass appeared right behind it:
+      Each round starts with a reason the previous rule was too easy to satisfy. Try predicting the smallest arrangement that could fool the next rule. You can <a href="#exhibit-r24">turn the examples around in 3D</a> below.
     </p>
 
     <figure class="diagram-figure" id="fig-five-laws">
-      <div class="fig-kicker">Figure 6.2 &middot; The Five-Law Escalation Visualized</div>
-      <div class="fig-title">How Every Single Local Geometric Restriction Was Outsmarted One Step Later</div>
+      <div class="fig-kicker">Figure 6.2 · Five tests</div>
+      <div class="fig-title">What we required and what got through</div>
       <svg viewBox="0 0 820 355" role="img" aria-label="Five-row visual map showing Laws 0 through 4 on the left and the exact geometric bypass that broke each law on the right">
         <!-- Row 0 -->
         <rect x="6" y="6" width="808" height="62" rx="8" class="svg-bg" />
@@ -2238,8 +2223,8 @@
           <rect x="44" y="12" width="13" height="13" rx="2" class="fill-blue" />
           <line x1="23" y1="18" x2="27" y2="18" stroke="#627082" stroke-width="2" />
           <line x1="40" y1="18" x2="44" y2="18" stroke="#627082" stroke-width="2" />
-          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Killed: 12 Trimers &amp; ++-- Sheets</text>
-          <text x="66" y="31" class="svg-mono-muted" font-size="9.8">Max score S = +12 (p = 1)</text>
+          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Bypass · 12 Trimers &amp; ++-- Sheets</text>
+          <text x="66" y="31" class="svg-mono-muted" font-size="9.8">Score 12 · every attempt</text>
         </g>
 
         <!-- Row 1 -->
@@ -2248,7 +2233,7 @@
         <text x="57" y="104" text-anchor="middle" class="svg-red-txt" font-size="11.5">LAW 1</text>
         <text x="57" y="119" text-anchor="middle" class="svg-mono-muted" font-size="9.5">RollPair</text>
         <text x="114" y="102" class="svg-ink" font-size="11.5" font-weight="700">Fix: Ban 180&deg; roll flips &amp; require a bonded polarized pair.</text>
-        <text x="114" y="120" class="svg-body" font-size="10.5">Completely kills trimers &amp; ++-- sheets (S = 0), and caps all 510 straight words at &plusmn;2.</text>
+        <text x="114" y="120" class="svg-body" font-size="10.5">A three-block piece has only one middle block. This rule needs two.</text>
         <!-- Visual cheat 1: 4-mer bar -->
         <g transform="translate(562, 88)">
           <rect x="0" y="0" width="242" height="38" rx="6" class="svg-card" />
@@ -2257,7 +2242,7 @@
           <rect x="36" y="13" width="11" height="11" rx="2" class="fill-blue" />
           <rect x="50" y="13" width="11" height="11" rx="2" class="fill-blue" />
           <line x1="19" y1="18" x2="50" y2="18" stroke="#627082" stroke-width="2" />
-          <text x="68" y="17" class="svg-red-txt" font-size="10.2">Killed: 8 Separate 4-Mers</text>
+          <text x="68" y="17" class="svg-red-txt" font-size="10.2">Bypass · 8 Separate 4-Mers</text>
           <text x="68" y="31" class="svg-mono-muted" font-size="9.8">(-,-,+,+) bars hit S = +8</text>
         </g>
 
@@ -2274,7 +2259,7 @@
           <!-- Mini East arrow & North arrow -->
           <line x1="12" y1="24" x2="36" y2="24" stroke="#2b6ea6" stroke-width="3" />
           <line x1="48" y1="30" x2="48" y2="8" stroke="#c94038" stroke-width="3" />
-          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Killed: 4 East + 4 North 4-Mers</text>
+          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Bypass · 4 East + 4 North 4-Mers</text>
           <text x="66" y="31" class="svg-mono-muted" font-size="9.8">Two separate piles hit S = +8</text>
         </g>
 
@@ -2284,15 +2269,15 @@
         <text x="57" y="244" text-anchor="middle" class="svg-red-txt" font-size="11.5">LAW 3</text>
         <text x="57" y="259" text-anchor="middle" class="svg-mono-muted" font-size="9.5">CrossWeave</text>
         <text x="114" y="242" class="svg-ink" font-size="11.5" font-weight="700">Fix: Require 3D crossed warp-and-weft chain junctions!</text>
-        <text x="114" y="260" class="svg-body" font-size="10.5">Field exists ONLY where two perpendicular chains cross-bond (+n &rarr; &minus;n). Kills all 1D chains!</text>
+        <text x="114" y="260" class="svg-body" font-size="10.5">The chains must be joined where they cross. Parallel bars no longer work.</text>
         <!-- Visual cheat 3: crossed sheets / shared-flank 4-mers -->
         <g transform="translate(562, 228)">
           <rect x="0" y="0" width="242" height="38" rx="6" class="svg-card" />
           <line x1="12" y1="19" x2="54" y2="19" stroke="#2b6ea6" stroke-width="3" />
           <line x1="33" y1="6" x2="33" y2="32" stroke="#c94038" stroke-width="3" />
           <circle cx="33" cy="19" r="4" fill="#ffe066" stroke="#14181d" stroke-width="1" />
-          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Killed: 4-Mers &amp; 2 Crossed Sheets</text>
-          <text x="66" y="31" class="svg-mono-muted" font-size="9.8">Sheets hit S = +12 (p = 1!)</text>
+          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Bypass · 4-Mers &amp; 2 Crossed Sheets</text>
+          <text x="66" y="31" class="svg-mono-muted" font-size="9.8">Sheets score 12 · every attempt</text>
         </g>
 
         <!-- Row 4 -->
@@ -2301,7 +2286,7 @@
         <text x="57" y="314" text-anchor="middle" class="svg-red-txt" font-size="11.5">LAW 4</text>
         <text x="57" y="329" text-anchor="middle" class="svg-mono-muted" font-size="9.5">CW-Multi</text>
         <text x="114" y="312" class="svg-ink" font-size="11.5" font-weight="700">Fix: Combine 3D Cross-Weave + Multipolar (East &amp; North).</text>
-        <text x="114" y="330" class="svg-body" font-size="10.5">Kills flat crossed sheets (S = 0)&mdash;and pushes local geometry to the steric ceiling.</text>
+        <text x="114" y="330" class="svg-body" font-size="10.5">The two sheets lose their advantage. Can smaller pieces do better?</text>
         <!-- Visual cheat 4: 8 pentamers -->
         <g transform="translate(562, 298)">
           <rect x="0" y="0" width="242" height="38" rx="6" class="svg-card" />
@@ -2310,97 +2295,97 @@
           <circle cx="46" cy="19" r="5" class="fill-blue" />
           <circle cx="33" cy="8" r="4" class="fill-amber" />
           <circle cx="33" cy="30" r="4" class="fill-green" />
-          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Killed: 8 Shared-Flank Pentamers</text>
+          <text x="66" y="17" class="svg-red-txt" font-size="10.2">Bypass · 8 Shared-Flank Pentamers</text>
           <text x="66" y="31" class="svg-mono-muted" font-size="9.8">5-block pieces hit S = +8!</text>
         </g>
       </svg>
       <div class="fig-caption">
-        <strong>Figure 6.2:</strong> The full five-law escalation in <code>r24.zig</code>. Each row shows the new geometric restriction we added on the left, and the exact cheat structure that bypassed it on the right. Every single one of these eight structures is verified in Zig and inspectable in 3D in Exhibit 4 below.
+        <strong>Figure 6.2.</strong> Read each row from left to right. The requirement on the left was intended to reward a connected structure. The arrangement on the right earned a large speedup anyway.
       </div>
     </figure>
 
     <div class="law-story-list">
       <div class="law-story-card">
         <div class="law-story-top">
-          <div class="law-story-title">Round 1 &middot; Law 0 (Additive Induced Polarization)</div>
-          <span class="badge fail">Killed: S = +12 (p = 1)</span>
+          <div class="law-story-title">Law 0 · Reward a change of letter</div>
+          <span class="badge fail">Bypass · S = +12 (p = 1)</span>
         </div>
         <div class="law-story-cols">
           <div>
-            <div class="col-mini-head idea">The Idea</div>
-            A block sitting inside the reaction shell only becomes "polarized" if its two backbone neighbors have <em>opposite</em> polarities (one <code>+</code>, one <code>&minus;</code>). Our hope: uniform chains like <code>++++++</code> give zero polarization, so only heterogeneous sequences can catalyze!
+            <div class="col-mini-head idea">Why try this?</div>
+            A uniform chain like +++++ should do nothing. Let a block contribute only when its two neighbors carry opposite signs. This rewards a change along the chain.
           </div>
           <div>
-            <div class="col-mini-head cheat">How Astra Broke It (Fixtures A &amp; B)</div>
-            Two effortless cheats immediately maxed out the score at <code>S = +12</code> (full <code>4,096&times;</code> speedup, plus full activation discounts <code>F = (6,6)</code>): <strong>Fixture A</strong> used two simple repeating <code>++--</code> sheets that flipped their side ports 180&deg; every two steps, and <strong>Fixture B</strong> simply crowded <strong>12 completely disconnected 3-block crumbs (trimers)</strong> around the reaction gap!
+            <div class="col-mini-head cheat">What got through?</div>
+            Two sheets repeating ++−− can turn their blocks to make the contributions add up. Even twelve separate three-block pieces can do it. Both arrangements score 12.
           </div>
         </div>
       </div>
 
       <div class="law-story-card">
         <div class="law-story-top">
-          <div class="law-story-title">Round 2 &middot; Law 1 (Roll-Locked Bonded Pairs)</div>
-          <span class="badge fail">Killed: S = +8 (p = 1/8)</span>
+          <div class="law-story-title">Law 1 · Require neighboring changes</div>
+          <span class="badge fail">Bypass · S = +8 (p = 1/8)</span>
         </div>
         <div class="law-story-cols">
           <div>
-            <div class="col-mini-head idea">The Upgrade</div>
-            Two clean local fixes: forbid 180&deg; roll flips between bonded neighbors, and demand that two <em>mutually bonded</em> polarized blocks sit together inside the shell. That instantly reduced both Fixture A and Fixture B to <strong><code>S = 0</code></strong>, and capped all 510 repeating binary words through period 8 at harmless score <code>&plusmn;2</code>!
+            <div class="col-mini-head idea">Why try this?</div>
+            Forbid the half-turns that helped the sheets. Require two active blocks bonded side by side. A three-block fragment has only one middle block, so it cannot supply the pair.
           </div>
           <div>
-            <div class="col-mini-head cheat">How We Broke It (Fixture C)</div>
-            A 3-block trimer cannot contain two adjacent polarized blocks&mdash;but a <strong>4-block bar (<code>&minus;, &minus;, +, +</code>)</strong> can! Placing <strong>8 disconnected 4-block bars</strong> around the gap immediately scored <code>S = +8</code> (boosting reaction speed <code>512&times;</code> without ever building a coherent folded molecule).
+            <div class="col-mini-head cheat">What got through?</div>
+            Add one block. A four-block bar has two middle blocks, each with neighbors on both sides. Eight of these separate bars together score 8.
           </div>
         </div>
       </div>
 
       <div class="law-story-card">
         <div class="law-story-top">
-          <div class="law-story-title">Round 3 &middot; Law 2 (Multipolar Coupling: East &amp; North Together)</div>
-          <span class="badge fail">Killed: S = +8 (p = 1/8)</span>
+          <div class="law-story-title">Law 2 · Require help from two directions</div>
+          <span class="badge fail">Bypass · S = +8 (p = 1/8)</span>
         </div>
         <div class="law-story-cols">
           <div>
-            <div class="col-mini-head idea">The Upgrade</div>
-            Require the catalyst to project polarization along <strong>two perpendicular directions simultaneously</strong>&mdash;both along the bond axis (<code>A</code>) and sideways across it (<code>W</code>), scoring <code>S = 2 &middot; min(A, W)</code>. That wiped out Fixture C completely (<code>S = 0</code>), because parallel bars only push in one direction.
+            <div class="col-mini-head idea">Why try this?</div>
+            The bars all pointed the same way. Require help along the reaction axis and across it. Give the arrangement twice the smaller of those two contributions. Parallel bars score zero.
           </div>
           <div>
-            <div class="col-mini-head cheat">How We Broke It (Fixture D)</div>
-            Just rotate half the bars by 90&deg;! Four disconnected 4-block bars pointing East plus four disconnected 4-block bars pointing North satisfy both projections simultaneously, jumping straight back to <strong><code>S = +8</code></strong> with zero connectivity between them.
+            <div class="col-mini-head cheat">What got through?</div>
+            Turn half the bars a quarter turn. Four point one way and four point across them. The two groups together score 8 without a link between them.
           </div>
         </div>
       </div>
 
       <div class="law-story-card">
         <div class="law-story-top">
-          <div class="law-story-title">Round 4 &middot; Law 3 (3D Cross-Weave Junctions)</div>
-          <span class="badge fail">Killed: S = +12 (p = 1)</span>
+          <div class="law-story-title">Law 3 · Require a real crossing</div>
+          <span class="badge fail">Bypass · S = +12 (p = 1)</span>
         </div>
         <div class="law-story-cols">
           <div>
-            <div class="col-mini-head idea">The Upgrade</div>
-            Our sharpest geometric idea yet: abolish 1D polarization completely! Declare that a catalytic field exists <em>only</em> at a true 3D woven junction where one chain&rsquo;s side donor (<code>+n</code>) cross-bonds to a perpendicular chain&rsquo;s side acceptor (<code>&minus;n</code>), weighted by the cross product of their backbone directions (<code>&Delta;&sigma;<sub>s</sub> &Delta;&sigma;<sub>t</sub> (b<sub>s</sub> &times; b<sub>t</sub>)</code>). Every 1D chain, every trimer, every flat sheet, and all of Fixtures A&ndash;D dropped to <strong>exact zero</strong>!
+            <div class="col-mini-head idea">Why try this?</div>
+            Two groups pointing different ways fooled the previous rule. Now require two perpendicular chains to be linked at a crossing. Can that force the useful part to be larger?
           </div>
           <div>
-            <div class="col-mini-head cheat">How Astra Broke It (Shared-Flank 4-Mers &amp; Crossed Sheets)</div>
-            We thought a 3D cross-weave junction needed at least 6 blocks (two perpendicular 3-block strands meeting in the middle). Astra spotted a clever topological shortcut: the two strands can <strong>share the exact same flanking neighbors</strong>, shrinking a complete active junction down to just <strong>4 blocks</strong>! Eight disconnected shared-flank 4-mers hit <code>S = +8</code>&mdash;and even worse, <strong>two disconnected 20-block woven sheets</strong> (just repeating <code>+ &minus; + &minus;</code> warp and weft threads!) hit the maximum <strong><code>S = +12</code> (<code>p = 1</code>) with full activation discounts <code>F = (6,6)</code></strong>!
+            <div class="col-mini-head cheat">What got through?</div>
+            We expected two three-block strands to need six blocks. They can share neighbors and use just four. Eight such pieces score 8. Two separate woven sheets of 20 blocks each reach 12 with a simple repeating pattern.
           </div>
         </div>
       </div>
 
       <div class="law-story-card">
         <div class="law-story-top">
-          <div class="law-story-title">Round 5 &middot; Law 4 (Cross-Weave + Multipolar Gate)</div>
-          <span class="badge fail">Killed: S = +8 (p = 1/8)</span>
+          <div class="law-story-title">Law 4 · Require crossings in both directions</div>
+          <span class="badge fail">Bypass · S = +8 (p = 1/8)</span>
         </div>
         <div class="law-story-cols">
           <div>
-            <div class="col-mini-head idea">The Upgrade</div>
-            Combine Laws 2 and 3: require 3D woven junctions projecting along <em>both</em> perpendicular directions at once. That finally killed the 20-block crossed sheets (<code>S = 0</code>).
+            <div class="col-mini-head idea">Why try this?</div>
+            Use the crossing rule and require contributions in two directions. That takes the two woven sheets from 12 to zero. It also leaves less space for a single folded structure to fit.
           </div>
           <div>
-            <div class="col-mini-head cheat">Astra&rsquo;s Knockout (8 Pentamers + The Steric Squeeze)</div>
-            Astra broke Law 4 with <strong>8 disconnected 5-block shared-flank pentamers</strong> (<code>A = W = 4, S = +8</code>). Even more decisively, Astra proved why tightening static rules further is a dead end: a real, connected 24-block mixed weave only reaches <code>S = 6</code> with almost no activation discounts (<code>F = (2,1)</code>) and cannot switch between two targets. To earn full catalysis <em>and</em> full discounts under Law 4, a connected molecule mathematically requires at least <strong>15 active crossed junctions, 30 bonds, and 7 rigid graph cycles</strong>&mdash;turning the catalyst into an immobile masonry brick!
+            <div class="col-mini-head cheat">What got through?</div>
+            Eight separate five-block pieces score 8. A connected 24-block weave we tried scored only 6. In this example the elaborate structure did worse at the very job we wanted it to do.
           </div>
         </div>
       </div>
@@ -2409,17 +2394,17 @@
     <div class="exhibit" id="exhibit-r24">
       <div class="exhibit-head">
         <div>
-          <div class="exhibit-label">Exhibit 4 &middot; Interactive 3D Zig-Verified Geometry Explorer (8 Real R2.4 Structures)</div>
-          <div class="exhibit-title">Inspect Every Counterexample in 3D &amp; Watch Each Static Catalysis Law Fall</div>
+          <div class="exhibit-label">Exhibit 4 · Eight arrangements checked in the geometry test</div>
+          <div class="exhibit-title">Can you beat the connected weave?</div>
         </div>
       </div>
       <p class="exhibit-desc">
-        Pick any of the eight Zig-verified 3D structures from the menu (every structure passed exact non-overlap, non-crossing, and open axial escape checks). <strong>Drag to orbit in 3D</strong>, toggle coloring by <strong>Disconnected Component</strong> (showing how many separate pieces the cheat is broken into!) vs. <strong>Polarity (&sigma; = &plusmn;1)</strong>, and watch the live five-law scoreboard update on the right. The two white/amber cubes at center are the reacting pair <code>i &harr; j</code>.
+        Select <strong>Connected 24-Block Mixed Weave</strong>. Read the score for Law 4. Now try <strong>8 Shared-Flank Pentamers</strong>. In <strong>Components</strong> view each color marks a separate piece. Switch to <strong>Polarity</strong> to see the two letters. Drag to look down the open passage between the reacting blocks.
       </p>
       <div class="split-grid">
         <div>
           <div class="controls-bar" style="flex-wrap:nowrap;gap:0.35rem;">
-            <select id="bypassSelect" class="select-box" style="flex:1 1 140px;min-width:0;font-size:0.78rem;padding:0.32rem 0.45rem;" aria-label="Select 3D bypass structure"></select>
+            <select id="bypassSelect" class="select-box" style="flex:1 1 100%;min-width:0;font-size:0.78rem;padding:0.32rem 0.45rem;" aria-label="Select 3D bypass structure"></select>
             <div class="seg-group" id="bypassColorBtns">
               <button type="button" class="btn active" data-cmode="comp" style="padding:0.32rem 0.5rem;font-size:0.76rem;">Components</button>
               <button type="button" class="btn" data-cmode="sigma" style="padding:0.32rem 0.5rem;font-size:0.76rem;">Polarity &plusmn;</button>
@@ -2429,7 +2414,7 @@
           <canvas id="bypassCanvas" class="canvas-stage" width="510" height="410" style="cursor:grab;"></canvas>
         </div>
         <div class="panel-box">
-          <div class="eyebrow">Zig-Verified Five-Law Scoreboard</div>
+          <div class="eyebrow">Score and chance of a join per attempt</div>
           <div id="bypassTitle" style="font-weight:700;font-size:0.95rem;color:var(--ink-strong);"></div>
           <div id="bypassSub" style="font-size:0.81rem;color:var(--ink-muted);margin:0.15rem 0 0.65rem;line-height:1.4;"></div>
           <div id="bypassLaws"></div>
@@ -2440,12 +2425,12 @@
     </div>
 
     <div class="callout amber">
-      <div class="callout-title">The Core Lesson &middot; Why Static Shell-Sum Catalysis Hits a Fundamental Wall</div>
+      <div class="callout-title">What a still picture can tell us</div>
       <p>
-        Step back and look at the pattern across all five rounds. Every local rule we tried was <strong>instantaneous and static</strong>: it took a snapshot of the blocks sitting inside a small radius (<code>r &le; 3</code>) around the reaction site and added up a geometric score.
+        The five rules used a snapshot of nearby pieces. They could reward a particular local arrangement without checking whether the pieces belonged to a single long chain. Tightening the rules also made it hard to fit a connected structure into the space around the reaction.
       </p>
       <p>
-        That kind of rule suffers from an unavoidable blindness: <strong>a tiny local radius cannot tell whether 16 well-positioned blocks around a gap are connected together into one coherent, evolvable 24-block enzyme, or whether they are 4&ndash;8 tiny disconnected pieces (or repeating sheets) floating into the same pocket!</strong> And the moment you make the local geometric pattern complex enough to lock out short fragments, you run straight out of physical 3D room around the gap&mdash;choking legitimate connected catalysts before you ever lock out the cheats.
+        These examples show what the rules <em>allow</em>. They do not tell us how often the fragments would gather this way in a moving chamber, or whether they would outcompete a growing chain. That would take a different experiment.
       </p>
     </div>
 
@@ -2454,20 +2439,20 @@
     <!-- ================================================================== -->
     <div class="chapter-head" id="ch7">
       <span class="chapter-tag">Chapter 07</span>
-      <h2>Speed, Salvaged Breakthroughs &amp; The Road to G3</h2>
+      <h2>What would count as progress toward artificial life?</h2>
     </div>
 
     <p>
-      So should we walk away from Proposal G-Ext? <strong>Absolutely not.</strong> Compared to our earlier experiments, G-Ext represents a major leap forward. We put the <em>current</em> static-catalysis branch on hold so we do not waste compute chasing a broken shell-sum loop&mdash;while keeping three rock-solid, tested Zig breakthroughs that give a future <strong>G3 revision</strong> genuine potential.
+      Suppose we enlarged the box tomorrow. We might see more rings close. We would still face the same question about each one. Did a parent guide the construction of a complete copy that can now make another? That is why we paused this version and kept the parts we can test independently.
     </p>
 
-    <h3>7.1 Single-CPU Throughput &amp; Exact Conservation</h3>
+    <h3>7.1 How far can a faster simulation take us?</h3>
     <p>
-      Before looking ahead, note how fast this exact-integer 3D world already runs on a single CPU thread (13th Gen Intel Core i5-13600K, Zig <code>0.17.1</code>, <code>-Doptimize=ReleaseFast</code>). Replacing the slow <code>r &le; 8</code> visibility scan with 4-mode local contact heat boosted our large <code>N = 8,000</code> box from <code>2.07M</code> to <strong><code>12.63M</code> elementary updates per second</strong> (a <strong><code>4.1&times;</code> jump in sweeps/s</strong>, from <code>32.3</code> to <code>131.5</code> sw/s), and pushed <code>N = 2,048</code> to <strong><code>19.84M</code> updates/s</strong> (<code>807.1</code> sweeps/s)&mdash;more than 3&times;&ndash;5&times; faster than continuous molecular dynamics, while holding exact integer energy conservation across <code>10,000,000</code> draws and <code>200,000</code> brute-force oracle checks!
+      Rare arrivals make long runs expensive. With 8,000 cubes, the original model managed 32.3 sweeps per second on one CPU thread. The revised model managed 131.5, about four times as many. That lets us repeat more trials. We cannot yet translate sweeps into generations because we have yet to observe the whole cycle.
     </p>
 
     <div class="svg-box" id="sec-throughput">
-      <div class="eyebrow" style="margin-bottom:0.5rem;">Exhibit 5 &middot; Single-CPU Throughput Across Olive Campaigns (Millions of Elementary Updates / Sec)</div>
+      <div class="eyebrow" style="margin-bottom:0.5rem;">Exhibit 5 · Computing speed · Each model counts a different kind of update</div>
       <svg viewBox="0 0 680 218" width="100%" role="img" aria-label="Single-CPU throughput comparison bar chart">
         <line x1="210" y1="14" x2="210" y2="188" class="svg-grid" />
         <line x1="315" y1="14" x2="315" y2="188" class="svg-grid" />
@@ -2507,78 +2492,78 @@
       </svg>
     </div>
 
-    <h3>7.2 What We Keep vs. What We Retire</h3>
+    <h3>7.2 Which ideas earned another experiment?</h3>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Component</th>
-            <th>Disposition</th>
-            <th>Why &amp; Empirical Evidence</th>
+            <th>Design choice</th>
+            <th>Decision</th>
+            <th>Reason</th>
           </tr>
         </thead>
         <tbody>
           <tr class="highlight-row">
-            <td><strong>Activation-Discount Release</strong></td>
+            <td>Attraction only at excited ends</td>
             <td><span class="badge pass">Keep</span></td>
-            <td><code>256/256</code> supplied exact closures, <code>256/256</code> intact at <code>+500</code> sweeps, <code>97.3%</code> parent-free ever. Olive&rsquo;s first genuinely working isothermal cure for product inhibition.</td>
+            <td>A closed ring loses its attraction to the parent. In the replay study 249 of 256 moved clear at least once, though only 17 stayed clear for 100 sweeps.</td>
           </tr>
           <tr class="highlight-row">
-            <td><strong>4-Mode Local Creutz-Demon Ledger</strong></td>
+            <td>Four heat pockets and local exchange</td>
             <td><span class="badge pass">Keep</span></td>
-            <td><code>0</code> energy drift across 10M draws &amp; 200k oracle checks, self-sustained bounded-vent <code>T<sub>eff</sub> = 1.91</code>, and a <code>4.1&times;</code> sweeps/s speedup at <code>N = 8,000</code>.</td>
+            <td>Faster runs and exact accounting. We saw no drift in ten million updates and no disagreements in 200,000 checks against a separate calculation. Too many bonds still reopened.</td>
           </tr>
           <tr class="highlight-row">
-            <td><strong>Standalone <code>r24.zig</code> Bypass Harness</strong></td>
+            <td>Geometry tests</td>
             <td><span class="badge pass">Keep</span></td>
-            <td>Caught five consecutive static catalysis bypasses in seconds before writing a single line of full-substrate simulation code.</td>
+            <td>We found counterexamples to all five proposed rules before building a moving world around them.</td>
           </tr>
           <tr class="warn-row">
-            <td><strong>Static Shell-Sum Catalysis</strong></td>
+            <td>The five local scoring rules</td>
             <td><span class="badge fail">Retire</span></td>
-            <td>All five static local geometric rules (<code>Law 0</code>&ndash;<code>Law 4</code>) fell to disconnected 3&ndash;5 block bypasses or crossed sheets before hitting the steric wall.</td>
+            <td>Separate fragments or repeating sheets could earn large speedups.</td>
           </tr>
           <tr class="warn-row">
-            <td><strong>24-Frame &times; 16-Groove Grid &amp; Masonry Pores</strong></td>
-            <td><span class="badge fail">Retire</span></td>
-            <td><code>1/384</code> orientation dilution throttles free-feed encounters; uncoupled 9-layer masonry pores pinch shut at <code>&Delta;U = 0</code> in <code>0.27</code> sweeps and cannot divide.</td>
+            <td>The narrow pore and the 16-letter search</td>
+            <td><span class="badge fail">Revisit</span></td>
+            <td>The pore was easy to obstruct. The last piece rarely found its place unaided. Both designs need comparisons with alternatives.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h3>7.3 Where the Genuine Potential Leads Next: Three Blueprints for G3</h3>
+    <h3>7.3 Three experiments we would try next</h3>
     <p>
-      Now that we have a working isothermal release engine and a fast exact-integer local heat bath, we know with razor precision which three problems stand between <code>G2-A</code> and an open-ended, evolvable 3D lattice world (a future <strong><code>G3</code></strong>):
+      These ideas for a later version, G3, are untested. Each needs a comparison that could make us give it up.
     </p>
 
     <div class="roadmap-grid">
       <div class="roadmap-card">
-        <div class="roadmap-num">Frontier 01 &middot; Catalysis</div>
-        <h4>Dynamic, Bond-Coupled Conformational Catalysis</h4>
+        <div class="roadmap-num">Test 1 · Catalysis</div>
+        <h4>Does the chain need to be connected?</h4>
         <p>
-          Why did real biological enzymes defeat short 3-amino-acid crumbs? Because an enzyme is <em>not</em> a static statue&mdash;it is a connected machine that changes shape, transmits mechanical strain along its covalent backbone, and passes through an ordered bind &rarr; catalyze &rarr; release cycle. A <code>G3</code> catalytic rule should route excitation or conformational switches strictly <em>along connected covalent bonds</em> (rather than summing disconnected neighbors in space), making it physically impossible for separate free-floating 4-mers to imitate a connected scaffold!
+          Let a change in shape travel along bonds before the chain can help a reaction. Then cut the chain while leaving the pieces in place. If the fragments still help just as much, connectivity is doing little work.
         </p>
       </div>
       <div class="roadmap-card">
-        <div class="roadmap-num">Frontier 02 &middot; Kinetics</div>
-        <h4>Collapse the 1-in-384 Dilution Wall</h4>
+        <div class="roadmap-num">Test 2 · Finding a match</div>
+        <h4>Can the last piece find its place unaided?</h4>
         <p>
-          Free-feed copying stalled because wandering monomers had <code>16 &times; 24 = 384</code> ways to arrive at a gap. Moving to compact <code>2&times;2&times;2</code> or <code>3&times;3&times;3</code> blocks with a smaller alphabet (e.g., 2 to 4 letter species) and rotationally symmetric docking faces can shrink the encounter penalty by <strong>30&times;&ndash;100&times;</strong> while keeping exact integer non-crossing intact&mdash;turning rare 500-sweep closures into routine multi-generation turnover.
+          Try fewer groove letters, then try faces that fit in more than one orientation. Change one thing at a time. Count correct closures and wrong joins together. A wider range of fits might make mistakes more common too.
         </p>
       </div>
       <div class="roadmap-card">
-        <div class="roadmap-num">Frontier 03 &middot; Compartments</div>
-        <h4>Soft, Synthesizable Envelopes (Not Rigid Masonry)</h4>
+        <div class="roadmap-num">Test 3 · Compartments</div>
+        <h4>Can a boundary feed a growing family?</h4>
         <p>
-          Our 9-layer pore test proved that rigid welded bricks with <code>&plusmn;1</code> slack both jam shut in <code>0.27</code> sweeps and can never grow or divide. To earn genuine compartmentalization (<code>C06</code>), wall builders need to be dynamically synthesized or assembled by the internal chemistry itself into flexible, tension-bearing sheets or vesicles that separate lineages without needing pre-carved chimneys.
+          Let loose material build a flexible boundary. Track whether it admits fresh pieces, keeps related rings together and divides with them. A wall that holds everything in but starves the rings would fail.
         </p>
       </div>
     </div>
 
-    <h3>7.4 Reproducing Every Number &amp; Reading the Raw Audit Trail</h3>
+    <h3>7.4 Run the experiments or read the lab notes</h3>
     <p>
-      Every figure, trajectory, and bypass check in this monograph is deterministically reproducible from the <code>olive</code> Zig repository (commit <code>61f4139</code>):
+      The commands below run from the root of the <code>olive</code> repository at revision <code>61f4139</code> with Zig 0.17.1. Use <code>g2a_tight</code> for the first gap comparison and <code>export_web</code> for the separate supplied trials behind the replay. Timings depend on the machine.
     </p>
     <pre class="repro-pre"># Build &amp; run all unit tests (including Astra's 4 R2.4 counterexamples)
 zig build test
@@ -2591,11 +2576,11 @@ zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings g2a
 zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings g2a_tight
 
 # Five-law static catalysis adversarial matrix (R2.4) &amp; web data export
-zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings r24
+zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings r2_4
 zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
 
     <p>
-      All six verbatim experimental logs and independent red-team reports exchanged with Codex (<code>gpt-6.3-astra</code>) are archived below:
+      For the two gap experiments, start with <strong>R24_RESULTS.md</strong> and the <a href="data/replays.js" download>recorded replay data</a>. The independent reviews explain which conclusions the tests support and what still needs checking.
     </p>
     <div class="download-grid">
       <a class="dl-card" href="data/FINDINGS.md">
@@ -2612,7 +2597,7 @@ zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
       </a>
       <a class="dl-card" href="data/ASTRA_G2B_PLAN.md">
         <div class="dl-name">ASTRA_G2B_PLAN.md</div>
-        <div class="dl-desc">Astra Audit 2: Fixtures A &amp; B killing Law 0 + R2.4 search protocol.</div>
+        <div class="dl-desc">An independent check of the first rule and a plan for testing its replacements.</div>
       </a>
       <a class="dl-card" href="data/R24_RESULTS.md">
         <div class="dl-name">R24_RESULTS.md</div>
@@ -2770,9 +2755,9 @@ zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
           tCtx.textAlign = 'left';
           tCtx.font = '12px sans-serif';
           var leg = [
-            ['#52c184', 'Mismatch Departure (gate >=90%)'],
-            ['#6db3e8', 'Exact Tip Retention (gate >=90%)'],
-            ['#e2786f', 'Post-Join Reversal (gate <5%)']
+            ['#52c184', 'Mistakes leaving (≥90%)'],
+            ['#6db3e8', 'Correct tips staying (≥90%)'],
+            ['#e2786f', 'Bonds reopening (<5%)']
           ];
           var lx = padL + 8;
           leg.forEach(function (item) {
@@ -2791,7 +2776,7 @@ zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
           tCtx.font = '11.5px sans-serif';
           var lx2 = padL + 8;
           THERMAL_CFGS.forEach(function (c, i) {
-            var shortName = ['MVP', 'Energy-only', '4-Mode-only', 'Combined G2-A'][i];
+            var shortName = ['Original', 'New prices', 'New heat model', 'Both · G2-A'][i];
             tCtx.fillStyle = cols[i];
             tCtx.fillRect(lx2, 11, 10, 10);
             tCtx.fillStyle = '#e6e2d8';
@@ -2803,13 +2788,23 @@ zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
         var cur = THERMAL_CFGS[tCfgIdx];
         var sVal = SINKS[tHoverIdx];
         var ro = document.getElementById('thermalReadout');
+        document.getElementById('sinkChoice').selectedIndex=tHoverIdx;
+        var successes = Number(cur.mis[tHoverIdx] >= 90) + Number(cur.tip[tHoverIdx] >= 90) + Number(cur.rev[tHoverIdx] < 5);
+        var version = ['Original','New prices','New heat model','Both changes'][tCfgIdx];
+        document.getElementById('thermalSummary').textContent = version + ' at sink ' + sVal + ' · ' + successes + ' of 3 targets met. ' +
+          (cur.mis[tHoverIdx] < 90 ? 'Too many wrong pieces stayed. ' : '') +
+          (cur.rev[tHoverIdx] >= 5 ? 'Reopening remained above the 5% limit.' : '');
         ro.innerHTML =
-          '<div class="kv-item"><div class="kv-k">Bath T_eff (sink=' + sVal + ')</div><div class="kv-v">' + cur.teff[tHoverIdx].toFixed(2) + ' q</div></div>' +
-          '<div class="kv-item"><div class="kv-k">Mismatch Depart</div><div class="kv-v" style="color:' + (cur.mis[tHoverIdx] >= 90 ? 'var(--emerald)' : 'var(--crimson)') + '">' + cur.mis[tHoverIdx].toFixed(1) + '%</div></div>' +
-          '<div class="kv-item"><div class="kv-k">Exact Tip Retain</div><div class="kv-v" style="color:var(--accent)">' + cur.tip[tHoverIdx].toFixed(1) + '%</div></div>' +
-          '<div class="kv-item"><div class="kv-k">Post-Join Reversal</div><div class="kv-v" style="color:' + (cur.rev[tHoverIdx] < 10 ? 'var(--emerald)' : 'var(--crimson)') + '">' + cur.rev[tHoverIdx].toFixed(1) + '%</div></div>';
+          '<div class="kv-item"><div class="kv-k">Heat estimate (sink=' + sVal + ')</div><div class="kv-v">' + cur.teff[tHoverIdx].toFixed(2) + ' q</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Mistakes leaving</div><div class="kv-v" style="color:' + (cur.mis[tHoverIdx] >= 90 ? 'var(--emerald)' : 'var(--crimson)') + '">' + cur.mis[tHoverIdx].toFixed(1) + '%</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Correct tips staying</div><div class="kv-v" style="color:var(--accent)">' + cur.tip[tHoverIdx].toFixed(1) + '%</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Bonds reopening</div><div class="kv-v" style="color:' + (cur.rev[tHoverIdx] < 5 ? 'var(--emerald)' : 'var(--crimson)') + '">' + cur.rev[tHoverIdx].toFixed(1) + '%</div></div>';
       }
 
+      document.getElementById('sinkChoice').addEventListener('change',function(){
+        tHoverIdx=this.selectedIndex;
+        drawThermal();
+      });
       tCanvas.addEventListener('mousemove', function (e) {
         var rect = tCanvas.getBoundingClientRect();
         var mx = (e.clientX - rect.left) * (tCanvas.width / rect.width);
@@ -2878,7 +2873,7 @@ zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
       relScrub.max = Math.max(0, relFrames.length - 1);
       var relCam = { yaw: 0.55, pitch: 0.42 };
       var relIdx = 0;
-      var relPlaying = true;
+      var relPlaying = false;
 
       function unwrapRing(pts, ref0) {
         var out = [];
@@ -2989,8 +2984,8 @@ zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
         var rleg = [
           ['#2b6ea6', 'Parent R16 Template'],
           ['#e2a447', 'Excited Tip / Open Arc'],
-          ['#e2786f', 'Recruited k=0 Cube'],
-          ['#2f9e66', 'Closed Zero-Adhesion Daughter']
+          ['#e2786f', 'Supplied piece'],
+          ['#2f9e66', 'Closed ring']
         ];
         var rx = 16;
         rleg.forEach(function (l) {
@@ -3006,9 +3001,26 @@ zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
         document.getElementById('releaseStats').innerHTML =
           '<div class="kv-item"><div class="kv-k">Daughter State</div><div class="kv-v" style="color:' + (f.closed ? 'var(--emerald)' : 'var(--amber)') + '">' + (f.closed ? 'CLOSED 16-RING' : 'OPEN 15-ARC') + '</div></div>' +
           '<div class="kv-item"><div class="kv-k">Parent Contacts</div><div class="kv-v">' + f.p_dock + ' / 16</div></div>' +
-          '<div class="kv-item"><div class="kv-k">Mean Separation &Delta;z</div><div class="kv-v">+' + f.dz.toFixed(2) + ' vox</div></div>' +
-          '<div class="kv-item"><div class="kv-k">Docking Horizon</div><div class="kv-v">' + (f.p_dock === 0 ? 'DETACHED' : 'IN RANGE (&le;6)') + '</div></div>';
+          '<div class="kv-item"><div class="kv-k">Mean vertical gap</div><div class="kv-v">+' + f.dz.toFixed(2) + ' vox</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Parent contact</div><div class="kv-v">' + (f.p_dock === 0 ? 'DETACHED' : 'IN RANGE') + '</div></div>';
+      var notes = {
+          0: 'We placed the last cube in the gap. It still needs to bond to both ends of the arc.',
+          2: 'The ring is complete. Its attraction has switched off, but 14 cubes are still in docking range.',
+          135: 'All 16 cubes are now clear of the parent. Will the separation last?',
+          160: 'Six cubes are back in range. The ring is still intact.',
+          500: 'The rings finish well apart. Compare this selected example with the 256 trials below.'
+        };
+        document.getElementById('frameNote').textContent = notes[f.sw] ||
+          (f.closed ? (f.p_dock ? 'The ring is intact. Dashed lines mark cubes within docking range.' : 'The intact ring is clear of the parent.') : 'The last piece is in position. The ring is still open.');
+        document.querySelectorAll('#moments button').forEach(function(btn){
+          btn.classList.toggle('active', Number(btn.dataset.sw) === f.sw);
+        });
       }
+      document.getElementById('moments').addEventListener('click',function(e){
+        if(!e.target.dataset.sw) return;
+        relScrub.value=relFrames.findIndex(function(f){return f.sw===Number(e.target.dataset.sw);});
+        relScrub.dispatchEvent(new Event('input'));
+      });
 
       attachOrbit(relCanvas, relCam, drawRelease);
       document.getElementById('relResetView').addEventListener('click', function () { relCam.yaw = 0.55; relCam.pitch = 0.42; drawRelease(); });
@@ -3099,8 +3111,8 @@ zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
         poreStep = 0;
         Array.prototype.forEach.call(this.children, function (b) { b.classList.toggle('active', b.dataset.mode === poreMode); });
         document.getElementById('poreReadout').textContent = poreMode === 'static'
-          ? 'Static wall: 48/48 hops, 80.0% cond. retention, 2.40% uncond.'
-          : 'Mobile wall: (4,0,-8)->(3,0,-8) pinches in 0.27 sweeps (0/40 transit).';
+          ? 'Fixed wall · 12 of 500 starts delivered a fully excited cube.'
+          : 'Mobile wall · The path first closed after 0.27 sweeps on average. No fully excited arrivals in 40 trials.';
         drawPore();
       });
       document.getElementById('porePlayBtn').addEventListener('click', function () {
@@ -3207,7 +3219,7 @@ zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
       var bSel = document.getElementById('bypassSelect');
       var bCanvas = document.getElementById('bypassCanvas');
       var bCtx = bCanvas.getContext('2d');
-      var bIdx = 5; // default to Astra's 20-block crossed sheets
+      var bIdx = 7; // Begin with the single connected weave.
       var bColorMode = 'comp';
       var bCam = { yaw: 0.62, pitch: 0.36 };
 
@@ -3334,18 +3346,27 @@ zig build run -Doptimize=ReleaseFast -- run g_ext_chiral_rings export_web</pre>
           html += '<div class="law-row ' + (active ? 'killed' : 'blocked') + '">' +
             '<div>' + LAW_NAMES[l] + '</div>' +
             '<div class="law-bar-track"><div class="law-bar-fill" style="width:' + pct + '%;background:' + fillCol + ';"></div></div>' +
-            '<div class="law-val">S=' + sc + ' (2<sup>-' + sh + '</sup>)</div>' +
+            '<div class="law-val">S=' + sc + ' · ' + (sh ? '1/' + Math.pow(2, sh) : '100%') + '</div>' +
             '</div>';
         }
         document.getElementById('bypassLaws').innerHTML = html;
 
         document.getElementById('bypassMeta').innerHTML =
-          '<div class="kv-item"><div class="kv-k">Support / Comps</div><div class="kv-v">' + st.sup + ' blks / ' + st.comps + ' comp' + (st.comps === 1 ? '' : 's') + '</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Blocks / pieces</div><div class="kv-v">' + st.sup + ' / ' + st.comps + '</div></div>' +
           '<div class="kv-item"><div class="kv-k">Largest Piece</div><div class="kv-v">' + st.maxC + ' blocks</div></div>' +
-          '<div class="kv-item"><div class="kv-k">Axial Escape</div><div class="kv-v" style="color:var(--emerald)">' + (st.esc ? 'OPEN (verified)' : 'BLOCKED') + '</div></div>' +
-          '<div class="kv-item"><div class="kv-k">Discounts F(Add / CW)</div><div class="kv-v">(' + st.f_add[0] + ',' + st.f_add[1] + ') / (' + st.f_cw[0] + ',' + st.f_cw[1] + ')</div></div>';
+          '<div class="kv-item"><div class="kv-k">Exit path</div><div class="kv-v" style="color:var(--emerald)">' + (st.esc ? 'OPEN (verified)' : 'BLOCKED') + '</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Law 4 chance</div><div class="kv-v">1 in ' + Math.pow(2,st.shifts[4]) + '</div></div>';
 
-        document.getElementById('bypassVerdict').innerHTML = '<strong>Takeaway:</strong> ' + st.kills;
+        document.getElementById('bypassVerdict').textContent = [
+          'Law 0 rewards the simple repeating sheets. Law 1 blocks this shortcut by restricting turns.',
+          'The twelve fragments can earn the full boost even though each has only three blocks.',
+          'With four blocks there is room for the neighboring changes required by Law 1.',
+          'Turning half the bars sideways supplies the second direction required by Law 2.',
+          'Sharing neighbors lets just four blocks make a crossing. Eight such pieces score 8 under Law 3.',
+          'Two repeating sheets reach the maximum reaction probability under Law 3. Law 4 blocks them.',
+          'Eight five-block pieces score 8 under Law 4. Their chance of a join is 1 in 8.',
+          'One connected structure scores 6 under Law 4. Its chance of a join is 1 in 512. Try the eight pentamers next.'
+        ][bIdx];
       }
 
       attachOrbit(bCanvas, bCam, drawBypass);
