@@ -86,7 +86,7 @@
     <div class="stat-card">
       <div class="stat-val crimson">13 / 13</div>
       <div class="stat-label">Predicted Failures</div>
-      <div class="stat-sub">Now moving from paper to Zig MVPs</div>
+      <div class="stat-sub">4 tested in Zig (D, F, J, G-Ext)</div>
     </div>
     <div class="stat-card">
       <div class="stat-val emerald">6.5 / 10</div>
@@ -308,8 +308,8 @@
             <td><strong>Chiral Ring 3D Lattice Gas</strong><br /><em>External <code>PROPOSAL-G.md</code></em></td>
             <td><span class="badge badge-ext">R4 &middot; EXT</span></td>
             <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
-            <td><span class="badge badge-mvp">Brief ready</span></td>
-            <td>0-bit 16-rings &amp; corkscrew helices dominate; &ge;98.5% cold inventory bound; hardcoded 1-to-1 copy law; 1.5-sweep pore block.</td>
+            <td><span class="badge badge-ext">G2-A + R2.4 tested</span><br /><a href="chiral-rings/" class="score-report-link" onclick="event.stopPropagation()">Visual Guide &rarr;</a></td>
+            <td>G2-A rescued thermodynamics (4.1&times; speedup, 100% supplied closure, 97.3% zero-adhesion detachment), but pores pinched in 0.27 sweeps and 5/5 static catalytic laws fell to disconnected short-oligomer bypasses.</td>
           </tr>
         </tbody>
       </table>
@@ -1482,10 +1482,9 @@
           <span class="card-nick">External <code>PROPOSAL-G.md</code></span>
         </div>
         <div class="card-meta">
-          <span class="badge badge-ext">EXTERNAL SPEC</span>
-          <span class="badge badge-mvp">MVP Pending</span>
+          <span class="badge badge-ext">G2-A + R2.4 tested</span>
           <span class="score-cell">Novelty 6.5 / 10</span>
-          <span class="badge badge-kill">PREDICTED FAIL</span>
+          <span class="badge badge-kill">ON HOLD</span>
         </div>
       </div>
 
@@ -1496,15 +1495,30 @@
             <p>Externally authored, mathematically airtight 3D lattice gas of 4&times;4&times;4 chiral cubes with exact integer energy accounting. Binding affinity acts as a discount on excitation energy so finished closed rings let go cleanly with zero leftover stickiness, while curved left-turning rings brace faster copying than fragments.</p>
           </div>
           <div class="plain-col">
-            <div class="plain-col-label break">Why We Predict It Breaks</div>
-            <p>Reconciled with the author&rsquo;s sharp rebuttal: the 0-bit regular 16-ring and a self-extruding pitch-5 corkscrew helix outcompete information-bearing rings (whose right-handed turns get zero assistance), an exact bare-port inventory theorem forces &ge;98.5% of cubes cold, the chiral bracing rule hardwires 1-to-1 self-copying, and the uncoupled masonry wall blocks itself in 1.5 sweeps.</p>
+            <div class="plain-col-label break">Why We Put It On Hold</div>
+            <p>Our <code>G2-A</code> revision fixed canonical cold freeze and recrossing, delivering a <code>4.1&times;</code> local-heat speedup and genuine zero-adhesion ring release (<code>256/256</code> supplied closures, <code>97.3%</code> parent-free ever). Yet the 9-layer masonry pore pinched shut at <code>&Delta;U = 0</code> in <code>0.27</code> sweeps, free-feed copying hit a <code>1/384</code> orientation-dilution wall, and all <strong>five</strong> static catalytic laws tested in <code>R2.4</code> fell to short disconnected 3&ndash;5 block bypasses or crossed sheets.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="empirical-box">
+        <img src="chiral-rings/img/chiral_rings_thumb.png" alt="Real 3D Zig trajectory of a closed chiral daughter ring lifting off cleanly above its parent template ring" class="empirical-img" width="168" height="168" />
+        <div>
+          <div class="empirical-kicker">3-Round Zig + Multi-Agent Campaign &mdash; MVP, G2-A Revision &amp; R2.4 Red-Team</div>
+          <ul class="empirical-list">
+            <li><strong>G2-A Thermodynamics &amp; Release:</strong> Exact integer Creutz-demon ledger (<code>0</code> drift in <code>10M</code> draws, <code>4.1&times;</code> speedup at <code>N=8,000</code>), <code>100.0%</code> mismatch departure, <code>15&times;</code> lower post-join reversal (<code>98.9% &rarr; 5.9%</code>), and <code>256/256</code> supplied-gap closure with <code>97.3%</code> zero-adhesion detachment (seed <code>131</code> reached <code>&Delta;z = +11.94</code>).</li>
+            <li><strong>Zero-Cost Hop Failures (P4 &amp; P5):</strong> Static 9-layer pore passed <code>48/48</code> hops (<code>80.0%</code> cond. retention), yet mobile walls pinched shut at <code>&Delta;U = 0</code> in <code>0.27</code> sweeps (<code>0/40</code> mobile transit); releasing <code>P5</code> flipped strain selectivity from <code>0/200</code> back to <code>199/200</code>.</li>
+            <li><strong>Five-Law Catalysis Wall (R2.4):</strong> Across <code>Law 0</code>&ndash;<code>Law 4</code> (up to <code>&Delta;&sigma;<sub>s</sub>&Delta;&sigma;<sub>t</sub>(b<sub>s</sub> &times; b<sub>t</sub>)</code> cross-weave + multipolar coupling), disconnected trimers, shared-flank tetramers/pentamers, and 20-block crossed sheets broke every single static shell-sum law.</li>
+          </ul>
+          <div class="report-cta-row">
+            <a href="chiral-rings/" class="report-cta-btn">Read complete visual guide &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="card-footer-strip">
         <span>Zig MVP folder: <code>olive/proposals/g_ext_chiral_rings/</code></span>
-        <span>Empirical verification: awaiting MVP run</span>
+        <span>Empirical verification: complete (<a href="chiral-rings/">interactive visual report</a>)</span>
       </div>
 
       <details class="audit-drawer">
