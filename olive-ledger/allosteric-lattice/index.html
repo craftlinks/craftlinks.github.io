@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Olive Experiment G3 (Bond-Conducted Allosteric Lattice Gas): how a 6-block flank-docked ring beat a 20-block domino reader 9.2x per block, why unpinning collapsed mobile yields to 0.80% with 0/500 escapes, and the full audited Stage-1 appendix." />
+  <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
+  <title>Bond-Conducted Switches &amp; the Flank-Docking Shortcut — Olive Experiment G3 | CraftLinks</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --nav-bg: #f3efe6;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
+      --canvas-bg: #11161f;
+      --ink: #1d2228;
+      --ink-strong: #14181d;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1d5b8c;
+      --accent-soft: #f0f6fb;
+      --accent-underline: #b8d0e4;
+      --accent-hover: #b83227;
+      --crimson: #b83227;
+      --crimson-soft: #fdf2f1;
+      --emerald: #1f7a4c;
+      --emerald-soft: #eef8f2;
+      --amber: #b36b00;
+      --amber-soft: #fef8eb;
+      --teal: #0f7b72;
+      --teal-soft: #ebf7f6;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --nav-bg: #1a1d21;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --canvas-bg: #0c1017;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-soft: #1b2836;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+        --crimson: #e2786f;
+        --crimson-soft: #2e1d1d;
+        --emerald: #52c184;
+        --emerald-soft: #182b22;
+        --amber: #e2a447;
+        --amber-soft: #2d2416;
+        --teal: #4fd1c5;
+        --teal-soft: #142a29;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --nav-bg: #1a1d21;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --canvas-bg: #0c1017;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-soft: #1b2836;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
+      --crimson: #e2786f;
+      --crimson-soft: #2e1d1d;
+      --emerald: #52c184;
+      --emerald-soft: #182b22;
+      --amber: #e2a447;
+      --amber-soft: #2d2416;
+      --teal: #4fd1c5;
+      --teal-soft: #142a29;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16.5px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .site-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .site-nav-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .breadcrumbs a { color: var(--ink-muted); text-decoration: none; border-bottom: 1px solid transparent; }
+    .breadcrumbs a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+    .breadcrumbs a.brand { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink-strong); font-weight: 700; }
+    .breadcrumbs img { width: 18px; height: 18px; display: block; }
+
+    .nav-right { display: flex; align-items: center; gap: 0.55rem; }
+
+    .nav-jump {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: none;
+      padding: 0.26rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .nav-jump:hover { color: var(--accent); border-color: var(--accent); }
+
+    .theme-toggle {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.28rem 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.6rem 1.5rem 5.5rem;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.05rem, 4.2vw, 2.85rem);
+      line-height: 1.14;
+      color: var(--ink-strong);
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      max-width: 64ch;
+      margin: 0 0 1.6rem;
+      line-height: 1.62;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.48rem, 2.6vw, 1.8rem);
+      line-height: 1.24;
+      color: var(--ink-strong);
+      margin: 3.4rem 0 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      line-height: 1.32;
+      color: var(--ink-strong);
+      margin: 2rem 0 0.55rem;
+    }
+
+    p { margin: 0 0 1.12rem; max-width: 68ch; }
+    ul, ol { margin: 0 0 1.2rem; padding-left: 1.35rem; max-width: 68ch; }
+    li { margin-bottom: 0.5rem; }
+    strong { color: var(--ink-strong); }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-underline);
+    }
+    a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.08em 0.34em;
+      border-radius: 4px;
+    }
+
+    .two-col-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.3rem 0 1.8rem;
+    }
+
+    @media (max-width: 660px) {
+      .two-col-compare { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .compare-card.good { border-top: 3px solid var(--emerald); background: var(--emerald-soft); }
+    .compare-card.caution { border-top: 3px solid var(--amber); background: var(--amber-soft); }
+    .compare-card.bad { border-top: 3px solid var(--crimson); background: var(--crimson-soft); }
+
+    .compare-big {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-strong);
+      margin-bottom: 0.3rem;
+    }
+
+    .compare-card.good .compare-big { color: var(--emerald); }
+    .compare-card.caution .compare-big { color: var(--amber); }
+    .compare-card.bad .compare-big { color: var(--crimson); }
+
+    .compare-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-strong);
+      margin-bottom: 0.5rem;
+    }
+
+    .compare-card p, .compare-card ul { font-size: 0.9rem; line-height: 1.58; margin-bottom: 0.45rem; }
+    .compare-card p:last-child, .compare-card ul:last-child { margin-bottom: 0; }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 9px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.5rem 0 1.9rem;
+    }
+    .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.crimson { border-left-color: var(--crimson); background: var(--crimson-soft); }
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-strong);
+      margin-bottom: 0.45rem;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.4rem 0 2.2rem;
+    }
+
+    @media (max-width: 720px) {
+      .verdict-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.05rem 1.1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .verdict-card.keep { border-top: 3px solid var(--emerald); }
+    .verdict-card.drop { border-top: 3px solid var(--crimson); }
+    .verdict-card.next { border-top: 3px solid var(--teal); }
+    .verdict-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.4rem;
+    }
+    .verdict-card.keep .verdict-label { color: var(--emerald); }
+    .verdict-card.drop .verdict-label { color: var(--crimson); }
+    .verdict-card.next .verdict-label { color: var(--teal); }
+    .verdict-card h3 { margin: 0 0 0.45rem; font-size: 1.05rem; }
+    .verdict-card p:last-child { margin-bottom: 0; }
+
+    /* Illustrated Figures */
+    .diagram-figure {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 1.05rem 1.15rem 1rem;
+      margin: 1.65rem 0 2.1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .fig-kicker {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.22rem;
+    }
+
+    .fig-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0 0 0.75rem;
+    }
+
+    .diagram-figure svg { display: block; width: 100%; height: auto; border-radius: 7px; }
+
+    .fig-caption {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Semantic SVG classes */
+    .svg-bg { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1; }
+    .svg-card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.2; }
+    .svg-card-soft-blue { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
+    .svg-card-soft-green { fill: var(--emerald-soft); stroke: var(--emerald); stroke-width: 1.3; }
+    .svg-card-soft-red { fill: var(--crimson-soft); stroke: var(--crimson); stroke-width: 1.3; }
+    .svg-card-soft-amber { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.3; }
+    .svg-card-soft-teal { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.3; }
+    .svg-ink { fill: var(--ink-strong); font-family: var(--sans); }
+    .svg-body { fill: var(--ink); font-family: var(--sans); }
+    .svg-muted { fill: var(--ink-muted); font-family: var(--sans); }
+    .svg-mono { fill: var(--ink-strong); font-family: var(--mono); }
+    .svg-mono-muted { fill: var(--ink-muted); font-family: var(--mono); }
+    .svg-accent-txt { fill: var(--accent); font-family: var(--sans); font-weight: 700; }
+    .svg-green-txt { fill: var(--emerald); font-family: var(--sans); font-weight: 700; }
+    .svg-red-txt { fill: var(--crimson); font-family: var(--sans); font-weight: 700; }
+    .svg-amber-txt { fill: var(--amber); font-family: var(--sans); font-weight: 700; }
+    .svg-teal-txt { fill: var(--teal); font-family: var(--sans); font-weight: 700; }
+    .svg-label { fill: var(--ink-strong); font-family: var(--sans); font-size: 12px; font-weight: 600; }
+    .svg-num { fill: var(--ink-strong); font-family: var(--mono); font-size: 11.5px; font-weight: 700; }
+    .svg-grid { stroke: var(--border); stroke-width: 1; }
+    .svg-axis { stroke: var(--border-strong); stroke-width: 1.5; }
+    .svg-dash { stroke: var(--ink-muted); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+    .svg-arrow-ink { stroke: var(--ink-strong); stroke-width: 2; fill: none; }
+    .svg-arrow-blue { stroke: var(--accent); stroke-width: 2.2; fill: none; }
+    .svg-arrow-green { stroke: var(--emerald); stroke-width: 2.2; fill: none; }
+    .svg-arrow-red { stroke: var(--crimson); stroke-width: 2.2; fill: none; }
+    .svg-arrow-amber { stroke: var(--amber); stroke-width: 2.2; fill: none; }
+    .fill-blue { fill: #2b6ea6; }
+    .fill-blue-light { fill: #4a95d1; }
+    .fill-green { fill: #2f9e66; }
+    .fill-amber { fill: #d98c1e; }
+    .fill-red { fill: #c94038; }
+    .fill-violet { fill: #8f5fd3; }
+    .fill-teal { fill: #138a7e; }
+    .fill-slate { fill: #627082; }
+    .stroke-white { stroke: #ffffff; stroke-width: 1.4; }
+    .stroke-dark { stroke: #14181d; stroke-width: 1.2; }
+
+    /* Interactive Exhibit */
+    .exhibit {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.15rem 1.2rem 1.25rem;
+      margin: 1.65rem 0 2.15rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .exhibit-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .exhibit-title {
+      font-family: var(--serif);
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0.12rem 0 0.45rem;
+    }
+
+    .exhibit-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0 0 0.9rem;
+      max-width: none;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.7rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    .btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-strong);
+      border-radius: 6px;
+      padding: 0.32rem 0.68rem;
+      font-family: var(--sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .seg-group .btn { border: none; border-radius: 0; border-right: 1px solid var(--border); }
+    .seg-group .btn:last-child { border-right: none; }
+
+    .canvas-stage {
+      width: 100%;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      display: block;
+    }
+
+    .kv-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem 0.8rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 680px) {
+      .kv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kv-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.42rem 0.6rem; }
+    .kv-k { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; color: var(--ink-muted); }
+    .kv-v { font-family: var(--mono); font-size: 0.84rem; font-weight: 700; color: var(--ink-strong); }
+
+    /* LAYER 2: TECHNICAL APPENDIX DRAWERS */
+    .appendix-divider {
+      margin: 4.5rem 0 1.4rem;
+      padding: 1.35rem 1.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .appendix-divider-kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .appendix-divider h2 {
+      margin: 0 0 0.45rem;
+      padding: 0;
+      border: none;
+      font-size: 1.55rem;
+    }
+
+    .appendix-divider p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      max-width: 72ch;
+    }
+
+    .appendix-controls {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .app-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      margin: 0 0 1rem;
+      overflow: hidden;
+    }
+
+    .app-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      transition: background-color 0.15s ease;
+    }
+
+    .app-drawer summary::-webkit-details-marker { display: none; }
+    .app-drawer summary:hover { background: var(--surface-alt); }
+    .app-drawer[open] summary { background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+
+    .app-sum-left { display: flex; flex-direction: column; gap: 0.15rem; }
+    .app-tag { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); }
+    .app-title { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; color: var(--ink-strong); }
+    .app-sub { font-size: 0.83rem; color: var(--ink-muted); }
+
+    .app-toggle {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .app-body {
+      padding: 1.25rem 1.35rem 1.4rem;
+    }
+
+    .app-body > p:first-child { margin-top: 0; }
+    .app-body > :last-child { margin-bottom: 0; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.15rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; line-height: 1.46; }
+    th, td { padding: 0.56rem 0.68rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    tr.highlight-row td { background: var(--emerald-soft); font-weight: 600; }
+    tr.warn-row td { background: var(--crimson-soft); }
+
+    .badge { display: inline-block; font-family: var(--mono); font-size: 0.69rem; font-weight: 700; padding: 0.12rem 0.46rem; border-radius: 4px; text-transform: uppercase; }
+    .badge.pass { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald); }
+    .badge.fail { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson); }
+    .badge.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+
+    .repro-pre {
+      background: var(--canvas-bg);
+      color: #e6e2d8;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      margin: 0.9rem 0 1.5rem;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 1rem 0 0.5rem;
+    }
+    @media (max-width: 680px) {
+      .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .dl-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.68rem 0.82rem; text-decoration: none; }
+    .dl-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .dl-name { font-family: var(--mono); font-size: 0.77rem; font-weight: 700; color: var(--accent); }
+    .dl-desc { font-size: 0.76rem; color: var(--ink-muted); margin-top: 0.15rem; line-height: 1.38; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 3.5rem;
+      padding-top: 1.4rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 700px) {
+      main { padding: 1.6rem 1rem 3.5rem; }
+      .nav-jump { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav-inner">
+      <div class="breadcrumbs">
+        <a class="brand" href="../../"><img src="../../alabs.svg" alt="" />CraftLinks</a>
+        <span>/</span>
+        <a href="../">Olive Ledger</a>
+        <span>/</span>
+        <span>Allosteric Lattice (G3)</span>
+      </div>
+      <div class="nav-right">
+        <a class="nav-jump" href="#appendix">Technical Appendix &darr;</a>
+        <button type="button" class="theme-toggle" id="themeToggle">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="kicker">Project Olive &middot; Round 5 &middot; Experiment G3 &middot; Conceptual Essay + Technical Appendix</div>
+    <h1>Bond-Conducted Switches &amp; the Flank-Docking Shortcut</h1>
+    <p class="subtitle">
+      Why passing mechanical shape changes down a bonded chain looked like the natural cure for tiny-fragment catalysis, how a six-block ring beat a twenty-block reader nine-to-one per block, and why unpinning every piece collapsed the arch completely.
+    </p>
+
+    <!-- SECTION 1 -->
+    <h2 id="sec-problem">1. Why We Tried Dominoes Along a Chain</h2>
+    <p>
+      In our previous campaign (<a href="../chiral-rings/">Chiral Rings</a>), temporary stickiness solved product inhibition at constant temperature, yet five consecutive attempts to reward large folded catalysts fell to tiny disconnected crumbs. Every static snapshot rule failed for the same geometric reason: if a reaction only inspects the immediate neighbors floating around it, it cannot tell whether those pieces belong to one coherent molecule or to separate fragments crowding the same spot.
+    </p>
+    <p>
+      Living enzymes solve that problem through <em>allostery</em>: a binding event on one face of a molecule shifts the shape of its internal skeleton, and that mechanical shift travels along chemical bonds to open a catalytic gate somewhere else. Separate floating crumbs have no shared skeleton, so they cannot transmit a signal across space.
+    </p>
+    <p>
+      Proposal <strong>G3</strong> tested the cleanest integer lattice version of that idea before investing in a full 3D ecosystem simulator. We kept exact integer energy conservation (every block holds small integer pockets of heat, so total energy stays exact down to a single quantum) and simplified the chemistry down to four immutable cube letters (<code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>).
+    </p>
+
+    <!-- SECTION 2 -->
+    <h2 id="sec-mechanism">2. How the Twenty-Block Reader Worked on Paper</h2>
+    <p>
+      In G3, every <code>2&times;2&times;2</code> block carries a single reversible shape bit called its <em>conformation</em>: <code>0</code> means relaxed and <code>1</code> means active. Left alone in open space, blocks prefer to sit relaxed (<code>0</code>). Two simple physical rules tie those shape bits together:
+    </p>
+    <ol>
+      <li><strong>Magnetic domino coupling along bonds:</strong> Covalently bonded neighbors pay an energy penalty whenever their shape bits disagree, so flipping one block encourages its bonded neighbors to flip to the same state.</li>
+      <li><strong>Paired docking triggers the flip:</strong> When an energized <code>B&ndash;B</code> strand docks opposite a complementary <code>A&ndash;A</code> ladder on the catalyst, the docking contact pays a local energy bonus that flips those recognition blocks from <code>0</code> to <code>1</code>. That wave of <code>1</code>s travels along the bonded arms to two special catalytic <code>C</code>-gate blocks sitting beside the reacting pair. When both <code>C</code> gates are active and properly aligned by their flanking letters, the reaction rate jumps by <code>4,096&times;</code>.</li>
+    </ol>
+
+    <figure class="diagram-figure" id="fig-w20-vs-astrab">
+      <div class="fig-kicker">Figure 1 &middot; The Extended Arch vs. The Six-Block Shortcut</div>
+      <div class="fig-title">Why a Local 1-Hop Gate Rewards Direct Flank Docking Over Long Domino Wires</div>
+      <svg viewBox="0 0 820 295" role="img" aria-label="Side-by-side schematic comparing the 20-block W20 allosteric arch against the 6-block Astra-B direct flank-docked ring">
+        <rect x="6" y="6" width="394" height="283" rx="9" class="svg-bg" />
+        <rect x="420" y="6" width="394" height="283" rx="9" class="svg-bg" />
+
+        <!-- Left panel: W20 -->
+        <text x="22" y="29" class="svg-accent-txt" font-size="12">A. W20 EXTENDED ARCH (20 SUPPORT + 12 PRIMER)</text>
+        <!-- Arch bonds -->
+        <polyline points="84,182 84,82 322,82 322,182" fill="none" stroke="#5b84ad" stroke-width="4" />
+        <line x1="84" y1="182" x2="172" y2="182" stroke="#5b84ad" stroke-width="4" />
+        <line x1="234" y1="182" x2="322" y2="182" stroke="#5b84ad" stroke-width="4" />
+        <!-- Crown highlight dashed -->
+        <rect x="130" y="64" width="146" height="36" rx="7" class="svg-dash" />
+        <text x="203" y="57" text-anchor="middle" class="svg-muted" font-size="10">Far crown (removing it changes almost nothing)</text>
+        <!-- Support arm blocks -->
+        <rect x="74" y="72" width="20" height="20" rx="4" class="fill-blue stroke-white" />
+        <rect x="148" y="72" width="20" height="20" rx="4" class="fill-blue stroke-white" />
+        <rect x="193" y="72" width="20" height="20" rx="4" class="fill-blue stroke-white" />
+        <rect x="238" y="72" width="20" height="20" rx="4" class="fill-blue stroke-white" />
+        <rect x="312" y="72" width="20" height="20" rx="4" class="fill-blue stroke-white" />
+        <rect x="74" y="106" width="20" height="20" rx="4" class="fill-blue-light stroke-white" />
+        <rect x="74" y="138" width="20" height="20" rx="4" class="fill-blue-light stroke-white" />
+        <rect x="312" y="106" width="20" height="20" rx="4" class="fill-blue-light stroke-white" />
+        <rect x="312" y="138" width="20" height="20" rx="4" class="fill-blue-light stroke-white" />
+        <!-- Primers on outside -->
+        <rect x="34" y="108" width="16" height="16" rx="3" class="fill-amber stroke-white" />
+        <rect x="34" y="140" width="16" height="16" rx="3" class="fill-amber stroke-white" />
+        <line x1="50" y1="116" x2="74" y2="116" stroke="#d98c1e" stroke-width="2" stroke-dasharray="3 2" />
+        <line x1="50" y1="148" x2="74" y2="148" stroke="#d98c1e" stroke-width="2" stroke-dasharray="3 2" />
+        <rect x="356" y="108" width="16" height="16" rx="3" class="fill-amber stroke-white" />
+        <rect x="356" y="140" width="16" height="16" rx="3" class="fill-amber stroke-white" />
+        <line x1="332" y1="116" x2="356" y2="116" stroke="#d98c1e" stroke-width="2" stroke-dasharray="3 2" />
+        <line x1="332" y1="148" x2="356" y2="148" stroke="#d98c1e" stroke-width="2" stroke-dasharray="3 2" />
+        <text x="42" y="100" text-anchor="middle" class="svg-amber-txt" font-size="9.5">Primers</text>
+        <text x="364" y="100" text-anchor="middle" class="svg-amber-txt" font-size="9.5">Primers</text>
+        <!-- C gates -->
+        <rect x="160" y="170" width="24" height="24" rx="5" class="fill-violet stroke-white" />
+        <rect x="222" y="170" width="24" height="24" rx="5" class="fill-violet stroke-white" />
+        <text x="172" y="186" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">C</text>
+        <text x="234" y="186" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">C</text>
+        <!-- Reactants -->
+        <line x1="172" y1="216" x2="234" y2="216" stroke="#d98c1e" stroke-width="3" stroke-dasharray="4 3" />
+        <rect x="162" y="206" width="20" height="20" rx="4" class="svg-card" />
+        <rect x="224" y="206" width="20" height="20" rx="4" class="svg-card" />
+        <text x="172" y="220" text-anchor="middle" class="svg-mono" font-size="10" font-weight="700">B</text>
+        <text x="234" y="220" text-anchor="middle" class="svg-mono" font-size="10" font-weight="700">B</text>
+        <!-- Footer card -->
+        <rect x="22" y="240" width="362" height="36" rx="6" class="svg-card" />
+        <text x="203" y="255" text-anchor="middle" class="svg-ink" font-size="10.8" font-weight="700">Uniform fixed: 26.70% joins (0.00834 / block)</text>
+        <text x="203" y="269" text-anchor="middle" class="svg-muted" font-size="10">Long signal path dilutes activation (exact P11 = 3.23%)</text>
+
+        <!-- Right panel: Astra-B -->
+        <text x="436" y="29" class="svg-red-txt" font-size="12">B. ASTRA-B FLANK RING (6 SUPPORT + 4 DIMERS)</text>
+        <!-- Excited top dimer -->
+        <line x1="576" y1="68" x2="658" y2="68" stroke="#d98c1e" stroke-width="4" />
+        <rect x="566" y="58" width="20" height="20" rx="4" class="fill-amber stroke-white" />
+        <rect x="648" y="58" width="20" height="20" rx="4" class="fill-amber stroke-white" />
+        <text x="576" y="72" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10" font-weight="700">B*</text>
+        <text x="658" y="72" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10" font-weight="700">B*</text>
+        <!-- Docking lines top -->
+        <line x1="576" y1="78" x2="576" y2="104" stroke="#d98c1e" stroke-width="2.5" stroke-dasharray="3 2" />
+        <line x1="658" y1="78" x2="658" y2="104" stroke="#d98c1e" stroke-width="2.5" stroke-dasharray="3 2" />
+        <!-- 6-member ring bonds -->
+        <polygon points="576,114 658,114 696,154 658,194 576,194 538,154" fill="none" stroke="#2f9e66" stroke-width="4.5" />
+        <!-- Flank A-A top -->
+        <rect x="565" y="103" width="22" height="22" rx="4" class="fill-green stroke-white" />
+        <rect x="647" y="103" width="22" height="22" rx="4" class="fill-green stroke-white" />
+        <text x="576" y="118" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">A</text>
+        <text x="658" y="118" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">A</text>
+        <!-- C gates sides -->
+        <rect x="526" y="142" width="24" height="24" rx="5" class="fill-red stroke-white" />
+        <rect x="684" y="142" width="24" height="24" rx="5" class="fill-red stroke-white" />
+        <text x="538" y="158" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">C</text>
+        <text x="696" y="158" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">C</text>
+        <!-- Flank B-B bottom -->
+        <rect x="565" y="183" width="22" height="22" rx="4" class="fill-green stroke-white" />
+        <rect x="647" y="183" width="22" height="22" rx="4" class="fill-green stroke-white" />
+        <text x="576" y="198" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">B</text>
+        <text x="658" y="198" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">B</text>
+        <!-- Reactants in center -->
+        <line x1="590" y1="154" x2="644" y2="154" stroke="#2f9e66" stroke-width="3.5" />
+        <rect x="580" y="144" width="20" height="20" rx="4" class="svg-card-soft-green" />
+        <rect x="634" y="144" width="20" height="20" rx="4" class="svg-card-soft-green" />
+        <text x="590" y="158" text-anchor="middle" class="svg-mono" font-size="10" font-weight="700">B</text>
+        <text x="644" y="158" text-anchor="middle" class="svg-mono" font-size="10" font-weight="700">B</text>
+        <!-- Docking lines bottom -->
+        <line x1="576" y1="205" x2="576" y2="220" stroke="#d98c1e" stroke-width="2.5" stroke-dasharray="3 2" />
+        <line x1="658" y1="205" x2="658" y2="220" stroke="#d98c1e" stroke-width="2.5" stroke-dasharray="3 2" />
+        <!-- Excited bottom dimer -->
+        <line x1="576" y1="224" x2="658" y2="224" stroke="#d98c1e" stroke-width="4" />
+        <rect x="566" y="216" width="20" height="16" rx="3" class="fill-amber stroke-white" />
+        <rect x="648" y="216" width="20" height="16" rx="3" class="fill-amber stroke-white" />
+        <text x="617" y="228" text-anchor="middle" class="svg-amber-txt" font-size="9.5">A*–A*</text>
+        <!-- Footer card -->
+        <rect x="436" y="240" width="362" height="36" rx="6" class="svg-card-soft-red" />
+        <text x="617" y="255" text-anchor="middle" class="svg-red-txt" font-size="10.8">Uniform fixed: 76.80% joins (0.07680 / block &middot; 9.2&times;)</text>
+        <text x="617" y="269" text-anchor="middle" class="svg-body" font-size="10">Both flanks drive each gate directly (exact P11 = 36.41%)</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 1:</strong> Every <code>C</code> gate reads only its immediate 1-hop bonded neighbors. Putting energized dimers directly onto those flanks in a 6-block <code>A&ndash;C&ndash;B&ndash;B&ndash;C&ndash;A</code> ring skips the entire 20-block relay wire and pushes equilibrium gate activation from <code>3.23%</code> to <code>36.41%</code>.
+      </div>
+    </figure>
+
+    <p>
+      In our first fixed-geometry pre-screen (<code>v2.2-STAR</code>), the 20-block arch <code>W20</code> looked impressive against basic controls. Cutting the bonds directly into the two <code>C</code> gates dropped 50-sweep joins from <code>53.4%</code> down to <code>3.4%</code>, removing primer excitations dropped it to <code>1.0%</code>, a uniform repeating sheet dropped to <code>1.2%</code>, and swapping <code>A &harr; D</code> letters cleanly flipped target preference from <code>33:1</code> in favor of <code>BB</code> to <code>50:1</code> in favor of <code>AB</code>.
+    </p>
+
+    <!-- SECTION 3 -->
+    <h2 id="sec-bypass">3. The Flank-Docking Shortcut</h2>
+    <p>
+      Then an independent adversarial audit (Codex <code>gpt-6.3-astra</code>) asked a devastating question: <em>why separate the docking site from the catalytic gate at all?</em>
+    </p>
+    <p>
+      Because each catalytic <code>C</code> gate only responds to the shape state of its immediate 1-hop covalently bonded neighbors, an organism gains zero physical reward for routing a domino signal through fourteen extra blocks. Docking energized two-block dimers directly onto the <code>A</code> and <code>B</code> flanks attached to the <code>C</code> gates turns a six-block ring (<code>A&ndash;C&ndash;B&ndash;B&ndash;C&ndash;A</code>, 10 blocks total including its two docked dimers) into a hyper-active switch. Its all-active state has the exact same energy as its all-relaxed state, pushing simultaneous activation of both gates to <code>36.41%</code>&mdash;more than eleven times higher than <code>W20</code>&rsquo;s <code>3.23%</code>.
+    </p>
+    <p>
+      We froze all three of Astra&rsquo;s constructions inside a clean, reciprocal uniform-sampling Zig suite (<code>r30_auto.zig</code>, 1,000 trials per arm, with zero manual resetting between steps). Every single one of them outperformed <code>W20</code> both in raw speed and in yield per block:
+    </p>
+
+    <div class="exhibit" id="exhibit-g3-bars">
+      <div class="exhibit-label">Interactive Chart &middot; Zig Audited Data (r30_auto.zig)</div>
+      <div class="exhibit-title">W20 vs. Compact &amp; Sheet Competitors: Fixed Uniform Sampling vs. Full Mobility</div>
+      <p class="exhibit-desc">
+        Toggle between <strong>Fixed Yield per Block</strong> (1,000 trials, reciprocal uniform sampling), <strong>Fixed Join Rate @ 50 Sweeps</strong>, and <strong>Fully Mobile Escaped Products</strong> (500 trials, all blocks unpinned, zero manual clearing).
+      </p>
+      <div class="controls-bar">
+        <div class="seg-group" id="g3ChartMode">
+          <button type="button" class="btn active" data-mode="yblk">Fixed Yield / Block</button>
+          <button type="button" class="btn" data-mode="join50">Fixed Join @ 50 sw</button>
+          <button type="button" class="btn" data-mode="mobesc">Mobile Escaped @ 150 sw</button>
+        </div>
+      </div>
+      <canvas id="g3Canvas" class="canvas-stage" width="840" height="300"></canvas>
+      <div class="kv-list" id="g3Stats"></div>
+    </div>
+
+    <p>
+      A second control sealed the case against the extended arch. When we snipped the far crown connecting the left and right arms of <code>W20</code> (leaving two disconnected arms), its equilibrium activation barely moved (<code>3.23% &rarr; 3.17%</code>) and its 50-sweep join rate actually ticked slightly upward (<code>26.70% &rarr; 29.60%</code>). The extended loop was doing almost none of the catalytic work.
+    </p>
+
+    <!-- SECTION 4 -->
+    <h2 id="sec-mobile">4. What Happened When Every Block Was Unpinned</h2>
+    <p>
+      Even more revealing was what happened when we removed every artificial pin and manual reset. In the first pinned benchmark, the two six-block primer strands sat frozen alongside <code>W20</code>, and the test harness wiped their excitations off after each join so the catalyst could reset. When we left those primers untouched, <code>W20</code> stayed locked in the active state (<code>12.57 / 20</code> support blocks still ON fifty sweeps later, with only <code>0.4%</code> of runs fully relaxing).
+    </p>
+    <p>
+      Next, we released <strong>every single block</strong>&mdash;support arch, primers, and reactants&mdash;allowing them to hop, turn by 90&deg;, flip shape, and undergo reversible bond formation and breakage with zero manual clearing across 500 trials per structure. We only counted a product as successful if the newly formed bond stayed intact at sweep 150 and drifted at least 5 voxels clear of the catalyst:
+    </p>
+
+    <div class="two-col-compare">
+      <div class="compare-card bad">
+        <div class="compare-title">Extended Readers (All Blocks Mobile)</div>
+        <div class="compare-big">0 / 500 escaped</div>
+        <p>Unpinned <code>W20</code> fell from <code>26.70%</code> fixed joins down to <code>0.80%</code> (4/500) mobile joins and <strong>0/500</strong> escaped products. A strictly self-consuming 18-block reader that needed no external primers at all fared no better: <code>1.20%</code> joins and <strong>0/500</strong> escapes.</p>
+      </div>
+      <div class="compare-card caution">
+        <div class="compare-title">Compact &amp; Sheet Bypasses (All Blocks Mobile)</div>
+        <div class="compare-big">5 to 8 / 500 escaped</div>
+        <p>While mobile rates dropped for every structure as docking partners drifted apart, every bypass still beat both extended readers: <strong>Astra-B 6-ring</strong> reached <code>2.80%</code> joins and <strong>5/500</strong> escapes (<code>0.00100/blk</code>), and <strong>Astra-C direct sheet</strong> hit <code>5.60%</code> joins and <strong>8/500</strong> escapes.</p>
+      </div>
+    </div>
+
+    <div class="callout amber">
+      <div class="callout-title">Two Paired Lessons on Local Catalysis</div>
+      <p>
+        Taken together, <a href="../chiral-rings/">Chiral Rings (R2.4)</a> and <strong>Allosteric Lattice (R3.0)</strong> draw a clear boundary. First, any static local neighborhood rule can be mimicked by disconnected 3&ndash;5 block pieces or flat sheets. Second, feeding a local 1-hop catalytic gate with binary ferromagnetic dominoes fails the moment an adversary docks its trigger directly onto those 1-hop flanks&mdash;and holding an extended unpinned multi-arm arch aligned in free 3D motion collapses its throughput far below compact rings and sheets.
+      </p>
+    </div>
+
+    <!-- SECTION 5 -->
+    <h2 id="sec-verdict">5. Verdict &amp; Why We Pivoted to Voxel-Fold</h2>
+    <p>
+      Because G3 failed its Stage-1 pre-screen decisively, we triggered our planned stop rule and did <strong>not</strong> spend months building the full 3D soup engine (<code>R3.1</code>). Running a small, sharp pre-screen saved weeks of engineering while clarifying exactly what to test next.
+    </p>
+
+    <div class="verdict-grid">
+      <div class="verdict-card keep">
+        <div class="verdict-label">Keep</div>
+        <h3>Exact Integer Heat &amp; Pre-Screen Discipline</h3>
+        <p>Exact multi-pocket integer energy accounting (<code>0</code> cycle drift, <code>0/10,000</code> mismatches against an independent brute-force energy oracle) and fast falsification pre-screens before full-world engineering.</p>
+      </div>
+      <div class="verdict-card drop">
+        <div class="verdict-label">Leave Behind</div>
+        <h3>1-Hop Binary Ising Gates &amp; External Primers</h3>
+        <p>Binary ferromagnetic relays feeding 1-hop catalytic gates reward compact 6-block rings over extended arches, and relying on external excited cofactors leaves catalysts stuck ON without manual intervention.</p>
+      </div>
+      <div class="verdict-card next">
+        <div class="verdict-label">Next Experiment (H)</div>
+        <h3>Real 3D Polymer Mobility &amp; Vesicles</h3>
+        <p>Before designing a mechanical 3D cleft, we needed real measurements of mobile non-crossing 3D chains and deformable compartments&mdash;which led directly to <a href="../voxel-fold/">Proposal H (Voxel-Fold)</a>.</p>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- LAYER 2: TECHNICAL APPENDIX -->
+    <!-- ================================================================== -->
+    <section class="appendix-divider" id="appendix">
+      <div class="appendix-divider-kicker">Layer 2 &middot; Reference &amp; Independent Audit Record</div>
+      <h2>Technical Appendix: Exact Tables, Audit Corrections &amp; Reproduction</h2>
+      <p>
+        Complete Stage-1 (<code>v2.2-STAR</code> and <code>r30_auto</code>) numerical tables, exact equilibrium enumerations, Astra&rsquo;s passive-bond counterexamples, forced-reset audit, and scope caveats.
+      </p>
+      <div class="appendix-controls">
+        <button type="button" class="btn" id="expandAllApp">Expand all appendices</button>
+        <button type="button" class="btn" id="collapseAllApp">Collapse all</button>
+      </div>
+    </section>
+
+    <!-- APPENDIX A -->
+    <details class="app-drawer" id="app-a">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix A &middot; Hamiltonian &amp; C05 Thermodynamics</span>
+          <span class="app-title">v2.2-STAR Parameter Law, Independent Oracle &amp; Downhill Passive-Bond Counterexamples</span>
+          <span class="app-sub">How v2.2-STAR cured v2.1 sheet metastability, T1&ndash;T5 results, T5a/T5b downhill bonds, and H1 retirement.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <p>
+          All blocks live on a periodic integer 3D lattice with <code>2&times;2&times;2</code> cubic excluded volume (<code>||p_i &minus; p_j||_&infin; &ge; 2</code>), <code>24</code> proper cubic orientations, <code>4</code> immutable species (<code>A, B, C, D</code>), <code>1</code> reversible conformational bit <code>c_i &isin; {0, 1}</code> (<code>x_i = 2c_i &minus; 1</code>), <code>4</code> ports (<code>&minus;b, +b, &minus;n, +n</code>), and <code>M = 8</code> integer heat modes (<code>i64</code>) per block. Allowed covalent bond vectors satisfy <code>4 &le; d&sup2; &le; 9</code> (<code>96</code> vectors).
+        </p>
+        <p>
+          <strong><code>v2.2-STAR</code> Parameters (2-constant field law):</strong> <code>A = 88</code>, <code>J_bond = 22</code>, <code>D_match = 44</code>, <code>D_mis = 0</code>, <code>J_coup = 4</code>, <code>h(A) = h(B) = h(D) = 2</code> (<code>+4</code> quanta per undocked block), <code>h(C) = 4</code> (<code>+8</code> quanta per gate), <code>g_dock = 16</code> with per-block saturation <code>paired_rung_block_cap = 8</code> quanta/eligible support block (net <code>&minus;4</code>/docked block), <code>M = 8</code>, <code>T = 3.50</code>. Relative to the all-relaxed state, the conformational energy is <code>&Delta;U = &Sigma;_i (2h_i &minus; w_i) c_i + 8 N_disagree</code>, where <code>w_i = 8</code> for rung-eligible blocks.
+        </p>
+        <p>
+          <em>Evolution from <code>v2.1</code>:</em> An initial <code>v2.1</code> run (<code>h_relay = 0, J = 4, T = 1.75</code>, uncapped rungs) suffered 2D Ising sheet metastability (an undocked <code>c = 1</code> sheet stayed magnetized and scored <code>42.5%</code> joins vs. <code>W16</code>&rsquo;s <code>14.5%</code>). Raising the uniform field to <code>h(A)=h(B)=h(D)=2</code> with per-block saturation melted undocked sheets cleanly to <code>c = 0</code> (<code>1.2%</code> joins) while preserving exact <code>A &harr; D</code> symmetry.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thermodynamic Check</th>
+                <th>Measured Result</th>
+                <th>Audited Interpretation (<code>ASTRA_R30_AUDIT</code> &amp; <code>ASTRA_R30_AUTO_AUDIT</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><code>STAR T1a / T1b</code> closed cycles</td>
+                <td class="num"><code>0</code> net heat</td>
+                <td>Zero ledger residual across dock&rarr;switch&rarr;undock&rarr;reset and excite&rarr;switch&rarr;de-excite&rarr;reset.</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><code>STAR T3</code> independent energy oracle</td>
+                <td class="num"><code>0 / 10,000</code></td>
+                <td>Exact match between incremental evaluator and brute-force <code>referencePotentialBruteForce</code> + <code>referenceRecognitionContacts</code>.</td>
+              </tr>
+              <tr class="warn-row">
+                <td><code>STAR T5a</code> coupled passive bond</td>
+                <td class="num"><code>&Delta;U = &minus;14</code></td>
+                <td>Mutually excited <code>A&ndash;A // B&ndash;B</code> passive bond activates four blocks (&minus;32 quanta): <code>22 &minus; 4 &minus; 32 = &minus;14</code>. Disproves universal uphill passive bonding.</td>
+              </tr>
+              <tr class="warn-row">
+                <td><code>STAR T5b</code> tie-breaking passive bond</td>
+                <td class="num"><code>&Delta;U = &minus;26</code></td>
+                <td>Bare passive bond breaks a symmetric recognition tie on excited <code>B</code>, unlocking a 44-quantum discount: <code>22 &minus; 4 &minus; 44 = &minus;26</code>.</td>
+              </tr>
+              <tr class="warn-row">
+                <td><code>H1</code> heat-pulse reversal assay</td>
+                <td class="num">Retired (<code>1.46%</code>)</td>
+                <td>Originally tested a <code>66</code>-quantum threshold without reverse chemistry; an aligned undocked STAR join releases <code>176 &minus; 18 = 158</code> quanta. Retired as survival evidence.</td>
+              </tr>
+              <tr>
+                <td>Thermal bath refresh &amp; T2/T4</td>
+                <td class="num">Incomplete</td>
+                <td><code>refreshThermalBath</code> acts as a controlled conditional bath without reservoir ledger debit; <code>r30_auto</code> omitted full <code>T2/T4</code> reciprocal transition-probability suites.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- APPENDIX B -->
+    <details class="app-drawer" id="app-b">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix B &middot; Fixed-Geometry Benchmarks &amp; Reset Audit</span>
+          <span class="app-title">Reciprocal Uniform-Sampling Matrix (r30_auto), Schedule Sensitivity &amp; Forced Primer Clearance</span>
+          <span class="app-sub">Exact enumerated P_11 probabilities, Astra-A/B/C counterexamples, W20 no-crown control, and 344&ndash;440 missing quanta.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <p>
+          <strong>Reciprocal Uniform-Sampling Comparison (<code>r30_auto.zig</code>, 1,000 trials/arm, NO manual primer clearing):</strong> Exact equilibrium activation probabilities <code>P_11</code> below use Astra&rsquo;s independent state-space enumeration (correcting a hardcoded print string in <code>r30_auto.zig</code> that initially printed <code>3.23%*</code> for all three <code>W20</code> variants).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Structure</th>
+                <th class="num">Support + Aux</th>
+                <th class="num">Exact <code>P_11</code></th>
+                <th class="num">Uniform <code>Join@50</code></th>
+                <th class="num">Yield / Block</th>
+                <th class="num">SupAct @ +50</th>
+                <th class="num">AllOff @ 50</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>W20 extended</strong></td>
+                <td class="num">20 + 12 = 32</td>
+                <td class="num">3.23%</td>
+                <td class="num">26.70%</td>
+                <td class="num">0.00834</td>
+                <td class="num">12.57 / 20</td>
+                <td class="num">0.4%</td>
+              </tr>
+              <tr>
+                <td>W20 no-crown (far bridge cut)</td>
+                <td class="num">20 + 12 = 32</td>
+                <td class="num">3.17%</td>
+                <td class="num">29.60%</td>
+                <td class="num">0.00925</td>
+                <td class="num">12.35 / 20</td>
+                <td class="num">0.0%</td>
+              </tr>
+              <tr>
+                <td>W20 gate-cut (control)</td>
+                <td class="num">20 + 12 = 32</td>
+                <td class="num">0.028%</td>
+                <td class="num">1.90%</td>
+                <td class="num">0.00059</td>
+                <td class="num">13.47 / 20</td>
+                <td class="num">0.0%</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Astra-A (2 B-dimers)</strong></td>
+                <td class="num">8 + 4 = 12</td>
+                <td class="num"><strong>9.93%</strong></td>
+                <td class="num"><strong>42.30%</strong></td>
+                <td class="num"><strong>0.03525 (4.2&times;)</strong></td>
+                <td class="num">2.50 / 8</td>
+                <td class="num">42.8%</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Astra-B (6-block flank ring)</strong></td>
+                <td class="num">6 + 4 = 10</td>
+                <td class="num"><strong>36.41%</strong></td>
+                <td class="num"><strong>76.80%</strong></td>
+                <td class="num"><strong>0.07680 (9.2&times;)</strong></td>
+                <td class="num">3.59 / 6</td>
+                <td class="num">27.3%</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Astra-C (direct R_YZ sheet)</strong></td>
+                <td class="num">14 + 8 = 22</td>
+                <td class="num"><strong>19.67%</strong></td>
+                <td class="num"><strong>69.90%</strong></td>
+                <td class="num"><strong>0.03177 (3.8&times;)</strong></td>
+                <td class="num">8.40 / 14</td>
+                <td class="num">4.9%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Schedule Sensitivity &amp; Initial Fixed-Order <code>v2.2-STAR</code> Baseline</h3>
+        <p>
+          In the original <code>v2.2-STAR</code> ascending-order sweep (500 trials; Astra reproduced 5,000 trials in memory), <code>W20</code> scored <code>53.40%</code> (<code>0.01669/blk</code>; <code>54.84%</code> at 5k trials), <code>Astra-A</code> scored <code>63.16%</code> (<code>0.05263/blk</code>, <code>3.15&times;</code>), <code>Astra-B</code> scored <code>87.38%</code> (<code>0.08738/blk</code>, <code>5.24&times;</code>), and <code>Astra-C</code> scored <code>88.46%</code> (<code>0.04021/blk</code>). Switching to random permutations per sweep (10,000 trials) gave <code>W20 = 45.06%</code>, <code>Astra-A = 54.24%</code>, <code>Astra-B = 82.56%</code>; switching to uniform sampling with replacement gave <code>W20 = 29.83%</code>, <code>Astra-A = 41.12%</code>, <code>Astra-B = 73.72%</code>. Every schedule preserved the same bypass ranking.
+        </p>
+        <p>
+          <strong>Why the original <code>W20</code> reset (<code>4.4 sw</code> mean, <code>10 sw</code> p95, <code>171/200</code> 3-cycle) was withdrawn:</strong> After a join, <code>r30.zig</code> manually cleared all <code>6</code> primer excitations (<code>2</code> discounted backbone + <code>4</code> undiscounted transverse = <code>2&times;44 + 4&times;88 = 440</code> quanta, changing potential by <code>&Delta;U_clear = &minus;440 + 8K</code>, removing <code>344&ndash;440</code> unaccounted quanta). Replaying the same <code>479</code> successful trials with primers retained showed <code>9.20/12</code> recognition blocks still active when the two gates first flickered off (<code>9.59/12</code> after 50 sweeps), and only <strong><code>7/479</code></strong> runs ever relaxed all 20 support blocks (vs. <code>479/479</code> under forced clearance).
+        </p>
+        <p>
+          <strong>Pinned <code>C08</code> &amp; <code>C09</code> checks (<code>v2.2-STAR</code>, separate assays):</strong> Wild-type <code>W20</code> preferred <code>T1(BB)</code> over <code>T2(AB)</code> by <code>53.4% : 1.6%</code> (<code>33.4:1</code>); conserved <code>A &harr; D</code> swap flipped preference to <code>T2(AB)</code> by <code>50.4% : 1.0%</code> (<code>50.4:1</code>); ablating polarity coupling yielded <code>53.6%</code> on <code>T2</code>. The <code>C09</code> single-letter sweep passed <code>39/60</code> (<code>65.0%</code>; audit noted code used <code>40</code> trials and <code>30%</code> threshold vs. <code>50 / 35%</code> in the heading, selecting a compatible target per mutant).
+        </p>
+      </div>
+    </details>
+
+    <!-- APPENDIX C -->
+    <details class="app-drawer" id="app-c">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix C &middot; Fully Unpinned Mobile Benchmark &amp; Audit Caveats</span>
+          <span class="app-title">500-Trial Unpinned Escape Table, Dual-Face Illumination Counterexample &amp; Scope Limits</span>
+          <span class="app-sub">All blocks mobile (hops + quarter-turns + flips + reversible bond exchange), Fisher exact p-values, and honest limits on the pivot claim.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <p>
+          After <code>200</code> sweeps of fixed conformational pre-equilibration, <code>r30_auto.zig</code> releases <strong>all</strong> blocks (<code>1</code> uniform hop + <code>1</code> quarter-turn + <code>1</code> conformational flip per block per sweep + reversible excited join/unjoin + <code>4</code> intracube heat mixes/sweep, zero manual clearing). Escaped product requires bond <code>(0,1)</code> intact at sweep <code>150</code> and minimum distance <code>&ge; 5</code> voxels from every support block.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arm (ALL blocks unpinned, 500 trials)</th>
+                <th class="num"><code>Join@50</code></th>
+                <th class="num"><code>Intact@150</code></th>
+                <th class="num"><code>Esc@150</code></th>
+                <th class="num"><code>EscY / Blk</code></th>
+                <th class="num"><code>AllOff@150</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>W20 mobile (20+12)</strong></td>
+                <td class="num">0.80%</td>
+                <td class="num">0.80%</td>
+                <td class="num"><strong>0 / 500 (0.00%)</strong></td>
+                <td class="num">0.00000</td>
+                <td class="num">88.2%</td>
+              </tr>
+              <tr>
+                <td>W20 gate-cut mobile (20+12)</td>
+                <td class="num">0.00%</td>
+                <td class="num">0.00%</td>
+                <td class="num">0 / 500 (0.00%)</td>
+                <td class="num">0.00000</td>
+                <td class="num">58.6%</td>
+              </tr>
+              <tr>
+                <td>Self-consuming 18-blk (0 aux, <code>P_11=0.0044%</code>)</td>
+                <td class="num">1.20%</td>
+                <td class="num">2.00%</td>
+                <td class="num"><strong>0 / 500 (0.00%)</strong></td>
+                <td class="num">0.00000</td>
+                <td class="num">86.6%</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Astra-A mobile (8+4)</strong></td>
+                <td class="num">2.20%</td>
+                <td class="num">2.20%</td>
+                <td class="num"><strong>1 / 500 (0.20%)</strong></td>
+                <td class="num">0.00017</td>
+                <td class="num">92.2%</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Astra-B 6-ring mobile (6+4)</strong></td>
+                <td class="num"><strong>2.80%</strong></td>
+                <td class="num"><strong>3.00%</strong></td>
+                <td class="num"><strong>5 / 500 (1.00%)</strong></td>
+                <td class="num"><strong>0.00100</strong></td>
+                <td class="num">95.8%</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>Astra-C R_YZ-sheet mobile (14+8)</strong></td>
+                <td class="num"><strong>5.60%</strong></td>
+                <td class="num"><strong>5.60%</strong></td>
+                <td class="num"><strong>8 / 500 (1.60%)</strong></td>
+                <td class="num"><strong>0.00073</strong></td>
+                <td class="num">87.8%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>Independent 2,000-trial mobile stress check (<code>ASTRA_R30_AUDIT.md</code> &sect;5):</strong> Releasing all 34 blocks of <code>W20</code> gave <code>12/2,000</code> (<code>0.60%</code>) joins at 50 sweeps (<code>0/2,000</code> gate-cut; <code>0/500</code> if mobile during preparation); <code>9/12</code> successes happened on the very first sweep, and mean rung-eligible support blocks plunged from <code>12</code> to <code>0.465</code> by sweep 50 as primers diffused away.
+        </p>
+        <p>
+          <strong>Audited scientific scope caveats (<code>ASTRA_R30_AUTO_AUDIT.md</code> &sect;3&ndash;4):</strong>
+        </p>
+        <ul>
+          <li><strong>Not a universal impossibility theorem:</strong> Dual transverse faces allow up to <code>8</code> directly illuminated support blocks from <code>2</code> reacting-tip excitations (Astra constructed a legal 16-block witness with <code>P_11 = 0.04028%</code> vs. <code>0.00089%</code> unexcited), refuting an earlier 4-block ceiling claim while still failing as a viable catalyst.</li>
+          <li><strong>First-product stress test, not full multi-cycle ecology:</strong> In <code>r30_auto</code>, only bond <code>(0,1)</code> reacts, reactants start aligned after 200 fixed preparation sweeps, and escape excludes support blocks at sweep 150 without measuring repeated capture or simultaneous target competition. Two-sided Fisher exact tests for escapes vs. <code>W20</code> (<code>0/500</code>) give <code>p = 0.0619</code> for <code>Astra-B</code> (<code>5/500</code>) and <code>p = 0.0076</code> for <code>Astra-C</code> (<code>8/500</code>).</li>
+          <li><strong>Why the engineering stop is decisive:</strong> Under <code>G3_PLAN.md</code> &sect;4, advancing to <code>R3.1</code> requires affirmative evidence across all five Stage-1 gates. <code>W20</code> failed <code>R3.0a</code>, <code>R3.0b</code>, <code>R3.0c</code>, and <code>R3.0e</code>, justifying an immediate pivot to Proposal H.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- APPENDIX D -->
+    <details class="app-drawer" id="app-d">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix D &middot; Reproduction &amp; Raw Audit Trail</span>
+          <span class="app-title">Exact Zig Commands &amp; Verbatim Markdown Logs</span>
+          <span class="app-sub">Zig 0.17.1 commands and all five frozen specification, result, and independent audit files.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <pre class="repro-pre">cd olive
+zig build test
+zig build -Doptimize=ReleaseFast
+./zig-out/bin/olive run g3_allosteric_lattice r3_0
+./zig-out/bin/olive run g3_allosteric_lattice v2_2
+./zig-out/bin/olive run g3_allosteric_lattice r30_auto</pre>
+
+        <div class="download-grid">
+          <a class="dl-card" href="data/G3_PLAN.md">
+            <div class="dl-name">G3_PLAN.md</div>
+            <div class="dl-desc">Frozen Stage-0 spec (v2.1), Hamiltonian, 26 adversarial fixtures, and R3.0&ndash;R3.2 gates.</div>
+          </a>
+          <a class="dl-card" href="data/R30_RESULTS.md">
+            <div class="dl-name">R30_RESULTS.md</div>
+            <div class="dl-desc">Initial Stage-1 v2.2-STAR scorecard and historical v2.1 baseline comparison.</div>
+          </a>
+          <a class="dl-card" href="data/ASTRA_R30_AUDIT.md">
+            <div class="dl-name">ASTRA_R30_AUDIT.md</div>
+            <div class="dl-desc">Astra Audit 1: counterexamples A/B/C, T5a/T5b downhill bonds, reset &amp; mobility collapse.</div>
+          </a>
+          <a class="dl-card" href="data/R30_AUTO_RESULTS.md">
+            <div class="dl-name">R30_AUTO_RESULTS.md</div>
+            <div class="dl-desc">Autonomous cofactor &amp; unpinned mobile pivot suite (r30_auto.zig).</div>
+          </a>
+          <a class="dl-card" href="data/ASTRA_R30_AUTO_AUDIT.md">
+            <div class="dl-name">ASTRA_R30_AUTO_AUDIT.md</div>
+            <div class="dl-desc">Astra Audit 2: P_11 corrections, 8-block dual-face witness, and recommendation to run H0.</div>
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <footer>
+      <span><a href="../">&larr; Back to Olive Proposal Ledger</a> &nbsp;&middot;&nbsp; <a href="../voxel-fold/">Next Campaign: Voxel-Fold (H0) &rarr;</a></span>
+      <span>Olive Workbench &middot; Zig 0.17.1 &middot; Stage-1 Pre-Screen</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('themeToggle');
+      function isDark() {
+        var attr = document.documentElement.getAttribute('data-theme');
+        if (attr === 'dark') return true;
+        if (attr === 'light') return false;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function syncThemeBtn() {
+        toggle.textContent = isDark() ? 'Light mode' : 'Dark mode';
+      }
+      syncThemeBtn();
+      toggle.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+        syncThemeBtn();
+      });
+
+      var drawers = Array.prototype.slice.call(document.querySelectorAll('.app-drawer'));
+      function syncDrawerLabels() {
+        drawers.forEach(function (d) {
+          var badge = d.querySelector('.app-toggle');
+          if (badge) badge.textContent = d.open ? 'Collapse \u2191' : 'Expand \u2193';
+        });
+      }
+      drawers.forEach(function (d) { d.addEventListener('toggle', syncDrawerLabels); });
+      document.getElementById('expandAllApp').addEventListener('click', function () {
+        drawers.forEach(function (d) { d.open = true; });
+        syncDrawerLabels();
+      });
+      document.getElementById('collapseAllApp').addEventListener('click', function () {
+        drawers.forEach(function (d) { d.open = false; });
+        syncDrawerLabels();
+      });
+      function openHashDrawer() {
+        var id = window.location.hash.replace(/^#/, '');
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (!target) return;
+        var parentDrawer = target.closest('.app-drawer');
+        if (parentDrawer) parentDrawer.open = true;
+        if (target.classList && target.classList.contains('app-drawer')) target.open = true;
+        syncDrawerLabels();
+      }
+      window.addEventListener('hashchange', openHashDrawer);
+      openHashDrawer();
+
+      // Interactive G3 Bar Chart
+      var G3_DATA = [
+        { name: 'Astra-B 6-Ring (6+4)', role: 'bypass', yblk: 0.07680, join50: 76.80, mobesc: 1.00, mobcnt: '5/500' },
+        { name: 'Astra-A 2-Dimer (8+4)', role: 'bypass', yblk: 0.03525, join50: 42.30, mobesc: 0.20, mobcnt: '1/500' },
+        { name: 'Astra-C R_YZ Sheet (14+8)', role: 'bypass', yblk: 0.03177, join50: 69.90, mobesc: 1.60, mobcnt: '8/500' },
+        { name: 'W20 No-Crown (20+12)', role: 'ctrl', yblk: 0.00925, join50: 29.60, mobesc: null, mobcnt: 'n/a' },
+        { name: 'W20 Extended Arch (20+12)', role: 'w20', yblk: 0.00834, join50: 26.70, mobesc: 0.00, mobcnt: '0/500' },
+        { name: 'Self-Consuming 18-Blk', role: 'w20', yblk: null, join50: null, mobesc: 0.00, mobcnt: '0/500' },
+        { name: 'W20 Gate-Cut Control', role: 'cut', yblk: 0.00059, join50: 1.90, mobesc: 0.00, mobcnt: '0/500' }
+      ];
+
+      var canvas = document.getElementById('g3Canvas');
+      var ctx = canvas.getContext('2d');
+      var mode = 'yblk';
+
+      function drawG3() {
+        var W = canvas.width, H = canvas.height;
+        ctx.fillStyle = '#11161f';
+        ctx.fillRect(0, 0, W, H);
+
+        var rows = G3_DATA.filter(function (r) {
+          if (mode === 'yblk') return r.yblk !== null;
+          if (mode === 'join50') return r.join50 !== null;
+          return r.mobesc !== null;
+        });
+
+        var maxVal = mode === 'yblk' ? 0.085 : (mode === 'join50' ? 90 : 2.0);
+        var padL = 228, padR = 104, padT = 34, padB = 34;
+        var pw = W - padL - padR, ph = H - padT - padB;
+        var step = ph / rows.length;
+
+        ctx.font = '11px monospace';
+        ctx.textAlign = 'center';
+        for (var t = 0; t <= 4; t++) {
+          var v = maxVal * (t / 4);
+          var gx = padL + pw * (t / 4);
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.beginPath(); ctx.moveTo(gx, padT - 6); ctx.lineTo(gx, H - padB); ctx.stroke();
+          ctx.fillStyle = '#8b95a5';
+          var lbl = mode === 'yblk' ? v.toFixed(3) : (mode === 'join50' ? v.toFixed(0) + '%' : v.toFixed(1) + '%');
+          ctx.fillText(lbl, gx, H - 12);
+        }
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#9cccf0';
+        ctx.font = 'bold 11.5px monospace';
+        var title = mode === 'yblk'
+          ? 'FIXED UNIFORM SAMPLING: JOIN YIELD PER TOTAL BLOCK (1,000 TRIALS)'
+          : (mode === 'join50'
+            ? 'FIXED UNIFORM SAMPLING: RAW JOIN RATE AT 50 SWEEPS (1,000 TRIALS)'
+            : 'ALL BLOCKS UNPINNED: ESCAPED INTACT PRODUCTS AT SWEEP 150 (500 TRIALS)');
+        ctx.fillText(title, 16, 20);
+
+        rows.forEach(function (r, idx) {
+          var val = mode === 'yblk' ? r.yblk : (mode === 'join50' ? r.join50 : r.mobesc);
+          var y = padT + idx * step + step * 0.2;
+          var bh = Math.min(24, step * 0.58);
+          var bw = Math.max(val > 0 ? 4 : 2, (val / maxVal) * pw);
+
+          ctx.fillStyle = '#e6e2d8';
+          ctx.font = '12px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(r.name, padL - 12, y + bh * 0.72);
+
+          var col = r.role === 'bypass' ? '#e2786f' : (r.role === 'w20' ? '#4a95d1' : (r.role === 'ctrl' ? '#e2a447' : '#627082'));
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.roundRect(padL, y, bw, bh, 4);
+          ctx.fill();
+
+          ctx.fillStyle = '#f3efe6';
+          ctx.font = 'bold 11.5px monospace';
+          ctx.textAlign = 'left';
+          var txt = mode === 'yblk'
+            ? val.toFixed(5) + (r.name.indexOf('Astra-B') === 0 ? ' (9.2x W20)' : '')
+            : (mode === 'join50' ? val.toFixed(2) + '%' : val.toFixed(2) + '% (' + r.mobcnt + ')');
+          ctx.fillText(txt, padL + bw + 8, y + bh * 0.72);
+        });
+
+        var statsHtml = mode === 'mobesc'
+          ? '<div class="kv-item"><div class="kv-k">W20 Mobile Escapes</div><div class="kv-v" style="color:var(--crimson)">0 / 500 (0.00%)</div></div>' +
+            '<div class="kv-item"><div class="kv-k">Self-Consuming 18</div><div class="kv-v" style="color:var(--crimson)">0 / 500 (0.00%)</div></div>' +
+            '<div class="kv-item"><div class="kv-k">Astra-B 6-Ring</div><div class="kv-v" style="color:var(--amber)">5 / 500 (1.00%)</div></div>' +
+            '<div class="kv-item"><div class="kv-k">Astra-C R_YZ Sheet</div><div class="kv-v" style="color:var(--amber)">8 / 500 (1.60%)</div></div>'
+          : '<div class="kv-item"><div class="kv-k">W20 Fixed Yield/Blk</div><div class="kv-v">0.00834</div></div>' +
+            '<div class="kv-item"><div class="kv-k">Astra-B 6-Ring</div><div class="kv-v" style="color:var(--crimson)">0.07680 (9.2&times;)</div></div>' +
+            '<div class="kv-item"><div class="kv-k">W20 No-Crown</div><div class="kv-v" style="color:var(--amber)">29.60% (beats W20)</div></div>' +
+            '<div class="kv-item"><div class="kv-k">W20 Uncleared Reset</div><div class="kv-v" style="color:var(--crimson)">0.4% fully off</div></div>';
+        document.getElementById('g3Stats').innerHTML = statsHtml;
+      }
+
+      document.getElementById('g3ChartMode').addEventListener('click', function (e) {
+        if (!e.target.dataset.mode) return;
+        mode = e.target.dataset.mode;
+        Array.prototype.forEach.call(this.children, function (b) { b.classList.toggle('active', b.dataset.mode === mode); });
+        drawG3();
+      });
+      drawG3();
+    })();
+  </script>
+</body>
+</html>

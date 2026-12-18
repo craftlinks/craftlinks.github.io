@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Olive Experiment H (Voxel-Fold, 3D Bond-Fluctuation Model H0): exact non-crossing 3D polymers at 10-12M attempted hops/s, real simulation slices of solid micelles vs. a live unpinned bilayer retaining 9/9 L=18 cargo for 64,000 sweeps, and the audited catalysis & mobility findings." />
+  <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
+  <title>Voxel-Fold: Fast 3D Chains, Living Bilayers &amp; the Catalysis Wall — Olive Experiment H | CraftLinks</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --nav-bg: #f3efe6;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
+      --canvas-bg: #11161f;
+      --ink: #1d2228;
+      --ink-strong: #14181d;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1d5b8c;
+      --accent-soft: #f0f6fb;
+      --accent-underline: #b8d0e4;
+      --accent-hover: #b83227;
+      --crimson: #b83227;
+      --crimson-soft: #fdf2f1;
+      --emerald: #1f7a4c;
+      --emerald-soft: #eef8f2;
+      --amber: #b36b00;
+      --amber-soft: #fef8eb;
+      --teal: #0f7b72;
+      --teal-soft: #ebf7f6;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --nav-bg: #1a1d21;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --canvas-bg: #0c1017;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-soft: #1b2836;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+        --crimson: #e2786f;
+        --crimson-soft: #2e1d1d;
+        --emerald: #52c184;
+        --emerald-soft: #182b22;
+        --amber: #e2a447;
+        --amber-soft: #2d2416;
+        --teal: #4fd1c5;
+        --teal-soft: #142a29;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --nav-bg: #1a1d21;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --canvas-bg: #0c1017;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-soft: #1b2836;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
+      --crimson: #e2786f;
+      --crimson-soft: #2e1d1d;
+      --emerald: #52c184;
+      --emerald-soft: #182b22;
+      --amber: #e2a447;
+      --amber-soft: #2d2416;
+      --teal: #4fd1c5;
+      --teal-soft: #142a29;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16.5px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .site-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .site-nav-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .breadcrumbs a { color: var(--ink-muted); text-decoration: none; border-bottom: 1px solid transparent; }
+    .breadcrumbs a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+    .breadcrumbs a.brand { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink-strong); font-weight: 700; }
+    .breadcrumbs img { width: 18px; height: 18px; display: block; }
+
+    .nav-right { display: flex; align-items: center; gap: 0.55rem; }
+
+    .nav-jump {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: none;
+      padding: 0.26rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .nav-jump:hover { color: var(--accent); border-color: var(--accent); }
+
+    .theme-toggle {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.28rem 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.6rem 1.5rem 5.5rem;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.05rem, 4.2vw, 2.85rem);
+      line-height: 1.14;
+      color: var(--ink-strong);
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      max-width: 64ch;
+      margin: 0 0 1.6rem;
+      line-height: 1.62;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.48rem, 2.6vw, 1.8rem);
+      line-height: 1.24;
+      color: var(--ink-strong);
+      margin: 3.4rem 0 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      line-height: 1.32;
+      color: var(--ink-strong);
+      margin: 2rem 0 0.55rem;
+    }
+
+    p { margin: 0 0 1.12rem; max-width: 68ch; }
+    ul, ol { margin: 0 0 1.2rem; padding-left: 1.35rem; max-width: 68ch; }
+    li { margin-bottom: 0.5rem; }
+    strong { color: var(--ink-strong); }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-underline);
+    }
+    a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.08em 0.34em;
+      border-radius: 4px;
+    }
+
+    .two-col-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.3rem 0 1.8rem;
+    }
+
+    @media (max-width: 660px) {
+      .two-col-compare { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .compare-card.good { border-top: 3px solid var(--emerald); background: var(--emerald-soft); }
+    .compare-card.caution { border-top: 3px solid var(--amber); background: var(--amber-soft); }
+    .compare-card.bad { border-top: 3px solid var(--crimson); background: var(--crimson-soft); }
+
+    .compare-big {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-strong);
+      margin-bottom: 0.3rem;
+    }
+
+    .compare-card.good .compare-big { color: var(--emerald); }
+    .compare-card.caution .compare-big { color: var(--amber); }
+    .compare-card.bad .compare-big { color: var(--crimson); }
+
+    .compare-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-strong);
+      margin-bottom: 0.5rem;
+    }
+
+    .compare-card p, .compare-card ul { font-size: 0.9rem; line-height: 1.58; margin-bottom: 0.45rem; }
+    .compare-card p:last-child, .compare-card ul:last-child { margin-bottom: 0; }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 9px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.5rem 0 1.9rem;
+    }
+    .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.crimson { border-left-color: var(--crimson); background: var(--crimson-soft); }
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-strong);
+      margin-bottom: 0.45rem;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.4rem 0 2.2rem;
+    }
+
+    @media (max-width: 720px) {
+      .verdict-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.05rem 1.1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .verdict-card.keep { border-top: 3px solid var(--emerald); }
+    .verdict-card.drop { border-top: 3px solid var(--crimson); }
+    .verdict-card.next { border-top: 3px solid var(--teal); }
+    .verdict-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.4rem;
+    }
+    .verdict-card.keep .verdict-label { color: var(--emerald); }
+    .verdict-card.drop .verdict-label { color: var(--crimson); }
+    .verdict-card.next .verdict-label { color: var(--teal); }
+    .verdict-card h3 { margin: 0 0 0.45rem; font-size: 1.05rem; }
+    .verdict-card p:last-child { margin-bottom: 0; }
+
+    /* Illustrated Figures & Slice Gallery */
+    .diagram-figure {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 1.05rem 1.15rem 1rem;
+      margin: 1.65rem 0 2.1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .fig-kicker {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.22rem;
+    }
+
+    .fig-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0 0 0.75rem;
+    }
+
+    .diagram-figure svg { display: block; width: 100%; height: auto; border-radius: 7px; }
+
+    .fig-caption {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .slice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    @media (max-width: 620px) {
+      .slice-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .slice-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .slice-card.highlight {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .slice-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      image-rendering: pixelated;
+      background: #12141a;
+    }
+    .slice-tag {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .slice-card.highlight .slice-tag { color: var(--emerald); }
+    .slice-label {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.05rem;
+      margin-bottom: 0.85rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.79rem;
+      color: var(--ink);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.38rem; }
+    .swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; border: 1px solid rgba(0,0,0,0.25); }
+
+    /* Semantic SVG classes */
+    .svg-bg { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1; }
+    .svg-card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.2; }
+    .svg-card-soft-blue { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
+    .svg-card-soft-green { fill: var(--emerald-soft); stroke: var(--emerald); stroke-width: 1.3; }
+    .svg-card-soft-red { fill: var(--crimson-soft); stroke: var(--crimson); stroke-width: 1.3; }
+    .svg-card-soft-amber { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.3; }
+    .svg-card-soft-teal { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.3; }
+    .svg-ink { fill: var(--ink-strong); font-family: var(--sans); }
+    .svg-body { fill: var(--ink); font-family: var(--sans); }
+    .svg-muted { fill: var(--ink-muted); font-family: var(--sans); }
+    .svg-mono { fill: var(--ink-strong); font-family: var(--mono); }
+    .svg-mono-muted { fill: var(--ink-muted); font-family: var(--mono); }
+    .svg-accent-txt { fill: var(--accent); font-family: var(--sans); font-weight: 700; }
+    .svg-green-txt { fill: var(--emerald); font-family: var(--sans); font-weight: 700; }
+    .svg-red-txt { fill: var(--crimson); font-family: var(--sans); font-weight: 700; }
+    .svg-amber-txt { fill: var(--amber); font-family: var(--sans); font-weight: 700; }
+    .svg-teal-txt { fill: var(--teal); font-family: var(--sans); font-weight: 700; }
+    .svg-grid { stroke: var(--border); stroke-width: 1; }
+    .svg-axis { stroke: var(--border-strong); stroke-width: 1.5; }
+    .fill-blue { fill: #2b6ea6; }
+    .fill-sky { fill: #44b2e8; }
+    .fill-green { fill: #2f9e66; }
+    .fill-amber { fill: #e0983a; }
+    .fill-red { fill: #c94038; }
+    .fill-violet { fill: #9b6ee2; }
+    .stroke-white { stroke: #ffffff; stroke-width: 1.4; }
+
+    /* Interactive Exhibits */
+    .exhibit {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.15rem 1.2rem 1.25rem;
+      margin: 1.65rem 0 2.15rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .exhibit-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .exhibit-title {
+      font-family: var(--serif);
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0.12rem 0 0.45rem;
+    }
+
+    .exhibit-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0 0 0.9rem;
+      max-width: none;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.7rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    .btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-strong);
+      border-radius: 6px;
+      padding: 0.32rem 0.68rem;
+      font-family: var(--sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .seg-group .btn { border: none; border-radius: 0; border-right: 1px solid var(--border); }
+    .seg-group .btn:last-child { border-right: none; }
+
+    .canvas-stage {
+      width: 100%;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      display: block;
+    }
+
+    .kv-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem 0.8rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 680px) {
+      .kv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kv-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.42rem 0.6rem; }
+    .kv-k { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; color: var(--ink-muted); }
+    .kv-v { font-family: var(--mono); font-size: 0.84rem; font-weight: 700; color: var(--ink-strong); }
+
+    /* LAYER 2: TECHNICAL APPENDIX DRAWERS */
+    .appendix-divider {
+      margin: 4.5rem 0 1.4rem;
+      padding: 1.35rem 1.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .appendix-divider-kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .appendix-divider h2 {
+      margin: 0 0 0.45rem;
+      padding: 0;
+      border: none;
+      font-size: 1.55rem;
+    }
+
+    .appendix-divider p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      max-width: 72ch;
+    }
+
+    .appendix-controls {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .app-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      margin: 0 0 1rem;
+      overflow: hidden;
+    }
+
+    .app-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      transition: background-color 0.15s ease;
+    }
+
+    .app-drawer summary::-webkit-details-marker { display: none; }
+    .app-drawer summary:hover { background: var(--surface-alt); }
+    .app-drawer[open] summary { background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+
+    .app-sum-left { display: flex; flex-direction: column; gap: 0.15rem; }
+    .app-tag { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); }
+    .app-title { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; color: var(--ink-strong); }
+    .app-sub { font-size: 0.83rem; color: var(--ink-muted); }
+
+    .app-toggle {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .app-body {
+      padding: 1.25rem 1.35rem 1.4rem;
+    }
+
+    .app-body > p:first-child { margin-top: 0; }
+    .app-body > :last-child { margin-bottom: 0; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.15rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; line-height: 1.46; }
+    th, td { padding: 0.56rem 0.68rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    tr.highlight-row td { background: var(--emerald-soft); font-weight: 600; }
+    tr.warn-row td { background: var(--crimson-soft); }
+
+    .badge { display: inline-block; font-family: var(--mono); font-size: 0.69rem; font-weight: 700; padding: 0.12rem 0.46rem; border-radius: 4px; text-transform: uppercase; }
+    .badge.pass { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald); }
+    .badge.fail { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson); }
+    .badge.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+
+    .repro-pre {
+      background: var(--canvas-bg);
+      color: #e6e2d8;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      margin: 0.9rem 0 1.5rem;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 1rem 0 0.5rem;
+    }
+    @media (max-width: 620px) {
+      .download-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .dl-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.68rem 0.82rem; text-decoration: none; }
+    .dl-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .dl-name { font-family: var(--mono); font-size: 0.77rem; font-weight: 700; color: var(--accent); }
+    .dl-desc { font-size: 0.76rem; color: var(--ink-muted); margin-top: 0.15rem; line-height: 1.38; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 3.5rem;
+      padding-top: 1.4rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 700px) {
+      main { padding: 1.6rem 1rem 3.5rem; }
+      .nav-jump { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav-inner">
+      <div class="breadcrumbs">
+        <a class="brand" href="../../"><img src="../../alabs.svg" alt="" />CraftLinks</a>
+        <span>/</span>
+        <a href="../">Olive Ledger</a>
+        <span>/</span>
+        <span>Voxel-Fold (H0)</span>
+      </div>
+      <div class="nav-right">
+        <a class="nav-jump" href="#appendix">Technical Appendix &darr;</a>
+        <button type="button" class="theme-toggle" id="themeToggle">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="kicker">Project Olive &middot; Proposal H &middot; H0 3D Pre-Screen &middot; Conceptual Essay + Technical Appendix</div>
+    <h1>Voxel-Fold: Fast 3D Chains, Living Bilayers &amp; the Catalysis Wall</h1>
+    <p class="subtitle">
+      Putting the 3D Bond-Fluctuation Model to work in Zig: clean non-crossing polymer motion at ten million attempted hops per second, an unpinned bilayer that traps long cargo for 64,000 sweeps, and why random soups and simple folded catalysts hit two hard walls.
+    </p>
+
+    <!-- SECTION 1 -->
+    <h2 id="sec-bfm">1. Why Move to a Real 3D Polymer Grid?</h2>
+    <p>
+      After <a href="../chiral-rings/">Chiral Rings</a> and <a href="../allosteric-lattice/">Allosteric Lattice (G3)</a> ruled out both static snapshot catalysts and binary 1-hop domino gates, every serious Round 6 idea pointed toward genuine 3D folded polymers and deformable compartments. Before designing another full chemistry, we needed ground-truth answers to three foundational questions: Can mobile 3D integer chains move and fold without freezing? Can simple oil-and-water molecules build selectively permeable 3D cells? And can we simulate hundreds of chains fast enough on one machine?
+    </p>
+    <p>
+      Proposal <strong>H (Voxel-Fold)</strong> tests those foundations using the 3D <em>Bond-Fluctuation Model</em> (BFM)&mdash;a classic polymer-physics lattice trick invented by Carmesin and Kremer. On a rigid 1-cell-per-bead grid, straight chains freeze solid because single beads have no legal moves. In 3D BFM, every bead occupies a solid <code>2&times;2&times;2</code> cube on an integer cubic grid, and chemical bonds can flex across <strong>108 exact integer vectors</strong> (lengths from <code>2</code> up to <code>&radic;10</code> voxels, explicitly excluding the <code>&radic;8</code> diagonals that allow bonds to slice through each other during hops).
+    </p>
+
+    <figure class="diagram-figure" id="fig-bfm-geom">
+      <div class="fig-kicker">Figure 1 &middot; 3D Bond-Fluctuation Geometry &amp; Piercing Guard</div>
+      <div class="fig-title">Why 2&times;2&times;2 Beads + 108 Flexible Bonds Never Freeze&mdash;and Why Ligation Needs a Piercing Check</div>
+      <svg viewBox="0 0 820 245" role="img" aria-label="Diagram comparing flexible 2x2x2 BFM bond vectors against the P3 diagonal bond-piercing check during ligation">
+        <rect x="6" y="6" width="394" height="233" rx="9" class="svg-bg" />
+        <rect x="420" y="6" width="394" height="233" rx="9" class="svg-bg" />
+
+        <!-- Left: 108-vector flexible chain -->
+        <text x="22" y="29" class="svg-accent-txt" font-size="12">A. 2&times;2&times;2 BEADS + 108 FLEXIBLE BOND VECTORS</text>
+        <!-- faint grid -->
+        <g stroke="rgba(130,145,165,0.22)" stroke-width="1">
+          <line x1="34" y1="54" x2="34" y2="178" /><line x1="74" y1="54" x2="74" y2="178" />
+          <line x1="114" y1="54" x2="114" y2="178" /><line x1="154" y1="54" x2="154" y2="178" />
+          <line x1="194" y1="54" x2="194" y2="178" /><line x1="234" y1="54" x2="234" y2="178" />
+          <line x1="274" y1="54" x2="274" y2="178" /><line x1="314" y1="54" x2="314" y2="178" />
+          <line x1="354" y1="54" x2="354" y2="178" />
+          <line x1="34" y1="54" x2="354" y2="54" /><line x1="34" y1="94" x2="354" y2="94" />
+          <line x1="34" y1="134" x2="354" y2="134" /><line x1="34" y1="174" x2="354" y2="174" />
+        </g>
+        <!-- bonds -->
+        <line x1="74" y1="134" x2="154" y2="134" stroke="#44b2e8" stroke-width="5" />
+        <line x1="154" y1="134" x2="234" y2="94" stroke="#44b2e8" stroke-width="5" />
+        <line x1="234" y1="94" x2="334" y2="134" stroke="#52c184" stroke-width="5" />
+        <!-- ghost proposed hop -->
+        <rect x="216" y="116" width="36" height="36" rx="5" fill="none" stroke="#52c184" stroke-width="2" stroke-dasharray="4 3" />
+        <!-- beads -->
+        <rect x="56" y="116" width="36" height="36" rx="5" class="fill-blue stroke-white" />
+        <rect x="136" y="116" width="36" height="36" rx="5" class="fill-blue stroke-white" />
+        <rect x="216" y="76" width="36" height="36" rx="5" class="fill-green stroke-white" />
+        <rect x="316" y="116" width="36" height="36" rx="5" class="fill-blue stroke-white" />
+        <text x="114" y="125" text-anchor="middle" class="svg-mono" font-size="10">l&sup2;=4</text>
+        <text x="188" y="102" text-anchor="middle" class="svg-mono" font-size="10">l&sup2;=5</text>
+        <text x="294" y="102" text-anchor="middle" class="svg-mono" font-size="10">l&sup2;=9</text>
+        <rect x="22" y="188" width="362" height="38" rx="6" class="svg-card-soft-green" />
+        <text x="203" y="204" text-anchor="middle" class="svg-green-txt" font-size="10.8">H0.1 Oracle: 0 / 1,000,000 crossing or overlap errors</text>
+        <text x="203" y="218" text-anchor="middle" class="svg-muted" font-size="10">275,537 legal dense hops verified by 64-bit swept-triangle checks</text>
+
+        <!-- Right: P3 piercing check -->
+        <text x="436" y="29" class="svg-red-txt" font-size="12">B. EXACT 64-BIT BOND-PIERCING GUARD ON LIGATION</text>
+        <!-- Existing bond -->
+        <line x1="494" y1="154" x2="714" y2="78" stroke="#2b6ea6" stroke-width="5.5" />
+        <!-- Proposed piercing bond -->
+        <line x1="714" y1="154" x2="494" y2="78" stroke="#c94038" stroke-width="4.5" stroke-dasharray="6 4" />
+        <!-- Intersection burst -->
+        <circle cx="604" cy="116" r="14" class="svg-card-soft-red" />
+        <text x="604" y="120" text-anchor="middle" class="svg-red-txt" font-size="13">&times;</text>
+        <text x="604" y="59" text-anchor="middle" class="svg-red-txt" font-size="10.5">Exact intersection at (1, 0.5, 1)</text>
+        <!-- Endpoints -->
+        <rect x="478" y="138" width="32" height="32" rx="5" class="fill-blue stroke-white" />
+        <rect x="698" y="62" width="32" height="32" rx="5" class="fill-blue stroke-white" />
+        <rect x="698" y="138" width="32" height="32" rx="5" class="fill-amber stroke-white" />
+        <rect x="478" y="62" width="32" height="32" rx="5" class="fill-amber stroke-white" />
+        <text x="494" y="158" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9" font-weight="700">0,0,0</text>
+        <text x="714" y="82" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9" font-weight="700">2,1,2</text>
+        <text x="714" y="158" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9" font-weight="700">2,0,0</text>
+        <text x="494" y="82" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9" font-weight="700">0,1,2</text>
+        <rect x="436" y="188" width="362" height="38" rx="6" class="svg-card" />
+        <text x="617" y="204" text-anchor="middle" class="svg-ink" font-size="10.8" font-weight="700">Hops cannot cross, but new diagonal bonds can</text>
+        <text x="617" y="218" text-anchor="middle" class="svg-muted" font-size="10">Exact integer check blocks piercing on every bond creation</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 1:</strong> Classic 3D BFM guarantees that single-bead hops can never cross an existing bond, which our 1,000,000-proposal stress test (and Astra&rsquo;s independent enumeration of all symmetry-distinct axial hops) confirmed with zero errors. Creating a brand-new diagonal bond can still slice through an existing bond&mdash;such as <code>(2,0,0)&ndash;(0,1,2)</code> piercing <code>(0,0,0)&ndash;(2,1,2)</code> at <code>(1, 0.5, 1)</code>&mdash;so our kernel enforces an exact 64-bit integer piercing check on every bond-forming event.
+      </div>
+    </figure>
+
+    <!-- SECTION 2 -->
+    <h2 id="sec-mobility">2. Surprisingly Fast Motion&mdash;and a 3.23&times; Sticky Slowdown</h2>
+    <p>
+      Our Round 3 paper audit predicted that 3D BFM would be painfully slow&mdash;potentially 25 to 50 CPU-days for an evolutionary run. Building the real bitpacked Zig engine overturned that fear immediately: on a single CPU core, <code>200</code> chains of length <code>20</code> (<code>4,000</code> beads) in a <code>64&sup3;</code> box stepped at <strong><code>3,023</code> sweeps per second</strong> (<code>12.1M</code> attempted hops/s, <code>27.6%</code> accepted)&mdash;roughly <strong>3.6 hours</strong> for 1,000 dilute relaxation cycles. Scaling up to <code>24,000</code> beads on <code>128&sup3;</code> still ran at <strong><code>399</code> sweeps per second</strong> (<code>9.6M</code> attempted hops/s, <code>17.0%</code> accepted).
+    </p>
+    <p>
+      In open space, chains from length <code>4</code> to <code>32</code> obeyed textbook polymer diffusion (<em>Rouse scaling</em>, where a chain&rsquo;s diffusion coefficient drops smoothly as a power of its length rather than crashing exponentially: <code>D(L) &prop; L<sup>&minus;1.185</sup></code>, with an <code>L=20</code> chain completely rearranging its shape every <code>3,895</code> sweeps). Even packing the box to <code>24%</code> occupied volume with non-sticky chains kept polymers moving freely.
+    </p>
+    <p>
+      Turning on unlimited pairwise folding attraction (<code>e = &minus;3</code> between complementary letters) inside that <code>24%</code> crowded soup revealed a gentler, real friction: chains did not lock into immovable glass (in Astra&rsquo;s 4-seed paired check, only <code>1/200</code> chains failed to travel at least one bead diameter), yet exposed sticky beads grabbed neighboring chains and slowed diffusion by <strong><code>3.23&times;</code></strong> (<code>0.000956 &rarr; 0.000296</code> vox&sup2;/MCS). Any future 3D folding chemistry will need saturable or core-shielded contacts so folded chains stop gluing to each other in dense populations.
+    </p>
+
+    <div class="exhibit" id="exhibit-mobility">
+      <div class="exhibit-label">Interactive Chart &middot; H0.2 Polymer Mobility (Zig + Astra Paired Audit)</div>
+      <div class="exhibit-title">Clean Dilute Rouse Scaling vs. 3.23&times; Crowded Sticky Slowdown</div>
+      <p class="exhibit-desc">
+        Switch between the <strong>Dilute Length Series (<code>L = 4..32</code>)</strong> showing smooth power-law diffusion and the <strong><code>L = 20</code> Regime Comparison</strong> contrasting dilute coils, crowding, and paired sticky attraction.
+      </p>
+      <div class="controls-bar">
+        <div class="seg-group" id="mobChartMode">
+          <button type="button" class="btn active" data-mode="rouse">Dilute Rouse Scaling (L = 4..32)</button>
+          <button type="button" class="btn" data-mode="regimes">L=20 Crowding &amp; Sticky Slowdown</button>
+        </div>
+      </div>
+      <canvas id="mobCanvas" class="canvas-stage" width="840" height="295"></canvas>
+      <div class="kv-list" id="mobStats"></div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <h2 id="sec-compartments">3. Solid Micelles vs. a Live Unpinned Bilayer</h2>
+    <p>
+      To build protocells without hardcoded cell containers, we introduced two amphiphile bead types: amber oil-loving tails (<code>H</code>, attracted to other <code>H</code> beads) and sky-blue water-loving heads (<code>P</code>, repelled by <code>H</code>). Running both spontaneous assembly and pre-assembled unpinned shells gave us the campaign&rsquo;s sharpest contrast.
+    </p>
+    <p>
+      <strong>Spontaneous assembly failed completely.</strong> We dropped five different short amphiphile designs (<code>H&ndash;P</code>, <code>H&ndash;P&ndash;P&ndash;P</code>, <code>H&ndash;H&ndash;P</code>, <code>H&ndash;H&ndash;P&ndash;P</code>, and <code>P&ndash;H&ndash;H&ndash;P</code>) into random soups for <code>20,000</code> sweeps, and Astra additionally scrambled the exact <code>215 P&ndash;H&ndash;H + 111 P&ndash;H</code> vesicle recipe in a <code>64&sup3;</code> soup for <code>64,000</code> sweeps across three seeds. Every single random soup collapsed into solid oil-core droplets (<em>micelles</em>) or flat slabs with <strong>zero hollow cavities</strong>.
+    </p>
+    <p>
+      <strong>Yet an unpinned, pre-built bilayer performed dramatically better than expected.</strong> When we placed a mobile <code>P&ndash;H&ndash;H / P&ndash;H</code> spherical bilayer (<code>e<sub>HH</sub> = &minus;5, e<sub>HP</sub> = +3, &kappa; = 2</code>) around three long <code>L=18</code> polymer chains plus loose monomers and dimers&mdash;with outside monomers and 3-bead parasites roaming the surrounding box&mdash;and let it run completely unpinned for <strong><code>64,000</code> sweeps</strong> across three independent seeds, the shell stayed intact and acted like a real size-selective membrane.
+    </p>
+
+    <figure class="diagram-figure" id="fig-slices">
+      <div class="fig-kicker">Figure 2 &middot; Real 3D Zig Simulation Cross-Sections (Upscaled Nearest-Neighbor)</div>
+      <div class="fig-title">Solid Micelles from Random Soups vs. an Intact Unpinned 3D Bilayer Enclosing L=18 Cargo</div>
+      <div class="legend-bar" aria-label="Simulation color key">
+        <span class="legend-item"><span class="swatch" style="background:#e0983a;"></span><strong>H</strong> oil-loving tail</span>
+        <span class="legend-item"><span class="swatch" style="background:#44b2e8;"></span><strong>P</strong> water-loving head</span>
+        <span class="legend-item"><span class="swatch" style="background:#5cd28a;"></span><strong>A</strong> polymer / monomer</span>
+        <span class="legend-item"><span class="swatch" style="background:#e8687a;"></span><strong>B</strong> polymer cargo</span>
+        <span class="legend-item"><span class="swatch" style="background:#ba84f2;"></span><strong>C</strong> polymer cargo</span>
+        <span class="legend-item"><span class="swatch" style="background:#f2de68;"></span><strong>D</strong> polymer / parasite</span>
+      </div>
+      <div class="slice-grid">
+        <div class="slice-card">
+          <img src="img/h03_self_hp.png" alt="Real Zig cross-section of H-P dimers forming solid amber micelles ringed by blue heads" />
+          <div class="slice-tag">Spontaneous Soup &middot; H&ndash;P Dimers (20k MCS)</div>
+          <div class="slice-label">Solid oil-core micelles coated by blue polar heads. <strong>0 hollow cavities</strong> formed across 320 molecules.</div>
+        </div>
+        <div class="slice-card">
+          <img src="img/h03_self_hhpp.png" alt="Real Zig cross-section of H-H-P-P diblocks forming dense solid aggregates" />
+          <div class="slice-tag">Spontaneous Soup &middot; H&ndash;H&ndash;P&ndash;P Diblocks (20k MCS)</div>
+          <div class="slice-label">Coalesces into two dense solid aggregates (up to 608 beads) with <strong>0 enclosed interior space</strong>.</div>
+        </div>
+        <div class="slice-card">
+          <img src="img/h03_vesicle_med.png" alt="Real Zig cross-section of a medium-strength bilayer fracturing around L=18 cargo" />
+          <div class="slice-tag">Unpinned Shell &middot; Medium Cohesion (10k MCS)</div>
+          <div class="slice-label">At <code>e<sub>HH</sub>=&minus;3, e<sub>HP</sub>=+2</code>, thermal jiggling opens wide tears and the shell breaks apart by 14,000 sweeps.</div>
+        </div>
+        <div class="slice-card highlight">
+          <img src="img/h03_vesicle_strong.png" alt="Real Zig cross-section of a strong unpinned 3D bilayer cleanly enclosing colorful L=18 polymer cargo while an external green monomer sits outside" />
+          <div class="slice-tag">Unpinned Shell &middot; Strong Bilayer (10k MCS)</div>
+          <div class="slice-label">At <code>e<sub>HH</sub>=&minus;5, e<sub>HP</sub>=+3, &kappa;=2</code>, the live 3D shell stays hollow through <strong>64,000 sweeps</strong>, trapping <strong>9/9 L=18 cargo</strong> while tiny transient gaps pass monomers.</div>
+        </div>
+      </div>
+      <div class="fig-caption">
+        <strong>Figure 2:</strong> Unretouched equatorial cross-sections dumped directly by the Zig 3D BFM kernel (<code>world.zig</code>). In the lower-right panel, notice the lone green monomer floating outside on the left, the transient 1-bead gap at the top-right edge of the amber wall, and the dense colorful <code>L=18</code> cargo held safely in the lumen.
+      </div>
+    </figure>
+
+    <div class="exhibit" id="exhibit-vesicle">
+      <div class="exhibit-label">Interactive Comparison &middot; Audited 64,000-Sweep Bilayer Transport (3 Seeds)</div>
+      <div class="exhibit-title">Strong Unpinned Bilayer vs. Matched Shell-Free Control at 64,000 Sweeps</div>
+      <p class="exhibit-desc">
+        Every tracer started at identical 3D coordinates with or without the 867-bead shell (Astra&rsquo;s 3-seed extension to 64,000 MCS). Compare how the bilayer separates long polymers and trimers from single monomers and dimers.
+      </p>
+      <canvas id="vesCanvas" class="canvas-stage" width="840" height="290"></canvas>
+      <div class="kv-list" id="vesStats"></div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <h2 id="sec-catalysis">4. Why Folded 3D Chains Still Lost the Catalysis Test</h2>
+    <p>
+      Finally, we tested whether a folded 20-bead chain with a specific sequence could out-catalyze simpler matter on an equal-material, equal-fuel budget (<code>60</code> catalytic beads driving a conserved leaving-group bond exchange <code>A&ndash;F + B &harr; A&ndash;B + F</code>). We tested two catalytic laws across 12 independent seeds under strictly symmetric reaction eligibility, counting distinct released <code>A&ndash;B</code> pairs observed free of the catalyst every 10 sweeps:
+    </p>
+
+    <div class="two-col-compare">
+      <div class="compare-card bad">
+        <div class="compare-title">Rule A: Local 3-Bead Bent Hinge (12 Seeds)</div>
+        <div class="compare-big">Hetero L20: 32 (Last)</div>
+        <p>Unfolded straight <code>L=20</code> chains produced <strong>51</strong> releases, periodic <code>(CD)<sub>10</sub></code> produced <strong>36</strong>, and cheap 3-bead trimers produced <strong>34</strong>&mdash;all beating folded sequence-specific <code>L=20</code> chains (<strong>32</strong>). Folding buried active surface area instead of creating an advantage.</p>
+      </div>
+      <div class="compare-card bad">
+        <div class="compare-title">Rule B: 4-Contact 3D Cleft (12 Seeds)</div>
+        <div class="compare-big">Hetero L20: 16 vs. 23</div>
+        <p>Requiring at least 4 catalytic beads touching the reaction cut trimers down to <strong>4</strong> releases, yet simple periodic <code>(CD)<sub>10</sub></code> ribbons (<strong>23</strong>) and unfolded <code>L=20</code> chains (<strong>17</strong>) still beat folded heterogeneous <code>L=20</code> chains (<strong>16</strong>).</p>
+      </div>
+    </div>
+
+    <div class="callout amber">
+      <div class="callout-title">The Core Lesson of H0.4</div>
+      <p>
+        Neither a local 3-bead angle trigger nor a raw count of nearby catalytic beads rewards sequence-specific folding. A 3-bead trimer owns any local hinge rule automatically, and a repeating sticky ribbon exposes plenty of raw contacts without ever needing a specific 3D shape. For extended polymers to earn a genuine advantage, catalysis must depend on cooperative geometric alignment that loose clumps and simple repeats cannot imitate.
+      </p>
+    </div>
+
+    <!-- SECTION 5 -->
+    <h2 id="sec-verdict">5. Verdict &amp; What Carries Into Round 6</h2>
+    <p>
+      Under our pre-committed gate criteria, Proposal H stops here: random soups never self-assembled hollow vesicles, and neither catalytic mechanism gave heterogeneous folded chains an edge over simpler matter. Yet H0 produced our strongest reusable engineering assets in Project Olive so far.
+    </p>
+
+    <div class="verdict-grid">
+      <div class="verdict-card keep">
+        <div class="verdict-label">Keep</div>
+        <h3>Verified 3D BFM Kernel &amp; Bilayer Fixture</h3>
+        <p>The bitpacked 3D BFM engine (<code>0/10<sup>6</sup></code> geometric errors, <code>10&ndash;12M</code> attempted hops/s) and the strong unpinned bilayer (<code>9/9</code> <code>L=18</code> retention, <code>0/24</code> parasite entry over 64,000 sweeps) are proven 3D building blocks.</p>
+      </div>
+      <div class="verdict-card drop">
+        <div class="verdict-label">Leave Behind</div>
+        <h3>Unlimited Sticky Folding &amp; Local Hinges</h3>
+        <p>Pairwise non-saturating folding causes <code>3.23&times;</code> inter-chain clumping, short amphiphiles collapse into solid micelles from random soups, and local hinges or raw contact counts fail to reward folded heteropolymers.</p>
+      </div>
+      <div class="verdict-card next">
+        <div class="verdict-label">Next Direction (Round 6)</div>
+        <h3>Saturable Contacts &amp; Cooperative Clamps</h3>
+        <p>Reuse the 3D BFM engine with one saturable, directional binding site per bead (preventing sticky clumping) and reversible mechanical strain coupling alignment to release&mdash;tested in one common crowded regime.</p>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- LAYER 2: TECHNICAL APPENDIX -->
+    <!-- ================================================================== -->
+    <section class="appendix-divider" id="appendix">
+      <div class="appendix-divider-kicker">Layer 2 &middot; Audited Benchmarks &amp; Independent Corrections</div>
+      <h2>Technical Appendix: Full H0 Tables, Astra Audit Corrections &amp; Caveats</h2>
+      <p>
+        Complete gate-by-gate measurements from <code>H0_RESULTS.md</code> reconciled with every empirical correction and scope caveat from <code>ASTRA_H0_AUDIT.md</code>.
+      </p>
+      <div class="appendix-controls">
+        <button type="button" class="btn" id="expandAllApp">Expand all appendices</button>
+        <button type="button" class="btn" id="collapseAllApp">Collapse all</button>
+      </div>
+    </section>
+
+    <!-- APPENDIX A -->
+    <details class="app-drawer" id="app-a">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix A &middot; Gate Scorecard &amp; H0.1 Geometry</span>
+          <span class="app-title">Audited Five-Gate Verdict, Exact B_108 Oracle &amp; Piercing Regressions</span>
+          <span class="app-sub">Original vs. Astra independent verdicts, P3 (1,0.5,1), Astra&rsquo;s P(3,1,0) fixture, and kernel caveats.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gate</th>
+                <th>Reported</th>
+                <th>Independent Audit Verdict (<code>ASTRA_H0_AUDIT.md</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>H0.1 Geometry</strong></td>
+                <td><span class="badge pass">PASS</span></td>
+                <td><strong>PASS.</strong> Exact 108-vector table; <code>0</code> crossing/overlap/inverse discrepancies over <code>10<sup>6</sup></code> dense proposals (<code>275,537</code> legal hops); independent enumeration of all symmetry-distinct axial hops found zero crossings.</td>
+              </tr>
+              <tr>
+                <td><strong>H0.2 Mobility</strong></td>
+                <td><span class="badge fail">FAIL</span></td>
+                <td><strong>Inconclusive as an arrest test.</strong> Dilute Rouse scaling and <code>3.23&times;</code> sticky slowdown are real; the original <code>24%</code> endpoint-immobilization claim is withdrawn (<code>0/50</code> permanently stuck; <code>1/200</code> across 4 seeds).</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>H0.3 Compartments</strong></td>
+                <td><span class="badge fail">FAIL</span></td>
+                <td><strong>FAIL overall.</strong> Spontaneous assembly yields <code>0</code> cavities across 5 pure shapes and 3 seeds of the exact shell mix (64k MCS). Prepared bilayers pass 64k-MCS retention strongly (<code>9/9</code> cargo, <code>0/24</code> parasites, <code>14/17</code> dimers leaked).</td>
+              </tr>
+              <tr class="warn-row">
+                <td><strong>H0.4 Bypass</strong></td>
+                <td><span class="badge fail">FAIL</span></td>
+                <td><strong>FAIL to demonstrate advantage.</strong> Original chemistry violated detailed balance in <code>69/123</code> forward exchanges; Astra&rsquo;s repaired 12-seed symmetric replay still gives hetero <code>L=20</code> zero advantage.</td>
+              </tr>
+              <tr>
+                <td><strong>H0.5 Scale &amp; Sec V</strong></td>
+                <td><span class="badge pass">PASS</span></td>
+                <td><strong>Provisional throughput pass.</strong> <code>10&ndash;12M</code> hops/s are attempted hops (<code>17.0%&ndash;27.6%</code> accepted); <code>128&sup3;</code> shells had <code>0</code> initial qualifying cavities; crowded-folded diffusion implies <code>~109 hr/1kG</code> on <code>128&sup3;</code>; Sec V replay had <code>0</code> exchanges.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong><code>H0.1</code> Piercing fixtures &amp; caveats:</strong> (1) <code>P3</code> existing bond <code>(0,0,0)&rarr;(2,1,2)</code> vs. proposed <code>(2,0,0)&rarr;(0,1,2)</code> intersects at exact rational <code>(1, 0.5, 1)</code> (correcting the Round 3 brief&rsquo;s <code>(1.5, 1.0, 1.5)</code>); unguarded <code>addBond</code> pierces silently, guarded <code>addBond</code> returns <code>error.BondPiercing</code>. (2) Astra added a second legal <code>P(3,1,0)</code> regression case: <code>(0,0,0)&rarr;(3,1,0)</code> vs. <code>(2,&minus;1,0)&rarr;(1,2,0)</code> intersecting at <code>(1.5, 0.5, 0)</code>. (3) Caveats for Round 6 reuse: <code>verifyInvariants()</code> checks overlap/bonds but not pre-existing bond intersections; <code>addBead()</code> hits a <code>u16</code> sentinel collision at <code>65,535</code> beads; <code>localPairEnergy()</code> includes covalently bonded neighbors in pairwise sums (internally consistent, though worth documenting explicitly).
+        </p>
+      </div>
+    </details>
+
+    <!-- APPENDIX B -->
+    <details class="app-drawer" id="app-b">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix B &middot; H0.2 Polymer Mobility &amp; Retracted Metric</span>
+          <span class="app-title">Complete 12-Regime Diffusion Table, Pathwise Displacement Check &amp; Folded Slice</span>
+          <span class="app-sub">Why endpoint dr2 &lt; 4 misclassified returning chains, and the paired 4-seed 3.23&times; sticky slowdown.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <p>
+          All 12 regimes below were measured over <code>8,000</code> MCS after <code>1,500&ndash;2,000</code> MCS equilibration using unwrapped center-of-mass coordinates (independently reproduced to reported precision in <code>ASTRA_H0_AUDIT.md</code>). The rightmost column replaces the withdrawn endpoint-return metric (<code>dr2 &lt; 4.0</code> at <code>t = 8,000</code> alone, which reported <code>12/50 = 24.0%</code>) with Astra&rsquo;s pathwise check sampled every 50 sweeps:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Regime</th>
+                <th class="num"><code>L</code></th>
+                <th class="num">Chains / Box</th>
+                <th class="num"><code>D(L)</code> (vox&sup2;/MCS)</th>
+                <th class="num"><code>R<sub>g</sub>&sup2;</code></th>
+                <th class="num"><code>&tau;<sub>R</sub></code> (MCS)</th>
+                <th class="num">Accept %</th>
+                <th class="num">Never &gt; 1 Diam (Audited)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Dilute coil (<code>e=0</code>)</td><td class="num">4</td><td class="num">24 / 64&sup3;</td><td class="num">0.01324</td><td class="num">5.2</td><td class="num">97.6</td><td class="num">38.9%</td><td class="num">&mdash;</td></tr>
+              <tr><td>Dilute coil (<code>e=0</code>)</td><td class="num">8</td><td class="num">24 / 64&sup3;</td><td class="num">0.00515</td><td class="num">12.8</td><td class="num">389.0</td><td class="num">32.0%</td><td class="num">&mdash;</td></tr>
+              <tr><td>Dilute coil (<code>e=0</code>)</td><td class="num">12</td><td class="num">24 / 64&sup3;</td><td class="num">0.00385</td><td class="num">21.8</td><td class="num">1,205.8</td><td class="num">29.9%</td><td class="num">&mdash;</td></tr>
+              <tr><td>Dilute coil (<code>e=0</code>)</td><td class="num">16</td><td class="num">24 / 64&sup3;</td><td class="num">0.00241</td><td class="num">31.3</td><td class="num">2,555.5</td><td class="num">28.7%</td><td class="num">&mdash;</td></tr>
+              <tr><td>Dilute coil (<code>e=0</code>)</td><td class="num">20</td><td class="num">24 / 64&sup3;</td><td class="num">0.00140</td><td class="num">39.5</td><td class="num">3,895.3</td><td class="num">28.1%</td><td class="num">0 / 24</td></tr>
+              <tr><td>Dilute coil (<code>e=0</code>)</td><td class="num">32</td><td class="num">16 / 64&sup3;</td><td class="num">0.00128</td><td class="num">73.2</td><td class="num">16,258.4</td><td class="num">27.1%</td><td class="num">&mdash;</td></tr>
+              <tr><td>Folded L20 (<code>e=&minus;2</code>)</td><td class="num">20</td><td class="num">24 / 64&sup3;</td><td class="num">0.00106</td><td class="num">32.9</td><td class="num">2,593.9</td><td class="num">24.7%</td><td class="num">0 / 24</td></tr>
+              <tr><td>Folded L20 (<code>e=&minus;3</code>)</td><td class="num">20</td><td class="num">24 / 64&sup3;</td><td class="num">0.00118</td><td class="num">27.8</td><td class="num">3,398.5</td><td class="num">20.9%</td><td class="num">0 / 24</td></tr>
+              <tr><td>Deep-fold L20 (<code>e=&minus;4</code>)</td><td class="num">20</td><td class="num">24 / 64&sup3;</td><td class="num">0.00041</td><td class="num">20.5</td><td class="num">5,174.2</td><td class="num">15.1%</td><td class="num">0 / 24</td></tr>
+              <tr><td>Crowded 24% (<code>e=0</code>)</td><td class="num">20</td><td class="num">50 / 32&sup3;</td><td class="num">0.00087</td><td class="num">35.4</td><td class="num">9,111.4</td><td class="num">24.7%</td><td class="num">0 / 50</td></tr>
+              <tr><td>Melt 39% (<code>e=0</code>)</td><td class="num">20</td><td class="num">80 / 32&sup3;</td><td class="num">0.00040</td><td class="num">31.1</td><td class="num">12,667.1</td><td class="num">20.4%</td><td class="num">0 / 80</td></tr>
+              <tr class="warn-row"><td><strong>Crowded 24% + Fold (<code>e=&minus;3</code>)</strong></td><td class="num">20</td><td class="num">50 / 32&sup3;</td><td class="num"><strong>0.00027</strong></td><td class="num">31.6</td><td class="num">13,088.8</td><td class="num">13.1%</td><td class="num"><strong>0 / 50</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Astra 4-seed paired comparison at 24% crowding (<code>200</code> chains total):</strong> Athermal mean <code>D = 0.000956</code> (<code>0/200</code> never exceeded 1 diameter; <code>8/200</code> endpoint return) vs. sticky <code>e = &minus;3</code> mean <code>D = 0.000296</code> (<code>1/200</code> never exceeded 1 diameter; <code>41/200</code> endpoint return)&mdash;establishing a clean <strong><code>3.23&times;</code></strong> sticky slowdown from inter-chain clumping rather than permanent kinetic arrest.
+        </p>
+        <div style="max-width:280px;margin:1rem 0 0;">
+          <img src="img/h02_folded_l20.png" alt="Real Zig cross-section slice of compact folded L=20 heteropolymers in 64^3" style="width:100%;border-radius:7px;border:1px solid var(--border-strong);image-rendering:pixelated;display:block;" />
+          <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:0.35rem;"><code>h02_folded_l20.png</code>: Compact folded <code>L=20</code> heteropolymer slice in <code>64&sup3;</code> (<code>e = &minus;3</code>).</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- APPENDIX C -->
+    <details class="app-drawer" id="app-c">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix C &middot; H0.3 Compartments &amp; 64,000-Sweep Audit</span>
+          <span class="app-title">Spontaneous Assembly Controls, 20k-MCS Sweep &amp; 64k-MCS Bilayer Selectivity</span>
+          <span class="app-sub">Why 0% dimer leakage at 20k MCS became 14/17 at 64k MCS, plus coalescence &amp; morphology caveats.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <h3>Part A: Spontaneous Self-Assembly (All Zero Hollow Cavities)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture &amp; Soup</th>
+                <th>Parameters</th>
+                <th class="num">Box &amp; Horizon</th>
+                <th class="num">Qualifying Cavities</th>
+                <th>Observed Morphology</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>H&ndash;P</code> dimer (320 mol)</td><td><code>e_hh=&minus;4, e_hp=+2, k=0</code></td><td class="num">32&sup3;, 20k MCS</td><td class="num"><strong>0</strong></td><td>29 clusters (max 276b), solid micelles</td></tr>
+              <tr><td><code>H&ndash;P&ndash;P&ndash;P</code> tetramer (160 mol)</td><td><code>e_hh=&minus;4, e_hp=+2, k=0</code></td><td class="num">32&sup3;, 20k MCS</td><td class="num"><strong>0</strong></td><td>16 clusters (max 564b), core-shell blob</td></tr>
+              <tr><td><code>H&ndash;H&ndash;P</code> trimer (213 mol)</td><td><code>e_hh=&minus;4, e_hp=+2, k=1</code></td><td class="num">32&sup3;, 20k MCS</td><td class="num"><strong>0</strong></td><td>10 clusters (max 255b), solid micelles</td></tr>
+              <tr><td><code>H&ndash;H&ndash;P&ndash;P</code> diblock (160 mol)</td><td><code>e_hh=&minus;4, e_hp=+2, k=1</code></td><td class="num">32&sup3;, 20k MCS</td><td class="num"><strong>0</strong></td><td>2 dense aggregates (max 608b)</td></tr>
+              <tr><td><code>P&ndash;H&ndash;H&ndash;P</code> bolalipid (160 mol)</td><td><code>e_hh=&minus;5, e_hp=+3, k=2</code></td><td class="num">32&sup3;, 20k MCS</td><td class="num"><strong>0</strong></td><td>10 clusters (max 476b), solid clumps</td></tr>
+              <tr class="warn-row"><td><strong>Astra control: Exact shell mix (<code>215 P&ndash;H&ndash;H + 111 P&ndash;H</code>, 3 seeds)</strong></td><td><code>e_hh=&minus;5, e_hp=+3, k=2</code></td><td class="num">64&sup3;, 64k MCS</td><td class="num"><strong>0 / 3 seeds</strong></td><td>Sampled every 2,000 sweeps; zero cavities formed</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Part B: Prepared Unpinned Bilayer (64,000-MCS Audited 3-Seed Extension)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Measurement at 64,000 MCS (<code>R_in=9, R_out=15</code>, 867 shell beads)</th>
+                <th class="num">Strong Prepared Shells (3 seeds)</th>
+                <th class="num">Matched Shell-Free Controls (3 seeds)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row"><td><strong>L=18 heteropolymer cargo retained</strong></td><td class="num"><strong>9 / 9 (100%)</strong></td><td class="num">0 / 9 (0%)</td></tr>
+              <tr><td>Internal monomers exited</td><td class="num">37 / 37 (100%)</td><td class="num">37 / 37 (100%)</td></tr>
+              <tr><td>Internal <code>A&ndash;A</code> dimers leaked</td><td class="num"><strong>14 / 17 (82%)</strong></td><td class="num">17 / 17 (100%)</td></tr>
+              <tr><td>External monomers entered</td><td class="num">4 / 48 (8.3%)</td><td class="num">39 / 48 (81.3%)</td></tr>
+              <tr class="highlight-row"><td><strong>External <code>D&ndash;D&ndash;D</code> parasites entered</strong></td><td class="num"><strong>0 / 24 (0%)</strong></td><td class="num">13 / 24 (54.2%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Audit notes &amp; caveats:</strong> (1) The earlier <code>20,000</code>-MCS single-seed strong run saw <code>0%</code> dimer leak and <code>0/16</code> external monomer entry; extending to <code>64,000</code> MCS across 3 seeds showed dimers do eventually leak (<code>14/17</code>) and external monomers do trickle in (<code>4/48</code>), while <code>L=18</code> cargo retention (<code>9/9</code>) and parasite exclusion (<code>0/24</code>) held completely. (2) Continuous bead-accessible topological seal remained <code>0</code> because transient 1-bead pores open and close continuously; shell stability was verified visually (Figure 2) and by radial integrity (<code>R_end = 12.6, core = 0</code>), though <code>9</code> retained chains are still too small a sample to bound population retention strictly above <code>90%</code>. (3) The two-vesicle coalescence check (<code>Part C</code>) used softer parameters and started with a <code>1,494</code>-bead pre-touching cluster, so cluster-count drops (<code>13 &rarr; 12</code>, <code>bead_cav 2 &rarr; 0</code>) do not by themselves establish free-floating membrane fusion.
+        </p>
+      </div>
+    </details>
+
+    <!-- APPENDIX D -->
+    <details class="app-drawer" id="app-d">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix D &middot; H0.4 Constructive Bypass &amp; Detailed-Balance Repair</span>
+          <span class="app-title">Asymmetric Contact-Range Defect (69/123) &amp; Astra&rsquo;s Symmetric 12-Seed Replay</span>
+          <span class="app-sub">Why the original 3-seed counts were replaced by symmetric 12-seed catalyst-free tracking.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <p>
+          <strong>Detailed-balance defect caught in audit:</strong> In <code>h0.zig</code> (<code>stepLeavingGroupChemistry</code>), forward bond exchange <code>A&ndash;F + B &rarr; A&ndash;B + F</code> required the incoming partner to satisfy <code>d&sup2;(A, B) &le; 6</code> without symmetrically requiring the departing bonded partner to satisfy <code>d&sup2;(A, F) &le; 6</code>. Whenever <code>A&ndash;F</code> sat at a legal stretched BFM length (<code>d&sup2; &isin; {9, 10}</code>), the forward reaction had positive probability while its immediate microscopic reverse had zero probability. Astra&rsquo;s replay identified <strong><code>69 / 123</code></strong> forward exchanges across the 8 catalytic arms with this defect. In addition, the original reporter counted products unbound only at the final sweep rather than tracking release over time.
+        </p>
+        <p>
+          <strong>Corrected 12-seed symmetric replay (<code>ASTRA_H0_AUDIT.md</code> &sect;6):</strong> Imposing symmetric contact eligibility (<code>d&sup2;(A, B) &le; 6</code> AND <code>d&sup2;(A, F) &le; 6</code>) and counting distinct product pairs observed catalyst-free every 10 sweeps across 12 runs per arm (<code>60</code> catalytic beads each):
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Catalyst Arm (60 beads, 12 seeds aggregate)</th>
+                <th class="num">Bent-Hinge Releases (Mode A)</th>
+                <th class="num">4-Contact Cleft Releases (Mode B)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>20&times; 3-bead trimers (<code>CDC</code>)</td><td class="num">34</td><td class="num">4</td></tr>
+              <tr class="warn-row"><td><strong>3&times; Unfolded <code>L=20</code> (<code>C<sub>20</sub></code>)</strong></td><td class="num"><strong>51</strong></td><td class="num">17</td></tr>
+              <tr class="warn-row"><td><strong>3&times; Periodic <code>(CD)<sub>10</sub></code></strong></td><td class="num">36</td><td class="num"><strong>23</strong></td></tr>
+              <tr><td>3&times; Folded heterogeneous <code>L=20</code></td><td class="num"><strong>32</strong> (last)</td><td class="num">16</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <em>Conclusion:</em> Repairing detailed balance weakens the original claim that trimers beat heterogeneous chains in 4-contact cleft mode (<code>4</code> vs. <code>16</code>), yet folded heterogeneous <code>L=20</code> structures still lose to unfolded coils and periodic <code>(CD)<sub>10</sub></code> ribbons in both modes&mdash;leaving <code>H0.4</code> solidly <strong>FAIL</strong>.
+        </p>
+      </div>
+    </details>
+
+    <!-- APPENDIX E -->
+    <details class="app-drawer" id="app-e">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix E &middot; H0.5 Scale, Section V Audit &amp; Reproduction</span>
+          <span class="app-title">Throughput Caveats (64&sup3; / 128&sup3;), Section V Matrix &amp; Raw Audit Files</span>
+          <span class="app-sub">Attempted vs. accepted hops, 128&sup3; cavity note, crowded-folded time projection, and Zig commands.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Benchmark Box (1 CPU Core, <code>ReleaseFast</code>)</th>
+                <th class="num">Beads</th>
+                <th class="num">MCS / sec</th>
+                <th class="num">Attempted Hops/s (Accept %)</th>
+                <th class="num">1,000-Gen Projection</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><code>64&sup3;</code> (200 <code>L=20</code> chains, 600-MCS timed)</td>
+                <td class="num">4,000</td>
+                <td class="num">3,022.7</td>
+                <td class="num">12.09M (27.6%)</td>
+                <td class="num">3.58 hr (dilute <code>10&tau;<sub>R</sub></code>)</td>
+              </tr>
+              <tr>
+                <td><code>128&sup3;</code> (30 shells + cargo/feed, 120-MCS timed)</td>
+                <td class="num">24,000</td>
+                <td class="num">398.7</td>
+                <td class="num">9.57M (17.0%)</td>
+                <td class="num">27.14 hr dilute / <strong>~109 hr</strong> crowded-folded</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Audited <code>H0.5</code> &amp; Section V caveats:</strong> (1) Both timings excluded chemistry steps; (2) the <code>128&sup3;</code> benchmark used smaller <code>R_in = 8, R_out = 13</code> shells that had <code>0</code> initial qualifying bead cavities (<code>60 &rarr; 74</code> clusters after 120 MCS); (3) substituting the measured crowded-folded diffusion (<code>156,035</code> sweeps for 16-voxel diffusion) raises the <code>128&sup3;</code> 1,000-generation estimate to <code>~109</code> hours on 1 core; (4) the Section V replay hash matched bit-identically (<code>ON == OFF == REPEAT == 9db8954cf083b498</code>), and unpowered zero-T quench decayed monotonically (<code>E: &minus;768 &rarr; &minus;1069</code>, cold crystal <code>&minus;576 &rarr; &minus;576</code>, conserved <code>240</code> beads), but the replay fixture saw <code>0</code> chemical exchanges and the sub-experiments did not share a single common parameter regime.
+        </p>
+
+        <h3>Reproducing Every Run &amp; Downloading Raw Logs</h3>
+        <pre class="repro-pre">cd olive
+zig build test
+zig build -Doptimize=ReleaseFast
+./zig-out/bin/olive run h_voxel_fold h0</pre>
+
+        <div class="download-grid">
+          <a class="dl-card" href="data/BRIEF.md">
+            <div class="dl-name">BRIEF.md</div>
+            <div class="dl-desc">Proposal H MVP brief and falsifiable predictions P1&ndash;P4.</div>
+          </a>
+          <a class="dl-card" href="data/H0_RESULTS.md">
+            <div class="dl-name">H0_RESULTS.md</div>
+            <div class="dl-desc">Full H0.1&ndash;H0.5 experimental log with post-audit reconciliation section.</div>
+          </a>
+          <a class="dl-card" href="data/FINDINGS.md">
+            <div class="dl-name">FINDINGS.md</div>
+            <div class="dl-desc">Prediction scorecard and reusable 3D BFM learnings.</div>
+          </a>
+          <a class="dl-card" href="data/ASTRA_H0_AUDIT.md">
+            <div class="dl-name">ASTRA_H0_AUDIT.md</div>
+            <div class="dl-desc">Independent audit: detailed-balance catch, 3.23&times; slowdown, 64k-MCS bilayer &amp; Round 6 blueprint.</div>
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <footer>
+      <span><a href="../">&larr; Back to Olive Proposal Ledger</a> &nbsp;&middot;&nbsp; <a href="../allosteric-lattice/">&larr; Previous: Allosteric Lattice (G3)</a></span>
+      <span>Olive Workbench &middot; Zig 0.17.1 &middot; 3D Bond-Fluctuation Model</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('themeToggle');
+      function isDark() {
+        var attr = document.documentElement.getAttribute('data-theme');
+        if (attr === 'dark') return true;
+        if (attr === 'light') return false;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function syncThemeBtn() {
+        toggle.textContent = isDark() ? 'Light mode' : 'Dark mode';
+      }
+      syncThemeBtn();
+      toggle.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+        syncThemeBtn();
+      });
+
+      var drawers = Array.prototype.slice.call(document.querySelectorAll('.app-drawer'));
+      function syncDrawerLabels() {
+        drawers.forEach(function (d) {
+          var badge = d.querySelector('.app-toggle');
+          if (badge) badge.textContent = d.open ? 'Collapse \u2191' : 'Expand \u2193';
+        });
+      }
+      drawers.forEach(function (d) { d.addEventListener('toggle', syncDrawerLabels); });
+      document.getElementById('expandAllApp').addEventListener('click', function () {
+        drawers.forEach(function (d) { d.open = true; });
+        syncDrawerLabels();
+      });
+      document.getElementById('collapseAllApp').addEventListener('click', function () {
+        drawers.forEach(function (d) { d.open = false; });
+        syncDrawerLabels();
+      });
+      function openHashDrawer() {
+        var id = window.location.hash.replace(/^#/, '');
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (!target) return;
+        var parentDrawer = target.closest('.app-drawer');
+        if (parentDrawer) parentDrawer.open = true;
+        if (target.classList && target.classList.contains('app-drawer')) target.open = true;
+        syncDrawerLabels();
+      }
+      window.addEventListener('hashchange', openHashDrawer);
+      openHashDrawer();
+
+      // ------------------------------------------------------------------
+      // Exhibit 1: H0.2 Rouse Scaling & Sticky Slowdown
+      // ------------------------------------------------------------------
+      var mobCanvas = document.getElementById('mobCanvas');
+      var mobCtx = mobCanvas.getContext('2d');
+      var mobMode = 'rouse';
+
+      var ROUSE_PTS = [
+        { L: 4, D: 0.01324, tau: 97.6 },
+        { L: 8, D: 0.00515, tau: 389.0 },
+        { L: 12, D: 0.00385, tau: 1205.8 },
+        { L: 16, D: 0.00241, tau: 2555.5 },
+        { L: 20, D: 0.00140, tau: 3895.3 },
+        { L: 32, D: 0.00128, tau: 16258.4 }
+      ];
+
+      var REGIME_BARS = [
+        { name: 'Dilute coil L=20 (e=0)', D: 0.00140, col: '#4a95d1', note: '0/24 stuck' },
+        { name: 'Dilute folded L=20 (e=-3)', D: 0.00118, col: '#52c184', note: '0/24 stuck' },
+        { name: 'Crowded 24% Athermal (4-seed)', D: 0.000956, col: '#38d9a9', note: '0/200 stuck' },
+        { name: 'Dilute deep-fold (e=-4)', D: 0.00041, col: '#e2a447', note: '0/24 stuck' },
+        { name: 'Melt 39% Athermal (e=0)', D: 0.00040, col: '#8b95a5', note: '0/80 stuck' },
+        { name: 'Crowded 24% + Sticky -3 (4-seed)', D: 0.000296, col: '#e2786f', note: '3.23x slower (1/200)' }
+      ];
+
+      function drawMob() {
+        var W = mobCanvas.width, H = mobCanvas.height;
+        mobCtx.fillStyle = '#11161f';
+        mobCtx.fillRect(0, 0, W, H);
+
+        if (mobMode === 'rouse') {
+          var padL = 78, padR = 44, padT = 36, padB = 46;
+          var pw = W - padL - padR, ph = H - padT - padB;
+
+          mobCtx.font = 'bold 11.5px monospace';
+          mobCtx.fillStyle = '#9cccf0';
+          mobCtx.textAlign = 'left';
+          mobCtx.fillText('LOG-LOG DILUTE CHAIN DIFFUSION: D(L) vs. CHAIN LENGTH L (FIT: D ~ L^-1.185)', 16, 21);
+
+          var minX = Math.log10(3.5), maxX = Math.log10(38);
+          var minY = Math.log10(0.0008), maxY = Math.log10(0.02);
+          function sx(L) { return padL + ((Math.log10(L) - minX) / (maxX - minX)) * pw; }
+          function sy(D) { return padT + ph - ((Math.log10(D) - minY) / (maxY - minY)) * ph; }
+
+          // Grid lines
+          [0.001, 0.002, 0.005, 0.01, 0.02].forEach(function (dv) {
+            var y = sy(dv);
+            mobCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+            mobCtx.beginPath(); mobCtx.moveTo(padL, y); mobCtx.lineTo(padL + pw, y); mobCtx.stroke();
+            mobCtx.fillStyle = '#8b95a5'; mobCtx.font = '10.5px monospace'; mobCtx.textAlign = 'right';
+            mobCtx.fillText(dv.toFixed(3), padL - 8, y + 4);
+          });
+          [4, 8, 12, 16, 20, 32].forEach(function (lv) {
+            var x = sx(lv);
+            mobCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+            mobCtx.beginPath(); mobCtx.moveTo(x, padT); mobCtx.lineTo(x, padT + ph); mobCtx.stroke();
+            mobCtx.fillStyle = '#8b95a5'; mobCtx.font = '10.5px monospace'; mobCtx.textAlign = 'center';
+            mobCtx.fillText('L=' + lv, x, H - 18);
+          });
+
+          // Power-law fit line D = 0.0684 * L^-1.185
+          mobCtx.setLineDash([6, 4]);
+          mobCtx.strokeStyle = '#52c184';
+          mobCtx.lineWidth = 2.2;
+          mobCtx.beginPath();
+          mobCtx.moveTo(sx(4), sy(0.0684 * Math.pow(4, -1.185)));
+          mobCtx.lineTo(sx(32), sy(0.0684 * Math.pow(32, -1.185)));
+          mobCtx.stroke();
+          mobCtx.setLineDash([]);
+
+          // Data polyline + points
+          mobCtx.strokeStyle = '#6db3e8';
+          mobCtx.lineWidth = 2.5;
+          mobCtx.beginPath();
+          ROUSE_PTS.forEach(function (p, i) {
+            var x = sx(p.L), y = sy(p.D);
+            if (i === 0) mobCtx.moveTo(x, y); else mobCtx.lineTo(x, y);
+          });
+          mobCtx.stroke();
+
+          ROUSE_PTS.forEach(function (p) {
+            var x = sx(p.L), y = sy(p.D);
+            mobCtx.fillStyle = '#6db3e8';
+            mobCtx.beginPath(); mobCtx.arc(x, y, 5.5, 0, Math.PI * 2); mobCtx.fill();
+            mobCtx.strokeStyle = '#ffffff'; mobCtx.lineWidth = 1.4; mobCtx.stroke();
+            mobCtx.fillStyle = '#f3efe6'; mobCtx.font = 'bold 10.5px monospace'; mobCtx.textAlign = 'left';
+            mobCtx.fillText(p.D.toFixed(4), x + 9, y - 5);
+          });
+
+          mobCtx.fillStyle = '#52c184'; mobCtx.font = 'bold 11.5px monospace'; mobCtx.textAlign = 'right';
+          mobCtx.fillText('Dashed: Rouse power law D ~ L^-1.185 (no exponential arrest)', padL + pw - 6, padT + 18);
+
+          document.getElementById('mobStats').innerHTML =
+            '<div class="kv-item"><div class="kv-k">Power-Law Slope</div><div class="kv-v" style="color:var(--emerald)">L<sup>&minus;1.185</sup></div></div>' +
+            '<div class="kv-item"><div class="kv-k">L=20 Relaxation &tau;<sub>R</sub></div><div class="kv-v">3,895 MCS</div></div>' +
+            '<div class="kv-item"><div class="kv-k">64&sup3; Single-Core Speed</div><div class="kv-v" style="color:var(--accent)">3,023 MCS/s</div></div>' +
+            '<div class="kv-item"><div class="kv-k">Dilute L=20 Frozen</div><div class="kv-v" style="color:var(--emerald)">0 / 24</div></div>';
+        } else {
+          var padL2 = 252, padR2 = 165, padT2 = 34, padB2 = 30;
+          var pw2 = W - padL2 - padR2, ph2 = H - padT2 - padB2;
+          var step = ph2 / REGIME_BARS.length;
+          var maxD = 0.00155;
+
+          mobCtx.font = 'bold 11.5px monospace';
+          mobCtx.fillStyle = '#9cccf0';
+          mobCtx.textAlign = 'left';
+          mobCtx.fillText('L = 20 DIFFUSION COEFFICIENT D (vox^2 / MCS) ACROSS CROWDING & FOLDING', 16, 21);
+
+          REGIME_BARS.forEach(function (r, idx) {
+            var y = padT2 + idx * step + step * 0.2;
+            var bh = Math.min(24, step * 0.58);
+            var bw = Math.max(4, (r.D / maxD) * pw2);
+
+            mobCtx.fillStyle = '#e6e2d8';
+            mobCtx.font = '12px sans-serif';
+            mobCtx.textAlign = 'right';
+            mobCtx.fillText(r.name, padL2 - 12, y + bh * 0.72);
+
+            mobCtx.fillStyle = r.col;
+            mobCtx.beginPath(); mobCtx.roundRect(padL2, y, bw, bh, 4); mobCtx.fill();
+
+            mobCtx.fillStyle = '#f3efe6';
+            mobCtx.font = 'bold 11px monospace';
+            mobCtx.textAlign = 'left';
+            mobCtx.fillText(r.D.toFixed(6) + '  ' + r.note, padL2 + bw + 8, y + bh * 0.72);
+          });
+
+          document.getElementById('mobStats').innerHTML =
+            '<div class="kv-item"><div class="kv-k">Paired Athermal (24%)</div><div class="kv-v" style="color:var(--emerald)">0.000956</div></div>' +
+            '<div class="kv-item"><div class="kv-k">Paired Sticky -3 (24%)</div><div class="kv-v" style="color:var(--amber)">0.000296</div></div>' +
+            '<div class="kv-item"><div class="kv-k">Sticky Slowdown</div><div class="kv-v" style="color:var(--crimson)">3.23&times; slower</div></div>' +
+            '<div class="kv-item"><div class="kv-k">Never &gt; 1 Diam (4-seed)</div><div class="kv-v">1 / 200 (not glass)</div></div>';
+        }
+      }
+
+      document.getElementById('mobChartMode').addEventListener('click', function (e) {
+        if (!e.target.dataset.mode) return;
+        mobMode = e.target.dataset.mode;
+        Array.prototype.forEach.call(this.children, function (b) { b.classList.toggle('active', b.dataset.mode === mobMode); });
+        drawMob();
+      });
+      drawMob();
+
+      // ------------------------------------------------------------------
+      // Exhibit 2: H0.3 64,000-MCS Audited Bilayer Selectivity
+      // ------------------------------------------------------------------
+      var vesCanvas = document.getElementById('vesCanvas');
+      var vesCtx = vesCanvas.getContext('2d');
+      var VES_ROWS = [
+        { label: 'L=18 Cargo Retained', shell: 100.0, sTxt: '9/9 (100%)', free: 0.0, fTxt: '0/9 (0%)' },
+        { label: 'Internal Monomers Out', shell: 100.0, sTxt: '37/37 (100%)', free: 100.0, fTxt: '37/37 (100%)' },
+        { label: 'Internal Dimers Leaked', shell: 82.4, sTxt: '14/17 (82%)', free: 100.0, fTxt: '17/17 (100%)' },
+        { label: 'External Monomers In', shell: 8.3, sTxt: '4/48 (8.3%)', free: 81.3, fTxt: '39/48 (81%)' },
+        { label: 'External Parasites In', shell: 0.0, sTxt: '0/24 (0%)', free: 54.2, fTxt: '13/24 (54%)' }
+      ];
+
+      function drawVes() {
+        var W = vesCanvas.width, H = vesCanvas.height;
+        vesCtx.fillStyle = '#11161f';
+        vesCtx.fillRect(0, 0, W, H);
+
+        var padL = 192, padR = 116, padT = 38, padB = 26;
+        var pw = W - padL - padR, ph = H - padT - padB;
+        var step = ph / VES_ROWS.length;
+
+        // Legend
+        vesCtx.font = '11.5px sans-serif';
+        vesCtx.textAlign = 'left';
+        vesCtx.fillStyle = '#52c184'; vesCtx.fillRect(padL, 12, 11, 11);
+        vesCtx.fillStyle = '#e6e2d8'; vesCtx.fillText('Strong Unpinned Bilayer (3 seeds, 64k MCS)', padL + 16, 22);
+        vesCtx.fillStyle = '#627082'; vesCtx.fillRect(padL + 290, 12, 11, 11);
+        vesCtx.fillStyle = '#9aa2ad'; vesCtx.fillText('Matched Shell-Free Control (3 seeds)', padL + 306, 22);
+
+        [0, 25, 50, 75, 100].forEach(function (p) {
+          var gx = padL + (p / 100) * pw;
+          vesCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+          vesCtx.beginPath(); vesCtx.moveTo(gx, padT - 4); vesCtx.lineTo(gx, H - padB); vesCtx.stroke();
+          vesCtx.fillStyle = '#8b95a5'; vesCtx.font = '10px monospace'; vesCtx.textAlign = 'center';
+          vesCtx.fillText(p + '%', gx, H - 9);
+        });
+
+        VES_ROWS.forEach(function (r, idx) {
+          var y0 = padT + idx * step + 5;
+          var bh = 14;
+          vesCtx.fillStyle = '#e6e2d8';
+          vesCtx.font = '12px sans-serif';
+          vesCtx.textAlign = 'right';
+          vesCtx.fillText(r.label, padL - 12, y0 + 18);
+
+          var sw = Math.max(r.shell > 0 ? 4 : 2, (r.shell / 100) * pw);
+          vesCtx.fillStyle = '#52c184';
+          vesCtx.beginPath(); vesCtx.roundRect(padL, y0, sw, bh, 3); vesCtx.fill();
+          vesCtx.fillStyle = '#f3efe6'; vesCtx.font = 'bold 10.5px monospace'; vesCtx.textAlign = 'left';
+          vesCtx.fillText(r.sTxt, padL + sw + 7, y0 + 11);
+
+          var fw = Math.max(r.free > 0 ? 4 : 2, (r.free / 100) * pw);
+          vesCtx.fillStyle = '#627082';
+          vesCtx.beginPath(); vesCtx.roundRect(padL, y0 + bh + 3, fw, bh, 3); vesCtx.fill();
+          vesCtx.fillStyle = '#9aa2ad'; vesCtx.font = '10.5px monospace';
+          vesCtx.fillText(r.fTxt, padL + fw + 7, y0 + bh + 14);
+        });
+
+        document.getElementById('vesStats').innerHTML =
+          '<div class="kv-item"><div class="kv-k">L=18 Cargo Kept</div><div class="kv-v" style="color:var(--emerald)">9 / 9 (vs. 0/9)</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Parasites Blocked</div><div class="kv-v" style="color:var(--emerald)">0 / 24 (vs. 13/24)</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Dimers Leaked</div><div class="kv-v" style="color:var(--amber)">14 / 17 (64k MCS)</div></div>' +
+          '<div class="kv-item"><div class="kv-k">Spontaneous Shells</div><div class="kv-v" style="color:var(--crimson)">0 / 8 soups</div></div>';
+      }
+      drawVes();
+    })();
+  </script>
+</body>
+</html>

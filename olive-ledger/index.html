@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Project Olive research ledger: thirteen open-ended Artificial Life substrate proposals, plain-English field guide to recurring physics traps, adversarial audits, and upcoming Zig MVP experiments." />
+  <meta name="description" content="Project Olive research ledger: fourteen open-ended Artificial Life substrate proposals, plain-English field guide to recurring physics traps, adversarial audits, and Zig MVP simulation reports." />
   <link rel="icon" type="image/svg+xml" href="../alabs.svg" />
-  <title>The Olive Substrate Ledger — 13 Proposals &amp; Adversarial Audits | CraftLinks</title>
+  <title>The Olive Substrate Ledger — 14 Proposals &amp; Empirical Audits | CraftLinks</title>
   <script>
     (function () {
       try {
@@ -61,12 +61,12 @@
 
 <main class="page">
   <header class="hero">
-    <span class="kicker">Project Olive &middot; Design-by-Elimination Ledger &middot; Rounds 1&ndash;4</span>
+    <span class="kicker">Project Olive &middot; Design-by-Elimination Ledger &middot; Rounds 1&ndash;5</span>
     <h1>The Olive Substrate Ledger</h1>
     <p class="deck">
-      Thirteen candidate Artificial Life worlds designed, stress-tested on paper against hard physical
-      constraints, and now queued for minimal Zig implementations to test whether our predictions
-      actually hold in code.
+      Fourteen candidate Artificial Life worlds designed, stress-tested on paper against hard physical
+      constraints, and systematically tested in minimal Zig simulations with independent audits to see
+      which predictions hold in code.
     </p>
     <div class="byline">
       <span><strong>CraftLinks / CraftLife</strong> &mdash; Independent Artificial Life Lab</span>
@@ -79,19 +79,19 @@
 
   <section class="stats-grid" aria-label="Ledger summary statistics">
     <div class="stat-card">
-      <div class="stat-val accent">13</div>
+      <div class="stat-val accent">14</div>
       <div class="stat-label">Proposals Audited</div>
-      <div class="stat-sub">A&ndash;L + External <code>PROPOSAL-G.md</code></div>
+      <div class="stat-sub">A&ndash;L + <code>PROPOSAL-G.md</code> + G3</div>
     </div>
     <div class="stat-card">
-      <div class="stat-val crimson">13 / 13</div>
-      <div class="stat-label">Predicted Failures</div>
-      <div class="stat-sub">4 tested in Zig (D, F, J, G-Ext)</div>
+      <div class="stat-val crimson">14 / 14</div>
+      <div class="stat-label">Falsified / On Hold</div>
+      <div class="stat-sub">6 tested in Zig (D, F, H, J, G-Ext, G3)</div>
     </div>
     <div class="stat-card">
       <div class="stat-val emerald">6.5 / 10</div>
       <div class="stat-label">Peak Novelty</div>
-      <div class="stat-sub">Proposals D, H, J, and G-Ext</div>
+      <div class="stat-sub">Proposals D, H, J, G-Ext &amp; G3</div>
     </div>
     <div class="stat-card">
       <div class="stat-val">C01&ndash;C14</div>
@@ -187,11 +187,12 @@
     </p>
 
     <div class="filter-bar" role="group" aria-label="Filter proposals by round">
-      <button type="button" class="filter-pill active" data-filter="all">All (13)</button>
+      <button type="button" class="filter-pill active" data-filter="all">All (14)</button>
       <button type="button" class="filter-pill" data-filter="r1">Round 1 &middot; A&ndash;C</button>
       <button type="button" class="filter-pill" data-filter="r2">Round 2 &middot; D&ndash;F</button>
       <button type="button" class="filter-pill" data-filter="r3">Round 3 &middot; G&ndash;I</button>
       <button type="button" class="filter-pill" data-filter="r4">Round 4 &middot; J&ndash;L &amp; G-Ext</button>
+      <button type="button" class="filter-pill" data-filter="r5">Round 5 &middot; G3</button>
     </div>
 
     <div class="table-wrap">
@@ -268,8 +269,8 @@
             <td><strong>3D BFM Allosteric Origami</strong><br /><em>&ldquo;Voxel-Fold&rdquo;</em></td>
             <td><span class="badge badge-round">R3</span></td>
             <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
-            <td><span class="badge badge-mvp">Brief ready</span></td>
-            <td>Only 2&ndash;5 vesicles fit in 64&sup3; (25&ndash;50 CPU-days at scale); 3-bead hinges steal the switch; long bonds pierce chains.</td>
+            <td><span class="badge badge-kill">Stopped at H0</span><br /><a href="voxel-fold/" class="score-report-link" onclick="event.stopPropagation()">Visual Guide &rarr;</a></td>
+            <td>Fast non-crossing 3D BFM (<code>0/10<sup>6</sup></code> errors, <code>3,023 MCS/s</code>) and live prepared bilayers (<code>9/9</code> <code>L=18</code> cargo, <code>0/24</code> parasites at 64k MCS), <strong>yet</strong> <code>0</code> spontaneous hollow shells, <code>3.23&times;</code> sticky slowdown, and hetero <code>L=20</code> lost catalysis.</td>
           </tr>
           <tr class="clickable-row" data-round="r3" data-target="prop-i">
             <td><strong>I</strong></td>
@@ -310,6 +311,14 @@
             <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
             <td><span class="badge badge-ext">G2-A + R2.4 tested</span><br /><a href="chiral-rings/" class="score-report-link" onclick="event.stopPropagation()">Visual Guide &rarr;</a></td>
             <td>G2-A rescued thermodynamics (4.1&times; speedup, 100% supplied closure, 97.3% zero-adhesion detachment), but pores pinched in 0.27 sweeps and 5/5 static catalytic laws fell to disconnected short-oligomer bypasses.</td>
+          </tr>
+          <tr class="clickable-row" data-round="r5" data-target="prop-g3">
+            <td><strong>G3</strong></td>
+            <td><strong>Bond-Conducted Allosteric Lattice Gas</strong><br /><em>&ldquo;Allosteric Lattice&rdquo;</em></td>
+            <td><span class="badge badge-round">R5</span></td>
+            <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
+            <td><span class="badge badge-kill">Pivot at R3.0</span><br /><a href="allosteric-lattice/" class="score-report-link" onclick="event.stopPropagation()">Visual Guide &rarr;</a></td>
+            <td>6-block <code>A&ndash;C&ndash;B&ndash;B&ndash;C&ndash;A</code> flank ring beat extended <code>W20</code> by <code>9.2&times;</code> per block fixed (<code>76.8%</code> vs. <code>26.7%</code>), and unpinning every block collapsed <code>W20</code> to <code>0.80%</code> joins and <code>0/500</code> escaped products.</td>
           </tr>
         </tbody>
       </table>
@@ -1016,7 +1025,7 @@
       </details>
     </article>
 
-    <article class="proposal-card" id="prop-h" data-round="r3">
+    <article class="proposal-card ext-highlight" id="prop-h" data-round="r3">
       <div class="card-head">
         <div class="card-title-group">
           <span class="card-id">H</span>
@@ -1024,10 +1033,9 @@
           <span class="card-nick">&ldquo;Voxel-Fold&rdquo;</span>
         </div>
         <div class="card-meta">
-          
-          <span class="badge badge-mvp">MVP Pending</span>
+          <span class="badge badge-ext">H0 Audited</span>
           <span class="score-cell">Novelty 6.5 / 10</span>
-          <span class="badge badge-kill">PREDICTED FAIL</span>
+          <span class="badge badge-kill">STOPPED AT H0</span>
         </div>
       </div>
 
@@ -1038,15 +1046,30 @@
             <p>Move to a real 3D integer grid using the Bond-Fluctuation Model (flexible integer bond vectors so chains never freeze or cross during hops). Amphiphiles form true 3D vesicles, and fuel-gated bending-angle switches let 3D folded cradles align and release copies cyclically.</p>
           </div>
           <div class="plain-col">
-            <div class="plain-col-label break">Why We Predict It Breaks</div>
-            <p>Exact 3D volume math is brutal: one bilayer vesicle takes ~800&ndash;1,530 beads, so a 64&sup3; box fits only 2&ndash;5 cells (and a real 40-cell ecosystem takes 25&ndash;50 CPU-days). A cheap 3-bead hinge captures 100% of the local bending switch, implicit-solvent vesicles fuse rather than divide, and creating long diagonal bonds pierces existing chains.</p>
+            <div class="plain-col-label break">What Actually Happened in Code (Audited H0)</div>
+            <p>Our speed fear was refuted (<code>3,023 MCS/s</code> on <code>64&sup3;</code>, exact <code>0/10<sup>6</sup></code> non-crossing geometry), and an unpinned prepared bilayer held <strong><code>9/9</code> <code>L=18</code> cargo</strong> with <code>0/24</code> parasite entry over <code>64,000</code> MCS. Yet random soups formed <strong><code>0</code> spontaneous hollow shells</strong>, sticky folding slowed crowded chains by <code>3.23&times;</code>, and folded <code>L=20</code> heteropolymers lost both catalytic assays.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="empirical-box">
+        <img src="voxel-fold/img/h03_vesicle_strong.png" alt="Real Zig cross-section of a live unpinned 3D BFM bilayer enclosing colorful L=18 polymer cargo while an external green monomer sits outside" class="empirical-img" width="168" height="168" style="image-rendering:pixelated;" />
+        <div>
+          <div class="empirical-kicker">Audited H0 Pre-Screen &mdash; 3D BFM Geometry, 64k-MCS Bilayers &amp; Catalysis</div>
+          <ul class="empirical-list">
+            <li><strong>Geometry &amp; Speed (<code>H0.1</code> / <code>H0.5</code>):</strong> Exact 108-vector BFM + 64-bit piercing guard passed <code>10<sup>6</sup></code> dense proposals (<code>0</code> errors), running at <code>3,023 MCS/s</code> on <code>64&sup3;</code> (<code>12.1M</code> attempted hops/s, <code>27.6%</code> accepted) and <code>399 MCS/s</code> on <code>128&sup3;</code>.</li>
+            <li><strong>Mobility &amp; Bilayers (<code>H0.2</code> / <code>H0.3</code>):</strong> Clean dilute Rouse scaling (<code>D &prop; L<sup>&minus;1.185</sup></code>) with <code>3.23&times;</code> crowded sticky slowdown (<code>1/200</code> never exceeded 1 diameter). Random soups yielded <code>0</code> hollow cavities across 5 pure shapes + 3 shell-mix seeds, while prepared bilayers retained <code>9/9</code> <code>L=18</code> cargo and blocked <code>0/24</code> parasites over <code>64,000</code> MCS (<code>14/17</code> dimers leaked).</li>
+            <li><strong>Catalysis Wall (<code>H0.4</code>):</strong> In Astra&rsquo;s repaired 12-seed symmetric replay, folded hetero <code>L=20</code> finished last under bent-hinge catalysis (<code>32</code> vs. unfolded <code>51</code>, periodic <code>36</code>, trimers <code>34</code>) and trailed periodic (<code>23</code>) and unfolded (<code>17</code>) under 4-contact clefts (<code>16</code>).</li>
+          </ul>
+          <div class="report-cta-row">
+            <a href="voxel-fold/" class="report-cta-btn">Read complete visual guide &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="card-footer-strip">
         <span>Zig MVP folder: <code>olive/proposals/h_voxel_fold/</code></span>
-        <span>Empirical verification: awaiting MVP run</span>
+        <span>Empirical verification: complete &amp; audited (<a href="voxel-fold/">visual report &amp; slices</a>)</span>
       </div>
 
       <details class="audit-drawer">
@@ -1591,6 +1614,108 @@
     </article>
   </section>
 
+  <!-- ==================== ROUND 5 ==================== -->
+  <section class="round-section" id="round-5" data-round-section="r5">
+    <h2><span class="sec-tag">ROUND 05</span>Bond-Conducted Allostery (Proposal G3)</h2>
+    <div class="round-banner crimson">
+      <div class="round-banner-kicker">What Round 5 Taught Us &mdash; The Flank-Docking Shortcut</div>
+      <p>
+        Built directly to cure <code>G-Ext</code>&rsquo;s static-snapshot wall, Round 5 tested whether
+        reversible 1-bit conformational dominoes traveling along covalent bonds could reward an
+        extended 20-block reader (<code>W20</code>) over tiny fragments. Independent red-teaming and
+        autonomous mobile tests in Zig showed that docking triggers directly onto the 1-hop gate
+        flanks in a 6-block ring beat <code>W20</code> by <code>9.2&times;</code> per block fixed and
+        still beat it when every block was unpinned&mdash;triggering a clean Stage-1 pivot into
+        Proposal H&rsquo;s 3D polymer substrate.
+      </p>
+    </div>
+
+    <article class="proposal-card ext-highlight" id="prop-g3" data-round="r5">
+      <div class="card-head">
+        <div class="card-title-group">
+          <span class="card-id">G3</span>
+          <span class="card-name">Bond-Conducted Allosteric Lattice Gas</span>
+          <span class="card-nick">&ldquo;Allosteric Lattice&rdquo;</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge-ext">R3.0 + r30_auto Audited</span>
+          <span class="score-cell">Novelty 6.5 / 10</span>
+          <span class="badge badge-kill">PIVOT AT R3.0</span>
+        </div>
+      </div>
+
+      <div class="card-plain">
+        <div class="plain-grid">
+          <div class="plain-col">
+            <div class="plain-col-label idea">The Idea in Plain English</div>
+            <p>Keep G-Ext&rsquo;s exact integer Creutz-demon accounting and temporary stickiness, shrink the alphabet to four <code>2&times;2&times;2</code> letters (<code>A, B, C, D</code>), and give every block a reversible 1-bit shape state coupled along chemical bonds so docking at one end flips distant catalytic <code>C</code> gates.</p>
+          </div>
+          <div class="plain-col">
+            <div class="plain-col-label break">Why We Triggered the Pivot</div>
+            <p>Because each <code>C</code> gate reads only its immediate 1-hop bonded neighbors, a compact 6-block <code>A&ndash;C&ndash;B&ndash;B&ndash;C&ndash;A</code> flank-docked ring (<code>10</code> blocks total) beat the 20-block <code>W20</code> arch by <strong><code>9.2&times;</code> per block</strong> under uniform sampling (<code>76.80%</code> vs. <code>26.70%</code>), removing <code>W20</code>&rsquo;s far crown barely changed its rate (<code>29.60%</code>), and unpinning every block collapsed <code>W20</code> to <code>0.80%</code> joins and <code>0/500</code> escaped products.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="empirical-box">
+        <img src="allosteric-lattice/img/g3_allosteric_thumb.png" alt="Schematic contrast between the extended 20-block W20 allosteric arch and the compact 6-block Astra-B flank-docked ring" class="empirical-img" width="168" height="168" />
+        <div>
+          <div class="empirical-kicker">Stage-1 Zig Pre-Screen &amp; Independent Audits &mdash; v2.2-STAR &amp; r30_auto</div>
+          <ul class="empirical-list">
+            <li><strong>Flank-Docking Shortcut (<code>r30_auto</code>, 1,000 trials):</strong> Under reciprocal uniform sampling without manual primer clearing, <code>Astra-B</code> (6-ring, <code>6+4</code> blks) hit <code>76.80%</code> joins (<code>0.07680/blk</code> = <strong><code>9.2&times;</code></strong> <code>W20</code>), <code>Astra-A</code> (<code>8+4</code>) hit <code>42.30%</code> (<code>4.2&times;</code>), and <code>Astra-C</code> direct sheet (<code>14+8</code>) hit <code>69.90%</code> (<code>3.8&times;</code>) vs. <code>W20</code>&rsquo;s <code>26.70%</code> (<code>0.00834/blk</code>).</li>
+            <li><strong>Mobile Collapse (500 trials, ALL blocks unpinned):</strong> <code>W20</code> fell to <code>0.80%</code> joins and <strong><code>0/500</code></strong> escaped products (self-consuming 18-blk: <code>1.20%</code>, <code>0/500</code>), beaten by <code>Astra-B</code> (<code>2.80%</code>, <code>5/500</code> escaped) and <code>Astra-C</code> sheet (<code>5.60%</code>, <code>8/500</code> escaped).</li>
+            <li><strong>Thermodynamics &amp; Cofactor Audit:</strong> Exact integer cycles (<code>T1a=0, T1b=0</code>, <code>0/10,000</code> oracle drift), while exposing two downhill passive-bond counterexamples (<code>T5a = &minus;14, T5b = &minus;26</code>) and proving <code>W20</code> stayed stuck ON without manual clearing (<code>0.4%</code> relaxed).</li>
+          </ul>
+          <div class="report-cta-row">
+            <a href="allosteric-lattice/" class="report-cta-btn">Read complete visual guide &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer-strip">
+        <span>Zig pre-screen folder: <code>olive/proposals/g3_allosteric_lattice/</code> (<code>R3.1</code> intentionally not built)</span>
+        <span>Empirical verification: complete &amp; audited (<a href="allosteric-lattice/">visual report</a>)</span>
+      </div>
+
+      <details class="audit-drawer">
+        <summary>
+          <span>Read full technical audit, counterexamples &amp; pivot rationale</span>
+          <span class="audit-toggle-hint">Expand &darr;</span>
+        </summary>
+        <div class="audit-body">
+          <div class="spec-box">
+            <div class="spec-label">Frozen Stage-1 Specification (<code>v2.2-STAR</code>)</div>
+            <ul>
+              <li><strong>State &amp; Geometry:</strong> Periodic 3D integer grid of <code>2&times;2&times;2</code> blocks (<code>||p_i &minus; p_j||_&infin; &ge; 2</code>), <code>24</code> proper orientations, <code>4</code> immutable species (<code>A, B, C, D</code>), <code>1</code> reversible conformational bit <code>c_i &isin; {0,1}</code>, <code>4</code> ports (<code>&plusmn;b, &plusmn;n</code>), <code>96</code> bond vectors (<code>4 &le; d&sup2; &le; 9</code>), and <code>M = 8</code> integer heat modes/block.</li>
+              <li><strong>Unified Hamiltonian:</strong> <code>A=88, J_bond=22, D_match=44, D_mis=0, J_coup=4, h(A)=h(B)=h(D)=2, h(C)=4, g_dock=16</code> (per-block cap <code>8</code> quanta), <code>T=3.50</code>. Two active polarity-aligned <code>C</code> gates flanking a reaction boost excited-join rates by <code>4,096&times;</code>.</li>
+            </ul>
+          </div>
+          <h3>Decisive Adversarial Counterexamples</h3>
+          <ol class="holes-list">
+            <li><strong>Direct Flank-Docking Bypasses <span class="c-tag">C13</span>:</strong> Because each <code>C</code> gate couples only to its 1-hop covalent neighbors, Astra&rsquo;s 6-block <code>A&ndash;C&ndash;B&ndash;B&ndash;C&ndash;A</code> ring (<code>P_11 = 36.41%</code>) and direct <code>R_YZ</code> sheet (<code>P_11 = 19.67%</code>) decisively beat <code>W20</code> (<code>P_11 = 3.23%</code>) both fixed (<code>9.2&times;</code> and <code>3.8&times;</code> per block) and mobile. Cutting <code>W20</code>&rsquo;s crown left it intact (<code>P_11 = 3.17%</code>, <code>29.60%</code> joins).</li>
+            <li><strong>External Primer Reset &amp; Unpinned Collapse <span class="c-tag">C05</span> <span class="c-tag">C14a</span>:</strong> Clearing <code>W20</code>&rsquo;s 6 primer excitations manually removed <code>344&ndash;440</code> unaccounted quanta; retaining primers kept <code>12.57/20</code> support blocks active (<code>0.4%</code> relaxed). Unpinning all blocks dropped <code>W20</code> to <code>0.80%</code> joins and <code>0/500</code> escaped products (<code>12/2,000 = 0.60%</code> in Astra&rsquo;s 2k-trial check).</li>
+            <li><strong>Downhill Coupled Passive Bonds <span class="c-tag">C05</span>:</strong> Per-block saturation allows mutually excited <code>A&ndash;A // B&ndash;B</code> passive bonding (<code>T5a: &Delta;U = &minus;14</code>) and recognition tie-breaking bare bonds (<code>T5b: &Delta;U = &minus;26</code>), invalidating universal uphill passive bonding.</li>
+          </ol>
+          <div class="sub-grid">
+            <div class="sub-box salvage">
+              <div class="sub-box-title">Salvaged Into Later Work</div>
+              <ul>
+                <li>Exact integer Creutz-demon cycle accounting (<code>0</code> drift across <code>10,000</code> independent brute-force checks).</li>
+                <li>Pre-screen-first discipline: falsified an entire catalytic architecture in hours before building a full <code>R3.1</code> soup engine.</li>
+              </ul>
+            </div>
+            <div class="sub-box">
+              <div class="sub-box-title">Pivot Triggered</div>
+              <ul>
+                <li>Stop binary 1-hop ferromagnetic readers; empirically test real 3D non-crossing polymer mobility, folding, and compartments in <a href="voxel-fold/">Proposal H (Voxel-Fold)</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </article>
+  </section>
+
   <!-- ==================== SYNTHESIS ==================== -->
   <section class="round-section" id="synthesis">
     <h2><span class="sec-tag">SYNTHESIS</span>What Survived &amp; Why We Are Building MVPs Next</h2>
@@ -1646,7 +1771,7 @@
   </section>
 
   <footer>
-    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Substrate Ledger (Rounds 1&ndash;4)</span>
+    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Substrate Ledger (Rounds 1&ndash;5)</span>
     <span>
       <a href="../">&larr; Home</a>
       &nbsp;&middot;&nbsp;
