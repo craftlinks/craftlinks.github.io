@@ -803,12 +803,6 @@
       How a simple thermodynamic trick finally let a copied ring detach from its parent at constant temperature, where artificial fine-tuning crept into the model, and why five attempts to invent a local geometric catalyst all fell to tiny fragments.
     </p>
 
-    <div class="essay-lead">
-      <p>
-        <strong>How to read this page:</strong> The main essay below takes about five minutes and stays strictly in plain English&mdash;just the core ideas, three diagrams, and one live 3D simulation. All of the detailed benchmarks, energy-bath sweeps, wall-pinching demos, and 3D bypass explorers sit cleanly underneath in the expandable <a href="#appendix">Technical Appendix</a>.
-      </p>
-    </div>
-
     <!-- SECTION 1 -->
     <h2 id="sec-problem">1. The Stickiness Paradox</h2>
     <p>
@@ -962,75 +956,9 @@
     </div>
 
     <!-- SECTION 3 -->
-    <h2 id="sec-finetuning">3. Fixing the Energy Ladder&mdash;And an Honest Look at Fine-Tuning</h2>
+    <h2 id="sec-finetuning">3. What Is Robust vs. What Is Fine-Tuned?</h2>
     <p>
-      Getting even that clean release replay required fixing a fatal energy bug in the original spec. In the first version of the model, the prices of two competing moves were accidentally upside down:
-    </p>
-    <ul>
-      <li>Shaking off a slightly misaligned wrong piece cost <strong>10 energy units</strong>.</li>
-      <li>Breaking apart a brand-new <em>correct</em> bond cost only <strong>8 energy units</strong>!</li>
-    </ul>
-    <p>
-      Because <code>8 &lt; 10</code>, no temperature could ever work: keep the box cold and wrong pieces freeze onto the template; warm it up enough to shake off wrong pieces and you immediately shred 99% of your brand-new correct bonds. In our revised physics (<code>G2-A</code>), we flipped the order so a wrong piece costs just <strong>2 units</strong> to shake off, a correct growing tip costs <strong>16</strong>, and breaking a new bond costs <strong>24</strong>&mdash;and we split each cube&rsquo;s heat wallet into 4 local pockets so the heat released by a new bond disperses quickly instead of immediately undoing the bond.
-    </p>
-
-    <figure class="diagram-figure" id="fig-ladder-simple">
-      <div class="fig-kicker">Figure 2 &middot; Ordering the Energy Costs</div>
-      <div class="fig-title">Why the First Version Could Never Work (8 &lt; 10) &amp; How Reordering Fixed It</div>
-      <svg viewBox="0 0 820 260" role="img" aria-label="Side-by-side energy ladder showing Original model where breaking a good bond costs 8 and removing a mistake costs 10 versus Revised model where removing a mistake costs 2, holding a tip costs 16, and breaking a good bond costs 24">
-        <rect x="6" y="6" width="394" height="248" rx="9" class="svg-bg" />
-        <rect x="420" y="6" width="394" height="248" rx="9" class="svg-bg" />
-
-        <!-- LEFT -->
-        <text x="22" y="29" class="svg-red-txt" font-size="12">ORIGINAL MODEL (UPSIDE DOWN)</text>
-        <line x1="62" y1="52" x2="62" y2="212" class="svg-axis" />
-        <text x="54" y="210" text-anchor="end" class="svg-mono-muted" font-size="10">0</text>
-        <text x="54" y="168" text-anchor="end" class="svg-mono-muted" font-size="10">8</text>
-        <text x="54" y="150" text-anchor="end" class="svg-mono-muted" font-size="10">10</text>
-        <text x="54" y="114" text-anchor="end" class="svg-mono-muted" font-size="10">16</text>
-
-        <rect x="63" y="146" width="318" height="20" class="svg-card-soft-red" />
-        <line x1="62" y1="110" x2="378" y2="110" stroke="#2b6ea6" stroke-width="2.5" />
-        <text x="72" y="103" class="svg-accent-txt" font-size="11">16 units &mdash; Keep a correct growing tip</text>
-        <line x1="62" y1="146" x2="378" y2="146" stroke="#d98c1e" stroke-width="3" />
-        <text x="72" y="140" class="svg-amber-txt" font-size="11">10 units &mdash; Shake off a wrong piece [HIGHER]</text>
-        <line x1="62" y1="166" x2="378" y2="166" stroke="#c94038" stroke-width="3" />
-        <text x="72" y="182" class="svg-red-txt" font-size="11">8 units &mdash; Break a new good bond [LOWER]</text>
-
-        <rect x="22" y="200" width="360" height="40" rx="6" class="svg-card-soft-red" />
-        <text x="202" y="217" text-anchor="middle" class="svg-red-txt" font-size="10.8">Impossible at any temperature</text>
-        <text x="202" y="232" text-anchor="middle" class="svg-body" font-size="10.2">Enough heat to clear mistakes (10) destroys good bonds (8).</text>
-
-        <!-- RIGHT -->
-        <text x="436" y="29" class="svg-green-txt" font-size="12">REVISED MODEL (PROPERLY ORDERED)</text>
-        <line x1="476" y1="52" x2="476" y2="212" class="svg-axis" />
-        <text x="468" y="210" text-anchor="end" class="svg-mono-muted" font-size="10">0</text>
-        <text x="468" y="198" text-anchor="end" class="svg-mono-muted" font-size="10">2</text>
-        <text x="468" y="114" text-anchor="end" class="svg-mono-muted" font-size="10">16</text>
-        <text x="468" y="68" text-anchor="end" class="svg-mono-muted" font-size="10">24</text>
-
-        <rect x="477" y="124" width="318" height="56" class="svg-card-soft-green" />
-        <text x="636" y="148" text-anchor="middle" class="svg-green-txt" font-size="11.5">WIDE WORKING HEAT BAND</text>
-        <text x="636" y="166" text-anchor="middle" class="svg-body" font-size="10.5">Held across a 6&times; range of cooling rates!</text>
-
-        <line x1="476" y1="64" x2="792" y2="64" stroke="#1f7a4c" stroke-width="3" />
-        <text x="486" y="57" class="svg-green-txt" font-size="11">24 units &mdash; Break a new good bond</text>
-        <line x1="476" y1="110" x2="792" y2="110" stroke="#2b6ea6" stroke-width="2.5" />
-        <text x="486" y="103" class="svg-accent-txt" font-size="11">16 units &mdash; Keep a correct growing tip</text>
-        <line x1="476" y1="194" x2="792" y2="194" stroke="#d98c1e" stroke-width="3" />
-        <text x="486" y="189" class="svg-amber-txt" font-size="11">2 units &mdash; Shake off a wrong piece</text>
-
-        <rect x="436" y="206" width="360" height="34" rx="6" class="svg-card-soft-teal" />
-        <text x="616" y="227" text-anchor="middle" class="svg-teal-txt" font-size="10.5">Mistakes fall right off (~100%); tips stay (94%); reversals drop 15&times;.</text>
-      </svg>
-      <div class="fig-caption">
-        <strong>Figure 2:</strong> Ordering the costs properly (<code>2 &lt;&lt; 16 &lt; 24</code>) opened a wide working window rather than a knife-edge. Full multi-rate ablation data sits in <a href="#app-b">Appendix B</a>.
-      </div>
-    </figure>
-
-    <h3>Is this whole simulation overly fine-tuned?</h3>
-    <p>
-      If you are reading this and thinking, <em>&ldquo;Wait&mdash;this looks suspiciously fine-tuned,&rdquo;</em> your instinct is completely right. Separating what is robust from what is artificially engineered is the whole point of testing in code:
+      Looking at a carefully engineered 3D ring simulation, a healthy reaction is: <em>&ldquo;Wait&mdash;how much of this only worked because the rules were fine-tuned?&rdquo;</em> Separating the genuinely robust mechanics from the brittle, hand-engineered pieces is the whole reason to test ideas in code:
     </p>
 
     <div class="two-col-compare">
@@ -1038,7 +966,7 @@
         <div class="compare-title">What is NOT fine-tuning (robust physics)</div>
         <ul>
           <li><strong>Zero-adhesion release:</strong> Built into the algebra. Zero open ends always equals zero stickiness, regardless of parameter tweaks.</li>
-          <li><strong>The thermal window:</strong> Once <code>2 &lt;&lt; 16 &lt; 24</code> is in the right order, the window held across every cooling rate we tried (a 6&times; span).</li>
+          <li><strong>A wide working temperature band:</strong> Once wrong pieces cost less to clear than breaking a new bond, the operating window held across every cooling rate we tested (a 6&times; span; see <a href="#app-b">Appendix B</a>).</li>
           <li><strong>Exact local energy conservation:</strong> Integer coin accounting ran 10 million steps with zero drift and a <code>4.1&times;</code> speedup from strictly local heat exchange.</li>
         </ul>
       </div>
@@ -1068,7 +996,7 @@
     </p>
 
     <figure class="diagram-figure" id="fig-five-simple">
-      <div class="fig-kicker">Figure 3 &middot; Five Rounds of Cat-and-Mouse</div>
+      <div class="fig-kicker">Figure 2 &middot; Five Rounds of Cat-and-Mouse</div>
       <div class="fig-title">Every Local Snapshot Rule We Tried Fell to Disconnected Fragments or Repeating Sheets</div>
       <svg viewBox="0 0 820 295" role="img" aria-label="Five-step progression showing how each stricter static local geometric rule was bypassed by short disconnected fragments or repeating sheets">
         <!-- Row 1 -->
@@ -1122,7 +1050,7 @@
         <text x="568" y="274" class="svg-muted" font-size="9.8">While valid connected catalysts jam solid!</text>
       </svg>
       <div class="fig-caption">
-        <strong>Figure 3:</strong> Every single counterexample above is verified in Zig and inspectable in 3D inside <a href="#app-e">Appendix E</a>.
+        <strong>Figure 2:</strong> Every single counterexample above is verified in Zig and inspectable in 3D inside <a href="#app-e">Appendix E</a>.
       </div>
     </figure>
 
@@ -1299,8 +1227,51 @@
           Stage-1 revision <strong><code>G2-A</code></strong> changed two things: (1) <code>(A=32, B=16, J=8, m=72)</code> so <code>2 D<sub>1</sub> = 2 &lt;&lt; D<sub>0</sub> = 16 &lt; E<sub>rev</sub> = 24 &lt; 2 D<sub>0</sub> = 32</code>, and (2) <strong>4 internal heat pockets (<code>q<sub>0..3</sub></code>)</strong> exchanging coins only with bonded or touching neighbors (cutting immediate post-join hot-pocket re-selection from <code>1/2</code> to <code>1/8</code> and removing <code>r &le; 8</code> raycasts for a <code>4.1&times;</code> sweeps/s speedup at <code>N = 8,000</code>). Under bounded <code>two_slabs_8</code> wall vents, <code>G2-A</code> self-sustained <code>T<sub>eff</sub> = 1.91</code> coins/mode; under our strictest 4,096-trial mobile-bath calibration (<code>R2.2+</code>, <code>sink = 192, r = 8</code>), single-excitation 16-coin tip retention hit <code>94.0%</code>, mismatch departure hit <code>99.9%</code>, and edge-specific reversal dropped from <code>98.9%</code> to <code>7.23%</code>.
         </p>
 
+        <figure class="diagram-figure" id="fig-ladder-app">
+          <div class="fig-kicker">Figure B.1 &middot; Ordering the Energy Costs</div>
+          <div class="fig-title">Canonical MVP (8 &lt; 10 Inverted Ladder) vs. G2-A (2 &lt;&lt; 16 &lt; 24)</div>
+          <svg viewBox="0 0 820 260" role="img" aria-label="Side-by-side energy ladder comparing Canonical MVP 8 below 10 versus G2-A 2 below 16 below 24">
+            <rect x="6" y="6" width="394" height="248" rx="9" class="svg-bg" />
+            <rect x="420" y="6" width="394" height="248" rx="9" class="svg-bg" />
+            <text x="22" y="29" class="svg-red-txt" font-size="12">CANONICAL MVP (A=24, B=16, J=8, m=32)</text>
+            <line x1="62" y1="52" x2="62" y2="212" class="svg-axis" />
+            <text x="54" y="210" text-anchor="end" class="svg-mono-muted" font-size="10">0</text>
+            <text x="54" y="168" text-anchor="end" class="svg-mono-muted" font-size="10">8</text>
+            <text x="54" y="150" text-anchor="end" class="svg-mono-muted" font-size="10">10</text>
+            <text x="54" y="114" text-anchor="end" class="svg-mono-muted" font-size="10">16</text>
+            <rect x="63" y="146" width="318" height="20" class="svg-card-soft-red" />
+            <line x1="62" y1="110" x2="378" y2="110" stroke="#2b6ea6" stroke-width="2.5" />
+            <text x="72" y="103" class="svg-accent-txt" font-size="11">16 units &mdash; Keep a correct growing tip</text>
+            <line x1="62" y1="146" x2="378" y2="146" stroke="#d98c1e" stroke-width="3" />
+            <text x="72" y="140" class="svg-amber-txt" font-size="11">10 units &mdash; Shake off a wrong piece [HIGHER]</text>
+            <line x1="62" y1="166" x2="378" y2="166" stroke="#c94038" stroke-width="3" />
+            <text x="72" y="182" class="svg-red-txt" font-size="11">8 units &mdash; Break a new good bond [LOWER]</text>
+            <rect x="22" y="200" width="360" height="40" rx="6" class="svg-card-soft-red" />
+            <text x="202" y="217" text-anchor="middle" class="svg-red-txt" font-size="10.8">Impossible at any temperature (8 &lt; 10)</text>
+            <text x="202" y="232" text-anchor="middle" class="svg-body" font-size="10.2">Enough heat to clear mistakes (10) shreds new bonds (8).</text>
+
+            <text x="436" y="29" class="svg-green-txt" font-size="12">G2-A REVISION (A=32, B=16, J=8, m=72)</text>
+            <line x1="476" y1="52" x2="476" y2="212" class="svg-axis" />
+            <text x="468" y="210" text-anchor="end" class="svg-mono-muted" font-size="10">0</text>
+            <text x="468" y="198" text-anchor="end" class="svg-mono-muted" font-size="10">2</text>
+            <text x="468" y="114" text-anchor="end" class="svg-mono-muted" font-size="10">16</text>
+            <text x="468" y="68" text-anchor="end" class="svg-mono-muted" font-size="10">24</text>
+            <rect x="477" y="124" width="318" height="56" class="svg-card-soft-green" />
+            <text x="636" y="148" text-anchor="middle" class="svg-green-txt" font-size="11.5">WIDE WORKING HEAT BAND</text>
+            <text x="636" y="166" text-anchor="middle" class="svg-body" font-size="10.5">Held across a 6&times; range of cooling rates</text>
+            <line x1="476" y1="64" x2="792" y2="64" stroke="#1f7a4c" stroke-width="3" />
+            <text x="486" y="57" class="svg-green-txt" font-size="11">24 units &mdash; Break a new good bond</text>
+            <line x1="476" y1="110" x2="792" y2="110" stroke="#2b6ea6" stroke-width="2.5" />
+            <text x="486" y="103" class="svg-accent-txt" font-size="11">16 units &mdash; Keep a correct growing tip</text>
+            <line x1="476" y1="194" x2="792" y2="194" stroke="#d98c1e" stroke-width="3" />
+            <text x="486" y="189" class="svg-amber-txt" font-size="11">2 units &mdash; Shake off a wrong piece</text>
+            <rect x="436" y="206" width="360" height="34" rx="6" class="svg-card-soft-teal" />
+            <text x="616" y="227" text-anchor="middle" class="svg-teal-txt" font-size="10.5">Mistakes exit (~100%); tips stay (94%); reversals drop 15&times;.</text>
+          </svg>
+        </figure>
+
         <figure class="diagram-figure" id="fig-local-heat">
-          <div class="fig-kicker">Figure B.1 &middot; Local Thermalization Architecture</div>
+          <div class="fig-kicker">Figure B.2 &middot; Local Thermalization Architecture</div>
           <div class="fig-title">Radius-8 Visibility Scans (1 Wallet) vs. G2-A 4-Pocket Local Contact Heat</div>
           <svg viewBox="0 0 820 235" role="img" aria-label="Comparison of radius-8 visibility scan with 1 wallet versus G2-A 4-pocket local contact heat exchange">
             <rect x="6" y="6" width="394" height="223" rx="9" class="svg-bg" />
