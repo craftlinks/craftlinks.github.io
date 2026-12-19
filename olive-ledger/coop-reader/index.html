@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Project Olive Round 6 report covering Proposal M (Steric-Clamp 3D, Stage-0 analytical NO-GO) and Proposal N (Coop-Reader 16, N0 + N0-Stack + n0_sweep): exact bit-level 2^(-dU) Metropolis at 28.9M attempted hops/s, clean 1.64x stacking mobility, and the sharp 6.75-bit/bp duplex melting-vs-trapping cliff." />
+  <meta name="description" content="Project Olive Round 6 audited report covering Proposal M (Steric-Clamp 3D, Stage-0 NO-GO) and Proposal N (Coop-Reader 16, N0 + N0-Stack + Astra audit): 28.9M attempted hops/s, stacking mobility cure (1.61-1.64x), outer-arm kinetic trapping at 65k MCS, and the decisive 218 vs 206 prepared split-reader bypass." />
   <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
-  <title>Steric Clamps, Cooperative Readers &amp; the 6.75-Bit Phase Cliff — Olive Round 6 | CraftLinks</title>
+  <title>Steric Clamps, Cooperative Readers &amp; the Split-Reader Trap — Olive Round 6 | CraftLinks</title>
   <script>
     (function () {
       try {
@@ -703,9 +703,9 @@
 
   <main>
     <div class="kicker">Project Olive &middot; Round 6 &middot; Proposals M &amp; N &middot; Conceptual Essay + Technical Appendix</div>
-    <h1>Steric Clamps, Cooperative Readers &amp; the 6.75-Bit Phase Cliff</h1>
+    <h1>Steric Clamps, Cooperative Readers &amp; the Split-Reader Trap</h1>
     <p class="subtitle">
-      Why a 20-bead 3D steric clamp died on paper before a single line of Zig was written, how a 16-site cooperative reader with base-pair stacking cured polymer clumping at 28.9 million hops per second, and how sweeping binding strength exposed a razor-sharp melting-versus-trapping cliff at 6.75 bits per base pair.
+      Why a 20-bead 3D steric clamp died on paper before a single line of Zig was written, how base-pair stacking cured cross-chain Velcro at 28.9 million hops per second, why outer-arm trapping locks strong duplexes even at 65,536 sweeps, and how Astra&rsquo;s 218-versus-206 split-reader test pointed Olive toward multi-junction synthesis for Round 7.
     </p>
 
     <!-- SECTION 1 -->
@@ -1013,25 +1013,26 @@
     </figure>
 
     <!-- SECTION 4: ACT III -->
-    <h2 id="sec-act3">4. Act III &mdash; The Interactive 6.75-Bit Phase Cliff (N0, N0-Stack &amp; Sweep)</h2>
+    <h2 id="sec-act3">4. Act III &mdash; Velcro, Outer-Arm Trapping &amp; the Split-Reader Bypass (Audited)</h2>
     <p>
-      We implemented Proposal N in Zig (<code>proposals/n_coop_reader/</code>) and ran the entire six-gate pre-screen (<code>N0.1</code>&ndash;<code>N0.6</code>) at exact matched crowding (<code>25.78%</code> volume fraction: <code>1,056</code> beads in <code>32&sup3;</code> and <code>8,448</code> beads in <code>64&sup3;</code>). Three clean, sharp measurements emerged immediately:
+      We implemented Proposal N in Zig (<code>proposals/n_coop_reader/</code>), ran the six-gate pre-screen (<code>N0.1</code>&ndash;<code>N0.6</code>) at exact matched crowding (<code>25.78%</code> volume fraction: <code>1,056</code> beads in <code>32&sup3;</code> and <code>8,448</code> beads in <code>64&sup3;</code>), and then submitted commit <code>e0a2478</code> to Astra for an independent post-run audit (<code>ASTRA_N0_AUDIT.md</code>). Four decisive physical findings emerged:
     </p>
     <ul>
-      <li><strong>Frozen <code>N0</code> failed mobility and selectivity through cross-chain Velcro:</strong> Because unstacked cooperativity rewarded binding any two neighboring beads from any chains, shuffled 16-mers bound <code>6.53</code> beads per reader (almost matching target readers at <code>6.97</code>), slowing crowded <code>L=16</code> readers by <code>2.69&times;</code> (<code>6.3%</code> trapped) and sequestering substrates so tightly that target yield dropped to <code>0.13</code>&mdash;three times worse than inert background (<code>0.38</code>).</li>
-      <li><strong>Base-pair stacking (<code>N0-Stack</code>) cured mobility cleanly:</strong> Requiring cooperating substrate beads to share a covalent bond eliminated cross-chain Velcro, cutting crowded slowdown from <code>2.69&times;</code> down to <strong><code>1.64&times;</code></strong> with <strong><code>0.0%</code></strong> trapped chains (and <code>1.50&times; / 0.0%</code> for product-loaded readers).</li>
-      <li><strong>Sweeping stacking energy revealed the exact 3D BFM conformational entropy cliff:</strong> Every flexible backbone step in <code>B<sub>108</sub></code> chooses among <code>108</code> legal vectors. Zipping one base pair onto a floppy 3D coil therefore costs conformational entropy <code>&Delta;S<sub>zip</sub> &approx; log<sub>2</sub>(108) &approx; 6.75</code> bits per base pair. At <code>&beta; = ln 2</code>, total binding energy per stacked base pair is <code>&minus;e<sub>tight</sub> &minus; e<sub>coop</sub></code> bits. Sweeping across <code>6.0</code>, <code>7.0</code>, and <code>8.0</code> bits/bp pinned down the exact phase boundary:</li>
+      <li><strong>Frozen <code>N0</code> failed through cross-chain Velcro:</strong> Because unstacked cooperativity rewarded binding any two neighboring beads from arbitrary chains, Astra&rsquo;s direct contact audit found that <strong><code>55.8%</code></strong> (<code>8,884 / 15,933</code>) of adjacent occupied reader pairs bridged <em>distinct</em> substrate chains (<code>77.3%</code> of snapshots). Shuffled 16-mers bound <code>6.53</code> beads per reader (nearly matching target readers at <code>6.97</code>), slowing crowded <code>L=16</code> readers by <code>2.69&times;</code> (<code>2.33&times;</code> crossing-protected) and suppressing ligation below inert background.</li>
+      <li><strong>Base-pair stacking (<code>N0-Stack</code>) cured nominal mobility cleanly:</strong> Requiring cooperating substrate beads to share a covalent bond cut cross-chain pairs from <code>55.8%</code> down to <code>8.9%</code> and brought nominal crowded slowdown from <code>2.69&times;</code> down to <strong><code>1.64&times;</code></strong> (<code>1.61&times;</code> across 8 crossing-protected seeds, <code>1/256</code> stuck). Stronger stacking lost that mobility gain again (<code>2.07&times;</code> at <code>&minus;5</code>, <code>2.63&times;</code> at <code>&minus;6</code>).</li>
+      <li><strong>Stronger stacking hits a steep outer-arm kinetic trapping crossover:</strong> Across our <code>16,384</code>-MCS sweep, increasing stacking from <code>e<sub>coop</sub> = &minus;4</code> to <code>&minus;5</code> and <code>&minus;6</code> raised target binding from <code>2.82</code> to <code>5.93</code> and <code>7.75</code> contacts/reader while dropping 16-mer release from <code>91.7%</code> to <code>16.7%</code> and <code>0.0%</code>. Extending the window fourfold to <code>65,536</code> MCS in Astra&rsquo;s audit lifted the middle <code>&minus;5, +9</code> regime to <code>66.7%</code> (<code>16/24</code>)&mdash;showing the drop is a finite-time kinetic crossover rather than an equilibrium phase boundary at <code>log<sub>2</sub>(108) = 6.75</code> bits/bp&mdash;while <code>&minus;6, +10</code> remained severely trapped (<strong><code>0/24</code></strong> released, <code>11.92</code> outer-arm contacts still locked after <code>65,536</code> MCS).</li>
+      <li><strong>The deepest structural kill&mdash;splitting the Stack reader barely matters (<code>218</code> vs. <code>206</code>):</strong> In random soups, floppy <code>A&ndash;F</code> bond geometry starved ligation (only <code>5</code> exchanges across <code>12</code> prepared complexes in <code>1,500</code> MCS). When Astra added a <code>+6</code> stretch penalty to <code>A&ndash;F</code> in <code>256</code> prepared mobile trials, Stack <code>L16</code> surged from <code>45/256</code> to <strong><code>218/256</code></strong> (versus <code>30/256</code> inert)&mdash;yet cutting the reader in half into two independent <code>8+8</code> halves still reached <strong><code>206/256</code></strong> (<code>1.06&times;</code>). Because the unligated <code>(7, 8)</code> substrate bond is absent before ligation, <code>Z<sub>16,reactant</sub><sup>Stack</sup> = Z<sub>8</sub>&middot;Z<sub>8</sub></code> identically: the exact stacking fix that cured Velcro also erased the <code>15.54&times;</code> reactant cooperativity advantage over split readers.</li>
     </ul>
 
     <div class="exhibit" id="exhibit-r6">
       <div class="exhibit-label">Interactive Data Exhibit &middot; Proposal N Pre-Screen (N0, N0-Stack &amp; n0_sweep)</div>
-      <div class="exhibit-title">Explore the 6.75-Bit Phase Cliff, Stacking Mobility &amp; Competitive Ligation</div>
+      <div class="exhibit-title">Explore the Outer-Arm Trapping Crossover, Stacking Mobility &amp; Competitive Ligation</div>
       <p class="exhibit-desc">
-        Switch views below to inspect all three empirical gates from <code>N0_RESULTS.md</code>: the exact <code>log<sub>2</sub>(108) &approx; 6.75</code> bits/bp melting-versus-trapping cliff, the Velcro-to-stacking mobility cure at <code>25.78%</code> crowding, and the 13-arm competitive bypass contest.
+        Switch views below to inspect all three empirical gates from <code>N0_RESULTS.md</code> and <code>ASTRA_N0_AUDIT.md</code>: the finite-time release crossover vs. binding strength, the Velcro-to-stacking mobility cure at <code>25.78%</code> crowding, and the 13-arm competitive bypass contest.
       </p>
       <div class="controls-bar">
         <div class="seg-group" id="r6ChartMode" role="group" aria-label="Choose Round 6 data view">
-          <button type="button" class="btn active" data-mode="cliff">1. 6.75-Bit Phase Cliff (N0.5 vs N0.3)</button>
+          <button type="button" class="btn active" data-mode="cliff">1. Outer-Arm Trapping Crossover (N0.5 vs N0.3)</button>
           <button type="button" class="btn" data-mode="mobility">2. Velcro vs. Stacking Mobility (N0.2)</button>
           <button type="button" class="btn" data-mode="compete">3. Competitive Ligation vs. Bypasses (N0.3)</button>
         </div>
@@ -1042,45 +1043,45 @@
 
     <div class="two-col-compare">
       <div class="compare-card caution">
-        <div class="compare-title">Below 6.75 bits/bp (e_coop = &minus;4 &rarr; 6.0 b/bp)</div>
-        <div class="compare-big">91.7% Release &middot; Melted</div>
-        <p>Prepared 16-mer duplexes unpeel and escape cleanly (<code>22/24</code> released within <code>16,384</code> MCS, <code>0.33/16</code> end contacts vs. <code>5.75/16</code> control)&mdash;precisely because random 8-mer halves sit above their melting temperature (<code>Bound/R = 2.82/16</code>) and fail to assemble on the reader.</p>
+        <div class="compare-title">Nominal Stack (e_coop = &minus;4, e_rel = +8)</div>
+        <div class="compare-big">91.7% &rarr; 100% Release</div>
+        <p>Prepared 16-mer duplexes unpeel cleanly (<code>22/24</code> by <code>16,384</code> MCS, <code>24/24</code> by <code>65,536</code> MCS), and crowded mobility passes at <code>1.61&ndash;1.64&times;</code>. Random 8-mer halves remain lightly bound (<code>Bound/R = 2.82/16</code>) and fail to beat background.</p>
       </div>
       <div class="compare-card bad">
-        <div class="compare-title">Above 6.75 bits/bp (7.0 &amp; 8.0 b/bp)</div>
-        <div class="compare-big">16.7% &rarr; 0.0% Release</div>
-        <p>Just <code>+0.25</code> bits/bp above the cliff, target binding doubles over shuffled controls (<code>5.93</code> vs. <code>2.90</code>, rising to <code>7.75</code> at <code>8.0</code> b/bp). The central bubble still opens <code>12/12</code> times, yet the two <code>7+7</code> outer stacked arms lock permanently (<code>13.42/16</code> contacts trapped at <code>8.0</code> b/bp).</p>
+        <div class="compare-title">Stronger Stack (&minus;5/+9 &amp; &minus;6/+10)</div>
+        <div class="compare-big">66.7% &rarr; 0.0% at 65k MCS</div>
+        <p>At <code>&minus;5/+9</code>, extending the window to <code>65,536</code> MCS lifts release from <code>16.7%</code> to <code>66.7%</code> (finite-time kinetic crossover). At <code>&minus;6/+10</code>, outer-arm trapping is severe: <strong><code>0/24</code></strong> release even at <code>65,536</code> MCS (<code>11.92</code> contacts still locked), and mobility slows to <code>2.63&times;</code>.</p>
       </div>
     </div>
 
     <div class="callout crimson">
-      <div class="callout-title">A Second Kinetic Bottleneck: Untethered Leaving Group F</div>
+      <div class="callout-title">The Decisive Prepared Split-Reader Test (218 vs. 206)</div>
       <p>
-        Even below the melting temperature (<code>7.0</code> and <code>8.0</code> bits/bp), competitive <code>L16</code> target formation stayed at <code>0.00&ndash;0.25</code>&mdash;still below inert background (<code>0.25&ndash;0.38</code>), <code>split 8+8</code> (<code>0.75</code>), and <code>L10</code> (<code>0.75</code>). The replay fixture revealed why: because the leaving group <code>F</code> has no docking contact of its own, it immediately flops away from the exact inline <code>(&minus;2,0,0)</code> position across roughly <code>80</code> legal <code>B<sub>108</sub></code> vectors around <code>A</code>. Across <code>12</code> pre-aligned 16-mer complexes simulated for <code>1,500</code> MCS, only <code>5</code> inline S<sub>N</sub>2 exchanges occurred.
+        Even after fixing the floppy <code>A&ndash;F</code> bond geometry (boosting prepared Stack <code>L16</code> ligation from <code>45/256</code> to <strong><code>218/256</code></strong> versus <code>30/256</code> inert), cutting the reader into two separate <code>8+8</code> halves still delivered <strong><code>206/256</code></strong> (<code>1.06&times;</code>). Across all seven Olive Zig campaigns, scoring an extended assembly on a single locally executable chemical junction keeps letting shorter fragments match its output at lower material cost.
       </p>
     </div>
 
     <!-- SECTION 5: VERDICT -->
-    <h2 id="sec-verdict">5. What We Kept vs. What Broke (Setting Up the Next Pivot)</h2>
+    <h2 id="sec-verdict">5. Audited Verdict &amp; Round 7 Direction</h2>
     <p>
-      Under our pre-committed kill rules, <strong>Proposal N stops at <code>N0</code></strong>: isothermal cooperative templating on floppy 3D <code>B<sub>108</sub></code> chains is pinched cleanly from both sides by the <code>6.75</code>-bit/bp conformational entropy cliff, while untethered leaving-group geometry starves reactive encounters. At the same time, Round 6 delivered our two cleanest reusable engineering wins in the entire 3D BFM series and sharpened the exact physical problem we will bring into our next design audit with Astra.
+      Astra&rsquo;s independent audit (<code>ASTRA_N0_AUDIT.md</code>) upheld <strong>KILL N0 / N0-Stack</strong>. Round 6 leaves behind a fast, exact-bit 3D BFM engine (once contact creation enforces the same <code>B<sub>108</sub></code> piercing check as covalent bonds) and points straight to the structural lesson of all seven Zig campaigns: a single local junction cannot justify a 16-to-20-bead reader.
     </p>
 
     <div class="verdict-grid">
       <div class="verdict-card keep">
-        <div class="verdict-label">Keep</div>
+        <div class="verdict-label">Keep (Repair Contact Guard)</div>
         <h3>Exact 2<sup>&minus;&Delta;U</sup> Kernel &amp; Stacking Mobility</h3>
-        <p>The integer <code>&beta; = ln 2</code> bit-exact Metropolis + <code>O(1)</code> hop engine runs at <strong><code>3,419 MCS/s</code></strong> (<code>28.9M</code> attempted hops/s) on <code>8,448</code> crowded beads with active chemistry (<code>8 min</code> per <code>100 &times; 16k</code> MCS on 1 core), and Watson&ndash;Crick base-pair stacking achieves <strong><code>1.64&times;</code></strong> crowded mobility with <strong><code>0.0%</code></strong> trapped chains.</p>
+        <p>The integer <code>&beta; = ln 2</code> bit-exact Metropolis + <code>O(1)</code> hop engine runs at <strong><code>3,419 MCS/s</code></strong> (<code>28.9M</code> attempted hops/s) on <code>8,448</code> crowded beads, and base-pair stacking cuts cross-chain pairs from <code>55.8%</code> to <code>8.9%</code> (<code>1.61&ndash;1.64&times;</code> mobility). Next step: add the 4/2-anchor piercing check to <code>P(2,2,1)</code>/<code>P(3,1,0)</code> contact formation.</p>
       </div>
       <div class="verdict-card drop">
         <div class="verdict-label">Leave Behind</div>
-        <h3>Steric Walls, Velcro &amp; Isothermal 16-Mer Zipping</h3>
-        <p>Static steric clamps fall to 7-bead walls and <code>1,097&times;</code> repulsion backfire; unstacked cooperativity clumps shuffled chains into Velcro; and local central weakening cannot unstick two <code>7+7</code> stacked arms once binding crosses <code>6.75</code> bits/bp.</p>
+        <h3>Single-Junction Readers &amp; Static Clamps</h3>
+        <p>Static steric clamps fall to 7-bead walls and <code>1,097&times;</code> repulsion backfire; unstacked cooperativity glues chains into Velcro; and single-junction base-pair stacking lets split <code>8+8</code> readers capture <code>94%</code> of the prepared rate (<code>206/256</code> vs. <code>218/256</code>).</p>
       </div>
       <div class="verdict-card next">
-        <div class="verdict-label">Next Pivot Question</div>
-        <h3>Breaking the 6.75-Bit Isothermal Pinch</h3>
-        <p>To earn genuine <code>C13</code> leverage without locking duplexes, the next design must separate binding from release: either via <strong>stiffer backbones</strong> (shrinking <code>&Delta;S<sub>zip</sub></code>), <strong>driven strand displacement / thermal cycling</strong> across the <code>6.75</code>-bit cliff, or a <strong>tethered / fuel-gated catalytic cycle</strong> that avoids floppy untethered <code>F</code> starvation.</p>
+        <div class="verdict-label">Round 7 (R7.0)</div>
+        <h3>Multi-Junction Synthesis (5 Tetramers &rarr; 20-mer)</h3>
+        <p>Astra&rsquo;s single funded Round 7 pre-screen tests whether an intact 20-site reader can retain a growing intermediate across <strong>four spatially separated junctions</strong> (<code>AAAA&mdash;BBBB&mdash;CCCC&mdash;DDDD&mdash;EEEE</code>), pitted against pools of short junction readers, splits, overlapping handoffs, and slabs.</p>
       </div>
     </div>
 
@@ -1094,7 +1095,7 @@
         Exact numerical records from <code>M0_ASTRA_AUDIT.md</code>, <code>R6_ASTRA_VERDICT.md</code>, and <code>N0_RESULTS.md</code>, including every counterexample witness, canonical Boltzmann ratio, mobility curve, 13-arm competitive table, phase-boundary sweep, and Zig reproduction command.
       </p>
       <div class="audit-note-banner">
-        <strong>Audit Status Notice:</strong> The Stage-0 analytical audits of Proposal M (<code>M0_ASTRA_AUDIT.md</code>) and the Round 6 architecture options (<code>R6_ASTRA_VERDICT.md</code>) are complete independent audits by Astra. The empirical Proposal N results below (<code>N0</code>, <code>N0-Stack</code>, and <code>n0_sweep</code>) have <strong>not yet undergone Astra&rsquo;s post-run audit</strong>&mdash;this report publishes the raw laboratory record first to prepare directly for that audit and our next strategic pivot.
+        <strong>Independent Audit Complete:</strong> All three Round 6 artifacts&mdash;Proposal M (<code>M0_ASTRA_AUDIT.md</code>), the Round 6 architecture memo (<code>R6_ASTRA_VERDICT.md</code>), and Proposal N&rsquo;s empirical Zig runs (<code>ASTRA_N0_AUDIT.md</code>)&mdash;have been independently audited by Astra. See <strong>Appendix F</strong> below for the five post-run audit corrections (contact-piercing bug at MCS 723, retraction of the <code>6.75</code>-bit equilibrium derivation, <code>65,536</code>-MCS extended release, the <code>218</code> vs. <code>206</code> prepared split-reader bypass, and the <code>R7.0</code> recommendation).
       </div>
       <div class="appendix-controls">
         <button type="button" class="btn" id="expandAllApp">Expand all appendices</button>
@@ -1657,7 +1658,35 @@ zig build -Doptimize=ReleaseFast
             <div class="dl-name">FINDINGS.md</div>
             <div class="dl-desc">Concise summary scorecard and reusable 3D BFM learnings from Proposal N.</div>
           </a>
+          <a class="dl-card" href="data/ASTRA_N0_AUDIT.md">
+            <div class="dl-name">ASTRA_N0_AUDIT.md</div>
+            <div class="dl-desc">Independent post-run audit: MCS 723 contact piercing, 55.8% Velcro proof, 65k release, 218 vs. 206 split-reader kill, and R7.0 blueprint.</div>
+          </a>
         </div>
+      </div>
+    </details>
+
+    <!-- APPENDIX F: INDEPENDENT POST-RUN AUDIT -->
+    <details class="app-drawer" id="app-f" open>
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix F &middot; Independent Post-Run Audit (ASTRA_N0_AUDIT.md)</span>
+          <span class="app-title">Contact Piercing (MCS 723), 65k-MCS Release Crossover &amp; 218 vs. 206 Split-Reader Bypass</span>
+          <span class="app-sub">All five empirical audit corrections to N0_RESULTS.md plus Astra&rsquo;s Round 7 multi-junction recommendation (R7.0).</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <p>
+          Astra reproduced every printed deterministic number and hash (<code>6aeaf2c3ea3a64d3</code>, <code>f0f22057c6e6b301</code>) from commit <code>e0a2478</code>, upheld <strong>KILL N0 / N0-Stack</strong>, and established five corrections:
+        </p>
+        <ol>
+          <li><strong><code>C03</code> Contact-Piercing Bug (<code>N0.1</code> FAIL):</strong> <code>tryContactToggle</code> omitted piercing checks on <code>P(2,2,1)</code> (4 admissible crossing configs) and <code>P(3,1,0)</code> (2 configs). The first illegal crossed contact occurred at <strong>MCS 723</strong> (<code>350&ndash;734</code> crossing <code>735&ndash;736</code> at <code>(1.5, 15, 19)</code>), with <strong>74</strong> (frozen) and <strong>67</strong> (Stack) accepted crossing contacts across the 8-seed competitive trajectories.</li>
+          <li><strong>Direct Velcro &amp; Stronger-Stack Mobility Audit:</strong> Over <code>120</code> mobility snapshots, <code>55.8%</code> (<code>8,884 / 15,933</code>) of frozen <code>N0</code>&rsquo;s adjacent occupied reader pairs bridged distinct substrate chains (<code>77.3%</code> of snapshots) versus <code>8.9%</code> in <code>N0-Stack</code>. Across 8 crossing-protected seeds, Stack slowdown climbed with binding strength: <code>&minus;4 &rarr; 1.61&times;</code> (<code>1/256</code> stuck), <code>&minus;5 &rarr; 2.07&times;</code> (<code>1/256</code>), <code>&minus;6 &rarr; 2.63&times;</code> (<code>4/256</code>).</li>
+          <li><strong>Retraction of the <code>6.75</code>-Bit Equilibrium Claim (Extended <code>65,536</code>-MCS Release):</strong> Across 24 crossing-protected seeds, extending observation <code>4&times;</code> lifted <code>&minus;5, +9</code> release from <code>4/24</code> (<code>16.7%</code>) at <code>16,384</code> MCS to <code>16/24</code> (<code>66.7%</code>) at <code>65,536</code> MCS, proving a finite-time kinetic crossover rather than an equilibrium phase boundary at <code>log<sub>2</sub>(108) = 6.75</code> bits/bp. <code>&minus;6, +10</code> remained frozen (<code>0/24</code> at <code>65,536</code> MCS, <code>11.92</code> contacts locked), and lowering <code>e<sub>contact_stretch</sub></code> from <code>+4</code> to <code>0</code> at <code>&minus;5, +9</code> dropped release to <code>0/24</code>.</li>
+          <li><strong>Prepared Split-Reader Bypass (<code>218/256</code> vs. <code>206/256</code>):</strong> Across <code>256</code> prepared mobile trials (<code>1,500</code> MCS, <code>exch_shift = 2</code>), Stack <code>L16</code> gave <code>45/256</code> ligations versus <code>42/256</code> for Stack split <code>8+8</code> (<code>1.07&times;</code>) and <code>1/256</code> inert. Adding a <code>+6</code> stretch penalty to <code>A&ndash;F</code> (<code>d&sup2; &gt; 4</code>) lifted Stack <code>L16</code> to <strong><code>218/256</code></strong> versus <code>30/256</code> inert, yet Stack split <code>8+8</code> still reached <strong><code>206/256</code></strong> (<code>1.06&times;</code>) because <code>Z<sub>16,reactant</sub><sup>Stack</sup> = Z<sub>8</sub>&middot;Z<sub>8</sub></code> identically before ligation.</li>
+          <li><strong>Observer &amp; Scale Caveats:</strong> The competitive <code>ALT</code> row mixed <code>ALT&ndash;ALT</code> formation (<code>0.13</code>) with <code>TARGET&ndash;TARGET</code> release (<code>0.88</code>); crossing-protected 8-seed released target counts were too small for ranking (Frozen <code>0</code>, Stack <code>2</code>, Stack split <code>2</code>, Inert <code>3</code>); and <code>N0.6</code> logged <code>0</code> exchanges over <code>400</code> MCS.</li>
+        </ol>
       </div>
     </details>
 
@@ -1792,7 +1821,7 @@ zig build -Doptimize=ReleaseFast
         ctx.font = 'bold 11.5px monospace';
         ctx.fillStyle = '#9cccf0';
         ctx.textAlign = 'left';
-        ctx.fillText('3D BFM MELTING-vs-RELEASE PHASE CLIFF (N0-STACK: n0_sweep ACROSS log2(108) = 6.75 BITS/BP)', 16, 22);
+        ctx.fillText('FINITE-TIME OUTER-ARM TRAPPING CROSSOVER (16,384 MCS SWEEP; AUDITED 65k MCS: 100% -> 66.7% -> 0%)', 16, 22);
 
         // Legend row
         ctx.font = '11px sans-serif';
@@ -1835,11 +1864,11 @@ zig build -Doptimize=ReleaseFast
         // Zone labels
         ctx.font = 'bold 10.5px monospace';
         ctx.fillStyle = '#9cccf0'; ctx.textAlign = 'center';
-        ctx.fillText('MELTED ZONE (< 6.75 b/bp)', (padL + xCliff) / 2, padT + 18);
+        ctx.fillText('FAST RELEASE / LIGHT BINDING', (padL + xCliff) / 2, padT + 18);
         ctx.fillStyle = '#e2786f';
-        ctx.fillText('OUTER-ARM TRAPPED ZONE (> 6.75 b/bp)', (xCliff + padL + pw) / 2, padT + 18);
+        ctx.fillText('KINETIC OUTER-ARM TRAPPING ZONE', (xCliff + padL + pw) / 2, padT + 18);
         ctx.fillStyle = '#f2c063';
-        ctx.fillText('log2(108) = 6.75 bits/bp', xCliff, padT + ph + 38);
+        ctx.fillText('nominal B_108 ref (6.75 b/bp; kinetic crossover)', xCliff, padT + ph + 38);
 
         // X-axis ticks
         CLIFF_PTS.forEach(function (p) {

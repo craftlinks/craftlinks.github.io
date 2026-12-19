@@ -1,8 +1,7 @@
 # Empirical Findings — Proposal N (`Coop-Reader 16`)
 
-**Implementation Status:** `tested` — **Killed at `N0` Pre-Screen (Frozen `N0` fails `N0.2` and `N0.3/N0.4` via non-specific Velcro; `N0-Stack` fixes `N0.2` mobility cleanly but exposes a sharp $\log_2(108) \approx 6.75$ bits/bp duplex melting-vs-outer-arm-trapping cliff)**  
-**Full Report:** [N0_RESULTS.md](N0_RESULTS.md)  
-**Blueprint:** [R6_ASTRA_VERDICT.md](../r6_design/R6_ASTRA_VERDICT.md)
+**Implementation Status:** `tested` — **Killed at `N0` Pre-Screen (Independently audited & upheld in [ASTRA_N0_AUDIT.md](ASTRA_N0_AUDIT.md))**  
+**Full Report:** [N0_RESULTS.md](N0_RESULTS.md) | **Independent Audit:** [ASTRA_N0_AUDIT.md](ASTRA_N0_AUDIT.md) | **Blueprint:** [R6_ASTRA_VERDICT.md](../r6_design/R6_ASTRA_VERDICT.md)
 
 ## Summary Scorecard
 | Gate | Frozen `N0` | `N0-Stack` (`6.0` b/bp) | `N0-Stack` (`7.0 / 8.0` b/bp) |
