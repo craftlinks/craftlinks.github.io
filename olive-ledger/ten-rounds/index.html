@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>The Door That Opened for an Instant · Ten Rounds of Project Olive | CraftLinks</title>
+  <meta name="description" content="How a search for artificial life led to a doorway made of twenty beads. Explore three experiments and step through a fleeting opening in Project Olive's tenth round.">
+  <link rel="canonical" href="https://www.craftlinks.art/olive-ledger/ten-rounds/">
+  <meta property="og:title" content="The door that opened for an instant">
+  <meta property="og:description" content="Ten rounds of Project Olive, told through one molecular doorway.">
+  <meta property="og:image" content="https://www.craftlinks.art/olive-ledger/ten-rounds/membrane.webp">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="../../alabs.svg">
+  <script>
+    try {
+      const t = localStorage.getItem('craftlinks-theme');
+      document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t :
+        matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="story.css">
+  <script defer src="story.js"></script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Breadcrumb">
+  <div class="site-nav-inner">
+    <div class="breadcrumbs">
+      <a href="../../" class="brand"><img src="../../alabs.svg" width="22" height="22" alt="">CraftLinks</a>
+      <span class="sep">/</span><a href="../">Olive Ledger</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#replay" class="jump">Replay ↓</a>
+      <button class="nav-btn" id="theme" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </div>
+</nav>
+<main>
+<article>
+  <header class="cover">
+    <div class="spread">
+      <img src="membrane.webp" width="1600" height="900" fetchpriority="high" alt="A sheet of blue and turquoise molecules surrounds three clusters of orange and cream beads.">
+      <div class="title">
+        <p class="eyebrow">Project Olive &nbsp; / &nbsp; Rounds 01–10</p>
+        <h1>The door that opened for <em>an instant</em></h1>
+        <p>We set out to build a world where life could invent its own machinery. Ten rounds later, we were trying to keep a hole open.</p>
+      </div>
+    </div>
+  </header>
+  <div class="column">
+    <div class="credit"><span>CraftLinks &nbsp;·&nbsp; Artificial Life Lab</span><span>December 2026</span></div>
+    <p class="lead">At step 32,149, a single turquoise bead stood in the way. At 32,150, it moved aside. For one instant we could trace a clear path through the middle of a tiny doorway. By 32,151, an orange bead had slipped into the gap.</p>
+    <p>That’s a small event to get excited about. To explain why we saved all three frames, we have to go back to the question that started Olive.</p>
+
+    <h2>How little can we give a world?</h2>
+    <p>Suppose we write a program in which little creatures eat, grow and have offspring. We could learn quite a bit by watching which traits spread. But we’ve already made some of the hardest decisions for that world. We’ve told it what counts as a creature, where one ends and another begins, and how to make a copy.</p>
+    <p>With Olive, we want to leave those decisions to the matter in the world. We supply building blocks and rules for what happens when two of them meet. Could those rules eventually give rise to something that holds itself together, makes more of itself and passes along changes that later generations can build on?</p>
+    <p>There’s a long way from a handful of particles to <a href="../../open-ended-evolution/">open-ended evolution</a>. We chose a smaller question we could put to a test. <strong>Can a chain of particles do a useful job that the same pieces, loose or in short groups, struggle to do?</strong></p>
+
+    <h2>Why start with a door?</h2>
+    <p>Imagine drawing a line around the very first living thing in this world. What keeps its ingredients from wandering away? A wall would help. Now imagine it has used up an ingredient. How does it get more through the wall?</p>
+    <p>A tiny doorway could solve both problems if it let some molecules through more readily than others. We call the wall a <em>membrane</em> and the doorway a <em>pore</em>. The tricky part is that the wall and the door are made of the very same stuff that’s jostling around outside.</p>
+    <figure class="specimen wide">
+      <img src="sheets.webp" loading="lazy" width="1600" height="900" alt="Two suspended sheets of turquoise and blue beads each hold three orange and cream doorways.">
+      <figcaption><b>Inside the experiment.</b> The starting arrangement. Each orange and cream cluster is a doorway. We placed three in each sheet. The dark space is empty lattice, with decorative lighting in the rendering.</figcaption>
+    </figure>
+    <p>Each ball is a bead in a fictional chemistry. The sticks are bonds. Turquoise heads face out from the sheet, while dark blue tails attract each other in its interior. An orange bead has one pale face that interacts differently from its other sides. Turn it, and its neighbours experience a different surface. The pink bead can also recognise a matching partner.</p>
+    <p>All the beads take up space. They can shuffle and turn, but they can’t overlap or pass their bonds through one another. We never tell a bead that it belongs to a door or that the door ought to stay open.</p>
+
+    <h2>Three ways to ask what matters</h2>
+    <p>We gave our proposed machine a generous head start. In the first two experiments we built the sheet, folded the pieces and left a clear passage down the middle. If the machine couldn’t keep working under those conditions, it would be a lot to ask the same pieces to assemble it by themselves.</p>
+    <section class="experiment">
+      <p class="eyebrow">Experiment 01 &nbsp; / &nbsp; The intact chain</p>
+      <h3>Can the doorway hold its shape?</h3>
+      <p>Take a necklace of twenty beads. Fold it up, down, up and down again to form four uprights around a hole. The cream beads cap the ends of the uprights. Now let go.</p>
+      <p>A step in this world is called a <em>sweep</em>. In one sweep the computer tries enough random moves for each bead to get one chance to hop on average. Some get several chances, others none. It also tries rotations and changes to temporary bonds. A sweep measures opportunities for change, with no fixed conversion to seconds.</p>
+      <figure class="chart">
+        <h4>How many doors still had a straight path?</h4>
+        <p>24 prepared pores across four runs</p>
+        <ol>
+          <li><span>Start</span><i style="--n:24"></i><b>24</b></li>
+          <li><span>Sweep 1</span><i style="--n:7"></i><b>7</b></li>
+          <li><span>Sweep 2</span><i style="--n:3"></i><b>3</b></li>
+          <li><span>Sweep 3</span><i style="--n:1"></i><b>1</b></li>
+          <li><span>Sweep 4</span><i style="--n:0"></i><b>0</b></li>
+        </ol>
+        <figcaption>Round 10 audit, four starting random sequences. Each bar counts openings at the end of that sweep.</figcaption>
+      </figure>
+      <p>Our first explanation was that the sticky middle squeezed shut. The audit found something much simpler. After one sweep, the very centre of <em>every</em> pore was still clear. Yet seventeen had already lost their straight passage.</p>
+      <p>Think of a straw with a finger over one end. The middle can be perfectly hollow. In 22 of 24 pores, the first obstruction was a cream cap moving inward. The move cost exactly zero energy. The sticky middle helped hold the collapsed structure together later.</p>
+    </section>
+    <section class="experiment">
+      <p class="eyebrow">Experiment 02 &nbsp; / &nbsp; The cut chain</p>
+      <h3>What do three bonds buy us?</h3>
+      <p>Keep all twenty beads in exactly the same places. Cut just the three bonds that connect the four uprights. Now we have four short chains, each five beads long. Can you spot the difference?</p>
+      <figure class="compare wide" data-switch>
+        <div class="images">
+          <img src="intact.webp" width="1600" height="900" loading="lazy" alt="The starting pore with three gold links connecting neighbouring uprights.">
+          <img src="cut.webp" width="1600" height="900" loading="lazy" hidden alt="The same pose with the three links removed.">
+        </div>
+        <div class="controls">
+          <div class="buttons" role="group" aria-label="Compare the same twenty beads">
+            <button type="button" aria-pressed="true">Intact</button>
+            <button type="button" aria-pressed="false">Cut</button>
+          </div>
+          <div class="diagram" aria-hidden="true">
+            <svg viewBox="0 0 200 162" fill="none" stroke-linecap="round">
+              <g stroke="#c78945" stroke-width="5"><path d="M25 21v120M75 21v120M125 21v120M175 21v120"/>
+                <path class="links" d="M25 21h50M75 141h50M125 21h50" stroke="#88ecd0"/></g>
+              <g fill="#ff973e" stroke="none">
+                <g id="rod"><circle cx="25" cy="21" r="10" fill="#ffe2aa"/><circle cx="25" cy="51" r="10"/><circle cx="25" cy="81" r="10"/><circle cx="25" cy="111" r="10"/><circle cx="25" cy="141" r="10" fill="#ffe2aa"/></g>
+                <use href="#rod" x="50"/><use href="#rod" x="100"/><use href="#rod" x="150"/><circle cx="25" cy="81" r="10" fill="#ff6c83"/>
+              </g>
+            </svg>
+          </div>
+          <p aria-live="polite"><span>One chain, 19 bonds</span><span hidden>Four chains, 16 bonds</span></p>
+        </div>
+        <figcaption>The drawing unfolds the four sides so you can see the three connecting bonds in green. In the simulation image, the mint line through the centre marks empty space.</figcaption>
+      </figure>
+      <p>Here’s why we keep taking our machines apart. Suppose a long chain helps put two pieces together. It looks like a machine. Then we discover a short section at one end does the entire job. What reason have we found for keeping the rest?</p>
+      <p>That question had caught us out before. In Round 7, four little bridges helped make and release a product more effectively than our elaborate chain. Giving a simple alternative the same material budget is a way of asking where the useful work really happens.</p>
+      <p>In Round 10, all 24 cut doorways had lost their straight passages by sweep five. Both designs closed quickly. The eventual target was ambitious. For the same amount of material, the intact design had to deliver the preferred cargo at least three times as effectively as every simpler competitor. We never got far enough to run that test.</p>
+    </section>
+    <section class="experiment">
+      <p class="eyebrow">Experiment 03 &nbsp; / &nbsp; The mixture</p>
+      <h3>Can the pieces find one another?</h3>
+      <p>This time we scattered pre-made chains and smaller molecules through a box. No sheet. No carefully arranged doorway. Just 984 beads and room to move.</p>
+      <figure class="specimen">
+        <img src="mixture.webp" loading="lazy" width="1600" height="900" alt="Dispersed orange chains, teal and blue short molecules and violet pairs share a three-dimensional box.">
+        <figcaption>One mixture after 700 sweeps. The violet and periwinkle pairs are small molecules we added to the mixture. The long chains were present from the start.</figcaption>
+      </figure>
+      <p>Watch one bead and you might think there’s plenty of activity. Follow the centre of a whole chain and a different picture emerges. It’s possible to spend an afternoon fidgeting in a chair without ever leaving the room.</p>
+      <p>Across eight runs, we tracked 128 long chains. After 16,384 sweeps, <strong>only nine had moved even one bead-width</strong> from where they started, measured by the displacement of their centres. We’d set a minimum of 80%. We got 7%.</p>
+      <p>That left us with two problems at once. The chains barely went anywhere. And yet a single bead at the end of a chain could move just enough to spoil the machine.</p>
+    </section>
+
+    <section id="replay">
+      <p class="eyebrow">After the audit &nbsp; / &nbsp; A longer watch</p>
+      <h2>What if we leave it running?</h2>
+      <p>We stopped the planned transport experiment when the material failed the mobility test. Later, while building a way to watch these worlds, we let one example of each run for 465,536 sweeps. We checked for openings after every sweep. That’s how we caught this one.</p>
+      <figure class="replay wide" data-switch>
+        <div class="images">
+          <img src="before.webp" loading="lazy" width="1600" height="900" alt="A turquoise bead near the lower end obstructs the centre column." hidden>
+          <img src="open.webp" loading="lazy" width="1600" height="900" alt="A mint line traces fifteen free positions through the pore." >
+          <img src="after.webp" loading="lazy" width="1600" height="900" alt="An orange bead has shifted into the passage. The line disappears." hidden>
+        </div>
+        <div class="controls">
+          <div class="eyebrow">Sweep &nbsp; / &nbsp; Pore 02</div>
+          <div class="buttons" role="group" aria-label="Step through the opening">
+            <button type="button" aria-pressed="false">32,149</button>
+            <button type="button" aria-pressed="true">32,150</button>
+            <button type="button" aria-pressed="false">32,151</button>
+          </div>
+          <p aria-live="polite">
+            <span hidden><b>Blocked</b>The turquoise bead near the bottom overlaps the space a passing particle would need.</span>
+            <span><b>Clear for one sweep</b>The turquoise bead has moved one grid unit. The mint line traces fifteen empty positions through the pore.</span>
+            <span hidden><b>Blocked again</b>An orange bead moves inward higher up. The turquoise bead is still out of the way.</span>
+          </p>
+        </div>
+        <figcaption>Three consecutive recorded states. We isolated the chain and the turquoise bead for clarity. All 2,040 beads count in the clearance check.</figcaption>
+      </figure>
+      <p>Picture trying to thread a needle. A photo can tell you the eye is clear. It can’t tell you whether there was time to get the thread through.</p>
+      <p>We found <strong>101 returns of a local path</strong> in the intact run. Every one occurred at the same pore. The longest lasted ten sweeps. Cut chains also had returns, including one that lasted twenty-six sweeps.</p>
+      <p>What we can say is that a passage can reappear. A test particle the size of one bead would fit at each point along the path in that frozen frame. Our intended cargo was a linked pair. We never observed a delivery in this test because we never put that cargo in these sheets.</p>
+      <details>
+        <summary>How we counted openings and where to find the data</summary>
+        <p>Each bead occupies a 2 × 2 × 2 cube of grid cells. For each original group of twenty beads we round its centre to the nearest grid point. A <strong>straight</strong> opening requires one of nine nearby columns to fit a cube at offsets −4, −2, 0, 2 and 4. A <strong>local path</strong> can turn, but must reach farther, from −7 to +7, using single steps along the grid within a 3 × 3 cross-section. Either test can pass alone.</p>
+        <p>A return begins when an individual group passes a test after failing it. The table excludes the initial opening. A group can return many times. These counts come from one random starting sequence per setup, so they cannot settle which design works better. The original grouping can become misleading if cut pieces drift apart.</p>
+        <table>
+          <caption>Later observation, 465,536 sweeps per world</caption>
+          <thead><tr><th>Design</th><th>Test</th><th>Returns</th><th>Longest<br>in sweeps</th></tr></thead>
+          <tbody>
+            <tr><td>Intact</td><td>Straight</td><td>146</td><td>15</td></tr>
+            <tr><td>Intact</td><td>Local path</td><td>101</td><td>10</td></tr>
+            <tr><td>Cut</td><td>Straight</td><td>8</td><td>25</td></tr>
+            <tr><td>Cut</td><td>Local path</td><td>62</td><td>26</td></tr>
+          </tbody>
+        </table>
+        <p>Download the event logs for <a href="data/intact.csv" download>the intact chain</a>, <a href="data/cut.csv" download>the cut chain</a> (both seed 700001) and <a href="data/soup.csv" download>the mixture</a> (seed 800001). The <code>mcs</code> column counts sweeps. Bits 0–5 of the two mask columns correspond to pores 1–6. Count a change from 0 to 1 per bit, ignoring duplicate rows at the same sweep. The mixture has no pore masks in use.</p>
+        <p>The centre of pore 2 stayed at (22, 6, 16) throughout the three frames. At sweep 32,150 we independently checked every position along the central column from z = 9 to 23 against the occupied cells. The recorded state hash was <code>632a5e35624df8ad</code>.</p>
+      </details>
+    </section>
+
+    <h2>Ten rounds, one recurring question</h2>
+    <p>The doorway was our twentieth proposal. Earlier worlds had quite different ingredients. Some used light or vibrations. Some never got beyond a sketch because we spotted a shortcut before we wrote the code.</p>
+    <p>What kept coming back was the gap between seeing an effect and knowing which part of the arrangement caused it.</p>
+    <ol class="rounds">
+      <li><a href="../#round-1">01</a><span><b>What can we take for granted?</b> If the rules just copy a particle’s state to its neighbour, we’ve done part of the work of heredity for it.</span></li>
+      <li><a href="../phonon-matter/">02</a><span><b>Can a chain use a vibration?</b> A pulse helped pieces join and separate. A slight change in aim also helped the pieces join unaided.</span></li>
+      <li><a href="../voxel-fold/">03</a><span><b>Could an enclosure form?</b> A membrane we prepared could persist. Getting loose ingredients to build one proved much harder.</span></li>
+      <li><a href="../photon-loom/">04</a><span><b>How big must a light collector be?</b> An eight-atom cross collected more photon pairs than a thirty-nine-atom box.</span></li>
+      <li><a href="../allosteric-lattice/">05</a><span><b>Does a signal need a long wire?</b> A six-block ring let the trigger reach the switch directly.</span></li>
+      <li><a href="../coop-reader/">06</a><span><b>Can a chain recognise a pattern?</b> The same attraction that helped matching parts find one another could stick whole chains together.</span></li>
+      <li><a href="../multi-junction/">07</a><span><b>Can one tool join several seams?</b> Short, independent bridges beat the longer tool in the prepared test.</span></li>
+      <li><a href="../ts-pocket/">08</a><span><b>Can a fold make a workbench?</b> Nearly all the intended contacts held while the space needed to do the work was almost always closed.</span></li>
+      <li><a href="../membrane-transport/">09</a><span><b>Can a molecule ferry cargo?</b> A promising binding site held cargo at the surface. Simpler carriers rivalled the best long chain.</span></li>
+      <li><a href="../#round-10">10</a><span><b>Can a chain hold open a door?</b> One small movement at the rim was enough to block it.</span></li>
+    </ol>
+
+    <h2>What we get to keep</h2>
+    <p>We can now follow thousands of particles in three dimensions, keep their chains from passing through one another, and replay an encounter down to the last turn of a single bead. We can make three cuts and see exactly how much the connections mattered. And when a doorway closes, we know to look at the ends.</p>
+    <p>We’ve closed this line of membrane experiments. The material moves too little, and the empty space we need is too easily lost. A longer run can reveal rare openings. It can’t give this version of Olive the ability to manufacture new chain backbones or pass on a design. We still supply the chains.</p>
+    <p>There’s something wonderful about the fact that the same ordinary matter can make a wall, a door in the wall and a machine that builds another door. In Olive, we’re still the ones doing the building.</p>
+    <p class="last">What would it take for the world to take that job away from us?</p>
+    <footer><a href="../../open-ended-evolution/">The Uncrossed Threshold</a><a href="../">Explore all 20 proposals →</a></footer>
+  </div>
+</article>
+</main>
+</body>
+</html>

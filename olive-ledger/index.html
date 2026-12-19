@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Project Olive research ledger: nineteen open-ended Artificial Life substrate proposals across Rounds 1–9, plain-English field guide to recurring physics traps, adversarial audits, and Zig MVP simulation reports." />
+  <meta name="description" content="Project Olive research ledger: twenty open-ended Artificial Life substrate proposals across Rounds 1–10, plain-English field guide to recurring physics traps, adversarial audits, and Zig MVP simulation reports." />
   <link rel="icon" type="image/svg+xml" href="../alabs.svg" />
-  <title>The Olive Substrate Ledger — 19 Proposals &amp; Empirical Audits | CraftLinks</title>
+  <title>The Olive Substrate Ledger — 20 Proposals &amp; Empirical Audits | CraftLinks</title>
   <script>
     (function () {
       try {
@@ -20,6 +20,15 @@
     })();
   </script>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    @media (max-width: 640px) {
+      .site-nav { padding-inline: 1rem; }
+      .site-nav-inner { flex-wrap: wrap; gap: .45rem; }
+      .nav-actions { flex-wrap: wrap; }
+      .breadcrumbs { font-size: .77rem; }
+    }
+    :root[data-theme="dark"] .report-cta-btn { color: #14181d; }
+  </style>
 </head>
 <body>
 
@@ -61,12 +70,11 @@
 
 <main class="page">
   <header class="hero">
-    <span class="kicker">Project Olive &middot; Design-by-Elimination Ledger &middot; Rounds 1&ndash;9</span>
+    <span class="kicker">Project Olive &middot; Design-by-Elimination Ledger &middot; Rounds 1&ndash;10</span>
     <h1>The Olive Substrate Ledger</h1>
     <p class="deck">
-      Nineteen candidate Artificial Life worlds designed, stress-tested on paper against hard physical
-      constraints, and systematically tested in minimal Zig simulations with independent audits to see
-      which predictions hold in code.
+      Twenty proposals for artificial worlds across ten rounds. Some fell to a pencil-and-paper
+      counterexample. Others made it into simulations that we could take apart and replay.
     </p>
     <div class="byline">
       <span><strong>CraftLinks / CraftLife</strong> &mdash; Independent Artificial Life Lab</span>
@@ -77,20 +85,30 @@
     </div>
   </header>
 
+  <aside class="empirical-box" style="margin-inline:0" aria-label="Illustrated capstone">
+    <img class="empirical-img" src="ten-rounds/membrane.webp" alt="Three orange molecular doorways embedded in a turquoise membrane" />
+    <div>
+      <div class="empirical-kicker">Start here &middot; Ten rounds in pictures</div>
+      <h2 style="margin:.25rem 0">The door that opened for an instant</h2>
+      <p>How a search for artificial life led to a doorway made of twenty beads. Take it apart and step through a fleeting opening.</p>
+      <a class="report-cta-btn" href="ten-rounds/">Read the capstone &rarr;</a>
+    </div>
+  </aside>
+
   <section class="stats-grid" aria-label="Ledger summary statistics">
     <div class="stat-card">
-      <div class="stat-val accent">19</div>
+      <div class="stat-val accent">20</div>
       <div class="stat-label">Proposals Audited</div>
-      <div class="stat-sub">A&ndash;N + <code>PROPOSAL-G.md</code> + G3 + R7 + R8 + R9</div>
+      <div class="stat-sub">A&ndash;N + <code>PROPOSAL-G.md</code> + G3 + R7 + R8 + R9 + R10</div>
     </div>
     <div class="stat-card">
-      <div class="stat-val crimson">19 / 19</div>
+      <div class="stat-val crimson">20 / 20</div>
       <div class="stat-label">Falsified / On Hold</div>
-      <div class="stat-sub">10 tested in Zig (D, F, H, J, G-Ext, G3, N, R7, R8, R9)</div>
+      <div class="stat-sub">11 tested in Zig (D, F, H, J, G-Ext, G3, N, R7, R8, R9, R10)</div>
     </div>
     <div class="stat-card">
       <div class="stat-val emerald">6.5 / 10</div>
-      <div class="stat-label">Peak Novelty</div>
+      <div class="stat-label">Peak Ledger Novelty (R1–9)</div>
       <div class="stat-sub">Proposals D, H, J, G-Ext, G3, N, R7, R8 &amp; R9</div>
     </div>
     <div class="stat-card">
@@ -106,7 +124,7 @@
     <p>
       Artificial Life draws from polymer physics, thermodynamics, and theoretical biology, so audits
       rapidly accumulate dense vocabulary. Here are the twelve concepts that keep reappearing across
-      all nineteen proposals, defined plainly before you dive in.
+      all twenty proposals, defined plainly before you dive in.
     </p>
 
     <div class="guide-group">
@@ -187,7 +205,7 @@
     </p>
 
     <div class="filter-bar" role="group" aria-label="Filter proposals by round">
-      <button type="button" class="filter-pill active" data-filter="all">All (19)</button>
+      <button type="button" class="filter-pill active" data-filter="all">All (20)</button>
       <button type="button" class="filter-pill" data-filter="r1">Round 1 &middot; A&ndash;C</button>
       <button type="button" class="filter-pill" data-filter="r2">Round 2 &middot; D&ndash;F</button>
       <button type="button" class="filter-pill" data-filter="r3">Round 3 &middot; G&ndash;I</button>
@@ -197,6 +215,7 @@
       <button type="button" class="filter-pill" data-filter="r7">Round 7 &middot; R7</button>
       <button type="button" class="filter-pill" data-filter="r8">Round 8 &middot; R8</button>
       <button type="button" class="filter-pill" data-filter="r9">Round 9 &middot; R9</button>
+      <button type="button" class="filter-pill" data-filter="r10">Round 10 &middot; R10</button>
     </div>
 
     <div class="table-wrap">
@@ -363,6 +382,14 @@
             <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
             <td><span class="badge badge-kill">Killed at R9.0</span><br /><a href="membrane-transport/" class="score-report-link" onclick="event.stopPropagation()">Visual Guide &rarr;</a></td>
             <td>Repaired <code>B<sub>108</sub></code>/<code>C03</code> engine upheld (<code>0</code> drift, <code>0/64</code> <code>L3</code> parasites across all <code>13</code> membrane arms), <strong>yet</strong> isotropic <code>P1</code> relays trapped <code>X</code> on the surface (<code>1/7 = 0.14&times;</code>) and hydrophobic <code>H1</code>-core passes peaked at <code>11/8</code> (<code>1.38&times;</code>) while cheap <code>60&times; L2</code> (<code>9</code>) and <code>Cut 4&times;5</code> (<code>8</code>) matched them&mdash;earning Astra&rsquo;s Conditional Go for Round 10&rsquo;s 6-state amphipathic directed beads.</td>
+          </tr>
+          <tr class="clickable-row" data-round="r10" data-target="prop-r10">
+            <td><strong>R10</strong></td>
+            <td><strong>Oriented polymer pore</strong></td>
+            <td><span class="badge badge-round">R10</span></td>
+            <td class="score-cell">Unrated</td>
+            <td><span class="badge badge-kill">Stopped at preflight</span><br /><a class="score-report-link" href="ten-rounds/" onclick="event.stopPropagation()">Capstone &rarr;</a></td>
+            <td>Only 9 of 128 chains moved a bead-width. All 24 prepared pores lost straight passages by sweep four. A cap moved inward at zero energy cost in 22 first obstructions.</td>
           </tr>
         </tbody>
       </table>
@@ -2294,14 +2321,55 @@
     </article>
   </section>
 
+  <section class="round-section" id="round-10" data-round-section="r10" style="scroll-margin-top:5rem">
+    <h2><span class="sec-tag">ROUND 10</span>The oriented polymer pore</h2>
+    <article class="proposal-card ext-highlight" id="prop-r10">
+      <div class="card-head">
+        <div class="card-title-group"><span class="card-id">R10</span><span class="card-name">One chain, four uprights, one opening</span></div>
+        <div class="card-meta"><span class="badge badge-kill">Stopped at preflight</span></div>
+      </div>
+      <div class="card-plain">
+        <div class="plain-grid">
+          <div class="plain-col">
+            <div class="plain-col-label idea">The idea</div>
+            <p>Give a bead a front face with a different chemistry from its sides. Fold a chain of twenty beads around a passage through a membrane. Could this make a selective doorway that four separate pieces cannot match?</p>
+          </div>
+          <div class="plain-col">
+            <div class="plain-col-label break">Why we stopped</div>
+            <p>Most chains barely travelled. Meanwhile a bead at the rim could block the opening without paying an energy cost. We ended this membrane and cavity programme before testing transport.</p>
+          </div>
+        </div>
+      </div>
+      <div class="empirical-box">
+        <img class="empirical-img" src="ten-rounds/open.webp" alt="A clear path at sweep 32,150" loading="lazy" />
+        <div>
+          <div class="empirical-kicker">After the audit &middot; A longer observation</div>
+          <p>In one run a local path returned at sweep 32,150 and disappeared a sweep later. The same pore accounted for all 101 local path returns across 465,536 sweeps.</p>
+          <a class="report-cta-btn" href="ten-rounds/#replay">Step through the opening &rarr;</a>
+        </div>
+      </div>
+      <details class="audit-drawer">
+        <summary><span>Read the Round 10 preflight and audit findings</span><span class="audit-toggle-hint">Expand &darr;</span></summary>
+        <div class="audit-body">
+          <h3>R10.0 &middot; What changed</h3>
+          <p>We kept the repaired B<sub>108</sub> geometry and crossing guard. A and A1 beads have six possible orientations, one polar face and hydrophobic sides and back. A twist interaction couples adjacent directed beads. The three polar links between uprights transmit no such coupling. Each 32 × 32 × 64 box contains two sheets with 1,920 lipid beads in total and six 20-bead supports.</p>
+          <h3>What the audit established</h3>
+          <ul>
+            <li>In eight dispersed boxes, only 9/128 long chains displaced their centres by two grid units over 16,384 sweeps. The minimum was 80%. The original neighbour replacement test passed at 85.6%. A later observation window gave 42.2%.</li>
+            <li>Across seeds 700001–700004 the straight opening count fell from 24 to 7, 3, 1 and 0. In 22 cases the first obstruction was a polar cap moving inward at zero energy cost. Attractive contacts helped consolidate the collapse.</li>
+            <li>A cut pore in seed 700002 at sweep 16 allowed a stepped path despite failing the straight test. Neither test establishes passage of linked cargo or a sealed membrane.</li>
+            <li>Recomputed potential matched the cached value in the checks. The model lacks a separate thermal exchange ledger. The implementation and replay machinery remain useful.</li>
+          </ul>
+          <p>Sources include the R10.0 preflight, the ASTRA audit (§§3–5, 11) and the separate <a href="ten-rounds/#replay">long-run observation with downloadable event logs</a>.</p>
+        </div>
+      </details>
+    </article>
+  </section>
+
   <!-- ==================== SYNTHESIS ==================== -->
   <section class="round-section" id="synthesis">
-    <h2><span class="sec-tag">SYNTHESIS</span>What Survived &amp; Why We Are Building MVPs Next</h2>
-    <p>
-      Killing thirteen proposals on paper was cheap and extraordinarily educational&mdash;it left us
-      with four reusable engineering primitives and an exact list of predictions we can now test in
-      real Zig code rather than trusting armchair estimates forever.
-    </p>
+    <h2><span class="sec-tag">SYNTHESIS</span>What survived ten rounds</h2>
+    <p>The first four rounds left us with four ideas worth testing. Later rounds added a reusable three-dimensional engine and a simple discipline. When a structure works, cut it apart and see how much of it the task actually needs.</p>
 
     <div class="gems-grid">
       <div class="gem-card">
@@ -2329,27 +2397,19 @@
       <div class="gem-card">
         <h4>4. Mandatory Falsification Harness</h4>
         <p>
-          Every upcoming Zig MVP shares one read-only audit harness: zero-interference replay hashing,
-          unpowered decay ledgers, unique-edge turnover vs. recrossing, and free-feed-only counts.
+          We can compare replay hashes with and without observation, distinguish new contacts from repeated encounters and retest a proposed machine against simpler pieces.
         </p>
       </div>
     </div>
 
     <div class="puzzle-box">
-      <div class="round-banner-kicker">Next Phase &mdash; From Paper Audits to Empirical Zig MVPs</div>
-      <p>
-        Every one of these thirteen proposals now has its own self-contained lab folder inside
-        <code>craftlinks/olive</code> (<code>proposals/&lt;slug&gt;/</code>) with a minimal Zig
-        <code>0.17.1</code> spec, concrete quantitative predictions to verify or falsify, and a shared
-        headless audit harness (promoting promising or GPU-hungry worlds to <code>wgpu-native</code>
-        WGSL compute). As each MVP runs, we will update this ledger with real measurements, visual
-        snapshots, and whatever surprises break our own predictions.
-      </p>
+      <div class="round-banner-kicker">After Round 10</div>
+      <p>We retained the motion engine and closed this branch of membrane experiments. How can matter hold a useful shape while staying mobile enough to build another one? <a href="ten-rounds/">Read the illustrated capstone &rarr;</a></p>
     </div>
   </section>
 
   <footer>
-    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Substrate Ledger (Rounds 1&ndash;9)</span>
+    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Substrate Ledger (Rounds 1&ndash;10)</span>
     <span>
       <a href="../">&larr; Home</a>
       &nbsp;&middot;&nbsp;
