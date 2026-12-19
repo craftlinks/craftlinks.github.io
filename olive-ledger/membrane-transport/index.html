@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Project Olive Round 9 (R9.0) audited report: Mobile Sequence-Selective Transmembrane Transport on H0's strong lipid bilayer — why hydrophilic P1 relays trap X at 0.14x, why hydrophobic H1-core passes peak at 1.38x and are matched by short L2/L5 fragments, Astra's material and observer audit, and Conditional Go for Round 10's six-state amphipathic directed beads." />
+  <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
+  <title>The Isotropic Membrane Wall: Spheres Cannot Line a Selective Pore — Olive Round 9 | CraftLinks</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --nav-bg: #f3efe6;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
+      --canvas-bg: #11161f;
+      --ink: #1d2228;
+      --ink-strong: #14181d;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1d5b8c;
+      --accent-soft: #f0f6fb;
+      --accent-underline: #b8d0e4;
+      --accent-hover: #b83227;
+      --crimson: #b83227;
+      --crimson-soft: #fdf2f1;
+      --emerald: #1f7a4c;
+      --emerald-soft: #eef8f2;
+      --amber: #b36b00;
+      --amber-soft: #fef8eb;
+      --teal: #0f7b72;
+      --teal-soft: #ebf7f6;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --nav-bg: #1a1d21;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --canvas-bg: #0c1017;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-soft: #1b2836;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+        --crimson: #e2786f;
+        --crimson-soft: #2e1d1d;
+        --emerald: #52c184;
+        --emerald-soft: #182b22;
+        --amber: #e2a447;
+        --amber-soft: #2d2416;
+        --teal: #4fd1c5;
+        --teal-soft: #142a29;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --nav-bg: #1a1d21;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --canvas-bg: #0c1017;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-soft: #1b2836;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
+      --crimson: #e2786f;
+      --crimson-soft: #2e1d1d;
+      --emerald: #52c184;
+      --emerald-soft: #182b22;
+      --amber: #e2a447;
+      --amber-soft: #2d2416;
+      --teal: #4fd1c5;
+      --teal-soft: #142a29;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16.5px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .site-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .site-nav-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .breadcrumbs a { color: var(--ink-muted); text-decoration: none; border-bottom: 1px solid transparent; }
+    .breadcrumbs a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+    .breadcrumbs a.brand { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink-strong); font-weight: 700; }
+    .breadcrumbs img { width: 18px; height: 18px; display: block; }
+
+    .nav-right { display: flex; align-items: center; gap: 0.55rem; }
+
+    .nav-jump {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: none;
+      padding: 0.26rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .nav-jump:hover { color: var(--accent); border-color: var(--accent); }
+
+    .theme-toggle {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.28rem 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.6rem 1.5rem 5.5rem;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.05rem, 4.2vw, 2.85rem);
+      line-height: 1.14;
+      color: var(--ink-strong);
+      margin: 0 0 0.85rem;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      max-width: 65ch;
+      margin: 0 0 1.6rem;
+      line-height: 1.62;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.48rem, 2.6vw, 1.8rem);
+      line-height: 1.24;
+      color: var(--ink-strong);
+      margin: 3.4rem 0 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      line-height: 1.32;
+      color: var(--ink-strong);
+      margin: 2rem 0 0.55rem;
+    }
+
+    p { margin: 0 0 1.12rem; max-width: 68ch; }
+    ul, ol { margin: 0 0 1.2rem; padding-left: 1.35rem; max-width: 68ch; }
+    li { margin-bottom: 0.5rem; }
+    strong { color: var(--ink-strong); }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-underline);
+    }
+    a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.08em 0.34em;
+      border-radius: 4px;
+    }
+
+    .two-col-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.3rem 0 1.8rem;
+    }
+
+    @media (max-width: 660px) {
+      .two-col-compare { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+
+    .compare-card.good { border-top: 3px solid var(--emerald); background: var(--emerald-soft); }
+    .compare-card.caution { border-top: 3px solid var(--amber); background: var(--amber-soft); }
+    .compare-card.bad { border-top: 3px solid var(--crimson); background: var(--crimson-soft); }
+
+    .compare-big {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-strong);
+      margin-bottom: 0.3rem;
+    }
+
+    .compare-card.good .compare-big { color: var(--emerald); }
+    .compare-card.caution .compare-big { color: var(--amber); }
+    .compare-card.bad .compare-big { color: var(--crimson); }
+
+    .compare-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-strong);
+      margin-bottom: 0.5rem;
+    }
+
+    .compare-card p, .compare-card ul { font-size: 0.9rem; line-height: 1.58; margin-bottom: 0.45rem; }
+    .compare-card p:last-child, .compare-card ul:last-child { margin-bottom: 0; }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 9px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.5rem 0 1.9rem;
+    }
+    .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.crimson { border-left-color: var(--crimson); background: var(--crimson-soft); }
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-strong);
+      margin-bottom: 0.45rem;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.4rem 0 2.2rem;
+    }
+
+    @media (max-width: 720px) {
+      .verdict-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.05rem 1.1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .verdict-card.keep { border-top: 3px solid var(--emerald); }
+    .verdict-card.drop { border-top: 3px solid var(--crimson); }
+    .verdict-card.next { border-top: 3px solid var(--teal); }
+    .verdict-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.4rem;
+    }
+    .verdict-card.keep .verdict-label { color: var(--emerald); }
+    .verdict-card.drop .verdict-label { color: var(--crimson); }
+    .verdict-card.next .verdict-label { color: var(--teal); }
+    .verdict-card h3 { margin: 0 0 0.45rem; font-size: 1.05rem; }
+    .verdict-card p:last-child { margin-bottom: 0; }
+
+    /* Illustrated Figures */
+    .diagram-figure {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 1.05rem 1.15rem 1rem;
+      margin: 1.65rem 0 2.1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .fig-kicker {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.22rem;
+    }
+
+    .fig-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0 0 0.75rem;
+    }
+
+    .diagram-figure svg { display: block; width: 100%; height: auto; border-radius: 7px; }
+
+    .fig-caption {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Semantic SVG classes */
+    .svg-bg { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1; }
+    .svg-card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.2; }
+    .svg-card-soft-blue { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
+    .svg-card-soft-green { fill: var(--emerald-soft); stroke: var(--emerald); stroke-width: 1.3; }
+    .svg-card-soft-red { fill: var(--crimson-soft); stroke: var(--crimson); stroke-width: 1.3; }
+    .svg-card-soft-amber { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.3; }
+    .svg-card-soft-teal { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.3; }
+    .svg-ink { fill: var(--ink-strong); font-family: var(--sans); }
+    .svg-body { fill: var(--ink); font-family: var(--sans); }
+    .svg-muted { fill: var(--ink-muted); font-family: var(--sans); }
+    .svg-mono { fill: var(--ink-strong); font-family: var(--mono); }
+    .svg-mono-muted { fill: var(--ink-muted); font-family: var(--mono); }
+    .svg-accent-txt { fill: var(--accent); font-family: var(--sans); font-weight: 700; }
+    .svg-green-txt { fill: var(--emerald); font-family: var(--sans); font-weight: 700; }
+    .svg-red-txt { fill: var(--crimson); font-family: var(--sans); font-weight: 700; }
+    .svg-amber-txt { fill: var(--amber); font-family: var(--sans); font-weight: 700; }
+    .svg-teal-txt { fill: var(--teal); font-family: var(--sans); font-weight: 700; }
+    .svg-grid { stroke: var(--border); stroke-width: 1; }
+    .svg-axis { stroke: var(--border-strong); stroke-width: 1.5; }
+    .fill-blue { fill: #2b6ea6; }
+    .fill-sky { fill: #44b2e8; }
+    .fill-green { fill: #2f9e66; }
+    .fill-amber { fill: #e0983a; }
+    .fill-red { fill: #c94038; }
+    .fill-violet { fill: #8f5fd3; }
+    .fill-teal { fill: #138a7e; }
+    .fill-slate { fill: #627082; }
+    .stroke-white { stroke: #ffffff; stroke-width: 1.4; }
+
+    /* Interactive Exhibit */
+    .exhibit {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.15rem 1.2rem 1.25rem;
+      margin: 1.65rem 0 2.15rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .exhibit-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .exhibit-title {
+      font-family: var(--serif);
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0.12rem 0 0.45rem;
+    }
+
+    .exhibit-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0 0 0.9rem;
+      max-width: none;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .ctrl-lbl {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-strong);
+      border-radius: 6px;
+      padding: 0.32rem 0.68rem;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .seg-group .btn { border: none; border-radius: 0; border-right: 1px solid var(--border); }
+    .seg-group .btn:last-child { border-right: none; }
+
+    .explorer-stage {
+      background: var(--canvas-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0.9rem 1rem;
+      color: #e6e2d8;
+    }
+
+    .explorer-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .explorer-note {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 7px;
+      font-size: 0.84rem;
+      line-height: 1.54;
+      color: #d7d3c8;
+    }
+    .explorer-note strong { color: #f7f4ec; }
+
+    .kv-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 680px) {
+      .kv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kv-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.45rem 0.62rem; }
+    .kv-k { font-family: var(--mono); font-size: 0.67rem; text-transform: uppercase; color: var(--ink-muted); }
+    .kv-v { font-family: var(--mono); font-size: 0.84rem; font-weight: 700; color: var(--ink-strong); margin-top: 0.12rem; }
+
+    /* LAYER 2: TECHNICAL APPENDIX DRAWERS */
+    .appendix-divider {
+      margin: 4.5rem 0 1.4rem;
+      padding: 1.35rem 1.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .appendix-divider-kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .appendix-divider h2 {
+      margin: 0 0 0.45rem;
+      padding: 0;
+      border: none;
+      font-size: 1.55rem;
+    }
+
+    .appendix-divider p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      max-width: 72ch;
+    }
+
+    .audit-note-banner {
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 7px;
+      border: 1px solid var(--amber);
+      background: var(--amber-soft);
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.52;
+    }
+
+    .appendix-controls {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .app-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      margin: 0 0 1rem;
+      overflow: hidden;
+    }
+
+    .app-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      transition: background-color 0.15s ease;
+    }
+
+    .app-drawer summary::-webkit-details-marker { display: none; }
+    .app-drawer summary:hover { background: var(--surface-alt); }
+    .app-drawer[open] summary { background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+
+    .app-sum-left { display: flex; flex-direction: column; gap: 0.15rem; }
+    .app-tag { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); }
+    .app-title { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; color: var(--ink-strong); }
+    .app-sub { font-size: 0.83rem; color: var(--ink-muted); }
+
+    .app-toggle {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .app-body {
+      padding: 1.25rem 1.35rem 1.4rem;
+    }
+
+    .app-body > p:first-child { margin-top: 0; }
+    .app-body > :last-child { margin-bottom: 0; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.1rem 0 1.45rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; line-height: 1.45; }
+    th, td { padding: 0.54rem 0.64rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-family: var(--mono); font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+    tr.highlight-row td { background: var(--emerald-soft); font-weight: 600; }
+    tr.warn-row td { background: var(--crimson-soft); }
+    tr.caution-row td { background: var(--amber-soft); }
+
+    .badge { display: inline-block; font-family: var(--mono); font-size: 0.68rem; font-weight: 700; padding: 0.12rem 0.44rem; border-radius: 4px; text-transform: uppercase; }
+    .badge.pass { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald); }
+    .badge.fail { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson); }
+    .badge.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); }
+
+    .repro-pre {
+      background: var(--canvas-bg);
+      color: #e6e2d8;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      margin: 0.9rem 0 1.4rem;
+    }
+
+    .formula-block {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 1.05rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.68;
+      color: var(--ink-strong);
+      margin: 0.85rem 0 1.25rem;
+      overflow-x: auto;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 3.5rem;
+      padding-top: 1.4rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 700px) {
+      main { padding: 1.6rem 1rem 3.5rem; }
+      .nav-jump { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav-inner">
+      <div class="breadcrumbs">
+        <a class="brand" href="../../"><img src="../../alabs.svg" alt="" />CraftLinks</a>
+        <span>/</span>
+        <a href="../">Olive Ledger</a>
+        <span>/</span>
+        <span>Round 9: R9.0 (Selective Transmembrane Transport)</span>
+      </div>
+      <div class="nav-right">
+        <a class="nav-jump" href="#appendix">Technical Appendix &darr;</a>
+        <button type="button" class="theme-toggle" id="themeToggle">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="kicker">Project Olive &middot; Round 9 &middot; Proposal R9.0 &middot; Audited Empirical Report</div>
+    <h1>The Isotropic Membrane Wall: Why Spheres Cannot Line a Selective Pore</h1>
+    <p class="subtitle">
+      Round 9 moved off rigid catalytic cavities onto Project Olive&rsquo;s strongest surviving physical barrier&mdash;<code>H0</code>&rsquo;s mobile lipid bilayer&mdash;to test whether a 20-bead amphiphilic polymer can earn a <code>3&times;</code> sequence-selective transport edge over short fragments. Across three screens, isotropic hydrophilic relays got squeezed out and trapped target cargo at <code>0.14&times;</code>, while hydrophobic-core relays peaked at <code>1.38&times;</code> and were matched by cheap <code>L2</code> and <code>L5</code> pieces&mdash;earning Astra&rsquo;s <strong>Conditional Go</strong> for Round 10&rsquo;s six-state amphipathic directed beads.
+    </p>
+
+    <!-- SECTION 1 -->
+    <h2 id="sec-premise">1. Why Round 9 Pivoted to H0&rsquo;s Bilayer&mdash;and What Screen 1 Revealed</h2>
+    <p>
+      <a href="../ts-pocket/">Round 8 (<code>R8.0a</code>)</a> proved that flexible <code>B<sub>108</sub></code> chains can lock <code>98.9%</code> of their native pseudoknot contacts and still fail to keep an open 3D active cavity alive. Rather than chasing rigid pockets again, Round 9 (<code>R9.0</code>) asked a simpler, membrane-first question: on <a href="../voxel-fold/">Proposal H (<code>H0</code>)</a>&rsquo;s audited mobile strong bilayer (<code>215 P&ndash;H&ndash;H + 111 P&ndash;H</code>, <code>e<sub>hh</sub> = &minus;5</code>, <code>e<sub>hp</sub> = +3</code>, bending stiffness <code>&kappa; = 2</code>, <code>&beta; = 0.5</code>), can a 20-bead amphiphilic polymer shuttle hydrophilic feed <code>X</code> across the wall at least <strong><code>3&times;</code></strong> faster per bead than equal-material shuffled chains, <code>10+10</code> and <code>4&times;5</code> cuts, <code>L5</code> rods, and <code>L2</code> shuttles, while rejecting twin species <code>Y</code> by <code>&ge; 3&times;</code>?
+    </p>
+    <p>
+      The engine itself passed Astra&rsquo;s independent audit cleanly. Both covalent bonds and universal valency-1 recognition contacts (<code>P0 &harr; P1/H1</code> for <code>X</code>, <code>P2 &harr; P3/H3</code> for <code>Y</code>) obey the repaired full-topology <code>C03</code> crossing table&mdash;with <code>0</code> crossing configurations in bond families <code>200</code>, <code>210</code>, <code>211</code>, and <code>300</code>, <code>1</code> in <code>310</code>, <code>2</code> in <code>221</code>, and <code>0</code> swept-edge intersections across all <code>12</code> symmetry-reduced axial-hop geometries&mdash;and zero energy drift across all tests.
+    </p>
+    <p>
+      Our first 14-arm screen (<code>screen</code>, <code>64&sup3;</code> box, <code>8</code> shells &times; <code>20,000</code> MCS, <code>e<sub>rec</sub> = &minus;8</code>) seeded <code>96 X + 96 Y</code> single-bead (<code>L1</code>) hydrophilic monomers outside the shell, <code>16 X + 16 Y</code> internal tracers inside, three neutral <code>L18</code> cargo chains inside, and eight neutral <code>L3</code> parasites outside. Two clear physical realities jumped out immediately:
+    </p>
+    <ul>
+      <li><strong>The bare membrane is already porous to <code>L1</code> monomers, yet completely blocks <code>L3</code> parasites.</strong> Bare vesicles exported <code>78/128</code> <code>X</code> and <code>92/128</code> <code>Y</code>&mdash;a <strong><code>66.4%</code></strong> finite-horizon export fraction (<code>(78+92)/256</code>)&mdash;while logging <strong><code>0/64</code></strong> <code>L3</code> parasite entries across every single one of the 13 membrane arms (versus <code>4/64</code> with no membrane).</li>
+      <li><strong>Tiny lumen volume inverted the concentration gradient.</strong> Because the interior lumen occupies roughly <code>1,121</code> voxels (<code>0.43%</code> of <code>64&sup3;</code>), placing <code>16</code> internal tracers inside created a strong outward drive&mdash;<code>38.8&times;</code> against an idealized uniform exterior, or roughly <code>5.6&times;</code> initially inside the seeded <code>18 &le; r &le; 27</code> exterior band (<code>58,216</code> anchors)&mdash;capping import at just <code>1&ndash;5</code> events per arm while driving heavy outward export.</li>
+    </ul>
+
+    <div class="callout amber">
+      <div class="callout-title">Astra&rsquo;s Post-Run Fixture &amp; Observer Qualifications</div>
+      <p>
+        Astra reproduced every numerical row of all three screens and upheld both the <code>B<sub>108</sub></code> physics engine and the negative engineering verdict, while identifying two experimental defects that must be repaired before reusing this assay. First, prepared arms placed transporter coordinates before packing lipids, displacing <strong><code>123</code> lipid beads</strong> (<code>744</code> lipids + <code>120</code> support = <code>864</code> vs. <code>867</code> bare and <code>867 + 120 = 987</code> dispersed); prepared intact-versus-cut comparisons remain valid because their occupied coordinates match, whereas prepared-versus-bare and prepared-versus-dispersed confound lipid inventory. Second, the dynamic <code>EnclosureMap</code> applied a biased <code>[&minus;1,+2]&sup3;</code> dilation without morphological erosion (versus exact <code>[&minus;1,+1]&sup3;</code> free-anchor exclusion), shrinking initial classified lumen from <code>2,527</code> to <code>1,872</code> voxels (bare) and from <code>2,318</code> to <code>1,616</code> voxels (prepared), while checking <code>SupMem%</code> via radial distance <code>r &le; 18</code> rather than direct bilayer depth. Those defects withdraw the observer PASS certification, yet do not rescue any tested transporter.
+      </p>
+    </div>
+
+    <!-- SECTION 2 -->
+    <h2 id="sec-dilemma">2. The Isotropic-Bead Dilemma: Surface Glue vs. Packed Oil</h2>
+    <p>
+      To escape <code>L1</code>&rsquo;s baseline leakage and inverted loading, we shifted to clean outward downhill screens (<code>4</code> shells &times; <code>20,000</code> MCS, <code>12 X + 12 Y</code> dimers or trimers inside = <code>48</code> total per species, <code>0</code> outside). Moving from single beads to hydrophilic <code>L2</code> dimers (<code>P0&ndash;P0</code> vs. <code>P2&ndash;P2</code>) and <code>L3</code> trimers (<code>P0&ndash;P0&ndash;P0</code> vs. <code>P2&ndash;P2&ndash;P2</code>) cut bare membrane leakage cleanly to <code>6 X / 4 Y</code> on <code>L2</code> and <code>2 X / 2 Y</code> on <code>L3</code>. That exposed the central physical trap of trying to build a transmembrane pore out of isotropic spheres.
+    </p>
+    <p>
+      In biology, a transmembrane channel works because its protein segments are <strong>two-faced</strong>: hydrophobic amino acids face outward to lock into oily lipid tails, while hydrophilic and selective side chains face inward to line a wet central passage. An isotropic <code>B<sub>108</sub></code> bead has only a single scalar polarity across all six faces of its <code>2&times;2&times;2</code> cube. That forced our two candidate architectures onto opposite horns of the same dilemma:
+    </p>
+
+    <div class="two-col-compare">
+      <div class="compare-card bad">
+        <div class="compare-title">Horn A &middot; Hydrophilic P1-Lined Relay (diag)</div>
+        <div class="compare-big">1 X vs. 7 Y (0.14&times;)</div>
+        <p>
+          Every <code>P1</code> bead pays <code>e<sub>hp</sub> = +3</code> repulsion against every neighboring lipid <code>H</code> tail on all sides. Rather than staying buried across the oily core, the hydrophilic strand is driven toward the aqueous interface where it acts as surface glue that sequesters <code>X</code>&mdash;dropping <code>L2</code> export to <code>1/48</code> (versus <code>7</code> for unbinding <code>Y</code> and <code>6</code> for bare membrane), while shell integrity on <code>L3</code> falls to <code>1&ndash;2/4</code>.
+        </p>
+      </div>
+      <div class="compare-card caution">
+        <div class="compare-title">Horn B &middot; Hydrophobic H1-Core Pass (hcore)</div>
+        <div class="compare-big">11 vs. 9 (1.22&times; max)</div>
+        <p>
+          Moving recognition onto hydrophobic <code>H1</code> beads flanked by <code>P</code> caps keeps the passes anchored inside the oily core, yet isotropic <code>H1</code> attracts lipid <code>H</code> tails (<code>e<sub>hh</sub> = &minus;5</code>) on <em>every</em> side. Lipids pack solidly around each strand with no open aqueous channel&mdash;so at peak <code>e<sub>rec</sub> = &minus;10</code>, intact <code>L20</code> (<code>11 X / 8 Y</code>, <code>1.38&times;</code>) is nearly matched by <code>60&times; L2 P&ndash;H1</code> (<code>9</code>), <code>Cut 4&times;5</code> (<code>8</code>), and <code>24&times; L5</code> (<code>7</code>).
+        </p>
+      </div>
+    </div>
+
+    <figure class="diagram-figure" id="fig-r9-dilemma">
+      <div class="fig-kicker">Figure 1 &middot; The Isotropic-Bead Membrane Dilemma in B<sub>108</sub></div>
+      <div class="fig-title">Why Scalar Spheres Either Eject onto the Surface as Glue (0.14&times;) or Pack Solid with Lipids (1.22&times;)</div>
+      <svg viewBox="0 0 820 356" role="img" aria-label="Side-by-side schematic of the isotropic-bead membrane dilemma: Panel A shows hydrophilic P1 relays experiencing +3 H-P repulsion on all sides, squeezing out onto the aqueous surface where they sequester X (ExpX=1 vs ExpY=7, 0.14x); Panel B shows hydrophobic H1-core passes (P-H1_3-P) remaining embedded via -5 H-H attraction on all sides, which packs solid with lipid H tails so no open channel forms and short L2/L5 fragments (8-9) match L20 (11)">
+        <!-- PANEL A: HYDROPHILIC P1 RELAY -->
+        <rect x="6" y="6" width="398" height="344" rx="9" class="svg-bg" />
+        <text x="18" y="25" class="svg-red-txt" font-size="10.4">A. HYDROPHILIC P1 RELAY: EJECTED AS SURFACE GLUE</text>
+        <text x="18" y="39" class="svg-muted" font-size="8.6">Isotropic P1 pays e_hp = +3 on every face facing lipid H tails</text>
+
+        <rect x="18" y="50" width="374" height="202" rx="7" class="svg-card" />
+        <text x="28" y="67" class="svg-accent-txt" font-size="8.2">AQUEOUS LUMEN (12 X + 12 Y dimers seeded)</text>
+        <text x="28" y="242" class="svg-muted" font-size="8.2">EXTERIOR WATER</text>
+
+        <!-- Bilayer core -->
+        <rect x="24" y="122" width="362" height="72" rx="5" fill="#e0983a" fill-opacity="0.16" stroke="#e0983a" stroke-width="1.2" />
+        <text x="378" y="161" text-anchor="end" class="svg-amber-txt" font-size="8.2">Oily H Core</text>
+        <text x="378" y="173" text-anchor="end" class="svg-muted" font-size="7.5">e_hh = &minus;5, e_hp = +3</text>
+
+        <!-- Lipid columns across continuous bilayer -->
+        <g stroke="#e0983a" stroke-width="1.9" opacity="0.82">
+          <line x1="46" y1="126" x2="46" y2="152" /><line x1="68" y1="126" x2="68" y2="152" /><line x1="90" y1="126" x2="90" y2="152" />
+          <line x1="112" y1="126" x2="112" y2="152" /><line x1="134" y1="126" x2="134" y2="152" /><line x1="156" y1="126" x2="156" y2="152" />
+          <line x1="178" y1="126" x2="178" y2="152" /><line x1="200" y1="126" x2="200" y2="152" /><line x1="222" y1="126" x2="222" y2="152" />
+          <line x1="244" y1="126" x2="244" y2="152" /><line x1="266" y1="126" x2="266" y2="152" /><line x1="288" y1="126" x2="288" y2="152" />
+          <line x1="310" y1="126" x2="310" y2="152" />
+          <line x1="46" y1="190" x2="46" y2="164" /><line x1="68" y1="190" x2="68" y2="164" /><line x1="90" y1="190" x2="90" y2="164" />
+          <line x1="112" y1="190" x2="112" y2="164" /><line x1="134" y1="190" x2="134" y2="164" /><line x1="156" y1="190" x2="156" y2="164" />
+          <line x1="178" y1="190" x2="178" y2="164" /><line x1="200" y1="190" x2="200" y2="164" /><line x1="222" y1="190" x2="222" y2="164" />
+          <line x1="244" y1="190" x2="244" y2="164" /><line x1="266" y1="190" x2="266" y2="164" /><line x1="288" y1="190" x2="288" y2="164" />
+          <line x1="310" y1="190" x2="310" y2="164" />
+        </g>
+        <g class="fill-blue">
+          <circle cx="46" cy="124" r="4.5" /><circle cx="68" cy="124" r="4.5" /><circle cx="90" cy="124" r="4.5" />
+          <circle cx="112" cy="124" r="4.5" /><circle cx="134" cy="124" r="4.5" /><circle cx="156" cy="124" r="4.5" />
+          <circle cx="178" cy="124" r="4.5" /><circle cx="200" cy="124" r="4.5" /><circle cx="222" cy="124" r="4.5" />
+          <circle cx="244" cy="124" r="4.5" /><circle cx="266" cy="124" r="4.5" /><circle cx="288" cy="124" r="4.5" /><circle cx="310" cy="124" r="4.5" />
+          <circle cx="46" cy="192" r="4.5" /><circle cx="68" cy="192" r="4.5" /><circle cx="90" cy="192" r="4.5" />
+          <circle cx="112" cy="192" r="4.5" /><circle cx="134" cy="192" r="4.5" /><circle cx="156" cy="192" r="4.5" />
+          <circle cx="178" cy="192" r="4.5" /><circle cx="200" cy="192" r="4.5" /><circle cx="222" cy="192" r="4.5" />
+          <circle cx="244" cy="192" r="4.5" /><circle cx="266" cy="192" r="4.5" /><circle cx="288" cy="192" r="4.5" /><circle cx="310" cy="192" r="4.5" />
+        </g>
+
+        <!-- Upward expulsion arrows from H core -->
+        <g stroke="#c94038" stroke-width="1.6" stroke-dasharray="3 2">
+          <line x1="154" y1="146" x2="154" y2="112" />
+          <line x1="204" y1="146" x2="204" y2="112" />
+        </g>
+        <polygon points="154,108 150,115 158,115" fill="#c94038" />
+        <polygon points="204,108 200,115 208,115" fill="#c94038" />
+        <text x="179" y="139" text-anchor="middle" class="svg-red-txt" font-size="7.6">+3 H&ndash;P ejects P1</text>
+
+        <!-- P1 chain popped out onto aqueous surface -->
+        <polyline points="116,136 130,104 154,96 179,94 204,96 228,104 242,136" fill="none" stroke="#138a7e" stroke-width="3" />
+        <g font-family="monospace" font-size="7.2" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <circle cx="116" cy="136" r="7.2" class="fill-amber stroke-white" /><text x="116" y="138.5">H</text>
+          <circle cx="130" cy="104" r="7.5" class="fill-teal stroke-white" /><text x="130" y="106.5">P1</text>
+          <circle cx="154" cy="96" r="7.5" class="fill-teal stroke-white" /><text x="154" y="98.5">P1</text>
+          <circle cx="179" cy="94" r="7.5" class="fill-teal stroke-white" /><text x="179" y="96.5">P1</text>
+          <circle cx="204" cy="96" r="7.5" class="fill-teal stroke-white" /><text x="204" y="98.5">P1</text>
+          <circle cx="228" cy="104" r="7.5" class="fill-teal stroke-white" /><text x="228" y="106.5">P1</text>
+          <circle cx="242" cy="136" r="7.2" class="fill-amber stroke-white" /><text x="242" y="138.5">H</text>
+        </g>
+
+        <!-- Sequestered X dimers stuck on surface P1 -->
+        <line x1="154" y1="88" x2="154" y2="78" stroke="#c94038" stroke-width="2" stroke-dasharray="2 2" />
+        <line x1="204" y1="88" x2="204" y2="78" stroke="#c94038" stroke-width="2" stroke-dasharray="2 2" />
+        <circle cx="148" cy="76" r="6.8" class="fill-green stroke-white" />
+        <circle cx="160" cy="76" r="6.8" class="fill-green stroke-white" />
+        <text x="154" y="78.5" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="6.8" font-weight="700">X</text>
+        <circle cx="198" cy="76" r="6.8" class="fill-green stroke-white" />
+        <circle cx="210" cy="76" r="6.8" class="fill-green stroke-white" />
+        <text x="204" y="78.5" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="6.8" font-weight="700">X</text>
+        <text x="266" y="79" class="svg-red-txt" font-size="7.8">X trapped on surface</text>
+
+        <!-- Unbound Y leaking past -->
+        <path d="M 332 82 C 336 122, 336 176, 332 222" fill="none" stroke="#c94038" stroke-width="1.8" stroke-dasharray="4 3" />
+        <polygon points="332,226 328,218 336,218" fill="#c94038" />
+        <circle cx="332" cy="233" r="6.5" class="fill-red stroke-white" />
+        <text x="332" y="235.5" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="6.8" font-weight="700">Y</text>
+        <text x="344" y="236" class="svg-muted" font-size="7.4">Y leaks (7)</text>
+
+        <!-- Summary callout A -->
+        <rect x="18" y="261" width="374" height="79" rx="7" class="svg-card-soft-red" />
+        <text x="28" y="278" class="svg-red-txt" font-size="9">DIAGNOSTIC OUTCOME (L2 &amp; L3 DOWNHILL, e_rec = &minus;8)</text>
+        <text x="28" y="295" class="svg-body" font-size="8.3">&bull; L2 T_X (P1-relay): <tspan font-weight="700">ExpX = 1 vs. ExpY = 7 (0.14&times;)</tspan> &middot; Shuffled: 2 vs. 11 (0.18&times;)</text>
+        <text x="28" y="310" class="svg-body" font-size="8.3">&bull; L3 T_X: ExpX = 3 vs. ExpY = 8 (0.38&times;), intact shells drop to <tspan font-weight="700">1&ndash;2 / 4</tspan></text>
+        <text x="28" y="326" class="svg-muted" font-size="7.9">Surface glue explanation is physically consistent (direct depth metric was not logged).</text>
+
+        <!-- PANEL B: HYDROPHOBIC H1-CORE RELAY -->
+        <rect x="416" y="6" width="398" height="344" rx="9" class="svg-bg" />
+        <text x="428" y="25" class="svg-amber-txt" font-size="10.4">B. HYDROPHOBIC H1-CORE: EMBEDDED, YET PACKED SOLID</text>
+        <text x="428" y="39" class="svg-muted" font-size="8.6">Isotropic H1 attracts lipid H tails (e_hh = &minus;5) on every face</text>
+
+        <rect x="428" y="50" width="374" height="202" rx="7" class="svg-card" />
+        <text x="438" y="67" class="svg-accent-txt" font-size="8.2">AQUEOUS LUMEN (12 X + 12 Y dimers seeded)</text>
+        <text x="438" y="242" class="svg-muted" font-size="8.2">EXTERIOR WATER</text>
+
+        <!-- Bilayer core -->
+        <rect x="434" y="108" width="362" height="86" rx="5" fill="#e0983a" fill-opacity="0.16" stroke="#e0983a" stroke-width="1.2" />
+
+        <!-- Lipids packed tightly around AND between H1 passes -->
+        <g stroke="#e0983a" stroke-width="1.9" opacity="0.82">
+          <line x1="454" y1="112" x2="454" y2="144" /><line x1="476" y1="112" x2="476" y2="144" /><line x1="498" y1="112" x2="498" y2="144" />
+          <line x1="594" y1="112" x2="594" y2="144" /><line x1="612" y1="112" x2="612" y2="144" />
+          <line x1="696" y1="112" x2="696" y2="144" /><line x1="718" y1="112" x2="718" y2="144" /><line x1="740" y1="112" x2="740" y2="144" />
+          <line x1="454" y1="190" x2="454" y2="158" /><line x1="476" y1="190" x2="476" y2="158" /><line x1="498" y1="190" x2="498" y2="158" />
+          <line x1="594" y1="190" x2="594" y2="158" /><line x1="612" y1="190" x2="612" y2="158" />
+          <line x1="696" y1="190" x2="696" y2="158" /><line x1="718" y1="190" x2="718" y2="158" /><line x1="740" y1="190" x2="740" y2="158" />
+        </g>
+        <g class="fill-blue">
+          <circle cx="454" cy="110" r="4.5" /><circle cx="476" cy="110" r="4.5" /><circle cx="498" cy="110" r="4.5" />
+          <circle cx="594" cy="110" r="4.5" /><circle cx="612" cy="110" r="4.5" />
+          <circle cx="696" cy="110" r="4.5" /><circle cx="718" cy="110" r="4.5" /><circle cx="740" cy="110" r="4.5" />
+          <circle cx="454" cy="192" r="4.5" /><circle cx="476" cy="192" r="4.5" /><circle cx="498" cy="192" r="4.5" />
+          <circle cx="594" cy="192" r="4.5" /><circle cx="612" cy="192" r="4.5" />
+          <circle cx="696" cy="192" r="4.5" /><circle cx="718" cy="192" r="4.5" /><circle cx="740" cy="192" r="4.5" />
+        </g>
+
+        <!-- Embedded P-H1_3-P passes (left pass and right pass with lipids packed in between) -->
+        <polyline points="536,104 536,128 536,151 536,174 536,198 564,198 564,174 564,151 564,128 564,104" fill="none" stroke="#138a7e" stroke-width="2.6" />
+        <polyline points="642,104 642,128 642,151 642,174 642,198 668,198 668,174 668,151 668,128 668,104" fill="none" stroke="#627082" stroke-width="2.6" />
+        <g font-family="monospace" font-size="6.8" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <circle cx="536" cy="104" r="6.8" class="fill-sky stroke-white" /><text x="536" y="106.3">P</text>
+          <circle cx="536" cy="128" r="7.4" class="fill-teal stroke-white" /><text x="536" y="130.3">H1</text>
+          <circle cx="536" cy="151" r="7.4" class="fill-teal stroke-white" /><text x="536" y="153.3">H1</text>
+          <circle cx="536" cy="174" r="7.4" class="fill-teal stroke-white" /><text x="536" y="176.3">H1</text>
+          <circle cx="536" cy="198" r="6.8" class="fill-sky stroke-white" /><text x="536" y="200.3">P</text>
+
+          <circle cx="564" cy="104" r="6.8" class="fill-sky stroke-white" /><text x="564" y="106.3">P</text>
+          <circle cx="564" cy="128" r="7.4" class="fill-teal stroke-white" /><text x="564" y="130.3">H1</text>
+          <circle cx="564" cy="151" r="7.4" class="fill-teal stroke-white" /><text x="564" y="153.3">H1</text>
+          <circle cx="564" cy="174" r="7.4" class="fill-teal stroke-white" /><text x="564" y="176.3">H1</text>
+          <circle cx="564" cy="198" r="6.8" class="fill-sky stroke-white" /><text x="564" y="200.3">P</text>
+
+          <circle cx="642" cy="104" r="6.8" class="fill-sky stroke-white" /><text x="642" y="106.3">P</text>
+          <circle cx="642" cy="128" r="6.8" class="fill-amber stroke-white" /><text x="642" y="130.3">H</text>
+          <circle cx="642" cy="151" r="6.8" class="fill-amber stroke-white" /><text x="642" y="153.3">H</text>
+          <circle cx="642" cy="174" r="6.8" class="fill-amber stroke-white" /><text x="642" y="176.3">H</text>
+          <circle cx="642" cy="198" r="6.8" class="fill-sky stroke-white" /><text x="642" y="200.3">P</text>
+
+          <circle cx="668" cy="104" r="6.8" class="fill-sky stroke-white" /><text x="668" y="106.3">P</text>
+          <circle cx="668" cy="128" r="6.8" class="fill-amber stroke-white" /><text x="668" y="130.3">H</text>
+          <circle cx="668" cy="151" r="6.8" class="fill-amber stroke-white" /><text x="668" y="153.3">H</text>
+          <circle cx="668" cy="174" r="6.8" class="fill-amber stroke-white" /><text x="668" y="176.3">H</text>
+          <circle cx="668" cy="198" r="6.8" class="fill-sky stroke-white" /><text x="668" y="200.3">P</text>
+        </g>
+
+        <!-- Highlight: Lipids fill center -->
+        <rect x="580" y="136" width="46" height="30" rx="4" fill="#11161f" fill-opacity="0.82" stroke="#e0983a" stroke-width="1" />
+        <text x="603" y="149" text-anchor="middle" fill="#e2a447" font-family="sans-serif" font-size="7.2" font-weight="700">NO PORE</text>
+        <text x="603" y="160" text-anchor="middle" fill="#e6e2d8" font-family="monospace" font-size="6.8">H packs in</text>
+
+        <!-- Slow hopping X -->
+        <circle cx="550" cy="83" r="6.5" class="fill-green stroke-white" />
+        <text x="550" y="85.5" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="7" font-weight="700">X</text>
+        <text x="676" y="84" class="svg-amber-txt" font-size="7.6">Short L2/L5 act identically</text>
+        <path d="M 550 91 C 546 130, 554 170, 550 218" fill="none" stroke="#2f9e66" stroke-width="1.8" stroke-dasharray="3 2" />
+        <polygon points="550,223 546,215 554,215" fill="#2f9e66" />
+
+        <!-- Summary callout B -->
+        <rect x="428" y="261" width="374" height="79" rx="7" class="svg-card-soft-amber" />
+        <text x="438" y="278" class="svg-amber-txt" font-size="9">H1-CORE PEAK AT e_rec = &minus;10 (L2 DOWNHILL, 4 SHELLS)</text>
+        <text x="438" y="295" class="svg-body" font-size="8.3">&bull; H1-core L20: <tspan font-weight="700">11 X / 8 Y (1.38&times;)</tspan> &middot; H3 mutant: 9 X / 12 Y (0.75&times;)</text>
+        <text x="438" y="310" class="svg-body" font-size="8.3">&bull; Short rivals match it: <tspan font-weight="700">60&times; L2 = 9</tspan>, <tspan font-weight="700">Cut 4&times;5 = 8</tspan>, <tspan font-weight="700">24&times; L5 = 7</tspan></text>
+        <text x="438" y="326" class="svg-muted" font-size="7.9">Implemented H-core L20 carries 6 H1 + 6 H + 8 P (2 of 4 passes selective).</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 1:</strong> Two faces of the isotropic-bead membrane dilemma on <code>H0</code>&rsquo;s bilayer (<code>R90_RESULTS.md</code> &sect;3&ndash;4; <code>ASTRA_R90_AUDIT.md</code> &sect;2.2&ndash;2.3). Left: hydrophilic <code>P1</code> beads repel lipid tails isotropically (<code>+3</code>), squeezing out to trap <code>X</code> at the surface (<code>0.14&times;</code>). Right: hydrophobic <code>H1</code> beads stay embedded (<code>&minus;5</code>), yet lipid tails pack solidly around every face&mdash;preventing an open channel and leaving intact <code>L20</code> (<code>11</code>) within <code>1.22&ndash;1.57&times;</code> of cheap <code>L2</code>/<code>L5</code> fragments.
+      </div>
+    </figure>
+
+    <!-- SECTION 3 -->
+    <h2 id="sec-hcore">3. The H1-Core Binding Sweep &amp; Direct Dissociation Ceiling</h2>
+    <p>
+      To test whether stronger recognition could pull hydrophilic <code>X</code> dimers across the hydrophobic core without turning the membrane into glue, we swept the tight recognition energy across <code>e<sub>rec</sub> &isin; {&minus;8, &minus;10, &minus;12}</code> at <code>&beta; = 0.5</code> (<code>4</code> shells &times; <code>20,000</code> MCS per arm, <code>48</code> internal <code>X</code> and <code>48</code> internal <code>Y</code> dimers per arm).
+    </p>
+    <p>
+      At <strong><code>e<sub>rec</sub> = &minus;8</code></strong>, binding was too weak to overcome the <code>H&ndash;P</code> barrier: <code>H1-core L20</code> exported just <code>5 X / 7 Y</code> (<code>0.71&times;</code>), trailing <code>Bare</code> (<code>8/7</code>), <code>Cut 4&times;5</code> (<code>7/3</code>), and <code>24&times; L5</code> (<code>8/8</code>). At <strong><code>e<sub>rec</sub> = &minus;10</code></strong>, <code>H1-core L20</code> hit its highest output at <strong><code>11 X / 8 Y</code> (<code>1.38&times;</code>)</strong>, and swapping its six <code>H1</code> beads to <code>H3</code> (<code>T<sub>Y</sub></code>) flipped preference weakly in the expected direction to <strong><code>9 X / 12 Y</code> (<code>0.75&times;</code>, or <code>1.33&times;</code> <code>Y/X</code>)</strong>. Even at this cherry-picked peak, however, every equal-material short competitor stayed right behind intact <code>L20</code>: <code>60&times; L2 P&ndash;H1</code> exported <code>9 X</code> (<code>1.22&times;</code> ratio), <code>Cut 4&times;5</code> exported <code>8 X</code> (<code>1.38&times;</code>), <code>24&times; L5</code> exported <code>7 X</code> (<code>1.57&times;</code>), and <code>Bare</code> exported <code>5 X</code> (<code>2.20&times;</code>)&mdash;missing the frozen <code>&ge; 3&times;</code> leverage and <code>&ge; 3&times;</code> selectivity gates by more than a factor of two, with <code>Cargo18</code> retention at <code>8/12</code> (<code>66.7%</code> vs. <code>&ge; 90%</code>).
+    </p>
+    <p>
+      Pushing binding deeper to <strong><code>e<sub>rec</sub> = &minus;12</code></strong> dropped <code>H1-core L20</code> back down to <code>6 X / 5 Y</code> (<code>1.20&times;</code>, virtually tied with <code>Bare = 5/6</code>), while collapsing <code>60&times; L2 P&ndash;H1</code> to <code>2 X / 12 Y</code> (<code>0.17&times;</code>) and <code>Shuffled L20</code> to <code>0 X / 3 Y</code>. Astra&rsquo;s audit supplied the exact kinetic reason: in the uniform <code>108</code>-vector recognition kernel, any tight contact receives roughly <code>2/108</code> direct unbinding proposals per sweep. Conditional on staying at <code>d&sup2; = 4</code>, its direct-dissociation waiting time scales as:
+    </p>
+    <div class="formula-block">&tau;_direct &approx; 54 &middot; exp(&beta; |e_rec|)   at &beta; = 0.5:
+  e_rec = &minus;8  &rArr;  54 &middot; e^4  &approx;   2,948 MCS   (15% of the 20,000-MCS horizon)
+  e_rec = &minus;10 &rArr;  54 &middot; e^5  &approx;   8,014 MCS   (40% of the 20,000-MCS horizon)
+  e_rec = &minus;12 &rArr;  54 &middot; e^6  &approx;  21,785 MCS   (109% &mdash; exceeds the entire run!)</div>
+    <p>
+      As Astra carefully noted, contact stretching (<code>+4</code> energy at <code>d&sup2; &gt; 4</code>) still provides secondary release paths, and because the three energies ran separate trajectories without direct contact-lifetime logging, a strict Sabatier optimum is plausible rather than formally proven. What <em>is</em> decisive is that across all three binding depths, intact <code>L20</code> never opens a real margin over cheap fragments.
+    </p>
+
+    <figure class="diagram-figure" id="fig-r9-hcore">
+      <div class="fig-kicker">Figure 2 &middot; R9.0-HCore Competition Sweep &amp; Direct Dissociation Timescale</div>
+      <div class="fig-title">At Peak e<sub>rec</sub> = &minus;10, Short Fragments Match L20 (7&ndash;9 vs. 11); by &minus;12, Unbinding Exceeds the 20,000-MCS Run</div>
+      <svg viewBox="0 0 820 388" role="img" aria-label="Two-panel data chart of the R9.0-HCore experiment: Left panel shows grouped ExpX versus ExpY export counts across e_rec = -8, -10, and -12 for Bare, H1-core L20, H3-core L20, Shuffled L20, Cut 4x5, 24x L5, and 60x L2 P-H1, highlighting L20's peak of 11 X versus 8-9 for Cut 4x5 and 60x L2; Right panel plots Astra's exact direct-dissociation waiting time curve 54*exp(0.5*|e_rec|) rising from 2,948 MCS at -8 to 8,014 MCS at -10 and 21,785 MCS at -12 past the 20,000-MCS experiment horizon">
+        <!-- LEFT PANEL: GROUPED BARS AT -10 + MINI SWEEP -->
+        <rect x="6" y="6" width="526" height="376" rx="9" class="svg-bg" />
+        <text x="18" y="25" class="svg-accent-txt" font-size="10.4">A. R9.0-HCORE DOWNHILL EXPORT (ExpX vs. ExpY, 4 SHELLS &times; 20k MCS)</text>
+        <text x="18" y="39" class="svg-muted" font-size="8.5">Peak regime e_rec = &minus;10 (bars) with &minus;8 and &minus;12 ExpX/ExpY readouts on right</text>
+
+        <!-- Legend -->
+        <rect x="296" y="48" width="10" height="9" rx="2" class="fill-green" />
+        <text x="310" y="56" class="svg-body" font-size="8.2">ExpX (target)</text>
+        <rect x="380" y="48" width="10" height="9" rx="2" class="fill-red" />
+        <text x="394" y="56" class="svg-body" font-size="8.2">ExpY (control)</text>
+        <text x="476" y="56" text-anchor="middle" class="svg-mono-muted" font-size="7.4">&minus;8 | &minus;12</text>
+
+        <!-- Chart card -->
+        <rect x="18" y="62" width="502" height="248" rx="7" class="svg-card" />
+
+        <!-- Grid lines for 0..18 scale (x=140 to x=410, 15px per event) -->
+        <g class="svg-grid">
+          <line x1="140" y1="74" x2="140" y2="294" />
+          <line x1="215" y1="74" x2="215" y2="294" stroke-dasharray="2 3" />
+          <line x1="290" y1="74" x2="290" y2="294" stroke-dasharray="2 3" />
+          <line x1="365" y1="74" x2="365" y2="294" stroke-dasharray="2 3" />
+        </g>
+        <g class="svg-mono-muted" font-size="7.6" text-anchor="middle">
+          <text x="140" y="305">0</text>
+          <text x="215" y="305">5</text>
+          <text x="290" y="305">10</text>
+          <text x="365" y="305">15</text>
+        </g>
+
+        <!-- Row 1: Bare (5 / 3) | -8: 8/7 | -12: 5/6 -->
+        <text x="132" y="90" text-anchor="end" class="svg-ink" font-size="8.5" font-weight="600">Bare membrane</text>
+        <rect x="140" y="78" width="75" height="9" rx="2" class="fill-green" /><text x="219" y="86" class="svg-mono" font-size="7.5">5</text>
+        <rect x="140" y="89" width="45" height="9" rx="2" class="fill-red" /><text x="189" y="97" class="svg-mono-muted" font-size="7.5">3</text>
+        <text x="476" y="91" text-anchor="middle" class="svg-mono-muted" font-size="7.4">8/7 | 5/6</text>
+
+        <!-- Row 2: H1-core L20 (11 / 8) | -8: 5/7 | -12: 6/5 -->
+        <rect x="22" y="106" width="494" height="29" rx="4" fill="#2f9e66" fill-opacity="0.10" />
+        <text x="132" y="121" text-anchor="end" class="svg-green-txt" font-size="8.6">H1-core L20 (T_X)</text>
+        <rect x="140" y="110" width="165" height="9.5" rx="2" class="fill-green" /><text x="309" y="118.5" class="svg-green-txt" font-size="8">11 (1.38&times;)</text>
+        <rect x="140" y="121" width="120" height="9" rx="2" class="fill-red" /><text x="264" y="129" class="svg-mono-muted" font-size="7.5">8</text>
+        <text x="476" y="123" text-anchor="middle" class="svg-mono" font-size="7.4">5/7 | 6/5</text>
+
+        <!-- Row 3: H3-core L20 (9 / 12) | -8: 6/5 | -12: 7/9 -->
+        <text x="132" y="153" text-anchor="end" class="svg-ink" font-size="8.5" font-weight="600">H3-core L20 (T_Y)</text>
+        <rect x="140" y="142" width="135" height="9" rx="2" class="fill-green" /><text x="279" y="150" class="svg-mono" font-size="7.5">9</text>
+        <rect x="140" y="153" width="180" height="9" rx="2" class="fill-red" /><text x="324" y="161" class="svg-red-txt" font-size="7.6">12 (0.75&times;)</text>
+        <text x="476" y="155" text-anchor="middle" class="svg-mono-muted" font-size="7.4">6/5 | 7/9</text>
+
+        <!-- Row 4: Shuffled L20 (3 / 7) | -8: 7/9 | -12: 0/3 -->
+        <text x="132" y="185" text-anchor="end" class="svg-ink" font-size="8.5">Shuffled L20</text>
+        <rect x="140" y="174" width="45" height="9" rx="2" class="fill-green" /><text x="189" y="182" class="svg-mono" font-size="7.5">3</text>
+        <rect x="140" y="185" width="105" height="9" rx="2" class="fill-red" /><text x="249" y="193" class="svg-mono-muted" font-size="7.5">7</text>
+        <text x="476" y="187" text-anchor="middle" class="svg-mono-muted" font-size="7.4">7/9 | 0/3</text>
+
+        <!-- Row 5: Cut 4x5 (8 / 9) | -8: 7/3 | -12: 3/6 -->
+        <rect x="22" y="202" width="494" height="27" rx="4" fill="#e0983a" fill-opacity="0.09" />
+        <text x="132" y="217" text-anchor="end" class="svg-amber-txt" font-size="8.5">Cut 4&times;5 (24&times;L5)</text>
+        <rect x="140" y="206" width="120" height="9" rx="2" class="fill-green" /><text x="264" y="214" class="svg-amber-txt" font-size="7.8">8 (1.38&times; gap)</text>
+        <rect x="140" y="217" width="135" height="9" rx="2" class="fill-red" /><text x="279" y="225" class="svg-mono-muted" font-size="7.5">9</text>
+        <text x="476" y="219" text-anchor="middle" class="svg-mono-muted" font-size="7.4">7/3 | 3/6</text>
+
+        <!-- Row 6: 24x L5 P-H1_3-P (7 / 8) | -8: 8/8 | -12: 5/13 -->
+        <text x="132" y="249" text-anchor="end" class="svg-ink" font-size="8.5">24&times; L5 P&ndash;H1&#8323;&ndash;P</text>
+        <rect x="140" y="238" width="105" height="9" rx="2" class="fill-green" /><text x="249" y="246" class="svg-mono" font-size="7.5">7 (1.57&times; gap)</text>
+        <rect x="140" y="249" width="120" height="9" rx="2" class="fill-red" /><text x="264" y="257" class="svg-mono-muted" font-size="7.5">8</text>
+        <text x="476" y="251" text-anchor="middle" class="svg-mono-muted" font-size="7.4">8/8 | 5/13</text>
+
+        <!-- Row 7: 60x L2 P-H1 (9 / 17) | -8: 5/9 | -12: 2/12 -->
+        <rect x="22" y="266" width="494" height="27" rx="4" fill="#c94038" fill-opacity="0.09" />
+        <text x="132" y="281" text-anchor="end" class="svg-red-txt" font-size="8.5">60&times; L2 P&ndash;H1 lipid</text>
+        <rect x="140" y="270" width="135" height="9" rx="2" class="fill-green" /><text x="279" y="278" class="svg-red-txt" font-size="7.8">9 (1.22&times; gap)</text>
+        <rect x="140" y="281" width="255" height="9" rx="2" class="fill-red" /><text x="399" y="289" class="svg-mono-muted" font-size="7.5">17</text>
+        <text x="476" y="283" text-anchor="middle" class="svg-mono-muted" font-size="7.4">5/9 | 2/12</text>
+
+        <!-- Bottom note panel A -->
+        <rect x="18" y="318" width="502" height="54" rx="7" class="svg-card-soft-red" />
+        <text x="28" y="335" class="svg-red-txt" font-size="8.8">DECISIVE COMPETITIVE KILL (REQUIRED: &ge; 3&times; OVER EVERY RIVAL &amp; &ge; 3&times; X/Y)</text>
+        <text x="28" y="350" class="svg-body" font-size="8.2">Peak L20 (11) beats 60&times; L2 by only 1.22&times;, Cut 4&times;5 by 1.38&times;, and 24&times; L5 by 1.57&times;.</text>
+        <text x="28" y="364" class="svg-muted" font-size="7.9">H1&rarr;H3 swap flips 1.38&times; &rarr; 0.75&times; (6-site channel swap; localized single-site reversal untested).</text>
+
+        <!-- RIGHT PANEL: DIRECT DISSOCIATION CURVE -->
+        <rect x="542" y="6" width="272" height="376" rx="9" class="svg-bg" />
+        <text x="554" y="25" class="svg-teal-txt" font-size="10.2">B. DIRECT DISSOCIATION CEILING</text>
+        <text x="554" y="39" class="svg-muted" font-size="8.4">&tau;_direct &approx; 54 &middot; exp(0.5 |e_rec|) MCS</text>
+
+        <rect x="554" y="50" width="248" height="232" rx="7" class="svg-card" />
+
+        <!-- Axes for tau_direct: y=258 (0 MCS) to y=74 (25,000 MCS); 184px / 25000 = 0.00736 px/MCS -->
+        <line x1="596" y1="74" x2="596" y2="258" class="svg-axis" />
+        <line x1="596" y1="258" x2="788" y2="258" class="svg-axis" />
+
+        <!-- Y grid lines -->
+        <g class="svg-grid" stroke-dasharray="2 3">
+          <line x1="596" y1="221" x2="788" y2="221" />
+          <line x1="596" y1="184" x2="788" y2="184" />
+          <line x1="596" y1="148" x2="788" y2="148" />
+        </g>
+        <!-- 20,000 MCS horizon line: y = 258 - 20000*0.00736 = 110.8 -->
+        <line x1="596" y1="111" x2="788" y2="111" stroke="#c94038" stroke-width="1.8" stroke-dasharray="5 3" />
+        <text x="786" y="105" text-anchor="end" class="svg-red-txt" font-size="7.8">20,000-MCS RUN HORIZON</text>
+
+        <g class="svg-mono-muted" font-size="7.4" text-anchor="end">
+          <text x="591" y="261">0</text>
+          <text x="591" y="224">5k</text>
+          <text x="591" y="187">10k</text>
+          <text x="591" y="151">15k</text>
+          <text x="591" y="114">20k</text>
+          <text x="591" y="79">25k</text>
+        </g>
+
+        <!-- Smooth exponential curve from e=-7 (1,788, y=245) to e=-12.2 (24,078, y=81) -->
+        <!-- x positions: e=-8 -> 632, e=-10 -> 702, e=-12 -> 772 (35px per unit) -->
+        <!-- y values: -8: 2948 -> 236.3; -9: 4861 -> 222.2; -10: 8014 -> 199.0; -11: 13213 -> 160.8; -12: 21785 -> 97.7 -->
+        <path d="M 606 243 Q 654 233 702 199 T 772 98" fill="none" stroke="#138a7e" stroke-width="2.6" />
+
+        <!-- Data points -->
+        <circle cx="632" cy="236" r="5" class="fill-blue stroke-white" />
+        <text x="632" y="226" text-anchor="middle" class="svg-mono" font-size="7.8" font-weight="700">2,948</text>
+
+        <circle cx="702" cy="199" r="5.5" class="fill-amber stroke-white" />
+        <text x="698" y="188" text-anchor="end" class="svg-amber-txt" font-size="8">8,014</text>
+
+        <circle cx="772" cy="98" r="5.5" class="fill-red stroke-white" />
+        <text x="766" y="88" text-anchor="end" class="svg-red-txt" font-size="8.2">21,785 MCS</text>
+
+        <!-- X labels -->
+        <g class="svg-mono" font-size="8.2" text-anchor="middle">
+          <text x="632" y="272">&minus;8</text>
+          <text x="702" y="272">&minus;10</text>
+          <text x="772" y="272">&minus;12</text>
+        </g>
+        <text x="692" y="280" text-anchor="middle" class="svg-muted" font-size="7.3">tight binding energy e_rec</text>
+
+        <!-- Kinetic explanation box -->
+        <rect x="554" y="292" width="248" height="80" rx="7" class="svg-card-soft-teal" />
+        <text x="564" y="309" class="svg-teal-txt" font-size="8.5">WHY DEEPER BINDING STALLS</text>
+        <text x="564" y="324" class="svg-body" font-size="8.1">&bull; Toggle rate per tight contact: ~2/108/MCS</text>
+        <text x="564" y="338" class="svg-body" font-size="8.1">&bull; At &minus;12, direct unbinding &gt; 20,000 MCS</text>
+        <text x="564" y="352" class="svg-body" font-size="8.1">&bull; L20 drops 11 &rarr; 6; 60&times; L2 drops 9 &rarr; 2</text>
+        <text x="564" y="365" class="svg-muted" font-size="7.6">(Stretching gives secondary escape pathways.)</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 2:</strong> Left: grouped <code>R9.0-HCore</code> export counts (<code>ExpX</code> vs. <code>ExpY</code>) at peak <code>e<sub>rec</sub> = &minus;10</code> with <code>&minus;8</code> and <code>&minus;12</code> pairs tabulated at right (<code>R90_RESULTS.md</code> &sect;4). Right: Astra&rsquo;s exact direct-dissociation waiting time <code>&tau;<sub>direct</sub> &approx; 54 &middot; exp(0.5 |e<sub>rec</sub>|)</code> rising from <code>2,948</code> MCS at <code>&minus;8</code> to <code>8,014</code> MCS at <code>&minus;10</code> and <code>21,785</code> MCS at <code>&minus;12</code>&mdash;surpassing the <code>20,000</code>-MCS horizon (<code>ASTRA_R90_AUDIT.md</code> &sect;2.3).
+      </div>
+    </figure>
+
+    <!-- SECTION 4: INTERACTIVE EXPLORER -->
+    <h2 id="sec-explorer">4. Interactive Explorer: Downhill Screens &amp; L1 14-Arm Audit</h2>
+    <p>
+      Use the explorer below to inspect every reproduced screen from Round 9: switch between (a) all five downhill transport runs&mdash;<code>L2</code> and <code>L3</code> <code>P1</code>-lined relays (<code>diag</code>) and the three <code>H1</code>-core binding energies (<code>&minus;8, &minus;10, &minus;12</code>)&mdash;comparing <code>ExpX</code>, <code>ExpY</code>, <code>X/Y</code>, <code>Cargo18</code>, and intact shells across every arm, or (b) the 14-arm <code>L1</code> screen alongside the exact lumen-gradient geometry that drove Round 10&rsquo;s dual planar bilayer fix.
+    </p>
+
+    <div class="exhibit" id="exhibit-r9">
+      <div class="exhibit-label">Interactive Data Explorer &middot; P1-Lined &amp; H1-Core Downhill Screens / L1 14-Arm Audit</div>
+      <div class="exhibit-title">Compare Transmembrane Export, Selectivity, Cargo Retention &amp; Gradient Math</div>
+      <p class="exhibit-desc">
+        Every count matches the Astra-reproduced tables in <code>R90_RESULTS.md</code> and <code>ASTRA_R90_AUDIT.md</code>. Note Astra&rsquo;s qualification that <code>SupMem%</code> tracked <code>r &le; 18</code> from lipid CoM rather than direct bilayer depth.
+      </p>
+
+      <div class="controls-bar">
+        <span class="ctrl-lbl">View:</span>
+        <div class="seg-group" id="r9ModeSwitch" role="group" aria-label="Switch between Downhill Screens and L1 14-Arm Audit">
+          <button type="button" class="btn active" data-mode="downhill">P1-Lined vs. H1-Core Downhill Screens</button>
+          <button type="button" class="btn" data-mode="l1">L1 14-Arm Screen &amp; Gradient Math</button>
+        </div>
+      </div>
+
+      <!-- Downhill sub-controls -->
+      <div id="downhillControls">
+        <div class="controls-bar">
+          <span class="ctrl-lbl">Screen:</span>
+          <div class="seg-group" id="screenGroup" role="group" aria-label="Select downhill screen dataset">
+            <button type="button" class="btn" data-screen="diag_l2">L2 P1-relay (&minus;8)</button>
+            <button type="button" class="btn" data-screen="diag_l3">L3 P1-relay (&minus;8)</button>
+            <button type="button" class="btn" data-screen="hcore_8">H1-core (&minus;8)</button>
+            <button type="button" class="btn active" data-screen="hcore_10">H1-core (&minus;10 peak)</button>
+            <button type="button" class="btn" data-screen="hcore_12">H1-core (&minus;12 trap)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- L1 sub-controls -->
+      <div id="l1Controls" style="display:none;">
+        <div class="controls-bar">
+          <span class="ctrl-lbl">L1 View:</span>
+          <div class="seg-group" id="l1Group" role="group" aria-label="Switch L1 14-arm chart and gradient geometry">
+            <button type="button" class="btn active" data-l1="arms">All 14 Arms (Export, Import &amp; 0/64 Parasites)</button>
+            <button type="button" class="btn" data-l1="gradient">Lumen Gradient Math &rarr; R10.0 Dual-Bilayer Fix</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="explorer-stage">
+        <svg id="r9Svg" viewBox="0 0 820 330" role="img" aria-label="Interactive comparison chart for Round 9 transmembrane transport screens and L1 gradient audit"></svg>
+        <div class="explorer-note" id="r9Note"></div>
+      </div>
+
+      <div class="kv-list" id="r9Stats"></div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <h2 id="sec-r10">5. Why Astra Granted Conditional Go for Round 10 (R10.0)</h2>
+    <p>
+      At first glance, it is tempting to declare Round 8 and Round 9 a universal impossibility theorem for isotropic spheres. Astra pushed back cleanly on that overstatement: while a <em>single</em> isotropic bead genuinely cannot present oily chemistry on one side and wet selective chemistry on the other, multi-bead isotropic assemblies still leave three concrete loopholes untested&mdash;a neutral pore lining backed by separate hydrophobic anchors, a periodic planar bilayer free of vesicle shrinkage and curvature strain, and a neutral recognition-bearing <code>L2</code> feed.
+    </p>
+    <p>
+      Rather than burning another full round searching isotropic tweaks, Astra framed the narrower, harder lesson shared across Rounds 8 and 9: <strong>persistent favorable contacts and membrane association have both failed to yield productive, reusable 3D organization that earns its covalent material cost</strong>. That justifies funding one tightly bounded substrate amendment&mdash;keeping the repaired <code>B<sub>108</sub></code> lattice, hard <code>2&times;2&times;2</code> cubes, and <code>C03</code> crossing guard intact, while adding <strong>six-state amphipathic directed beads</strong>&mdash;and folding the strongest isotropic alternatives directly into Round 10 as mandatory control arms.
+    </p>
+
+    <div class="callout teal">
+      <div class="callout-title">Round 10 (R10.0) &mdash; Six-State Amphipathic Directed Beads in a Dual Planar Bilayer</div>
+      <p>
+        Each amphipathic bead (class <code>A</code>, with selective variants <code>A1</code> and <code>A3</code>) carries a thermal six-state polar director <code>u<sub>i</sub> &isin; {&plusmn;x&#770;, &plusmn;y&#770;, &plusmn;z&#770;}</code>. Neighbors along its forward face (<code>u<sub>i</sub> &middot; d &ge; 2</code>) see hydrophilic <code>P</code> chemistry and aligned recognition; neighbors on its other five faces see hydrophobic <code>H</code> chemistry. A reversible integer orientational coupling (<code>U<sub>twist</sub> = &minus;2 &Sigma; sgn(Q<sub>ij</sub>)</code> along covalent <code>A&ndash;A</code> bonds) aligns transverse faces along each 5-bead stave without introducing any preferred global axis, rigid-body move, or lookup tensor. Four antiparallel staves <code>(P A A1 A P)(P A A A P)<sub>3</sub></code> surround an open <code>2&times;2&times;2</code>-admitting channel inside a symmetric <strong><code>32&times;32&times;64</code> dual planar bilayer</strong> (<code>z = 16, 48</code>; exact reserved lipid inventory, equal aqueous reservoirs, single-site <code>A1 &rarr; A3</code> reversal, strict mobility/crystallization preflight gates). Its decisive opponent is the <strong>disconnected oriented stave</strong>: if unlinked staves match the intact <code>L20</code> chain, the program terminates even if the pore is brilliantly selective.
+      </p>
+    </div>
+
+    <figure class="diagram-figure" id="fig-r9-r10-pivot">
+      <div class="fig-kicker">Figure 3 &middot; From Isotropic B<sub>108</sub> Spheres to Astra&rsquo;s Authorized R10.0 Directed-Bead Pore</div>
+      <div class="fig-title">Six-State Amphipathic Beads (u<sub>i</sub> &isin; {&plusmn;x, &plusmn;y, &plusmn;z}) Let Four Staves Frame a Wet Pore Inside a Symmetric Dual Bilayer</div>
+      <svg viewBox="0 0 820 350" role="img" aria-label="Three-panel diagram of the Round 9 to Round 10 pivot: Panel A shows an isotropic B108 bead whose uniform surface cannot separate oil-facing and pore-facing chemistry; Panel B shows Astra's R10.0 six-state amphipathic directed bead with a forward hydrophilic P face (u_i dot d >= 2) and hydrophobic H back, arranged as four U_twist-aligned staves at (+2,0), (0,+2), (-2,0), (0,-2) around a hollow 2x2x2-admitting central channel; Panel C shows the symmetric 32x32x64 dual planar bilayer fixture at z=16 and z=48 separating equal source and receiving aqueous reservoirs">
+        <!-- PANEL A: ISOTROPIC SPHERE LIMIT -->
+        <rect x="6" y="6" width="218" height="338" rx="9" class="svg-bg" />
+        <text x="18" y="25" class="svg-red-txt" font-size="9.8">A. R9 ISOTROPIC BEAD</text>
+        <text x="18" y="39" class="svg-muted" font-size="8.2">One scalar polarity on all 6 faces</text>
+
+        <rect x="18" y="50" width="194" height="172" rx="7" class="svg-card" />
+        <!-- Isotropic P1 sphere -->
+        <circle cx="72" cy="112" r="24" class="fill-teal stroke-white" />
+        <text x="72" y="110" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10" font-weight="700">P1</text>
+        <text x="72" y="122" text-anchor="middle" fill="#e6f7f5" font-family="monospace" font-size="7.2">all P (+3)</text>
+        <text x="72" y="150" text-anchor="middle" class="svg-red-txt" font-size="7.8">Repels oil</text>
+        <text x="72" y="162" text-anchor="middle" class="svg-muted" font-size="7.4">Ejected to surface</text>
+
+        <!-- Isotropic H1 sphere -->
+        <circle cx="158" cy="112" r="24" class="fill-amber stroke-white" />
+        <text x="158" y="110" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10" font-weight="700">H1</text>
+        <text x="158" y="122" text-anchor="middle" fill="#fff7e8" font-family="monospace" font-size="7.2">all H (&minus;5)</text>
+        <text x="158" y="150" text-anchor="middle" class="svg-amber-txt" font-size="7.8">Attracts oil</text>
+        <text x="158" y="162" text-anchor="middle" class="svg-muted" font-size="7.4">Packs solid, no pore</text>
+
+        <line x1="30" y1="184" x2="200" y2="184" class="svg-grid" />
+        <text x="115" y="201" text-anchor="middle" class="svg-body" font-size="8">No single face can separate</text>
+        <text x="115" y="213" text-anchor="middle" class="svg-body" font-size="8">lipid outside from wet pore inside.</text>
+
+        <rect x="18" y="232" width="194" height="100" rx="7" class="svg-card-soft-amber" />
+        <text x="28" y="249" class="svg-amber-txt" font-size="8.4">MANDATORY R10 CONTROLS</text>
+        <text x="28" y="265" class="svg-body" font-size="7.9">&bull; Isotropic H-core &amp; P-core L20</text>
+        <text x="28" y="280" class="svg-body" font-size="7.9">&bull; Neutral-lined + H-anchor L20</text>
+        <text x="28" y="295" class="svg-body" font-size="7.9">&bull; Oriented candidate with U_twist=0</text>
+        <text x="28" y="310" class="svg-red-txt" font-size="8">&bull; Disconnected 4&times;L5 staves!</text>
+
+        <!-- PANEL B: 6-STATE DIRECTED BEAD + 4-STAVE CHANNEL -->
+        <rect x="234" y="6" width="302" height="338" rx="9" class="svg-bg" />
+        <text x="246" y="25" class="svg-teal-txt" font-size="9.8">B. R10.0 AMPHIPATHIC BEAD &amp; 4-STAVE CHANNEL</text>
+        <text x="246" y="39" class="svg-muted" font-size="8.2">u_i &isin; {&plusmn;x, &plusmn;y, &plusmn;z} &middot; F_i(d) = 1[u_i &middot; d &ge; 2] &middot; U_twist = &minus;2 sgn(Q_ij)</text>
+
+        <!-- Single directed bead callout -->
+        <rect x="246" y="50" width="278" height="82" rx="7" class="svg-card" />
+        <text x="256" y="66" class="svg-accent-txt" font-size="8.2">AMPHIPATHIC CLASS A (A, A1, A3)</text>
+        <!-- Bead cube with H back and P front -->
+        <rect x="272" y="76" width="34" height="40" rx="5" fill="#e0983a" stroke="#ffffff" stroke-width="1.3" />
+        <rect x="300" y="76" width="14" height="40" rx="3" fill="#44b2e8" stroke="#ffffff" stroke-width="1.3" />
+        <text x="286" y="100" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="9" font-weight="700">H</text>
+        <text x="307" y="100" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8.5" font-weight="700">P</text>
+        <line x1="316" y1="96" x2="344" y2="96" stroke="#138a7e" stroke-width="2.2" />
+        <polygon points="348,96 340,91.5 340,100.5" fill="#138a7e" />
+        <text x="354" y="88" class="svg-teal-txt" font-size="8.2">u_i forward face: P + rec</text>
+        <text x="354" y="102" class="svg-body" font-size="7.9">Other 5 faces: H (&minus;5 to oil)</text>
+        <text x="354" y="116" class="svg-muted" font-size="7.6">Thermal 90&deg; flips, zero global axis</text>
+
+        <!-- Top-down cross-section of 4 staves around hollow channel -->
+        <rect x="246" y="141" width="278" height="191" rx="7" class="svg-card" />
+        <text x="256" y="158" class="svg-teal-txt" font-size="8.3">TOP-DOWN PORE CROSS-SECTION (T_X STAVES)</text>
+        <!-- Surrounding lipid sea -->
+        <circle cx="385" cy="238" r="68" fill="#e0983a" fill-opacity="0.16" stroke="#e0983a" stroke-width="1.2" stroke-dasharray="4 3" />
+        <text x="262" y="182" class="svg-amber-txt" font-size="7.6">Lipid H tails</text>
+        <text x="262" y="193" class="svg-muted" font-size="7.3">pack on H backs</text>
+
+        <!-- Central open wet channel -->
+        <circle cx="385" cy="238" r="22" fill="#44b2e8" fill-opacity="0.24" stroke="#138a7e" stroke-width="1.6" />
+        <circle cx="385" cy="238" r="10.5" class="fill-green stroke-white" />
+        <text x="385" y="241" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8.8" font-weight="700">X</text>
+
+        <!-- 4 staves at (0,-2), (+2,0), (0,+2), (-2,0) with P face inward and H back outward -->
+        <!-- Top stave (0,-2) pointing down -->
+        <rect x="369" y="181" width="32" height="18" rx="4" fill="#e0983a" stroke="#ffffff" stroke-width="1.2" />
+        <rect x="369" y="197" width="32" height="10" rx="2" fill="#138a7e" stroke="#ffffff" stroke-width="1.2" />
+        <text x="385" y="193" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="7.6" font-weight="700">A1</text>
+
+        <!-- Bottom stave (0,+2) pointing up -->
+        <rect x="369" y="277" width="32" height="18" rx="4" fill="#e0983a" stroke="#ffffff" stroke-width="1.2" />
+        <rect x="369" y="269" width="32" height="10" rx="2" fill="#44b2e8" stroke="#ffffff" stroke-width="1.2" />
+        <text x="385" y="289" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="7.6" font-weight="700">A</text>
+
+        <!-- Left stave (-2,0) pointing right -->
+        <rect x="326" y="222" width="18" height="32" rx="4" fill="#e0983a" stroke="#ffffff" stroke-width="1.2" />
+        <rect x="342" y="222" width="10" height="32" rx="2" fill="#44b2e8" stroke="#ffffff" stroke-width="1.2" />
+        <text x="335" y="241" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="7.6" font-weight="700">A</text>
+
+        <!-- Right stave (+2,0) pointing left -->
+        <rect x="426" y="222" width="18" height="32" rx="4" fill="#e0983a" stroke="#ffffff" stroke-width="1.2" />
+        <rect x="418" y="222" width="10" height="32" rx="2" fill="#44b2e8" stroke="#ffffff" stroke-width="1.2" />
+        <text x="435" y="241" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="7.6" font-weight="700">A</text>
+
+        <!-- Labels around cross-section -->
+        <text x="458" y="183" class="svg-teal-txt" font-size="7.6">A1 &rarr; A3</text>
+        <text x="458" y="194" class="svg-muted" font-size="7.2">1-site flip</text>
+        <text x="385" y="321" text-anchor="middle" class="svg-body" font-size="7.9">Open 2&times;2&times;2 axial path &middot; connectors d&sup2;=9</text>
+
+        <!-- PANEL C: 32x32x64 DUAL PLANAR BILAYER -->
+        <rect x="546" y="6" width="268" height="338" rx="9" class="svg-bg" />
+        <text x="558" y="25" class="svg-accent-txt" font-size="9.8">C. SYMMETRIC 32&times;32&times;64 DUAL BILAYER</text>
+        <text x="558" y="39" class="svg-muted" font-size="8.2">Eliminates vesicle curvature &amp; lumen gradient bias</text>
+
+        <rect x="558" y="50" width="244" height="196" rx="7" class="svg-card" />
+
+        <!-- Top Source Reservoir -->
+        <rect x="568" y="60" width="224" height="34" rx="4" fill="#2b6ea6" fill-opacity="0.12" />
+        <text x="680" y="75" text-anchor="middle" class="svg-accent-txt" font-size="8.2">SOURCE RESERVOIR (periodic wrap)</text>
+        <text x="680" y="88" text-anchor="middle" class="svg-muted" font-size="7.5">96 X (P0&ndash;P0) + 96 Y (P2&ndash;P2) + 8 L3 parasites</text>
+
+        <!-- Sheet 1 at z=16 -->
+        <rect x="568" y="99" width="224" height="24" rx="3" fill="#e0983a" fill-opacity="0.28" stroke="#e0983a" stroke-width="1.2" />
+        <rect x="612" y="97" width="18" height="28" rx="3" class="fill-teal stroke-white" />
+        <rect x="671" y="97" width="18" height="28" rx="3" class="fill-teal stroke-white" />
+        <rect x="730" y="97" width="18" height="28" rx="3" class="fill-teal stroke-white" />
+        <text x="574" y="114" class="svg-amber-txt" font-size="7.4">z=16</text>
+        <text x="786" y="114" text-anchor="end" class="svg-amber-txt" font-size="7.2">3&times; L20</text>
+
+        <!-- Middle Receiving Reservoir -->
+        <rect x="568" y="128" width="224" height="50" rx="4" fill="#2f9e66" fill-opacity="0.12" />
+        <text x="680" y="148" text-anchor="middle" class="svg-green-txt" font-size="8.2">RECEIVING RESERVOIR (equal vol.)</text>
+        <text x="680" y="161" text-anchor="middle" class="svg-muted" font-size="7.5">3&times; L18 cargo &middot; 0 internal X/Y tracers</text>
+        <text x="680" y="173" text-anchor="middle" class="svg-teal-txt" font-size="7.4">Repeated with reservoirs swapped</text>
+
+        <!-- Sheet 2 at z=48 -->
+        <rect x="568" y="183" width="224" height="24" rx="3" fill="#e0983a" fill-opacity="0.28" stroke="#e0983a" stroke-width="1.2" />
+        <rect x="612" y="181" width="18" height="28" rx="3" class="fill-teal stroke-white" />
+        <rect x="671" y="181" width="18" height="28" rx="3" class="fill-teal stroke-white" />
+        <rect x="730" y="181" width="18" height="28" rx="3" class="fill-teal stroke-white" />
+        <text x="574" y="198" class="svg-amber-txt" font-size="7.4">z=48</text>
+        <text x="786" y="198" text-anchor="end" class="svg-amber-txt" font-size="7.2">3&times; L20</text>
+
+        <!-- Bottom Source wrap -->
+        <rect x="568" y="212" width="224" height="26" rx="4" fill="#2b6ea6" fill-opacity="0.12" />
+        <text x="680" y="228" text-anchor="middle" class="svg-muted" font-size="7.5">Periodic wrap &rarr; same Source Reservoir</text>
+
+        <!-- Preflight & Kill Bar -->
+        <rect x="558" y="254" width="244" height="78" rx="7" class="svg-card-soft-green" />
+        <text x="568" y="271" class="svg-green-txt" font-size="8.4">R10.0 FROZEN GATES (64-BOX CONFIRM)</text>
+        <text x="568" y="286" class="svg-body" font-size="7.9">&bull; Preflight: CoM MSD &ge;25%, crystal &lt;25%</text>
+        <text x="568" y="300" class="svg-body" font-size="7.9">&bull; &ge;3&times; 95% LCB vs. every rival &amp; &ge;3&times; X/Y</text>
+        <text x="568" y="314" class="svg-body" font-size="7.9">&bull; &ge;100 deliveries &middot; &ge;50% chains reuse &ge;2&times;</text>
+        <text x="568" y="327" class="svg-muted" font-size="7.5">Exact 192 P&ndash;H&ndash;H + 192 P&ndash;H/sheet (0 omitted)</text>
+      </svg>
+      <div class="fig-caption">
+        <strong>Figure 3:</strong> Transition from Round 9&rsquo;s isotropic <code>B<sub>108</sub></code> spheres (Panel A) to Astra&rsquo;s authorized Round 10 (<code>R10.0</code>) six-state amphipathic directed beads (Panel B) in a symmetric <code>32&times;32&times;64</code> dual planar bilayer (Panel C; <code>ASTRA_R90_AUDIT.md</code> &sect;4&ndash;5). Two mobile sheets at <code>z = 16, 48</code> separate equal periodic aqueous reservoirs, reserve exact transporter and lipid inventories, and pit intact four-stave <code>T<sub>X</sub></code> directly against disconnected oriented staves and isotropic controls.
+      </div>
+    </figure>
+
+    <div class="verdict-grid">
+      <div class="verdict-card keep">
+        <div class="verdict-label">Keep</div>
+        <h3>B<sub>108</sub> Motion &amp; Crossing Guard</h3>
+        <p>Verified <code>C03</code> crossing table (<code>0/1/2</code> family counts, <code>0</code> swept intersections across <code>12</code> hop classes), zero-drift <code>H0</code> Hamiltonian, and universal valency-1 recognition kernel.</p>
+      </div>
+      <div class="verdict-card drop">
+        <div class="verdict-label">Kill &amp; Repair</div>
+        <h3>R9.0 Relays &amp; Observer Defects</h3>
+        <p>Kill tested <code>P1</code> (<code>0.14&times;</code>) and <code>H1</code>-core (<code>1.22&ndash;1.57&times;</code> vs. fragments) relays and reject further isotropic binding sweeps. Repair lipid reservation and exact free-anchor enclosure before reuse.</p>
+      </div>
+      <div class="verdict-card next">
+        <div class="verdict-label">Conditional Go (R10.0)</div>
+        <h3>6-State Amphipathic Pore</h3>
+        <p>Fund one frozen planar dual-bilayer experiment with directed class <code>A</code> beads, mobility/crystallization preflight gates, isotropic controls, and the decisive disconnected-stave showdown.</p>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- LAYER 2: TECHNICAL APPENDIX -->
+    <!-- ================================================================== -->
+    <section class="appendix-divider" id="appendix">
+      <div class="appendix-divider-kicker">Layer 2 &middot; Exact Hamiltonian, Material/Observer Audit, Full Screen Tables &amp; R10.0 Spec</div>
+      <h2>Technical Appendix: Complete R9.0 Datasets &amp; Astra Independent Audit</h2>
+      <p>
+        Complete specifications, reproduced datasets, and audit corrections from <code>R90_PLAN.md</code>, <code>R90_RESULTS.md</code>, <code>FINDINGS.md</code>, and <code>ASTRA_R90_AUDIT.md</code>, plus Astra&rsquo;s frozen Round 10 (<code>R10.0</code>) six-state amphipathic directed-bead protocol.
+      </p>
+      <div class="audit-note-banner">
+        <strong>Independent Audit Summary:</strong> Astra reproduced every numerical row of <code>screen</code>, <code>diag</code>, and <code>hcore</code> plus all seven cached R9 unit tests, upheld the <code>B<sub>108</sub></code> physics engine and <strong>KILL</strong> on tested <code>R9.0</code> relays, withdrew the enclosure-observer PASS (<code>1,616/1,872</code> dilated vs. <code>2,318/2,527</code> free-anchor lumen; <code>123</code> displaced lipid beads in prepared arms) and universal isotropic impossibility claim, and granted <strong>CONDITIONAL GO</strong> for <code>R10.0</code>.
+      </div>
+      <div class="appendix-controls">
+        <button type="button" class="btn" id="expandAllApp">Expand all appendices</button>
+        <button type="button" class="btn" id="collapseAllApp">Collapse all</button>
+      </div>
+    </section>
+
+    <!-- APPENDIX A: HAMILTONIAN, C03 CROSSINGS & MATERIAL/OBSERVER AUDIT -->
+    <details class="app-drawer" id="app-a">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix A &middot; H0 Hamiltonian, C03 Geometry &amp; Astra Audit Notes</span>
+          <span class="app-title">Exact Strong Bilayer Physics, Crossing Counts, 867 vs. 744+120 Lipids &amp; Lumen Discrepancy</span>
+          <span class="app-sub">Hamiltonian equations, specification correction, steric crossing verification, material accounting table, and EnclosureMap audit.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <h3>1. Exact Implemented <code>R9.0</code> Hamiltonian (<code>&beta; = 0.5</code>, <code>64&sup3;</code> Periodic <code>B<sub>108</sub></code>)</h3>
+        <div class="formula-block">Pair potential (4 &le; d^2 &le; 6, including covalently bonded neighbors per H0 baseline):
+  E(H, H) = &minus;5,   E(H, P) = +3,   E(P, P) = 0,   E(N, *) = 0
+Bending stiffness (&kappa; = 2):
+  U_bend = &minus;2 * sum_triples sgn(b_1 &middot; b_2)
+Universal valency-1 recognition (B_108, excl. covalent neighbors, XOR complement 0&harr;1, 2&harr;3):
+  U_rec  = e_rec  at d^2 = 4   (screen/diag: &minus;8;  hcore sweep: &minus;8, &minus;10, &minus;12)
+         = +4     at 5 &le; d^2 &le; 10   (reversible stretched state)
+Acceptance:  P_acc = min(1, exp(&minus;0.5 * &Delta;U))   [zero energy drift verified]</div>
+        <p>
+          <em>Specification correction (<code>ASTRA_R90_AUDIT.md</code> &sect;1.1):</em> Although <code>R90_PLAN.md</code> described the <code>H/P</code> pair potential as non-bonded, <code>world.zig:336&ndash;360</code> includes covalently bonded neighbors, matching <code>H0</code>&rsquo;s actual implementation. Local energy deltas match total energy identically.
+        </p>
+
+        <h3>2. Independent <code>C03</code> Steric Crossing Verification</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Bond Family</th><th class="num">Undirected Crossing Configurations</th><th>Audit Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>200</code>, <code>210</code>, <code>211</code>, <code>300</code></td><td class="num">0</td><td><span class="badge pass">PASS</span></td></tr>
+              <tr><td><code>310</code></td><td class="num">1</td><td><span class="badge pass">PASS</span></td></tr>
+              <tr><td><code>221</code></td><td class="num">2</td><td><span class="badge pass">PASS</span></td></tr>
+              <tr class="highlight-row"><td>Swept-edge intersections across <code>12</code> symmetry-reduced legal axial-hop geometries</td><td class="num"><strong>0</strong></td><td><span class="badge pass">PASS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Astra Material Accounting &amp; Sequence Departure Audit (<code>ASTRA_R90_AUDIT.md</code> &sect;1.2)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Initialization</th>
+                <th class="num"><code>P&ndash;H&ndash;H</code></th>
+                <th class="num"><code>P&ndash;H</code></th>
+                <th class="num">Lipid Beads</th>
+                <th class="num">Support Beads</th>
+                <th class="num">Combined</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Bare</code></td><td class="num">215</td><td class="num">111</td><td class="num">867</td><td class="num">0</td><td class="num">867</td></tr>
+              <tr class="caution-row"><td><strong><code>Prepared</code> (displaces 123 lipid beads)</strong></td><td class="num"><strong>164</strong></td><td class="num"><strong>126</strong></td><td class="num"><strong>744</strong></td><td class="num"><strong>120</strong></td><td class="num"><strong>864</strong></td></tr>
+              <tr><td><code>Dispersed</code></td><td class="num">215</td><td class="num">111</td><td class="num">867</td><td class="num">120</td><td class="num">987</td></tr>
+              <tr><td><code>Extra lipid</code></td><td class="num">255</td><td class="num">111</td><td class="num">987</td><td class="num">0</td><td class="num">987</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Implemented vs. planned sequences:</strong> <code>R90_PLAN.md</code> specified <code>11 H + 9 P1</code>; the executable ran <code>9 H + 6 P + 5 P1</code> for <code>T<sub>X</sub></code>. The implemented <code>H1</code>-core candidate carried <code>6 H1 + 6 H + 8 P</code> (two of its four transmembrane passes selective).</li>
+          <li><strong>Valid comparisons:</strong> Prepared intact-versus-cut arms share identical occupied initialization coordinates and remain directly comparable; prepared-versus-bare and prepared-versus-dispersed confound lipid inventory.</li>
+        </ul>
+
+        <h3>4. Dynamic Enclosure Observer Audit &mdash; Why Certification Was Withdrawn (&sect;1.3)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Initial Shell</th><th class="num">Implemented Dilated Lumen</th><th class="num">Exact Free-Anchor Lumen</th><th>Key Observer Findings</th></tr>
+            </thead>
+            <tbody>
+              <tr class="caution-row"><td><code>Bare</code></td><td class="num">1,872</td><td class="num">2,527</td><td><code>[&minus;1,+2]&sup3;</code> cubic dilation without erosion (vs. exact <code>[&minus;1,+1]&sup3;</code> exclusion) introduces positive-axis bias.</td></tr>
+              <tr class="caution-row"><td><code>Prepared</code></td><td class="num">1,616</td><td class="num">2,318</td><td>In seeded <code>hcore</code> trajectories, only <code>37/48</code> <code>X</code>, <code>34/48</code> <code>Y</code>, and <code>2/12</code> <code>L18</code> start completely inside the dilated label.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>Three observations spaced <code>400</code> MCS apart span <code>800</code> MCS (not <code>1,200</code> uninterrupted sweeps), invalid enclosure frames did not reset delivery streaks, integrity checked only second-component volume <code>&ge; 400</code>, cargo/parasites checked midpoint beads only, and <code>SupMem%</code> checked radial distance <code>r &le; 18</code> from lipid CoM (covering both the lumen and aqueous interfaces).</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- APPENDIX B: FULL L1 14-ARM TABLE -->
+    <details class="app-drawer" id="app-b">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix B &middot; Full L1 14-Arm Screen Table (screen)</span>
+          <span class="app-title">All 14 Arms, 66.4% Bare Export, 0/64 Parasite Entry &amp; Lumen Gradient Math</span>
+          <span class="app-sub">Complete reproduced dataset from R90_RESULTS.md &sect;2 and gradient qualifications from ASTRA_R90_AUDIT.md &sect;2.1.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <h3>1. <code>L1</code> Hydrophilic Monomer Screen (<code>64&sup3;</code>, <code>8</code> Shells &times; <code>20,000</code> MCS, <code>e<sub>rec</sub> = &minus;8</code>)</h3>
+        <p>
+          Seeded per shell: <code>96 X + 96 Y</code> exterior (<code>18 &le; r &le; 27</code>, <code>58,216</code> anchors), <code>16 X + 16 Y</code> interior (<code>128</code> total per species across <code>8</code> shells), <code>3 &times; L18</code> interior cargo (<code>24</code> total), and <code>8 &times; L3</code> exterior parasites (<code>64</code> total).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arm (<code>120</code> Support Beads)</th>
+                <th class="num">Intact</th>
+                <th class="num"><code>ImpX</code></th>
+                <th class="num"><code>ImpY</code></th>
+                <th class="num"><code>Imp X/Y</code></th>
+                <th class="num"><code>ExpX / ExpY</code></th>
+                <th class="num"><code>Cargo18</code></th>
+                <th class="num"><code>ParL3</code></th>
+                <th class="num">Mean <code>LumenV</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>T_X L20 (prep)</code></td><td class="num">7/8</td><td class="num">1</td><td class="num">0</td><td class="num">&mdash;</td><td class="num">75 / 85</td><td class="num">20/24</td><td class="num">0/64</td><td class="num">1,099</td></tr>
+              <tr><td><code>T_Y L20 mut (prep)</code></td><td class="num">7/8</td><td class="num">3</td><td class="num">2</td><td class="num">1.50&times;</td><td class="num">97 / 92</td><td class="num">21/24</td><td class="num">0/64</td><td class="num">1,066</td></tr>
+              <tr><td><code>Shuffled L20 (prep)</code></td><td class="num">8/8</td><td class="num">1</td><td class="num">1</td><td class="num">1.00&times;</td><td class="num">55 / 73</td><td class="num">24/24</td><td class="num">0/64</td><td class="num">1,315</td></tr>
+              <tr><td><code>Diblock L20 (prep)</code></td><td class="num">5/8</td><td class="num">1</td><td class="num">2</td><td class="num">0.50&times;</td><td class="num">101 / 112</td><td class="num">15/24</td><td class="num">0/64</td><td class="num">895</td></tr>
+              <tr><td><code>Periodic L20 (prep)</code></td><td class="num">8/8</td><td class="num">1</td><td class="num">2</td><td class="num">0.50&times;</td><td class="num">63 / 87</td><td class="num">24/24</td><td class="num">0/64</td><td class="num">1,306</td></tr>
+              <tr class="warn-row"><td><code>Cut 10+10 (prep)</code></td><td class="num">3/8</td><td class="num">1</td><td class="num">1</td><td class="num">1.00&times;</td><td class="num">65 / 84</td><td class="num">9/24</td><td class="num">0/64</td><td class="num">441</td></tr>
+              <tr><td><code>Cut 4&times;5 (prep)</code></td><td class="num">8/8</td><td class="num">2</td><td class="num">1</td><td class="num">2.00&times;</td><td class="num">82 / 96</td><td class="num">23/24</td><td class="num">0/64</td><td class="num">1,135</td></tr>
+              <tr><td><code>L5 P1-H-P1-H-P1</code></td><td class="num">6/8</td><td class="num">0</td><td class="num">3</td><td class="num">0.00&times;</td><td class="num">61 / 92</td><td class="num">18/24</td><td class="num">0/64</td><td class="num">980</td></tr>
+              <tr><td><code>L2 H-P1 shuttle</code></td><td class="num">6/8</td><td class="num">2</td><td class="num">0</td><td class="num">&mdash;</td><td class="num">54 / 99</td><td class="num">18/24</td><td class="num">0/64</td><td class="num">890</td></tr>
+              <tr><td><code>T_X L20 (dispersed)</code></td><td class="num">6/8</td><td class="num">3</td><td class="num">6</td><td class="num">0.50&times;</td><td class="num">83 / 89</td><td class="num">17/24</td><td class="num">0/64</td><td class="num">1,232</td></tr>
+              <tr><td><code>L2 H-P1 (dispersed)</code></td><td class="num">7/8</td><td class="num">3</td><td class="num">1</td><td class="num">3.00&times;</td><td class="num">82 / 86</td><td class="num">21/24</td><td class="num">0/64</td><td class="num">1,401</td></tr>
+              <tr class="caution-row"><td><strong><code>Bare membrane</code></strong></td><td class="num">6/8</td><td class="num">1</td><td class="num">4</td><td class="num">0.25&times;</td><td class="num"><strong>78 / 92</strong></td><td class="num">18/24</td><td class="num"><strong>0/64</strong></td><td class="num">1,121</td></tr>
+              <tr><td><code>Extra-lipid (+120)</code></td><td class="num">6/8</td><td class="num">5</td><td class="num">3</td><td class="num">1.67&times;</td><td class="num">80 / 77</td><td class="num">18/24</td><td class="num">0/64</td><td class="num">1,171</td></tr>
+              <tr><td><code>No membrane (free)</code></td><td class="num">8/8</td><td class="num">2</td><td class="num">0</td><td class="num">&mdash;</td><td class="num">128 / 128</td><td class="num">0/24</td><td class="num">4/64</td><td class="num">2,103</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Gradient &amp; Leak Math (Audited Qualifications)</h3>
+        <div class="formula-block">Bare finite-horizon L1 export fraction:    (78 + 92) / 256 = 66.4%
+Uniform-bulk concentration ratio:          (16 / 1,121) / (96 / (64^3 &minus; 1,121)) = 38.8&times;
+Initial geometric seeding-band ratio:      exterior band 18 &le; r &le; 27 has 58,216 anchors &rArr; ~5.6&times; outward</div>
+        <p>
+          Final mean <code>LumenV</code> averages across failed shells as well as intact ones, and the <code>66.4%</code> bare export fraction is a finite-horizon observer-dependent rate rather than an intrinsic permeability coefficient.
+        </p>
+      </div>
+    </details>
+
+    <!-- APPENDIX C: COMPLETE DIAG & HCORE TABLES + TIMESCALE -->
+    <details class="app-drawer" id="app-c">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix C &middot; Complete P1-Relay (diag) &amp; H1-Core (hcore) Tables</span>
+          <span class="app-title">L2/L3 P1-Relay Runs, e<sub>rec</sub> = &minus;8/&minus;10/&minus;12 H-Core Sweeps, Dissociation Timescales &amp; Scorecard</span>
+          <span class="app-sub">Every arm reproduced by Astra plus exact 54 &middot; exp(0.5|e_rec|) unbinding waiting times and gate coverage audit.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <h3>1. Hydrophilic <code>P1</code>-Relay Downhill Diagnostic (<code>diag</code>: <code>4</code> Shells &times; <code>20,000</code> MCS, <code>e<sub>rec</sub> = &minus;8</code>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feed &amp; Arm (<code>120</code> Support Beads)</th>
+                <th class="num">Intact</th>
+                <th class="num"><code>ExpX</code></th>
+                <th class="num"><code>ExpY</code></th>
+                <th class="num"><code>X/Y</code></th>
+                <th class="num"><code>Cargo18</code></th>
+                <th class="num"><code>r &le; 18%</code></th>
+                <th class="num"><code>LumenV</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>L2</code> &middot; <code>Bare membrane</code></td><td class="num">3/4</td><td class="num">6</td><td class="num">4</td><td class="num">1.50&times;</td><td class="num">9/12</td><td class="num">0.0%</td><td class="num">1,219</td></tr>
+              <tr class="warn-row"><td><strong><code>L2</code> &middot; <code>T_X L20 (P1-relay)</code></strong></td><td class="num">4/4</td><td class="num"><strong>1</strong></td><td class="num"><strong>7</strong></td><td class="num"><strong>0.14&times;</strong></td><td class="num">11/12</td><td class="num">85.8%</td><td class="num">1,225</td></tr>
+              <tr><td><code>L2</code> &middot; <code>T_Y L20 mut (P3-relay)</code></td><td class="num">1/4</td><td class="num">8</td><td class="num">9</td><td class="num">0.89&times;</td><td class="num">3/12</td><td class="num">84.0%</td><td class="num">345</td></tr>
+              <tr class="warn-row"><td><code>L2</code> &middot; <code>Shuffled L20</code></td><td class="num">4/4</td><td class="num">2</td><td class="num">11</td><td class="num">0.18&times;</td><td class="num">12/12</td><td class="num">97.5%</td><td class="num">1,336</td></tr>
+              <tr><td><code>L2</code> &middot; <code>Cut 4&times;5</code></td><td class="num">3/4</td><td class="num">5</td><td class="num">6</td><td class="num">0.83&times;</td><td class="num">9/12</td><td class="num">84.4%</td><td class="num">916</td></tr>
+              <tr><td><code>L2</code> &middot; <code>L2 H-P1 shuttle</code></td><td class="num">3/4</td><td class="num">4</td><td class="num">10</td><td class="num">0.40&times;</td><td class="num">9/12</td><td class="num">75.4%</td><td class="num">912</td></tr>
+              <tr><td><code>L3</code> &middot; <code>Bare membrane</code></td><td class="num">4/4</td><td class="num">2</td><td class="num">2</td><td class="num">1.00&times;</td><td class="num">12/12</td><td class="num">0.0%</td><td class="num">1,612</td></tr>
+              <tr class="warn-row"><td><code>L3</code> &middot; <code>T_X L20 (P1-relay)</code></td><td class="num">2/4</td><td class="num">3</td><td class="num">8</td><td class="num">0.38&times;</td><td class="num">6/12</td><td class="num">82.3%</td><td class="num">757</td></tr>
+              <tr><td><code>L3</code> &middot; <code>T_Y L20 mut (P3-relay)</code></td><td class="num">1/4</td><td class="num">3</td><td class="num">1</td><td class="num">3.00&times;</td><td class="num">3/12</td><td class="num">83.1%</td><td class="num">325</td></tr>
+              <tr><td><code>L3</code> &middot; <code>Shuffled L20</code></td><td class="num">4/4</td><td class="num">0</td><td class="num">1</td><td class="num">0.00&times;</td><td class="num">11/12</td><td class="num">96.5%</td><td class="num">1,439</td></tr>
+              <tr><td><code>L3</code> &middot; <code>Cut 4&times;5</code></td><td class="num">1/4</td><td class="num">2</td><td class="num">2</td><td class="num">1.00&times;</td><td class="num">3/12</td><td class="num">77.7%</td><td class="num">354</td></tr>
+              <tr><td><code>L3</code> &middot; <code>L2 H-P1 shuttle</code></td><td class="num">1/4</td><td class="num">2</td><td class="num">4</td><td class="num">0.50&times;</td><td class="num">3/12</td><td class="num">72.1%</td><td class="num">297</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Hydrophobic <code>H1</code>/<code>H3</code>-Core Transmembrane Sweep (<code>hcore</code>: <code>L2</code> Dimers, <code>4</code> Shells &times; <code>20,000</code> MCS)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><code>e<sub>rec</sub></code></th>
+                <th>Arm (<code>120</code> Support Beads)</th>
+                <th class="num">Intact</th>
+                <th class="num"><code>ExpX</code></th>
+                <th class="num"><code>ExpY</code></th>
+                <th class="num"><code>X/Y</code></th>
+                <th class="num"><code>Cargo18</code></th>
+                <th class="num"><code>r &le; 18%</code></th>
+                <th class="num"><code>LumenV</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>&minus;8</code></td><td><code>Bare membrane</code></td><td class="num">3/4</td><td class="num">8</td><td class="num">7</td><td class="num">1.14&times;</td><td class="num">7/12</td><td class="num">0.0%</td><td class="num">1,229</td></tr>
+              <tr><td><code>&minus;8</code></td><td><code>H1-core L20 (T_X)</code></td><td class="num">3/4</td><td class="num">5</td><td class="num">7</td><td class="num">0.71&times;</td><td class="num">9/12</td><td class="num">100.0%</td><td class="num">944</td></tr>
+              <tr><td><code>&minus;8</code></td><td><code>H3-core L20 (T_Y)</code></td><td class="num">2/4</td><td class="num">6</td><td class="num">5</td><td class="num">1.20&times;</td><td class="num">5/12</td><td class="num">99.6%</td><td class="num">615</td></tr>
+              <tr><td><code>&minus;8</code></td><td><code>H1 Shuffled L20</code></td><td class="num">1/4</td><td class="num">7</td><td class="num">9</td><td class="num">0.78&times;</td><td class="num">3/12</td><td class="num">96.0%</td><td class="num">325</td></tr>
+              <tr><td><code>&minus;8</code></td><td><code>H1 Cut 10+10</code></td><td class="num">3/4</td><td class="num">4</td><td class="num">7</td><td class="num">0.57&times;</td><td class="num">9/12</td><td class="num">99.8%</td><td class="num">989</td></tr>
+              <tr><td><code>&minus;8</code></td><td><code>H1 Cut 4&times;5</code></td><td class="num">3/4</td><td class="num">7</td><td class="num">3</td><td class="num">2.33&times;</td><td class="num">9/12</td><td class="num">99.4%</td><td class="num">1,017</td></tr>
+              <tr><td><code>&minus;8</code></td><td><code>24&times; L5 P-H1_3-P</code></td><td class="num">4/4</td><td class="num">8</td><td class="num">8</td><td class="num">1.00&times;</td><td class="num">12/12</td><td class="num">99.8%</td><td class="num">1,299</td></tr>
+              <tr><td><code>&minus;8</code></td><td><code>60&times; L2 P-H1 lipid</code></td><td class="num">3/4</td><td class="num">5</td><td class="num">9</td><td class="num">0.56&times;</td><td class="num">9/12</td><td class="num">73.3%</td><td class="num">975</td></tr>
+
+              <tr><td><code>&minus;10</code></td><td><code>Bare membrane</code></td><td class="num">2/4</td><td class="num">5</td><td class="num">3</td><td class="num">1.67&times;</td><td class="num">6/12</td><td class="num">0.0%</td><td class="num">820</td></tr>
+              <tr class="highlight-row"><td><strong><code>&minus;10</code></strong></td><td><strong><code>H1-core L20 (T_X)</code></strong></td><td class="num">3/4</td><td class="num"><strong>11</strong></td><td class="num">8</td><td class="num"><strong>1.38&times;</strong></td><td class="num">8/12</td><td class="num">99.8%</td><td class="num">1,008</td></tr>
+              <tr class="highlight-row"><td><strong><code>&minus;10</code></strong></td><td><strong><code>H3-core L20 (T_Y)</code></strong></td><td class="num">3/4</td><td class="num">9</td><td class="num"><strong>12</strong></td><td class="num"><strong>0.75&times;</strong></td><td class="num">9/12</td><td class="num">100.0%</td><td class="num">964</td></tr>
+              <tr><td><code>&minus;10</code></td><td><code>H1 Shuffled L20</code></td><td class="num">4/4</td><td class="num">3</td><td class="num">7</td><td class="num">0.43&times;</td><td class="num">12/12</td><td class="num">96.0%</td><td class="num">1,434</td></tr>
+              <tr><td><code>&minus;10</code></td><td><code>H1 Cut 10+10</code></td><td class="num">3/4</td><td class="num">2</td><td class="num">3</td><td class="num">0.67&times;</td><td class="num">8/12</td><td class="num">99.8%</td><td class="num">972</td></tr>
+              <tr class="caution-row"><td><code>&minus;10</code></td><td><strong><code>H1 Cut 4&times;5</code></strong></td><td class="num">4/4</td><td class="num"><strong>8</strong></td><td class="num">9</td><td class="num">0.89&times;</td><td class="num">11/12</td><td class="num">99.4%</td><td class="num">1,292</td></tr>
+              <tr class="caution-row"><td><code>&minus;10</code></td><td><strong><code>24&times; L5 P-H1_3-P</code></strong></td><td class="num">3/4</td><td class="num"><strong>7</strong></td><td class="num">8</td><td class="num">0.88&times;</td><td class="num">9/12</td><td class="num">100.0%</td><td class="num">1,012</td></tr>
+              <tr class="warn-row"><td><code>&minus;10</code></td><td><strong><code>60&times; L2 P-H1 lipid</code></strong></td><td class="num">4/4</td><td class="num"><strong>9</strong></td><td class="num">17</td><td class="num">0.53&times;</td><td class="num">11/12</td><td class="num">74.6%</td><td class="num">1,225</td></tr>
+
+              <tr><td><code>&minus;12</code></td><td><code>Bare membrane</code></td><td class="num">4/4</td><td class="num">5</td><td class="num">6</td><td class="num">0.83&times;</td><td class="num">12/12</td><td class="num">0.0%</td><td class="num">1,601</td></tr>
+              <tr><td><code>&minus;12</code></td><td><code>H1-core L20 (T_X)</code></td><td class="num">4/4</td><td class="num">6</td><td class="num">5</td><td class="num">1.20&times;</td><td class="num">11/12</td><td class="num">99.0%</td><td class="num">1,353</td></tr>
+              <tr><td><code>&minus;12</code></td><td><code>H3-core L20 (T_Y)</code></td><td class="num">4/4</td><td class="num">7</td><td class="num">9</td><td class="num">0.78&times;</td><td class="num">12/12</td><td class="num">99.4%</td><td class="num">1,309</td></tr>
+              <tr><td><code>&minus;12</code></td><td><code>H1 Shuffled L20</code></td><td class="num">4/4</td><td class="num">0</td><td class="num">3</td><td class="num">0.00&times;</td><td class="num">12/12</td><td class="num">96.5%</td><td class="num">1,450</td></tr>
+              <tr><td><code>&minus;12</code></td><td><code>H1 Cut 10+10</code></td><td class="num">3/4</td><td class="num">6</td><td class="num">9</td><td class="num">0.67&times;</td><td class="num">9/12</td><td class="num">99.8%</td><td class="num">997</td></tr>
+              <tr><td><code>&minus;12</code></td><td><code>H1 Cut 4&times;5</code></td><td class="num">2/4</td><td class="num">3</td><td class="num">6</td><td class="num">0.50&times;</td><td class="num">6/12</td><td class="num">99.4%</td><td class="num">688</td></tr>
+              <tr><td><code>&minus;12</code></td><td><code>24&times; L5 P-H1_3-P</code></td><td class="num">3/4</td><td class="num">5</td><td class="num">13</td><td class="num">0.38&times;</td><td class="num">9/12</td><td class="num">99.6%</td><td class="num">977</td></tr>
+              <tr class="warn-row"><td><code>&minus;12</code></td><td><code>60&times; L2 P-H1 lipid</code></td><td class="num">3/4</td><td class="num">2</td><td class="num">12</td><td class="num">0.17&times;</td><td class="num">9/12</td><td class="num">71.0%</td><td class="num">923</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Direct Dissociation Timescale &amp; Frozen-Gate Coverage Notes</h3>
+        <div class="formula-block">Direct toggle attempts per tight contact per sweep: ~ 2 / 108 = 1 / 54
+Conditional on staying tight (d^2 = 4), waiting time:
+  &tau;_direct = 54 * exp(0.5 * |e_rec|)
+    e_rec = &minus;8  &rarr;  2,948 MCS
+    e_rec = &minus;10 &rarr;  8,014 MCS
+    e_rec = &minus;12 &rarr; 21,785 MCS  (&gt; 20,000-MCS simulation horizon)</div>
+        <p>
+          <em>Gate-coverage qualifications (<code>ASTRA_R90_AUDIT.md</code> &sect;2.4):</em> <code>diag</code> and <code>hcore</code> measured outward export rather than import, carried no <code>L3</code> parasite population, capped target supply at <code>48</code> molecules across <code>4</code> shells (below the <code>100</code>-delivery confirmation scale), ran <code>20,000</code> MCS (below <code>32,768</code>), and did not log individual chain reuse or full dispersed adversary panels. None of these omissions rescues the candidate, whose best ratio over cheap fragments is <code>1.22&ndash;1.57&times;</code>.
+        </p>
+      </div>
+    </details>
+
+    <!-- APPENDIX D: ROUND 10 PROTOCOL & CLI -->
+    <details class="app-drawer" id="app-d">
+      <summary>
+        <div class="app-sum-left">
+          <span class="app-tag">Appendix D &middot; Astra&rsquo;s Authorized Round 10 (R10.0) Protocol &amp; CLI</span>
+          <span class="app-title">Six-State Amphipathic Directed-Bead Hamiltonian, Dual Planar Bilayer, Preflight Gates &amp; Commands</span>
+          <span class="app-sub">Frozen R10.0 equations, 32&times;32&times;64 fixture, 6 mobility/crystallization gates, 8 kill gates, and R9.0 Zig commands.</span>
+        </div>
+        <span class="app-toggle">Expand &darr;</span>
+      </summary>
+      <div class="app-body">
+        <h3>1. Frozen <code>R10.0</code> Six-State Amphipathic Directed-Bead Hamiltonian (<code>&beta; = 0.5</code>, No Parameter Sweep)</h3>
+        <div class="formula-block">Director state:   u_i &isin; { &plusmn;x&#770;, &plusmn;y&#770;, &plusmn;z&#770; }   (thermal single-bead 90&deg; rotation proposals)
+Forward face:     F_i(d) = 1[ u_i &middot; d &ge; 2 ],   d = r_j &minus; r_i (minimum-image)
+Effective class:  s_i(d) = P  if i &isin; A and F_i(d) = 1;  H  if i &isin; A and F_i(d) = 0;  s_i otherwise
+Total energy:     U = U_face + U_bend + U_rec + U_twist
+  U_face  = sum_{4 &le; d^2 &le; 6} E( s_i(d_ij), s_j(&minus;d_ij) )     [E_HH = &minus;5, E_HP = +3, E_PP = E_N* = 0; incl. covalent]
+  U_bend  = &minus;2 * sum_triples sgn(b_1 &middot; b_2)
+  U_rec   = &minus;8 if d^2 = 4 and every A endpoint faces partner;  +4 otherwise   [rotation never deletes a contact]
+  Q_ij    = d^2 (u_i &middot; u_j) &minus; (u_i &middot; d)(u_j &middot; d)
+  U_twist = &minus;2 * sum_{covalent A&ndash;A} sgn(Q_ij)</div>
+
+        <h3>2. Symmetric Dual Planar Bilayer Fixture &amp; Candidate Geometry</h3>
+        <ul>
+          <li><strong>Box &amp; membranes:</strong> Periodic <code>32&times;32&times;64</code> box with two freely mobile planar bilayers centered at <code>z = 16, 48</code>. Each sheet holds exactly <code>192 P&ndash;H&ndash;H + 192 P&ndash;H</code> lipids with insertion coordinates reserved beforehand (zero silent lipid omission).</li>
+          <li><strong>Candidate <code>T<sub>X</sub></code> (<code>6 &times; L20</code> = <code>120</code> beads, <code>3</code> per sheet):</strong> Four antiparallel 5-bead staves <code>(P A A1 A P)(P A A A P)<sub>3</sub></code> at transverse offsets <code>(+2,0), (0,+2), (&minus;2,0), (0,&minus;2)</code> and alternating heights <code>(&minus;4,&minus;2,0,+2,+4)</code> / <code>(+5,+2,0,&minus;2,&minus;5)</code>, faces directed inward around an open <code>2&times;2&times;2</code>-admitting channel (all <code>19</code> bonds legal, connectors <code>d&sup2; = 9</code>). <code>T<sub>Y</sub></code> mutates the single <code>A1 &rarr; A3</code>.</li>
+          <li><strong>Mandatory equal-material (<code>120</code>-bead) competitors:</strong> <code>10+10</code>, <code>4&times;5</code>, and <code>10&times;2</code> cuts; shuffled <code>L20</code>; periodic <code>L20</code> and optimized <code>L5</code> staves; <code>60&times; P&ndash;A1</code> shuttles; <strong>disconnected four-stave assemblies</strong>; isotropic <code>H</code>-core, <code>P</code>-core, and neutral-lined + <code>H</code>-anchor versions; oriented <code>U<sub>twist</sub> = 0</code>; bare, <code>+120</code> extra lipid, and no-membrane controls.</li>
+        </ul>
+
+        <h3>3. Frozen Mobility &amp; Crystallization Preflight Gates (<code>8</code> Seeds &times; <code>32,768</code> MCS)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Preflight Measurement (Prepared Sheets &amp; 24%-Occupied Dispersed Soup)</th><th class="num">Required Gate</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Energy, occupancy, topology, and director-included replay errors</td><td class="num"><strong>0</strong></td></tr>
+              <tr><td><code>L20</code> CoM MSD at <code>16,384</code> MCS vs. matched isotropic control</td><td class="num"><strong>&ge; 25%</strong></td></tr>
+              <tr><td>Fraction of <code>L20</code> chains moving at least one bead width</td><td class="num"><strong>&ge; 80%</strong></td></tr>
+              <tr><td>Director autocorrelation at <code>4,096</code> MCS in dispersed material</td><td class="num"><strong>&le; 0.5</strong></td></tr>
+              <tr><td>Initial noncovalent interchain neighbors replaced by <code>16,384</code> MCS</td><td class="num"><strong>&ge; 50%</strong></td></tr>
+              <tr><td>Largest persistent crystalline domain (<code>&ge; 4</code> persistent <code>d = 2</code> neighbors, <code>4,096</code> MCS)</td><td class="num"><strong>&lt; 25%</strong> of beads</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Any preflight failure kills the amendment immediately with no cluster-move rescue. Passing advances to the transport assay (<code>8,192</code> MCS relaxation + <code>32,768</code> production MCS; source: <code>96 X + 96 Y + 8 L3</code>; receiving: <code>3 L18</code>; reservoirs swapped; <code>8</code>-box screen &rarr; <code>64</code>-box confirmation) requiring simultaneously: <code>&ge; 3&times;</code> 95% LCB vs. every rival, <code>&ge; 100</code> distinct deliveries, <code>&ge; 3&times;</code> <code>X/Y</code> reversed to <code>&ge; 3&times;</code> <code>Y/X</code> by single-site <code>A1 &rarr; A3</code>, <code>&ge; 50%</code> of chains participating in <code>&ge; 2</code> deliveries, <code>&ge; 90%</code> <code>L18</code> retention with <code>0</code> parasites and <code>0</code> ruptures, collapse on cutting/shuffling, and survival from dispersed starts.
+        </p>
+
+        <h3>4. Exact Round 9 Zig CLI Reproduction Commands</h3>
+        <pre class="repro-pre">cd olive
+zig build test
+zig build -Doptimize=ReleaseFast
+./zig-out/bin/olive run r9_membrane_transport screen
+./zig-out/bin/olive run r9_membrane_transport diag
+./zig-out/bin/olive run r9_membrane_transport hcore</pre>
+      </div>
+    </details>
+
+    <footer>
+      <span><a href="../">&larr; Back to Olive Proposal Ledger</a> &nbsp;&middot;&nbsp; <a href="../ts-pocket/">&larr; Previous: 3D Transition-State Pocket (Round 8)</a></span>
+      <span>Olive Workbench &middot; Zig 0.17.1 &middot; Round 9 (R9.0)</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('themeToggle');
+      function isDark() {
+        var attr = document.documentElement.getAttribute('data-theme');
+        if (attr === 'dark') return true;
+        if (attr === 'light') return false;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function syncThemeBtn() {
+        toggle.textContent = isDark() ? 'Light mode' : 'Dark mode';
+      }
+      syncThemeBtn();
+      toggle.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+        syncThemeBtn();
+      });
+
+      var drawers = Array.prototype.slice.call(document.querySelectorAll('.app-drawer'));
+      function syncDrawerLabels() {
+        drawers.forEach(function (d) {
+          var badge = d.querySelector('.app-toggle');
+          if (badge) badge.textContent = d.open ? 'Collapse \u2191' : 'Expand \u2193';
+        });
+      }
+      drawers.forEach(function (d) { d.addEventListener('toggle', syncDrawerLabels); });
+      document.getElementById('expandAllApp').addEventListener('click', function () {
+        drawers.forEach(function (d) { d.open = true; });
+        syncDrawerLabels();
+      });
+      document.getElementById('collapseAllApp').addEventListener('click', function () {
+        drawers.forEach(function (d) { d.open = false; });
+        syncDrawerLabels();
+      });
+      function openHashDrawer() {
+        var id = window.location.hash.replace(/^#/, '');
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (!target) return;
+        var parentDrawer = target.closest('.app-drawer');
+        if (parentDrawer) parentDrawer.open = true;
+        if (target.classList && target.classList.contains('app-drawer')) target.open = true;
+        syncDrawerLabels();
+      }
+      window.addEventListener('hashchange', openHashDrawer);
+      openHashDrawer();
+
+      // ------------------------------------------------------------------
+      // Interactive Round 9 Explorer (Downhill Screens + L1 14-Arm Audit)
+      // ------------------------------------------------------------------
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+      var svgEl = document.getElementById('r9Svg');
+      var noteEl = document.getElementById('r9Note');
+      var statsEl = document.getElementById('r9Stats');
+      var downhillControls = document.getElementById('downhillControls');
+      var l1Controls = document.getElementById('l1Controls');
+
+      var DOWNHILL = {
+        diag_l2: {
+          title: 'L2 Hydrophilic Dimers (P0\u2013P0 vs. P2\u2013P2) \u00b7 P1-Lined Relays (e_rec = \u22128, 4 shells \u00d7 20k MCS)',
+          maxVal: 14,
+          rows: [
+            { name: 'Bare membrane', x: 6, y: 4, ratio: '1.50\u00d7', cargo: '9/12', intact: '3/4', lum: '1,219', hl: '' },
+            { name: 'T_X L20 (P1-relay)', x: 1, y: 7, ratio: '0.14\u00d7', cargo: '11/12', intact: '4/4', lum: '1,225', hl: 'bad' },
+            { name: 'T_Y L20 mut (P3)', x: 8, y: 9, ratio: '0.89\u00d7', cargo: '3/12', intact: '1/4', lum: '345', hl: '' },
+            { name: 'Shuffled L20', x: 2, y: 11, ratio: '0.18\u00d7', cargo: '12/12', intact: '4/4', lum: '1,336', hl: 'bad' },
+            { name: 'Cut 4\u00d75', x: 5, y: 6, ratio: '0.83\u00d7', cargo: '9/12', intact: '3/4', lum: '916', hl: '' },
+            { name: 'L2 H-P1 shuttle', x: 4, y: 10, ratio: '0.40\u00d7', cargo: '9/12', intact: '3/4', lum: '912', hl: '' }
+          ],
+          note: '<strong>Hydrophilic P1 relays invert selectivity into a binding trap:</strong> Isotropic e_hp = +3 repulsion drives P1 runs away from the oily core; T_X exports just 1 X vs. 7 Y (0.14\u00d7), matching Shuffled L20 (2 vs. 11, 0.18\u00d7) and performing 6\u00d7 worse than Bare membrane (6 X).',
+          kv: [
+            ['T_X ExpX / ExpY', '1 / 7 (0.14\u00d7)', 'var(--crimson)'],
+            ['Bare Baseline (X / Y)', '6 / 4 (1.50\u00d7)', 'var(--accent)'],
+            ['T_X Intact / Cargo18', '4/4 \u00b7 11/12', 'var(--emerald)'],
+            ['Direct Unbinding \u03c4', '~2,948 MCS', 'var(--teal)']
+          ]
+        },
+        diag_l3: {
+          title: 'L3 Hydrophilic Trimers (P0\u2013P0\u2013P0 vs. P2\u2013P2\u2013P2) \u00b7 P1-Lined Relays (e_rec = \u22128, 4 shells)',
+          maxVal: 10,
+          rows: [
+            { name: 'Bare membrane', x: 2, y: 2, ratio: '1.00\u00d7', cargo: '12/12', intact: '4/4', lum: '1,612', hl: '' },
+            { name: 'T_X L20 (P1-relay)', x: 3, y: 8, ratio: '0.38\u00d7', cargo: '6/12', intact: '2/4', lum: '757', hl: 'bad' },
+            { name: 'T_Y L20 mut (P3)', x: 3, y: 1, ratio: '3.00\u00d7', cargo: '3/12', intact: '1/4', lum: '325', hl: '' },
+            { name: 'Shuffled L20', x: 0, y: 1, ratio: '0.00\u00d7', cargo: '11/12', intact: '4/4', lum: '1,439', hl: '' },
+            { name: 'Cut 4\u00d75', x: 2, y: 2, ratio: '1.00\u00d7', cargo: '3/12', intact: '1/4', lum: '354', hl: '' },
+            { name: 'L2 H-P1 shuttle', x: 2, y: 4, ratio: '0.50\u00d7', cargo: '3/12', intact: '1/4', lum: '297', hl: '' }
+          ],
+          note: '<strong>L3 trimers quiet bare leak to 2/48, yet P1 destabilizes the vesicles:</strong> Intact shell counts collapse to 1\u20132/4 across T_X, T_Y, Cut 4\u00d75, and L2 shuttles while T_X still exports fewer target trimers than controls (3 X vs. 8 Y, 0.38\u00d7).',
+          kv: [
+            ['T_X ExpX / ExpY', '3 / 8 (0.38\u00d7)', 'var(--crimson)'],
+            ['Bare L3 Leak (X / Y)', '2 / 2 (12/12 cargo)', 'var(--emerald)'],
+            ['T_X Intact / Cargo18', '2/4 \u00b7 6/12 (rupture)', 'var(--crimson)'],
+            ['Audit Verdict', 'KILL P1 relay', 'var(--crimson)']
+          ]
+        },
+        hcore_8: {
+          title: 'H1/H3-Core Transmembrane Sweep at e_rec = \u22128 (L2 Dimers, 4 shells \u00d7 20k MCS)',
+          maxVal: 18,
+          rows: [
+            { name: 'Bare membrane', x: 8, y: 7, ratio: '1.14\u00d7', cargo: '7/12', intact: '3/4', lum: '1,229', hl: '' },
+            { name: 'H1-core L20 (T_X)', x: 5, y: 7, ratio: '0.71\u00d7', cargo: '9/12', intact: '3/4', lum: '944', hl: 'good' },
+            { name: 'H3-core L20 (T_Y)', x: 6, y: 5, ratio: '1.20\u00d7', cargo: '5/12', intact: '2/4', lum: '615', hl: '' },
+            { name: 'H1 Shuffled L20', x: 7, y: 9, ratio: '0.78\u00d7', cargo: '3/12', intact: '1/4', lum: '325', hl: '' },
+            { name: 'H1 Cut 10+10', x: 4, y: 7, ratio: '0.57\u00d7', cargo: '9/12', intact: '3/4', lum: '989', hl: '' },
+            { name: 'H1 Cut 4\u00d75', x: 7, y: 3, ratio: '2.33\u00d7', cargo: '9/12', intact: '3/4', lum: '1,017', hl: 'warn' },
+            { name: '24\u00d7 L5 P-H1_3-P', x: 8, y: 8, ratio: '1.00\u00d7', cargo: '12/12', intact: '4/4', lum: '1,299', hl: 'warn' },
+            { name: '60\u00d7 L2 P-H1 lipid', x: 5, y: 9, ratio: '0.56\u00d7', cargo: '9/12', intact: '3/4', lum: '975', hl: '' }
+          ],
+          note: '<strong>At e_rec = \u22128, recognition is too weak to beat bare leakage:</strong> H1-core L20 exports 5 X / 7 Y (0.71\u00d7), trailing Bare (8 X), 24\u00d7 L5 (8 X, 12/12 cargo), and Cut 4\u00d75 (7 X, 2.33\u00d7). Direct tight-contact dissociation takes ~2,948 MCS.',
+          kv: [
+            ['H1-Core L20 (X / Y)', '5 / 7 (0.71\u00d7)', 'var(--crimson)'],
+            ['24\u00d7 L5 Rival (X / Y)', '8 / 8 (beats L20)', 'var(--amber)'],
+            ['L20 Intact / Cargo18', '3/4 \u00b7 9/12', 'var(--accent)'],
+            ['Direct Unbinding \u03c4', '~2,948 MCS', 'var(--teal)']
+          ]
+        },
+        hcore_10: {
+          title: 'H1/H3-Core Transmembrane Sweep at e_rec = \u221210 (Peak Row \u00b7 L2 Dimers, 4 shells \u00d7 20k MCS)',
+          maxVal: 18,
+          rows: [
+            { name: 'Bare membrane', x: 5, y: 3, ratio: '1.67\u00d7', cargo: '6/12', intact: '2/4', lum: '820', hl: '' },
+            { name: 'H1-core L20 (T_X)', x: 11, y: 8, ratio: '1.38\u00d7', cargo: '8/12', intact: '3/4', lum: '1,008', hl: 'good' },
+            { name: 'H3-core L20 (T_Y)', x: 9, y: 12, ratio: '0.75\u00d7', cargo: '9/12', intact: '3/4', lum: '964', hl: 'good' },
+            { name: 'H1 Shuffled L20', x: 3, y: 7, ratio: '0.43\u00d7', cargo: '12/12', intact: '4/4', lum: '1,434', hl: '' },
+            { name: 'H1 Cut 10+10', x: 2, y: 3, ratio: '0.67\u00d7', cargo: '8/12', intact: '3/4', lum: '972', hl: '' },
+            { name: 'H1 Cut 4\u00d75', x: 8, y: 9, ratio: '0.89\u00d7', cargo: '11/12', intact: '4/4', lum: '1,292', hl: 'warn' },
+            { name: '24\u00d7 L5 P-H1_3-P', x: 7, y: 8, ratio: '0.88\u00d7', cargo: '9/12', intact: '3/4', lum: '1,012', hl: 'warn' },
+            { name: '60\u00d7 L2 P-H1 lipid', x: 9, y: 17, ratio: '0.53\u00d7', cargo: '11/12', intact: '4/4', lum: '1,225', hl: 'bad' }
+          ],
+          note: '<strong>Decisive competitive kill at peak e_rec = \u221210:</strong> H1-core L20 reaches 11 X / 8 Y (1.38\u00d7), reversing weakly to 9 X / 12 Y (0.75\u00d7) under the 6-site H1\u2192H3 swap. Yet 60\u00d7 L2 P\u2013H1 hits 9 X (1.22\u00d7 gap), Cut 4\u00d75 hits 8 X (1.38\u00d7), and 24\u00d7 L5 hits 7 X (1.57\u00d7)\u2014far short of the \u2265 3\u00d7 leverage and selectivity gates.',
+          kv: [
+            ['Peak L20 / Mutant', '11/8 (1.38\u00d7) \u2192 9/12', 'var(--amber)'],
+            ['L20 vs. 60\u00d7 L2 / 4\u00d75', '1.22\u00d7 / 1.38\u00d7 (< 3\u00d7)', 'var(--crimson)'],
+            ['L20 Cargo18 / Intact', '8/12 (67%) \u00b7 3/4', 'var(--amber)'],
+            ['Direct Unbinding \u03c4', '~8,014 MCS', 'var(--teal)']
+          ]
+        },
+        hcore_12: {
+          title: 'H1/H3-Core Transmembrane Sweep at e_rec = \u221212 (Direct Unbinding > 20k Horizon)',
+          maxVal: 18,
+          rows: [
+            { name: 'Bare membrane', x: 5, y: 6, ratio: '0.83\u00d7', cargo: '12/12', intact: '4/4', lum: '1,601', hl: '' },
+            { name: 'H1-core L20 (T_X)', x: 6, y: 5, ratio: '1.20\u00d7', cargo: '11/12', intact: '4/4', lum: '1,353', hl: 'good' },
+            { name: 'H3-core L20 (T_Y)', x: 7, y: 9, ratio: '0.78\u00d7', cargo: '12/12', intact: '4/4', lum: '1,309', hl: '' },
+            { name: 'H1 Shuffled L20', x: 0, y: 3, ratio: '0.00\u00d7', cargo: '12/12', intact: '4/4', lum: '1,450', hl: 'bad' },
+            { name: 'H1 Cut 10+10', x: 6, y: 9, ratio: '0.67\u00d7', cargo: '9/12', intact: '3/4', lum: '997', hl: '' },
+            { name: 'H1 Cut 4\u00d75', x: 3, y: 6, ratio: '0.50\u00d7', cargo: '6/12', intact: '2/4', lum: '688', hl: '' },
+            { name: '24\u00d7 L5 P-H1_3-P', x: 5, y: 13, ratio: '0.38\u00d7', cargo: '9/12', intact: '3/4', lum: '977', hl: '' },
+            { name: '60\u00d7 L2 P-H1 lipid', x: 2, y: 12, ratio: '0.17\u00d7', cargo: '9/12', intact: '3/4', lum: '923', hl: 'bad' }
+          ],
+          note: '<strong>Kinetic stalling at e_rec = \u221212:</strong> Direct tight-contact dissociation rises to ~21,785 MCS\u2014longer than the entire 20,000-MCS simulation. H1-core L20 falls from 11 back to 6 X (tied with Bare = 5), 60\u00d7 L2 drops to 2 X vs. 12 Y (0.17\u00d7), and Shuffled drops to 0 X.',
+          kv: [
+            ['H1-Core L20 (X / Y)', '6 / 5 (1.20\u00d7)', 'var(--amber)'],
+            ['Bare / Cut 10+10 X', '5 / 6 (matches L20)', 'var(--crimson)'],
+            ['L20 Cargo18 / Intact', '11/12 \u00b7 4/4', 'var(--emerald)'],
+            ['Direct Unbinding \u03c4', '~21,785 MCS (> 20k)', 'var(--crimson)']
+          ]
+        }
+      };
+
+      var L1_ARMS = [
+        { name: 'T_X L20 (prep)', impX: 1, impY: 0, expX: 75, expY: 85, par: '0/64', intact: '7/8', tag: 'prep' },
+        { name: 'T_Y L20 mut (prep)', impX: 3, impY: 2, expX: 97, expY: 92, par: '0/64', intact: '7/8', tag: 'prep' },
+        { name: 'Shuffled L20', impX: 1, impY: 1, expX: 55, expY: 73, par: '0/64', intact: '8/8', tag: 'prep' },
+        { name: 'Diblock L20', impX: 1, impY: 2, expX: 101, expY: 112, par: '0/64', intact: '5/8', tag: 'prep' },
+        { name: 'Periodic L20', impX: 1, impY: 2, expX: 63, expY: 87, par: '0/64', intact: '8/8', tag: 'prep' },
+        { name: 'Cut 10+10', impX: 1, impY: 1, expX: 65, expY: 84, par: '0/64', intact: '3/8', tag: 'prep' },
+        { name: 'Cut 4\u00d75', impX: 2, impY: 1, expX: 82, expY: 96, par: '0/64', intact: '8/8', tag: 'prep' },
+        { name: 'L5 P1-H-P1-H-P1', impX: 0, impY: 3, expX: 61, expY: 92, par: '0/64', intact: '6/8', tag: 'prep' },
+        { name: 'L2 H-P1 shuttle', impX: 2, impY: 0, expX: 54, expY: 99, par: '0/64', intact: '6/8', tag: 'prep' },
+        { name: 'T_X L20 (disp)', impX: 3, impY: 6, expX: 83, expY: 89, par: '0/64', intact: '6/8', tag: 'disp' },
+        { name: 'L2 H-P1 (disp)', impX: 3, impY: 1, expX: 82, expY: 86, par: '0/64', intact: '7/8', tag: 'disp' },
+        { name: 'Bare membrane', impX: 1, impY: 4, expX: 78, expY: 92, par: '0/64', intact: '6/8', tag: 'bare' },
+        { name: 'Extra-lipid (+120)', impX: 5, impY: 3, expX: 80, expY: 77, par: '0/64', intact: '6/8', tag: 'extra' },
+        { name: 'No membrane (free)', impX: 2, impY: 0, expX: 128, expY: 128, par: '4/64', intact: '8/8', tag: 'free' }
+      ];
+
+      var state = { mode: 'downhill', screen: 'hcore_10', l1: 'arms' };
+
+      function el(tag, attrs, text) {
+        var node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+        }
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function renderStats(items) {
+        statsEl.innerHTML = '';
+        items.forEach(function (pair) {
+          var div = document.createElement('div');
+          div.className = 'kv-item';
+          var k = document.createElement('div');
+          k.className = 'kv-k';
+          k.textContent = pair[0];
+          var v = document.createElement('div');
+          v.className = 'kv-v';
+          v.textContent = pair[1];
+          if (pair[2]) v.style.color = pair[2];
+          div.appendChild(k);
+          div.appendChild(v);
+          statsEl.appendChild(div);
+        });
+      }
+
+      function renderDownhill() {
+        svgEl.innerHTML = '';
+        svgEl.setAttribute('viewBox', '0 0 820 330');
+        var ds = DOWNHILL[state.screen];
+
+        svgEl.appendChild(el('text', { x: 14, y: 20, fill: '#9cccf0', 'font-family': 'monospace', 'font-size': 11, 'font-weight': 700 }, ds.title));
+
+        // Legend & column headers
+        svgEl.appendChild(el('rect', { x: 170, y: 31, width: 10, height: 8, rx: 2, fill: '#52c184' }));
+        svgEl.appendChild(el('text', { x: 185, y: 39, fill: '#d7d3c8', 'font-family': 'sans-serif', 'font-size': 10 }, 'ExpX (target)'));
+        svgEl.appendChild(el('rect', { x: 274, y: 31, width: 10, height: 8, rx: 2, fill: '#e2786f' }));
+        svgEl.appendChild(el('text', { x: 289, y: 39, fill: '#d7d3c8', 'font-family': 'sans-serif', 'font-size': 10 }, 'ExpY (control)'));
+
+        svgEl.appendChild(el('text', { x: 562, y: 39, 'text-anchor': 'middle', fill: '#9aa2ad', 'font-family': 'monospace', 'font-size': 9.5, 'font-weight': 700 }, 'X/Y'));
+        svgEl.appendChild(el('text', { x: 632, y: 39, 'text-anchor': 'middle', fill: '#9aa2ad', 'font-family': 'monospace', 'font-size': 9.5, 'font-weight': 700 }, 'Cargo18'));
+        svgEl.appendChild(el('text', { x: 702, y: 39, 'text-anchor': 'middle', fill: '#9aa2ad', 'font-family': 'monospace', 'font-size': 9.5, 'font-weight': 700 }, 'Intact'));
+        svgEl.appendChild(el('text', { x: 774, y: 39, 'text-anchor': 'middle', fill: '#9aa2ad', 'font-family': 'monospace', 'font-size': 9.5, 'font-weight': 700 }, 'LumenV'));
+
+        var startY = 52;
+        var rowH = ds.rows.length <= 6 ? 43 : 33;
+        var barX = 170;
+        var barW = 340;
+
+        // Vertical grid lines
+        var ticks = ds.maxVal <= 10 ? [0, 2, 4, 6, 8, 10] : (ds.maxVal <= 14 ? [0, 3, 6, 9, 12] : [0, 5, 10, 15]);
+        ticks.forEach(function (t) {
+          var gx = barX + (t / ds.maxVal) * barW;
+          svgEl.appendChild(el('line', { x1: gx, y1: startY - 4, x2: gx, y2: startY + ds.rows.length * rowH, stroke: 'rgba(255,255,255,0.10)', 'stroke-dasharray': t === 0 ? '' : '2 3' }));
+          svgEl.appendChild(el('text', { x: gx, y: startY + ds.rows.length * rowH + 13, 'text-anchor': 'middle', fill: '#8b95a5', 'font-family': 'monospace', 'font-size': 9 }, String(t)));
+        });
+
+        ds.rows.forEach(function (r, idx) {
+          var y = startY + idx * rowH;
+          if (r.hl === 'good') {
+            svgEl.appendChild(el('rect', { x: 8, y: y - 2, width: 804, height: rowH - 3, rx: 4, fill: 'rgba(82,193,132,0.12)' }));
+          } else if (r.hl === 'bad') {
+            svgEl.appendChild(el('rect', { x: 8, y: y - 2, width: 804, height: rowH - 3, rx: 4, fill: 'rgba(226,120,111,0.12)' }));
+          } else if (r.hl === 'warn') {
+            svgEl.appendChild(el('rect', { x: 8, y: y - 2, width: 804, height: rowH - 3, rx: 4, fill: 'rgba(226,164,71,0.10)' }));
+          }
+
+          var nameCol = r.hl === 'good' ? '#52c184' : (r.hl === 'bad' ? '#e2786f' : (r.hl === 'warn' ? '#e2a447' : '#e6e2d8'));
+          svgEl.appendChild(el('text', { x: 160, y: y + rowH * 0.52, 'text-anchor': 'end', fill: nameCol, 'font-family': 'sans-serif', 'font-size': 10.6, 'font-weight': r.hl ? 700 : 500 }, r.name));
+
+          var bh = ds.rows.length <= 6 ? 11 : 9;
+          var xw = Math.max(2, (r.x / ds.maxVal) * barW);
+          var yw = Math.max(2, (r.y / ds.maxVal) * barW);
+
+          svgEl.appendChild(el('rect', { x: barX, y: y + 4, width: xw, height: bh, rx: 2, fill: '#52c184' }));
+          svgEl.appendChild(el('text', { x: barX + xw + 5, y: y + 4 + bh - 1, fill: '#52c184', 'font-family': 'monospace', 'font-size': 9.5, 'font-weight': 700 }, String(r.x)));
+
+          svgEl.appendChild(el('rect', { x: barX, y: y + 6 + bh, width: yw, height: bh, rx: 2, fill: '#e2786f' }));
+          svgEl.appendChild(el('text', { x: barX + yw + 5, y: y + 6 + bh * 2 - 1, fill: '#e2786f', 'font-family': 'monospace', 'font-size': 9.5 }, String(r.y)));
+
+          var midY = y + rowH * 0.54;
+          svgEl.appendChild(el('text', { x: 562, y: midY, 'text-anchor': 'middle', fill: nameCol, 'font-family': 'monospace', 'font-size': 10, 'font-weight': 700 }, r.ratio));
+          svgEl.appendChild(el('text', { x: 632, y: midY, 'text-anchor': 'middle', fill: '#d7d3c8', 'font-family': 'monospace', 'font-size': 10 }, r.cargo));
+          svgEl.appendChild(el('text', { x: 702, y: midY, 'text-anchor': 'middle', fill: '#d7d3c8', 'font-family': 'monospace', 'font-size': 10 }, r.intact));
+          svgEl.appendChild(el('text', { x: 774, y: midY, 'text-anchor': 'middle', fill: '#9aa2ad', 'font-family': 'monospace', 'font-size': 9.6 }, r.lum));
+        });
+
+        noteEl.innerHTML = ds.note;
+        renderStats(ds.kv);
+      }
+
+      function renderL1Arms() {
+        svgEl.innerHTML = '';
+        svgEl.setAttribute('viewBox', '0 0 820 352');
+
+        svgEl.appendChild(el('text', { x: 14, y: 19, fill: '#9cccf0', 'font-family': 'monospace', 'font-size': 10.8, 'font-weight': 700 }, 'L1 14-Arm Screen (64\u00b3, 8 shells \u00d7 20,000 MCS, e_rec = \u22128 \u00b7 out of 128 interior X & 128 interior Y)'));
+        svgEl.appendChild(el('rect', { x: 170, y: 27, width: 9, height: 7, rx: 1.5, fill: '#52c184' }));
+        svgEl.appendChild(el('text', { x: 183, y: 34, fill: '#d7d3c8', 'font-family': 'sans-serif', 'font-size': 9.2 }, 'ExpX / 128'));
+        svgEl.appendChild(el('rect', { x: 252, y: 27, width: 9, height: 7, rx: 1.5, fill: '#e2786f' }));
+        svgEl.appendChild(el('text', { x: 265, y: 34, fill: '#d7d3c8', 'font-family': 'sans-serif', 'font-size': 9.2 }, 'ExpY / 128'));
+        svgEl.appendChild(el('text', { x: 590, y: 34, 'text-anchor': 'middle', fill: '#9aa2ad', 'font-family': 'monospace', 'font-size': 9, 'font-weight': 700 }, 'Imp X/Y'));
+        svgEl.appendChild(el('text', { x: 676, y: 34, 'text-anchor': 'middle', fill: '#9aa2ad', 'font-family': 'monospace', 'font-size': 9, 'font-weight': 700 }, 'ParL3'));
+        svgEl.appendChild(el('text', { x: 758, y: 34, 'text-anchor': 'middle', fill: '#9aa2ad', 'font-family': 'monospace', 'font-size': 9, 'font-weight': 700 }, 'Intact'));
+
+        var barX = 170;
+        var barW = 350;
+        var startY = 44;
+        var rowH = 21;
+
+        [0, 32, 64, 96, 128].forEach(function (t) {
+          var gx = barX + (t / 128) * barW;
+          svgEl.appendChild(el('line', { x1: gx, y1: startY - 2, x2: gx, y2: startY + L1_ARMS.length * rowH, stroke: 'rgba(255,255,255,0.09)', 'stroke-dasharray': t === 0 ? '' : '2 3' }));
+          svgEl.appendChild(el('text', { x: gx, y: startY + L1_ARMS.length * rowH + 11, 'text-anchor': 'middle', fill: '#8b95a5', 'font-family': 'monospace', 'font-size': 8.5 }, String(t)));
+        });
+
+        L1_ARMS.forEach(function (a, i) {
+          var y = startY + i * rowH;
+          if (a.tag === 'bare') {
+            svgEl.appendChild(el('rect', { x: 8, y: y - 1, width: 804, height: rowH - 1, rx: 3, fill: 'rgba(226,164,71,0.13)' }));
+          } else if (a.tag === 'free') {
+            svgEl.appendChild(el('rect', { x: 8, y: y - 1, width: 804, height: rowH - 1, rx: 3, fill: 'rgba(226,120,111,0.12)' }));
+          }
+
+          var col = a.tag === 'bare' ? '#e2a447' : (a.tag === 'free' ? '#e2786f' : '#e6e2d8');
+          svgEl.appendChild(el('text', { x: 162, y: y + 13, 'text-anchor': 'end', fill: col, 'font-family': 'sans-serif', 'font-size': 9.8, 'font-weight': a.tag === 'bare' ? 700 : 500 }, a.name));
+
+          var xw = (a.expX / 128) * barW;
+          var yw = (a.expY / 128) * barW;
+          svgEl.appendChild(el('rect', { x: barX, y: y + 2, width: xw, height: 6.5, rx: 1.5, fill: '#52c184' }));
+          svgEl.appendChild(el('rect', { x: barX, y: y + 10, width: yw, height: 6.5, rx: 1.5, fill: '#e2786f' }));
+          svgEl.appendChild(el('text', { x: barX + Math.max(xw, yw) + 6, y: y + 13, fill: '#c8c3b8', 'font-family': 'monospace', 'font-size': 8.4 }, a.expX + '/' + a.expY));
+
+          svgEl.appendChild(el('text', { x: 590, y: y + 13, 'text-anchor': 'middle', fill: '#9cccf0', 'font-family': 'monospace', 'font-size': 9.2 }, a.impX + ' / ' + a.impY));
+          var parCol = a.par === '0/64' ? '#52c184' : '#e2786f';
+          svgEl.appendChild(el('text', { x: 676, y: y + 13, 'text-anchor': 'middle', fill: parCol, 'font-family': 'monospace', 'font-size': 9.4, 'font-weight': 700 }, a.par));
+          svgEl.appendChild(el('text', { x: 758, y: y + 13, 'text-anchor': 'middle', fill: '#d7d3c8', 'font-family': 'monospace', 'font-size': 9.2 }, a.intact));
+        });
+
+        noteEl.innerHTML = '<strong>Why L1 was retired as the selective-import assay:</strong> Bare shells already exported 78/128 X and 92/128 Y (66.4% finite-horizon leak) under the inverted lumen gradient, while every single membrane arm blocked <strong>0/64</strong> L3 parasites (vs. 4/64 with no membrane). Every P1-bearing arm also showed lower ExpX than ExpY (binding trap).';
+        renderStats([
+          ['Bare L1 Export', '170 / 256 (66.4%)', 'var(--amber)'],
+          ['Parasites (All 13 Mem.)', '0 / 64 (100% block)', 'var(--emerald)'],
+          ['Max L1 Import (Any Arm)', '5 / 768 (gradient flip)', 'var(--crimson)'],
+          ['Prepared Lipid Deficit', '\u2212123 beads (744 vs 867)', 'var(--amber)']
+        ]);
+      }
+
+      function renderL1Gradient() {
+        svgEl.innerHTML = '';
+        svgEl.setAttribute('viewBox', '0 0 820 300');
+
+        svgEl.appendChild(el('text', { x: 14, y: 20, fill: '#9cccf0', 'font-family': 'monospace', 'font-size': 11, 'font-weight': 700 }, 'Why Spherical Vesicles Inverted L1 Import \u2014 and How R10.0\u2019s Dual Planar Bilayer Fixes It'));
+
+        // Left card: R9 Spherical Vesicle
+        svgEl.appendChild(el('rect', { x: 14, y: 34, width: 386, height: 252, rx: 8, fill: 'rgba(226,120,111,0.08)', stroke: '#e2786f', 'stroke-width': 1.2 }));
+        svgEl.appendChild(el('text', { x: 28, y: 56, fill: '#e2786f', 'font-family': 'sans-serif', 'font-size': 11.5, 'font-weight': 700 }, 'R9.0 SPHERICAL VESICLE (64\u00b3 BOX)'));
+        svgEl.appendChild(el('text', { x: 28, y: 74, fill: '#d7d3c8', 'font-family': 'monospace', 'font-size': 9.8 }, 'Mean LumenV \u2248 1,121 voxels (0.43% of 262,144)'));
+
+        // Volume ratio diagram
+        svgEl.appendChild(el('rect', { x: 28, y: 88, width: 358, height: 84, rx: 6, fill: 'rgba(255,255,255,0.04)', stroke: 'rgba(255,255,255,0.12)' }));
+        svgEl.appendChild(el('circle', { cx: 112, cy: 130, r: 34, fill: 'rgba(43,110,166,0.22)', stroke: '#6db3e8', 'stroke-dasharray': '3 2' }));
+        svgEl.appendChild(el('circle', { cx: 112, cy: 130, r: 16, fill: 'rgba(224,152,58,0.28)', stroke: '#e2a447', 'stroke-width': 2.2 }));
+        svgEl.appendChild(el('circle', { cx: 112, cy: 130, r: 9, fill: '#52c184' }));
+        svgEl.appendChild(el('text', { x: 164, y: 110, fill: '#52c184', 'font-family': 'monospace', 'font-size': 9.8, 'font-weight': 700 }, 'Interior: 16 X in ~1,121 vox'));
+        svgEl.appendChild(el('text', { x: 164, y: 127, fill: '#9cccf0', 'font-family': 'monospace', 'font-size': 9.8 }, 'Exterior band: 96 X in 58,216'));
+        svgEl.appendChild(el('text', { x: 164, y: 146, fill: '#e2786f', 'font-family': 'monospace', 'font-size': 10, 'font-weight': 700 }, 'Outward drive: 5.6\u00d7 init / 38.8\u00d7 bulk'));
+        svgEl.appendChild(el('text', { x: 164, y: 162, fill: '#9aa2ad', 'font-family': 'sans-serif', 'font-size': 9.2 }, 'Bare L1 leaks 66.4% outward; import 1\u20135'));
+
+        // Audit qualifications inside left card
+        svgEl.appendChild(el('text', { x: 28, y: 194, fill: '#e2a447', 'font-family': 'monospace', 'font-size': 9.4, 'font-weight': 700 }, 'ASTRA AUDIT DEFECTS CAUGHT:'));
+        svgEl.appendChild(el('text', { x: 28, y: 213, fill: '#d7d3c8', 'font-family': 'sans-serif', 'font-size': 9.8 }, '\u2022 Prepared arms displaced 123 lipid beads (744 vs. 867)'));
+        svgEl.appendChild(el('text', { x: 28, y: 232, fill: '#d7d3c8', 'font-family': 'sans-serif', 'font-size': 9.8 }, '\u2022 Dilated lumen 1,616/1,872 vs. 2,318/2,527 free-anchor'));
+        svgEl.appendChild(el('text', { x: 28, y: 251, fill: '#d7d3c8', 'font-family': 'sans-serif', 'font-size': 9.8 }, '\u2022 Curvature + lumen shrinkage confound flux rates'));
+        svgEl.appendChild(el('text', { x: 28, y: 270, fill: '#9aa2ad', 'font-family': 'sans-serif', 'font-size': 9.2 }, '\u2022 Only 37/48 X & 34/48 Y started inside dilated label'));
+
+        // Right card: R10 Dual Planar Bilayer Fix
+        svgEl.appendChild(el('rect', { x: 420, y: 34, width: 386, height: 252, rx: 8, fill: 'rgba(79,209,197,0.08)', stroke: '#4fd1c5', 'stroke-width': 1.2 }));
+        svgEl.appendChild(el('text', { x: 434, y: 56, fill: '#4fd1c5', 'font-family': 'sans-serif', 'font-size': 11.5, 'font-weight': 700 }, 'R10.0 DUAL PLANAR BILAYER (32\u00d732\u00d764 BOX)'));
+        svgEl.appendChild(el('text', { x: 434, y: 74, fill: '#d7d3c8', 'font-family': 'monospace', 'font-size': 9.8 }, 'Two mobile sheets at z = 16, 48 \u00b7 Equal reservoirs'));
+
+        // Dual bilayer schematic
+        svgEl.appendChild(el('rect', { x: 434, y: 88, width: 358, height: 84, rx: 6, fill: 'rgba(255,255,255,0.04)', stroke: 'rgba(255,255,255,0.12)' }));
+        svgEl.appendChild(el('rect', { x: 448, y: 98, width: 112, height: 15, rx: 2, fill: 'rgba(109,179,232,0.22)' }));
+        svgEl.appendChild(el('rect', { x: 448, y: 115, width: 112, height: 9, rx: 2, fill: '#e2a447' }));
+        svgEl.appendChild(el('rect', { x: 448, y: 126, width: 112, height: 20, rx: 2, fill: 'rgba(82,193,132,0.22)' }));
+        svgEl.appendChild(el('rect', { x: 448, y: 148, width: 112, height: 9, rx: 2, fill: '#e2a447' }));
+        svgEl.appendChild(el('rect', { x: 448, y: 159, width: 112, height: 10, rx: 2, fill: 'rgba(109,179,232,0.22)' }));
+
+        svgEl.appendChild(el('text', { x: 576, y: 110, fill: '#9cccf0', 'font-family': 'monospace', 'font-size': 9.6, 'font-weight': 700 }, 'Source: 96 X + 96 Y (L2) + 8 L3'));
+        svgEl.appendChild(el('text', { x: 576, y: 128, fill: '#52c184', 'font-family': 'monospace', 'font-size': 9.6, 'font-weight': 700 }, 'Receiver: 3 L18 cargo, 0 X/Y'));
+        svgEl.appendChild(el('text', { x: 576, y: 146, fill: '#4fd1c5', 'font-family': 'monospace', 'font-size': 9.6 }, 'Exact 1:1 reservoir symmetry'));
+        svgEl.appendChild(el('text', { x: 576, y: 162, fill: '#9aa2ad', 'font-family': 'sans-serif', 'font-size': 9.2 }, 'Repeated with reservoirs swapped'));
+
+        // Fixes listed
+        svgEl.appendChild(el('text', { x: 434, y: 194, fill: '#52c184', 'font-family': 'monospace', 'font-size': 9.4, 'font-weight': 700 }, 'PROTOCOL GUARANTEES:'));
+        svgEl.appendChild(el('text', { x: 434, y: 213, fill: '#d7d3c8', 'font-family': 'sans-serif', 'font-size': 9.8 }, '\u2022 Exact 192 P\u2013H\u2013H + 192 P\u2013H per sheet (0 omitted)'));
+        svgEl.appendChild(el('text', { x: 434, y: 232, fill: '#d7d3c8', 'font-family': 'sans-serif', 'font-size': 9.8 }, '\u2022 Exact free-anchor accessibility + 1,000-MCS check'));
+        svgEl.appendChild(el('text', { x: 434, y: 251, fill: '#d7d3c8', 'font-family': 'sans-serif', 'font-size': 9.8 }, '\u2022 Logs contact lifetimes, depth & individual reuse'));
+        svgEl.appendChild(el('text', { x: 434, y: 270, fill: '#4fd1c5', 'font-family': 'sans-serif', 'font-size': 9.4, 'font-weight': 700 }, '\u2022 64-box confirmation + simultaneous 95% LCB'));
+
+        noteEl.innerHTML = '<strong>Clean geometric separation in R10.0:</strong> Replacing the tiny spherical lumen (~0.43% of 64\u00b3) with two planar bilayers at z = 16 and z = 48 in a 32\u00d732\u00d764 box creates two equal aqueous reservoirs, eliminates curvature/shrinkage artifacts, enforces exact lipid inventory, and tests L2 dimers in both directions with zero internal tracer inversion.';
+        renderStats([
+          ['R9 Uniform / Band Ratio', '38.8\u00d7 / ~5.6\u00d7 outward', 'var(--crimson)'],
+          ['R10 Box & Sheets', '32\u00d732\u00d764 (z = 16, 48)', 'var(--teal)'],
+          ['R10 Lipid Inventory', '192 P-H-H + 192 P-H/sheet', 'var(--emerald)'],
+          ['R10 Confirmation Scale', '64 boxes \u00d7 32,768 MCS', 'var(--accent)']
+        ]);
+      }
+
+      function render() {
+        if (state.mode === 'downhill') {
+          downhillControls.style.display = '';
+          l1Controls.style.display = 'none';
+          renderDownhill();
+        } else {
+          downhillControls.style.display = 'none';
+          l1Controls.style.display = '';
+          if (state.l1 === 'arms') renderL1Arms();
+          else renderL1Gradient();
+        }
+      }
+
+      document.getElementById('r9ModeSwitch').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-mode]');
+        if (!btn) return;
+        state.mode = btn.getAttribute('data-mode');
+        Array.prototype.slice.call(this.querySelectorAll('button')).forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        render();
+      });
+
+      document.getElementById('screenGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-screen]');
+        if (!btn) return;
+        state.screen = btn.getAttribute('data-screen');
+        Array.prototype.slice.call(this.querySelectorAll('button')).forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        render();
+      });
+
+      document.getElementById('l1Group').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-l1]');
+        if (!btn) return;
+        state.l1 = btn.getAttribute('data-l1');
+        Array.prototype.slice.call(this.querySelectorAll('button')).forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
