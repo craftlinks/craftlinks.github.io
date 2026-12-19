@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Project Olive research ledger: seventeen open-ended Artificial Life substrate proposals across Rounds 1–7, plain-English field guide to recurring physics traps, adversarial audits, and Zig MVP simulation reports." />
+  <meta name="description" content="Project Olive research ledger: eighteen open-ended Artificial Life substrate proposals across Rounds 1–8, plain-English field guide to recurring physics traps, adversarial audits, and Zig MVP simulation reports." />
   <link rel="icon" type="image/svg+xml" href="../alabs.svg" />
-  <title>The Olive Substrate Ledger — 17 Proposals &amp; Empirical Audits | CraftLinks</title>
+  <title>The Olive Substrate Ledger — 18 Proposals &amp; Empirical Audits | CraftLinks</title>
   <script>
     (function () {
       try {
@@ -61,10 +61,10 @@
 
 <main class="page">
   <header class="hero">
-    <span class="kicker">Project Olive &middot; Design-by-Elimination Ledger &middot; Rounds 1&ndash;7</span>
+    <span class="kicker">Project Olive &middot; Design-by-Elimination Ledger &middot; Rounds 1&ndash;8</span>
     <h1>The Olive Substrate Ledger</h1>
     <p class="deck">
-      Seventeen candidate Artificial Life worlds designed, stress-tested on paper against hard physical
+      Eighteen candidate Artificial Life worlds designed, stress-tested on paper against hard physical
       constraints, and systematically tested in minimal Zig simulations with independent audits to see
       which predictions hold in code.
     </p>
@@ -79,19 +79,19 @@
 
   <section class="stats-grid" aria-label="Ledger summary statistics">
     <div class="stat-card">
-      <div class="stat-val accent">17</div>
+      <div class="stat-val accent">18</div>
       <div class="stat-label">Proposals Audited</div>
-      <div class="stat-sub">A&ndash;N + <code>PROPOSAL-G.md</code> + G3 + R7</div>
+      <div class="stat-sub">A&ndash;N + <code>PROPOSAL-G.md</code> + G3 + R7 + R8</div>
     </div>
     <div class="stat-card">
-      <div class="stat-val crimson">17 / 17</div>
+      <div class="stat-val crimson">18 / 18</div>
       <div class="stat-label">Falsified / On Hold</div>
-      <div class="stat-sub">8 tested in Zig (D, F, H, J, G-Ext, G3, N, R7)</div>
+      <div class="stat-sub">9 tested in Zig (D, F, H, J, G-Ext, G3, N, R7, R8)</div>
     </div>
     <div class="stat-card">
       <div class="stat-val emerald">6.5 / 10</div>
       <div class="stat-label">Peak Novelty</div>
-      <div class="stat-sub">Proposals D, H, J, G-Ext, G3, N &amp; R7</div>
+      <div class="stat-sub">Proposals D, H, J, G-Ext, G3, N, R7 &amp; R8</div>
     </div>
     <div class="stat-card">
       <div class="stat-val">C01&ndash;C14</div>
@@ -106,7 +106,7 @@
     <p>
       Artificial Life draws from polymer physics, thermodynamics, and theoretical biology, so audits
       rapidly accumulate dense vocabulary. Here are the twelve concepts that keep reappearing across
-      all seventeen proposals, defined plainly before you dive in.
+      all eighteen proposals, defined plainly before you dive in.
     </p>
 
     <div class="guide-group">
@@ -187,7 +187,7 @@
     </p>
 
     <div class="filter-bar" role="group" aria-label="Filter proposals by round">
-      <button type="button" class="filter-pill active" data-filter="all">All (17)</button>
+      <button type="button" class="filter-pill active" data-filter="all">All (18)</button>
       <button type="button" class="filter-pill" data-filter="r1">Round 1 &middot; A&ndash;C</button>
       <button type="button" class="filter-pill" data-filter="r2">Round 2 &middot; D&ndash;F</button>
       <button type="button" class="filter-pill" data-filter="r3">Round 3 &middot; G&ndash;I</button>
@@ -195,6 +195,7 @@
       <button type="button" class="filter-pill" data-filter="r5">Round 5 &middot; G3</button>
       <button type="button" class="filter-pill" data-filter="r6">Round 6 &middot; M &amp; N</button>
       <button type="button" class="filter-pill" data-filter="r7">Round 7 &middot; R7</button>
+      <button type="button" class="filter-pill" data-filter="r8">Round 8 &middot; R8</button>
     </div>
 
     <div class="table-wrap">
@@ -345,6 +346,14 @@
             <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
             <td><span class="badge badge-kill">Killed at R7.0</span><br /><a href="multi-junction/" class="score-report-link" onclick="event.stopPropagation()">Visual Guide &rarr;</a></td>
             <td>Full-topology <code>C03</code> crossing repair verified (<code>0</code> crossings in <code>10<sup>6</sup></code> proposals, <code>144</code> static &amp; <code>31,168</code> swept cases), <strong>yet</strong> four <code>L4</code> junction bridges beat intact <code>L20</code> up to <code>1.80&times;</code> on prepared complexes (<code>L20</code> outer tails trap finished 20-mers), and random soup hit <code>0</code> complete 20-mers across all stacking energies and exchange rates.</td>
+          </tr>
+          <tr class="clickable-row" data-round="r8" data-target="prop-r8">
+            <td><strong>R8</strong></td>
+            <td><strong>Reversible 3D Transition-State Pocket</strong><br /><em>&ldquo;TS-Pocket 3D&rdquo;</em></td>
+            <td><span class="badge badge-round">R8</span></td>
+            <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
+            <td><span class="badge badge-kill">Killed at R8.0a</span><br /><a href="ts-pocket/" class="score-report-link" onclick="event.stopPropagation()">Visual Guide &rarr;</a></td>
+            <td>3D tensor barrier slashed real 24.4%-crowded bulk conversion to <code>0.063%</code> (<code>1/1,600</code>; <code>0</code> drift, hash <code>a2924d6286542376</code>), <strong>yet</strong> even at <code>7.910/8</code> (<code>98.9%</code>) locked pseudoknot contacts open-pocket residence flatlined at <code>0.05&ndash;0.15%</code> (<code>1/2,048</code> at <code>64</code> MCS under Astra&rsquo;s relaxed upper bound; <code>0/122,880</code> across all coils), while Astra&rsquo;s Periodic <code>L8</code> (<code>++--++--</code>) already hit <code>b = 0</code>.</td>
           </tr>
         </tbody>
       </table>
@@ -2026,6 +2035,130 @@
     </article>
   </section>
 
+  <!-- ==================== ROUND 8 ==================== -->
+  <section class="round-section" id="round-8" data-round-section="r8">
+    <h2><span class="sec-tag">ROUND 08</span>Reversible 3D Transition-State Stabilization Pocket (Proposal R8.0a)</h2>
+    <div class="round-banner crimson">
+      <div class="round-banner-kicker">What Round 8 Taught Us</div>
+      <p>
+        Round 8 introduced Astra&rsquo;s strictly local, microscopically reversible 3D polarization tensor
+        (<code>M = &Sigma; t<sub>j</sub> n<sub>j</sub> n<sub>j</sub><sup>T</sup></code>,
+        <code>S = &lfloor;3 det(M)<sup>1/3</sup>&rfloor;</code>, <code>b = max(0, 17 &minus; 2S)</code>)
+        under <code>C07</code>-clean universal Watson&ndash;Crick pairing on the repaired <code>B<sub>108</sub></code>
+        engine. Real 24.4%-crowded bulk chemistry dropped to <strong><code>0.063%</code></strong> (<code>1/1,600</code>
+        donors)&mdash;passing the bulk suppression gate by <code>16&times;</code>&mdash;<strong>yet</strong> Stage B
+        decisively killed single-chain folding-pocket catalysis: locking <code>7.910/8</code> (<code>98.9%</code>)
+        native pseudoknot contacts still left open-cavity <code>S &ge; 9</code> residence at <code>0.05&ndash;0.15%</code>
+        (<code>0/122,880</code> across all coils), while Astra&rsquo;s Stage-0 Periodic <code>L8</code>
+        (<code>++--++--</code>) hit barrier-free exchange at the mathematical floor&mdash;pivoting Round 9 (<code>R9.0</code>)
+        to mobile sequence-selective transmembrane transport on <code>H0</code>&rsquo;s bilayer.
+      </p>
+    </div>
+
+    <article class="proposal-card ext-highlight" id="prop-r8" data-round="r8">
+      <div class="card-head">
+        <div class="card-title-group">
+          <span class="card-id">R8</span>
+          <span class="card-name">Reversible 3D Transition-State Pocket</span>
+          <span class="card-nick">&ldquo;TS-Pocket 3D&rdquo;</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge-ext">Stage-0 + Geo + Stage B/C + Audit</span>
+          <span class="score-cell">Novelty 6.5 / 10</span>
+          <span class="badge badge-kill">KILLED AT R8.0a</span>
+        </div>
+      </div>
+
+      <div class="card-plain">
+        <div class="plain-grid">
+          <div class="plain-col">
+            <div class="plain-col-label idea">The Idea in Plain English</div>
+            <p>Fix Round 7&rsquo;s runaway bulk reactivity by giving bare <code>L2 + L2 &rarr; L4</code> exchange a steep 17-bit barrier (<code>2<sup>&minus;17</sup></code>) that only drops to zero when signed beads surround the inline <code>F&ndash;A&ndash;B</code> core from all three spatial axes simultaneously (negative equatorial belt + positive axial caps). Flat walls, alternating crystals, and isolated substrates give <code>S = 0, b = 17</code>; a folded 20-bead pseudoknot (<code>PK2_20</code>) hits <code>S = 11, b = 0</code>.</p>
+          </div>
+          <div class="plain-col">
+            <div class="plain-col-label break">Why We Killed R8.0a &amp; What Survived</div>
+            <p>The 3D barrier worked cleanly in real crowded fluid (<code>1/1,600 = 0.063%</code> bulk conversion; <code>0</code> products across all short rivals), <strong>yet</strong> contact topology did not lock 3D open-cavity geometry: at <code>e<sub>coop</sub> = &minus;9</code>, <code>PK2_20</code> held <code>7.910/8</code> (<code>98.9%</code>) native contacts (<code>1,864/2,048</code> all-8 frames) while Astra&rsquo;s relaxed no-escape upper bound found just <strong><code>1/2,048</code> (<code>0.049%</code>)</strong> at <code>64</code> MCS and <strong><code>0/122,880</code></strong> across all <code>176</code> coil trajectories&mdash;with zero rescue from <code>&kappa; = 2</code> or <code>e<sub>like</sub> = +1/+2</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="empirical-box">
+        <svg class="empirical-img" viewBox="0 0 168 168" role="img" aria-label="Round 8 summary showing 0.063 percent bulk conversion, 98.9 percent locked PK2_20 native contacts, and 0.05 percent open-pocket residence far below the 10 percent gate">
+          <rect x="0" y="0" width="168" height="168" rx="5" fill="#11161f" />
+          <text x="10" y="18" fill="#9cccf0" font-family="monospace" font-size="8.4" font-weight="700">R8.0a (PK2_20, -9)</text>
+          <text x="10" y="30" fill="#9aa2ad" font-family="monospace" font-size="7.3">Stage B &amp; Bulk Audit</text>
+          <!-- Native contacts 98.9% -->
+          <text x="10" y="49" fill="#52c184" font-family="monospace" font-size="7.8" font-weight="700">NatC   7.91/8 (98.9%)</text>
+          <rect x="10" y="54" width="146" height="12" rx="3" fill="rgba(255,255,255,0.08)" />
+          <rect x="10" y="54" width="144" height="12" rx="3" fill="#2f9e66" />
+          <!-- Open pocket I9 0.05% vs 10% gate -->
+          <text x="10" y="83" fill="#e2786f" font-family="monospace" font-size="7.8" font-weight="700">I9     0.05% (vs 10%)</text>
+          <rect x="10" y="88" width="146" height="12" rx="3" fill="rgba(255,255,255,0.08)" />
+          <rect x="10" y="88" width="3" height="12" rx="1" fill="#c94038" />
+          <line x1="156" y1="84" x2="156" y2="104" stroke="#e2a447" stroke-width="1.4" stroke-dasharray="2 2" />
+          <!-- Coils 0 / 122,880 -->
+          <text x="10" y="117" fill="#e2a447" font-family="monospace" font-size="7.8" font-weight="700">Coils  0 / 122,880</text>
+          <rect x="10" y="122" width="146" height="10" rx="2.5" fill="rgba(255,255,255,0.08)" />
+          <!-- Bulk PASS -->
+          <text x="10" y="148" fill="#4fd1c5" font-family="monospace" font-size="7.7" font-weight="700">Bulk: 0.063% (PASS)</text>
+          <text x="10" y="160" fill="#9aa2ad" font-family="monospace" font-size="7.2">L8 ++--++-- hits b=0</text>
+        </svg>
+        <div>
+          <div class="empirical-kicker">Round 8 Audited Zig Pre-Screen &mdash; Stage-0, Geo, Stage B/B-Tm &amp; Stage C</div>
+          <ul class="empirical-list">
+            <li><strong>Zero-Drift Engine &amp; Real Bulk Suppression (<code>Geo</code> + <code>Stage C</code>):</strong> <code>0</code> invariant errors in <code>200k</code> all-terms stress moves, bit-exact replay (<code>a2924d6286542376</code>), and <strong><code>1/1,600</code> (<code>0.063%</code>)</strong> real 24.4%-crowded bulk conversion (<code>16&times;</code> below the <code>&lt; 1%</code> gate).</li>
+            <li><strong>Stage-0 Mathematical Floor (<code>R80_ASTRA_AUDIT.md</code>):</strong> Including both <code>L2+L2</code> tails, Astra constructed an accessible, repulsion-free <strong>Periodic <code>L8</code> (<code>++--++--</code>)</strong> hitting <code>S<sub>cont</sub> = 9.150, b = 0</code> (cutting cleanly to <code>2&times; L4</code>), plus repulsion-free <code>2&times; L5</code> (<code>9.437</code>), <code>2&times; L6</code> (<code>10.965</code>), and staggered ribbons (<code>11.109</code>).</li>
+            <li><strong>Stage B Contact-vs-Cavity Kill (<code>ASTRA_R80A_AUDIT.md</code>):</strong> Even under Astra&rsquo;s relaxed no-escape upper bound, <code>PK2_20</code> at <code>e<sub>coop</sub> = &minus;9</code> locked <code>7.910/8</code> native contacts (<code>1,864/2,048</code> all-8 frames, <code>R<sub>g</sub> = 3.534</code> vs <code>3.583</code> prepared) yet scored only <code>1/2,048</code> (<code>0.0488%</code>) at <code>64</code> MCS and <code>0/122,880</code> across all <code>176</code> coil trajectories (<code>132</code> <code>L20</code> coils).</li>
+          </ul>
+          <div class="report-cta-row">
+            <a href="ts-pocket/" class="report-cta-btn">Read complete visual guide &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer-strip">
+        <span>Zig pre-screen folder: <code>olive/proposals/r8_ts_pocket/</code> (<code>geo</code>, <code>stage_b</code>, <code>stage_b_tm</code>, <code>stage_c</code>)</span>
+        <span>Empirical verification: complete &amp; independently audited (<a href="ts-pocket/">visual report</a>)</span>
+      </div>
+
+      <details class="audit-drawer">
+        <summary>
+          <span>Read full R8.0a specification, audited Stage-0/Stage-B kills &amp; Round 9 (R9.0) handoff</span>
+          <span class="audit-toggle-hint">Expand &darr;</span>
+        </summary>
+        <div class="audit-body">
+          <div class="spec-box">
+            <div class="spec-label">Frozen Phase 8.0a Specification (<code>R80_PLAN.md</code> &amp; <code>R80_ASTRA_AUDIT.md</code>)</div>
+            <ul>
+              <li><strong>Physics:</strong> <code>C07</code>-clean universal valency-1 Watson&ndash;Crick pairing (<code>0&harr;1, 2&harr;3</code>, zero reader/substrate partition), single-counted universal stacking (<code>e<sub>coop</sub> &isin; {&minus;5, &minus;7, &minus;8, &minus;9}</code>, optional Astra &sect;7 bend penalty <code>&kappa; = 2</code>), optional non-covalent like-polarity repulsion (<code>e<sub>like</sub> &isin; {0, +1, +2}</code>), repaired <code>CROSSING_TABLE[108]</code>, and reversible 3D tensor <code>M = &Sigma; t<sub>j</sub> n<sub>j</sub> n<sub>j</sub><sup>T</sup></code>, <code>b = max(0, 17 &minus; 2&lfloor;3 det(M)<sup>1/3</sup>&rfloor;)</code>.</li>
+              <li><strong>Stage A Witnesses (Complete Reactant &amp; <code>L4</code> Escape):</strong> <code>Periodic L8</code> (<code>S<sub>cont</sub>=9.150</code>), nested control <code>NEST_20</code> (<code>9.049</code>), parallel pseudoknot <code>PK1_20</code> (<code>9.648</code>), and antiparallel pseudoknot <code>PK2_20</code> (<code>11.060, S=11, b=0</code>).</li>
+            </ul>
+          </div>
+          <h3>Audited Kill Reasons (<code>R80A_RESULTS.md</code> &amp; <code>ASTRA_R80A_AUDIT.md</code>)</h3>
+          <ol class="holes-list">
+            <li><strong>Contact-Topology Locking Fails to Hold Open 3D Geometry <span class="c-tag">C13</span> <span class="c-tag">C09</span>:</strong> At <code>e<sub>coop</sub> = &minus;9</code>, <code>PK2_20</code> holds <code>7.910/8</code> native contacts (all 8 coexisting in <code>1,864/2,048</code> frames), yet Astra&rsquo;s independent relaxed upper-bound replay (no escape check, all 6 signed axes, all 108 tail vectors) found only <code>1/2,048</code> (<code>0.0488%</code>) at <code>64</code> MCS&mdash;and <code>0</code> qualifying PK1/PK2 hits after <code>2,752</code> MCS across all folded settings (max <code>0.1465%</code>, <code>67&times;</code> below the <code>10%</code> gate).</li>
+            <li><strong>Zero Spontaneous Coil Folding &amp; Failed Rescues <span class="c-tag">C05</span> <span class="c-tag">C14a</span>:</strong> Across all <code>176</code> coil trajectories (<code>132</code> <code>L20</code> coils), <code>0/122,880</code> frames reached <code>S &ge; 9</code>; coils trap in non-native misfolded stems below melting. Neither Astra &sect;7 angular stem persistence (<code>&kappa; = 2</code>, <code>I<sub>9</sub> = 0.00&ndash;0.05%</code>) nor like-polarity repulsion (<code>e<sub>like</sub> = +1, +2</code>, <code>I<sub>9</sub> = 0.00&ndash;0.05%</code>) opened the cavity, and pseudoknots showed no edge over nested <code>NEST_20</code> (<code>0.00&ndash;0.15%</code>).</li>
+            <li><strong>Periodic <code>L8</code> Floor &amp; Zero Stage C Turnover <span class="c-tag">C10</span> <span class="c-tag">C13</span>:</strong> Astra&rsquo;s Stage-0 Periodic <code>L8</code> (<code>++--++--</code>) and <code>2&times; L4</code> cut already reach <code>b = 0</code> with zero non-covalent repulsion clashes. In Stage C mobile fluid (<code>25.4%</code> crowding), all short rivals and pre-folded 20-mers produced <code>0</code> products (dispersed <code>PK2_20</code> logged <code>1</code> random <code>YX</code>).</li>
+          </ol>
+          <div class="sub-grid">
+            <div class="sub-box salvage">
+              <div class="sub-box-title">Retained Into Round 9</div>
+              <ul>
+                <li>Repaired <code>B<sub>108</sub></code> geometry, <code>C07</code>-clean universal pairing/stacking kernel, and verified <code>0.063%</code> real crowded bulk suppression.</li>
+              </ul>
+            </div>
+            <div class="sub-box">
+              <div class="sub-box-title">Funded Next Experiment (<code>R9.0</code>)</div>
+              <ul>
+                <li>Mobile sequence-selective transmembrane transport on <a href="voxel-fold/"><code>H0</code></a>&rsquo;s audited strong bilayer (<code>215 P&ndash;H&ndash;H + 111 P&ndash;H</code>), testing whether an amphiphilic <code>L20&ndash;24</code> heteropolymer earns <code>&ge; 3&times;</code> selective <code>X/Y</code> import over equal-material (<code>120</code>-bead) shuffled, cut, and short-shuttle rivals.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </article>
+  </section>
+
   <!-- ==================== SYNTHESIS ==================== -->
   <section class="round-section" id="synthesis">
     <h2><span class="sec-tag">SYNTHESIS</span>What Survived &amp; Why We Are Building MVPs Next</h2>
@@ -2081,7 +2214,7 @@
   </section>
 
   <footer>
-    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Substrate Ledger (Rounds 1&ndash;7)</span>
+    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Substrate Ledger (Rounds 1&ndash;8)</span>
     <span>
       <a href="../">&larr; Home</a>
       &nbsp;&middot;&nbsp;
