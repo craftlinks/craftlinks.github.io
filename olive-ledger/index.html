@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Project Olive research ledger: sixteen open-ended Artificial Life substrate proposals across Rounds 1–6, plain-English field guide to recurring physics traps, adversarial audits, and Zig MVP simulation reports." />
+  <meta name="description" content="Project Olive research ledger: seventeen open-ended Artificial Life substrate proposals across Rounds 1–7, plain-English field guide to recurring physics traps, adversarial audits, and Zig MVP simulation reports." />
   <link rel="icon" type="image/svg+xml" href="../alabs.svg" />
-  <title>The Olive Substrate Ledger — 16 Proposals &amp; Empirical Audits | CraftLinks</title>
+  <title>The Olive Substrate Ledger — 17 Proposals &amp; Empirical Audits | CraftLinks</title>
   <script>
     (function () {
       try {
@@ -61,10 +61,10 @@
 
 <main class="page">
   <header class="hero">
-    <span class="kicker">Project Olive &middot; Design-by-Elimination Ledger &middot; Rounds 1&ndash;6</span>
+    <span class="kicker">Project Olive &middot; Design-by-Elimination Ledger &middot; Rounds 1&ndash;7</span>
     <h1>The Olive Substrate Ledger</h1>
     <p class="deck">
-      Sixteen candidate Artificial Life worlds designed, stress-tested on paper against hard physical
+      Seventeen candidate Artificial Life worlds designed, stress-tested on paper against hard physical
       constraints, and systematically tested in minimal Zig simulations with independent audits to see
       which predictions hold in code.
     </p>
@@ -79,19 +79,19 @@
 
   <section class="stats-grid" aria-label="Ledger summary statistics">
     <div class="stat-card">
-      <div class="stat-val accent">16</div>
+      <div class="stat-val accent">17</div>
       <div class="stat-label">Proposals Audited</div>
-      <div class="stat-sub">A&ndash;N + <code>PROPOSAL-G.md</code> + G3</div>
+      <div class="stat-sub">A&ndash;N + <code>PROPOSAL-G.md</code> + G3 + R7</div>
     </div>
     <div class="stat-card">
-      <div class="stat-val crimson">16 / 16</div>
+      <div class="stat-val crimson">17 / 17</div>
       <div class="stat-label">Falsified / On Hold</div>
-      <div class="stat-sub">7 tested in Zig (D, F, H, J, G-Ext, G3, N)</div>
+      <div class="stat-sub">8 tested in Zig (D, F, H, J, G-Ext, G3, N, R7)</div>
     </div>
     <div class="stat-card">
       <div class="stat-val emerald">6.5 / 10</div>
       <div class="stat-label">Peak Novelty</div>
-      <div class="stat-sub">Proposals D, H, J, G-Ext, G3 &amp; N</div>
+      <div class="stat-sub">Proposals D, H, J, G-Ext, G3, N &amp; R7</div>
     </div>
     <div class="stat-card">
       <div class="stat-val">C01&ndash;C14</div>
@@ -106,7 +106,7 @@
     <p>
       Artificial Life draws from polymer physics, thermodynamics, and theoretical biology, so audits
       rapidly accumulate dense vocabulary. Here are the twelve concepts that keep reappearing across
-      all sixteen proposals, defined plainly before you dive in.
+      all seventeen proposals, defined plainly before you dive in.
     </p>
 
     <div class="guide-group">
@@ -187,13 +187,14 @@
     </p>
 
     <div class="filter-bar" role="group" aria-label="Filter proposals by round">
-      <button type="button" class="filter-pill active" data-filter="all">All (16)</button>
+      <button type="button" class="filter-pill active" data-filter="all">All (17)</button>
       <button type="button" class="filter-pill" data-filter="r1">Round 1 &middot; A&ndash;C</button>
       <button type="button" class="filter-pill" data-filter="r2">Round 2 &middot; D&ndash;F</button>
       <button type="button" class="filter-pill" data-filter="r3">Round 3 &middot; G&ndash;I</button>
       <button type="button" class="filter-pill" data-filter="r4">Round 4 &middot; J&ndash;L &amp; G-Ext</button>
       <button type="button" class="filter-pill" data-filter="r5">Round 5 &middot; G3</button>
       <button type="button" class="filter-pill" data-filter="r6">Round 6 &middot; M &amp; N</button>
+      <button type="button" class="filter-pill" data-filter="r7">Round 7 &middot; R7</button>
     </div>
 
     <div class="table-wrap">
@@ -336,6 +337,14 @@
             <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
             <td><span class="badge badge-kill">Killed at N0</span><br /><a href="coop-reader/" class="score-report-link" onclick="event.stopPropagation()">Visual Guide &rarr;</a></td>
             <td>Exact <code>2<sup>&minus;&Delta;U</sup></code> kernel hit <code>3,419 MCS/s</code> (<code>28.9M</code> hops/s) and base-pair stacking cured mobility (<code>1.64&times;</code>, <code>0.0%</code> stuck), <strong>yet</strong> sweeping stacking across <code>log<sub>2</sub>(108) = 6.75</code> bits/bp exposed a sharp melting-vs-trapping cliff (<code>91.7% &rarr; 16.7% &rarr; 0.0%</code> release).</td>
+          </tr>
+          <tr class="clickable-row" data-round="r7" data-target="prop-r7">
+            <td><strong>R7</strong></td>
+            <td><strong>Competitive Multi-Junction 20-Mer</strong><br /><em>&ldquo;Multi-Junction 20&rdquo;</em></td>
+            <td><span class="badge badge-round">R7</span></td>
+            <td class="score-cell">6.5 / 10<span class="score-bar"><span class="score-fill high" style="width:65%"></span></span></td>
+            <td><span class="badge badge-kill">Killed at R7.0</span><br /><a href="multi-junction/" class="score-report-link" onclick="event.stopPropagation()">Visual Guide &rarr;</a></td>
+            <td>Full-topology <code>C03</code> crossing repair verified (<code>0</code> crossings in <code>10<sup>6</sup></code> proposals, <code>144</code> static &amp; <code>31,168</code> swept cases), <strong>yet</strong> four <code>L4</code> junction bridges beat intact <code>L20</code> up to <code>1.80&times;</code> on prepared complexes (<code>L20</code> outer tails trap finished 20-mers), and random soup hit <code>0</code> complete 20-mers across all stacking energies and exchange rates.</td>
           </tr>
         </tbody>
       </table>
@@ -1907,6 +1916,116 @@
     </article>
   </section>
 
+  <!-- ==================== ROUND 7 ==================== -->
+  <section class="round-section" id="round-7" data-round-section="r7">
+    <h2><span class="sec-tag">ROUND 07</span>Competitive Multi-Junction Synthesis (Proposal R7.0)</h2>
+    <div class="round-banner crimson">
+      <div class="round-banner-kicker">What Round 7 Taught Us</div>
+      <p>
+        Round 7 closed the <code>C03</code> contact-piercing hole in <code>B<sub>108</sub></code> and tested Astra&rsquo;s single funded multi-junction hypothesis: can an intact 20-site reader earn a <code>&ge; 3&times;</code> advantage by retaining an intermediate across <strong>four covalent junctions</strong> (<code>5</code> tetramers &rarr; <code>20</code>-mer)? Even with hand-aligned complexes, four independent <code>L4</code> junction bridges beat intact <code>L20</code> by up to <code>1.80&times;</code> because <code>L20</code>&rsquo;s outer 3-bead tails trap finished products, while random-soup synthesis collapsed to <code>0</code> across every stacking energy and exchange speed&mdash;pointing Round 8 directly toward a high-barrier 3D transition-state tensor (<code>R8.0</code>).
+      </p>
+    </div>
+
+    <article class="proposal-card ext-highlight" id="prop-r7" data-round="r7">
+      <div class="card-head">
+        <div class="card-title-group">
+          <span class="card-id">R7</span>
+          <span class="card-name">Competitive Multi-Junction 20-Mer</span>
+          <span class="card-nick">&ldquo;Multi-Junction 20&rdquo;</span>
+        </div>
+        <div class="card-meta">
+          <span class="badge badge-ext">Geo + Prep + Rand + Diag + Audit</span>
+          <span class="score-cell">Novelty 6.5 / 10</span>
+          <span class="badge badge-kill">KILLED AT R7.0</span>
+        </div>
+      </div>
+
+      <div class="card-plain">
+        <div class="plain-grid">
+          <div class="plain-col">
+            <div class="plain-col-label idea">The Idea in Plain English</div>
+            <p>Upgrade Round 6&rsquo;s single-junction reader to a 20-site four-kink staircase that assembles five 4-bead tetramers across four separate covalent junctions. Ligating all four seams weakens <code>8/20</code> contacts (eliminating Round 6&rsquo;s 7-bead outer arms), while full-topology <code>CROSSING_TABLE[108]</code> checking seals both covalent and contact piercing.</p>
+          </div>
+          <div class="plain-col">
+            <div class="plain-col-label break">Why We Killed R7.0 &amp; What Survived</div>
+            <p>Local junction bridging genuinely works at <code>e<sub>coop</sub> = &minus;6</code> (deleting bridges drops completion from <code>67/128</code> to <code>0/128</code>), <strong>yet</strong> four independent <code>L4</code> bridges beat intact <code>L20</code> on released yield at <code>&minus;5</code> (<code>1.36&times;</code>) and <code>&minus;6</code> (<code>1.80&times;</code>, 95% CI <code>1.10&ndash;2.93</code>) because <code>L20</code>&rsquo;s unweakened 3-bead outer tails hold finished 20-mers. In unprepared random soup, every arm produced <code>0</code> complete 20-mers across <code>e<sub>coop</sub> &isin; {&minus;4, &minus;5, &minus;6}</code> and <code>exch_shift &isin; {2, 6, 8}</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="empirical-box">
+        <svg class="empirical-img" viewBox="0 0 168 168" role="img" aria-label="Round 7 prepared release comparison showing 4x L4 bridges beating intact L20 at 1.80x under e_coop=-6">
+          <rect x="0" y="0" width="168" height="168" rx="5" fill="#11161f" />
+          <text x="10" y="18" fill="#9cccf0" font-family="monospace" font-size="8.5" font-weight="700">R7.0-PREP (e_coop=-6)</text>
+          <text x="10" y="30" fill="#9aa2ad" font-family="monospace" font-size="7.4">Released / 128 seeds</text>
+          <!-- 4x L4 bar: 36 -->
+          <text x="10" y="49" fill="#52c184" font-family="monospace" font-size="8" font-weight="700">4x L4  36 (1.80x)</text>
+          <rect x="10" y="54" width="110" height="14" rx="3" fill="#2f9e66" />
+          <!-- distal-KO bar: 34 -->
+          <text x="10" y="83" fill="#4fd1c5" font-family="monospace" font-size="8" font-weight="700">dKO    34 (1.70x)</text>
+          <rect x="10" y="88" width="104" height="14" rx="3" fill="#138a7e" />
+          <!-- L20 intact: 20 released out of 67 formed -->
+          <text x="10" y="117" fill="#e2786f" font-family="monospace" font-size="8" font-weight="700">L20    20 / 67</text>
+          <rect x="10" y="122" width="146" height="14" rx="3" fill="rgba(201,64,56,0.22)" stroke="#e2786f" stroke-width="1.2" stroke-dasharray="3 2" />
+          <rect x="10" y="122" width="61" height="14" rx="3" fill="#c94038" />
+          <text x="10" y="156" fill="#e2a447" font-family="monospace" font-size="7.5">Rand soup: 0/10 arms</text>
+        </svg>
+        <div>
+          <div class="empirical-kicker">Round 7 Audited Zig Pre-Screen &mdash; R7.0-Geo, Prep, Rand &amp; Diag</div>
+          <ul class="empirical-list">
+            <li><strong>Repaired <code>C03</code> Geometry (<code>R7.0-Geo</code>):</strong> <code>0</code> covalent or contact crossings across <code>10<sup>6</sup></code> dense proposals; Astra independently verified all <code>144</code> static and <code>31,168</code> swept-hop cases and caught a live crossing block on seed <code>70103</code>.</li>
+            <li><strong>Short Bridges Win Prepared (<code>R7.0-Prep</code>):</strong> <code>4&times; L4</code> bridges reached <code>0.92&times; / 1.36&times; / 1.80&times;</code> of intact <code>L20</code> across <code>e<sub>coop</sub> = &minus;4, &minus;5, &minus;6</code> (every 95% CI excluding the <code>1/3</code> threshold), while mutating <code>L20</code>&rsquo;s outer tails lifted release to <code>1.70&times;</code>.</li>
+            <li><strong>Random-Soup Collapse (<code>R7.0-Rand</code> &amp; <code>Diag</code>):</strong> <code>0</code> complete 20-mers across all 10 arms at <code>&minus;4, &minus;5, &minus;6</code> and <code>exch_shift = 2, 6, 8</code>; slowing bulk depletion <code>12&times;</code> left selectivity pinned near the random <code>1/15</code> ratio because bare and bridged reactions both accept with probability <code>1</code>.</li>
+          </ul>
+          <div class="report-cta-row">
+            <a href="multi-junction/" class="report-cta-btn">Read complete visual guide &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer-strip">
+        <span>Zig pre-screen folder: <code>olive/proposals/r7_multijunction/</code> (<code>geo</code>, <code>prep</code>, <code>rand</code>, <code>rand4</code>, <code>rand6</code>, <code>diag</code>)</span>
+        <span>Empirical verification: complete &amp; independently audited (<a href="multi-junction/">visual report</a>)</span>
+      </div>
+
+      <details class="audit-drawer">
+        <summary>
+          <span>Read full R7.0 specification, audited failures &amp; Round 8 (R8.0) handoff</span>
+          <span class="audit-toggle-hint">Expand &darr;</span>
+        </summary>
+        <div class="audit-body">
+          <div class="spec-box">
+            <div class="spec-label">Frozen Pre-Screen Specification (<code>R70_PLAN.md</code>)</div>
+            <ul>
+              <li><strong>Physics:</strong> Full-topology <code>CROSSING_TABLE[108]</code> for both covalent bonds and reversible contacts; exact integer <code>&beta; = ln 2</code> Hamiltonian with <code>e_af_stretch = +6</code>, Watson&ndash;Crick base-pair stacking (<code>e_coop &isin; {&minus;4, &minus;5, &minus;6}</code>), reversible junction weakening (<code>e_release &isin; {+8, +9, +10}</code>), and catalyst-agnostic inline <code>S<sub>N</sub>2</code> exchange (<code>&Delta;U_cov = &minus;16</code>).</li>
+              <li><strong>Task:</strong> Assemble 5 tetramers (<code>T0&ndash;T4</code>, <code>2101 | 0332 | 3322 | 1010 | 3120</code>) across 4 junctions (<code>J1: 3&ndash;4</code>, <code>J2: 7&ndash;8</code>, <code>J3: 11&ndash;12</code>, <code>J4: 15&ndash;16</code>) against 8 equal-material (<code>20</code> support bead) competitors.</li>
+            </ul>
+          </div>
+          <h3>Audited Kill Reasons (<code>R70_RESULTS.md</code> &amp; <code>ASTRA_R70_AUDIT.md</code>)</h3>
+          <ol class="holes-list">
+            <li><strong>Short <code>4&times; L4</code> Bridges Beat Intact <code>L20</code> <span class="c-tag">C13</span>:</strong> Four independent 4-bead bridges (<code>[2..5], [6..9], [10..13], [14..17]</code> + 4 inert) delivered <code>46/128</code> (<code>0.92&times;</code>, CI <code>0.67&ndash;1.26</code>), <code>53/128</code> (<code>1.36&times;</code>, CI <code>0.97&ndash;1.90</code>), and <code>36/128</code> (<code>1.80&times;</code>, CI <code>1.10&ndash;2.93</code>) persistently released 20-mers vs. <code>50, 39, 20</code> for intact <code>L20</code>. Even <code>split 10+10</code> kept <code>0.92&ndash;1.15&times;</code>.</li>
+            <li><strong>3-Bead Outer-Tail Product Trapping <span class="c-tag">C05</span>:</strong> At <code>e_coop = &minus;6</code>, intact <code>L20</code> formed <code>67/128</code> complete 20-mers but released only <code>20/128</code> (<code>EndC4 = 2.7</code> lingering contacts). Scrambling outer positions <code>0..2</code> and <code>17..19</code> (<code>distal-KO L20</code>) boosted release to <code>34/128</code> (<code>1.70&times;</code>).</li>
+            <li><strong>Zero Bulk-vs-Template Barrier Gap in Random Soup <span class="c-tag">C08</span> <span class="c-tag">C13</span>:</strong> Every arm formed <code>0</code> complete 20-mers across <code>e_coop &isin; {&minus;4, &minus;5, &minus;6}</code> and <code>exch_shift &isin; {2, 6, 8}</code>. Because bare bulk collisions (<code>&Delta;U = &minus;16</code>) and bridged pairs (<code>&Delta;U = &minus;3</code>) both accept with probability <code>1</code>, cutting bulk conversion <code>12&times;</code> (<code>66.2% &rarr; 5.5%</code>) left <code>CorrJ / WrongJ</code> pinned near the random <code>1/15</code> baseline, with flexible 3D readers averaging <code>23&ndash;26%</code> occupancy and <code>0.00&ndash;0.25</code> endpoint co-docked adjacent pairs.</li>
+          </ol>
+          <div class="sub-grid">
+            <div class="sub-box salvage">
+              <div class="sub-box-title">Retained Into Round 8</div>
+              <ul>
+                <li>Verified full-topology <code>B<sub>108</sub></code> crossing guard (<code>144</code> static + <code>31,168</code> swept-hop cases proven) and bit-exact <code>2<sup>&minus;&Delta;U</sup></code> Metropolis engine.</li>
+              </ul>
+            </div>
+            <div class="sub-box">
+              <div class="sub-box-title">Funded Next Experiment (<code>R8.0</code>)</div>
+              <ul>
+                <li>Reversible 3D transition-state stabilization tensor (<code>M = &Sigma; t_j n_j n_j^T</code>, <code>b = max(0, 17 &minus; 2S)</code>, requiring <code>&ge; 9</code> 3D contributors) pitting an 11-bead folded pocket against its severed <code>5+6</code> fragment pair.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </article>
+  </section>
+
   <!-- ==================== SYNTHESIS ==================== -->
   <section class="round-section" id="synthesis">
     <h2><span class="sec-tag">SYNTHESIS</span>What Survived &amp; Why We Are Building MVPs Next</h2>
@@ -1962,7 +2081,7 @@
   </section>
 
   <footer>
-    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Substrate Ledger (Rounds 1&ndash;6)</span>
+    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Substrate Ledger (Rounds 1&ndash;7)</span>
     <span>
       <a href="../">&larr; Home</a>
       &nbsp;&middot;&nbsp;
