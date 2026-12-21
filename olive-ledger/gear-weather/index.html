@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Plain-English visual exposition of Project Olive Experiment NB-2 (The Gear Weather): a non-biomimetic 3D sliding-mesh clockwork medium that clears mobility, clean separation, non-glassy turnover, and mechanically selective construction in one common regime." />
+  <link rel="icon" type="image/svg+xml" href="../../alabs.svg" />
+  <title>The Gear Weather — Olive Experiment NB-2 (Stage 1) | CraftLinks</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --nav-bg: #f3efe6;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
+      --canvas-bg: #10151e;
+      --ink: #1d2228;
+      --ink-strong: #14181d;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1d5b8c;
+      --accent-soft: #f0f6fb;
+      --accent-underline: #b8d0e4;
+      --accent-hover: #b83227;
+      --crimson: #b83227;
+      --crimson-soft: #fdf2f1;
+      --emerald: #1f7a4c;
+      --emerald-soft: #eef8f2;
+      --amber: #b36b00;
+      --amber-soft: #fef8eb;
+      --teal: #0f7b72;
+      --teal-soft: #ebf7f6;
+      --violet: #6d3fb8;
+      --violet-soft: #f5f0fd;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --nav-bg: #1a1d21;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --canvas-bg: #0b0f16;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-soft: #1b2836;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+        --crimson: #e2786f;
+        --crimson-soft: #2e1d1d;
+        --emerald: #52c184;
+        --emerald-soft: #182b22;
+        --amber: #e2a447;
+        --amber-soft: #2d2416;
+        --teal: #4fd1c5;
+        --teal-soft: #142a29;
+        --violet: #b692f6;
+        --violet-soft: #231d30;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --nav-bg: #1a1d21;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --canvas-bg: #0b0f16;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-soft: #1b2836;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
+      --crimson: #e2786f;
+      --crimson-soft: #2e1d1d;
+      --emerald: #52c184;
+      --emerald-soft: #182b22;
+      --amber: #e2a447;
+      --amber-soft: #2d2416;
+      --teal: #4fd1c5;
+      --teal-soft: #142a29;
+      --violet: #b692f6;
+      --violet-soft: #231d30;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16.5px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Navigation */
+    .site-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .site-nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      color: var(--ink-muted);
+      min-width: 0;
+    }
+
+    .breadcrumbs a { color: var(--ink-muted); text-decoration: none; border-bottom: 1px solid transparent; }
+    .breadcrumbs a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+    .breadcrumbs a.brand { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ink-strong); font-weight: 700; }
+    .breadcrumbs img { width: 18px; height: 18px; display: block; }
+
+    .nav-right { display: flex; align-items: center; gap: 0.55rem; }
+
+    .nav-jump {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: none;
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .nav-jump:hover { color: var(--accent); border-color: var(--accent); }
+
+    .theme-toggle {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.28rem 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Main Layout */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.6rem 1.5rem 5.5rem;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 4.4vw, 3.05rem);
+      line-height: 1.12;
+      color: var(--ink-strong);
+      margin: 0 0 0.9rem;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      font-size: 1.13rem;
+      color: var(--ink-muted);
+      max-width: 66ch;
+      margin: 0 0 1.65rem;
+      line-height: 1.62;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 1.2rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      padding: 0.85rem 0 1.4rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.2rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald);
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.7vw, 1.86rem);
+      line-height: 1.24;
+      color: var(--ink-strong);
+      margin: 3.5rem 0 0.95rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 4.5rem;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      line-height: 1.32;
+      color: var(--ink-strong);
+      margin: 2.1rem 0 0.55rem;
+    }
+
+    p { margin: 0 0 1.14rem; max-width: 68ch; }
+    ul, ol { margin: 0 0 1.25rem; padding-left: 1.35rem; max-width: 68ch; }
+    li { margin-bottom: 0.52rem; }
+    strong { color: var(--ink-strong); }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-underline);
+    }
+    a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.08em 0.34em;
+      border-radius: 4px;
+    }
+
+    /* Highlight Metrics Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.6rem 0 2.2rem;
+    }
+
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 460px) {
+      .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+    }
+    .kpi-card.emerald { border-top-color: var(--emerald); }
+    .kpi-card.accent { border-top-color: var(--accent); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+
+    .kpi-val {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-strong);
+      margin-bottom: 0.2rem;
+    }
+    .kpi-card.emerald .kpi-val { color: var(--emerald); }
+    .kpi-card.accent .kpi-val { color: var(--accent); }
+    .kpi-card.amber .kpi-val { color: var(--amber); }
+
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-strong);
+      margin-bottom: 0.25rem;
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.42;
+    }
+
+    /* Callouts & Cards */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.55rem 0 2rem;
+    }
+    .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+    .callout.emerald { border-left-color: var(--emerald); background: var(--emerald-soft); }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.crimson { border-left-color: var(--crimson); background: var(--crimson-soft); }
+
+    .callout-title {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-strong);
+      margin-bottom: 0.45rem;
+    }
+    .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+      margin: 1.4rem 0 1.9rem;
+    }
+    @media (max-width: 680px) {
+      .two-col { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.05rem 1.2rem;
+    }
+    .card.good { border-top: 3px solid var(--emerald); background: var(--emerald-soft); }
+    .card.bad { border-top: 3px solid var(--crimson); background: var(--crimson-soft); }
+    .card.caution { border-top: 3px solid var(--amber); background: var(--amber-soft); }
+    .card.teal { border-top: 3px solid var(--teal); }
+    .card h4 {
+      margin: 0 0 0.45rem;
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      color: var(--ink-strong);
+    }
+    .card p { font-size: 0.92rem; line-height: 1.6; margin-bottom: 0.55rem; }
+    .card p:last-child { margin-bottom: 0; }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin: 1.4rem 0 2rem;
+    }
+    @media (max-width: 740px) {
+      .three-col { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Interactive Figures & Diagrams */
+    .figure-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem 1.05rem;
+      margin: 1.75rem 0 2.25rem;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .fig-kicker {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.22rem;
+    }
+
+    .fig-title {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0 0 0.8rem;
+    }
+
+    .fig-caption {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.56;
+      margin-top: 0.8rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .figure-box svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+    /* Interactive Controls */
+    .ctrl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .btn {
+      appearance: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-strong);
+      border-radius: 7px;
+      padding: 0.36rem 0.76rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn.teal-active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .btn.crimson-active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+    }
+
+    .sim-canvas {
+      display: block;
+      width: 100%;
+      border-radius: 9px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border-strong);
+      touch-action: none;
+    }
+
+    .hud-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.7rem;
+      padding: 0.55rem 0.8rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      color: var(--ink);
+    }
+
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+    .hud-badge.locked { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
+    .hud-badge.minus { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .hud-badge.plus { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+    .scrubber-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    /* Bar Charts */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 0.46rem;
+      margin: 0.5rem 0 0.3rem;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 205px 1fr 78px;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.83rem;
+    }
+    @media (max-width: 600px) {
+      .bar-row { grid-template-columns: 135px 1fr 64px; font-size: 0.76rem; }
+    }
+    .bar-name {
+      color: var(--ink-strong);
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-name.muted { color: var(--ink-muted); font-weight: 500; }
+    .bar-track {
+      position: relative;
+      height: 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.35s ease;
+    }
+    .bar-fill.primary { background: var(--emerald); }
+    .bar-fill.reversal { background: var(--teal); }
+    .bar-fill.robust { background: var(--accent); }
+    .bar-fill.control { background: var(--border-strong); }
+    .bar-val {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+    .bar-val.muted { color: var(--ink-muted); font-weight: 500; }
+
+    /* SVG Theme Classes */
+    .svg-bg { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1; }
+    .svg-card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.2; }
+    .svg-soft-blue { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
+    .svg-soft-green { fill: var(--emerald-soft); stroke: var(--emerald); stroke-width: 1.3; }
+    .svg-soft-red { fill: var(--crimson-soft); stroke: var(--crimson); stroke-width: 1.3; }
+    .svg-soft-amber { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.3; }
+    .svg-soft-teal { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.3; }
+    .svg-ink { fill: var(--ink-strong); font-family: var(--sans); }
+    .svg-body { fill: var(--ink); font-family: var(--sans); }
+    .svg-muted { fill: var(--ink-muted); font-family: var(--sans); }
+    .svg-mono { fill: var(--ink-strong); font-family: var(--mono); }
+    .svg-mono-muted { fill: var(--ink-muted); font-family: var(--mono); }
+
+    /* Appendix & Tables */
+    details.appendix {
+      margin-top: 2.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    details.appendix > summary {
+      padding: 1.05rem 1.3rem;
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      background: var(--surface-alt);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.appendix > summary::-webkit-details-marker { display: none; }
+    details.appendix > summary::after {
+      content: "Expand ↓";
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    details.appendix[open] > summary::after { content: "Collapse ↑"; }
+    .appendix-body { padding: 1.2rem 1.35rem 1.5rem; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      padding: 0.52rem 0.68rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-strong);
+    }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Breadcrumb">
+  <div class="site-nav-inner">
+    <div class="breadcrumbs">
+      <a href="../../" class="brand">
+        <img src="../../alabs.svg" alt="" width="18" height="18" />
+        <span>CraftLinks</span>
+      </a>
+      <span>/</span>
+      <a href="../">Olive Ledger</a>
+      <span>/</span>
+      <span>The Gear Weather (NB-2)</span>
+    </div>
+    <div class="nav-right">
+      <a href="#replay" class="nav-jump">3D Replay ↓</a>
+      <a href="#stage2" class="nav-jump">Why Stage 2</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <header>
+    <div class="kicker">Project Olive · Non-Biomimetic Track · Experiment NB-2 (Stage 1)</div>
+    <h1>The Gear Weather</h1>
+    <p class="subtitle">
+      After ten rounds of artificial chemistry jammed, dissolved, or drowned in heat, we threw away
+      molecules and built a 3D sliding-mesh clockwork medium. For the first time in Project Olive,
+      one strictly physical world cleared every Stage 1 hurdle together: dynamic turnover, mobile
+      assemblies, clean separation, and mechanically selective construction.
+    </p>
+    <div class="meta-bar">
+      <span class="status-pill">Stage 1: Candidate Breakthrough</span>
+      <span><strong>Frozen Physics:</strong> <code>GW-1.0</code> (Zig 0.17.1)</span>
+      <span><strong>Audit Status:</strong> Independent audit positive; final <code>R7</code> verification pending before Stage 2</span>
+      <span><strong>December 2026</strong></span>
+    </div>
+  </header>
+
+  <section class="kpi-grid" aria-label="Stage 1 headline results">
+    <div class="kpi-card emerald">
+      <div class="kpi-val">8 / 8</div>
+      <div class="kpi-label">Living Weather (Gate 1)</div>
+      <div class="kpi-sub"><code>32³</code> worlds pass: 99.98% of durable links built by mechanical work, 0% crystal freezing.</div>
+    </div>
+    <div class="kpi-card accent">
+      <div class="kpi-val">236 / 256</div>
+      <div class="kpi-label">Intact Mobility (Gate 2A)</div>
+      <div class="kpi-sub">20-grain braced machines swim intact in crowded soup; smooth Rouse scaling (<code>&alpha; = 0.93</code>).</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">77 / 128</div>
+      <div class="kpi-label">Clean Separation (Gate 2B)</div>
+      <div class="kpi-sub">Bridged pairs snap free and stay apart for 128 straight sweeps (vs. <code>2/128</code> in NB-1).</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-val">+24.2%</div>
+      <div class="kpi-label">Selective Locking (Gate 3)</div>
+      <div class="kpi-sub">Sign flips cleanly swap Target A &harr; Target B; all 8/8 structural ablations drop to ~0%.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <h2 id="goal">1. Why we walked away from fake chemistry</h2>
+
+  <p>
+    Project Olive exists to chase one hard question from our essay
+    <a href="../../open-ended-evolution/">The Uncrossed Threshold</a>:
+    <strong>can a minimal 3D world with simple, strictly local physical laws give rise to open-ended life</strong>—matter
+    that invents its own machinery, builds its own boundaries, copies its own organization, and keeps evolving new
+    tricks without us coding "organisms," "genes," or "fitness" into the simulator?
+  </p>
+
+  <p>
+    For the first <a href="../ten-rounds/">ten rounds</a>, we tried imitating real biochemistry: beads on strings,
+    sticky patches, chiral rings, enzymes, and membranes. Every time we got close, the same physical walls slammed
+    shut. So we closed the biomimetic track and asked an independent adversarial designer (Astra) to invent
+    substrates that look <em>nothing like biology</em>.
+  </p>
+
+  <p>
+    Our first non-biomimetic experiment (<code>NB-1: Stress Ice</code>) tried storing structural tension in a tight
+    3D crystal lattice. It formed structures spontaneously—and then immediately died on two brutal traps that had
+    haunted our entire search:
+  </p>
+
+  <div class="two-col">
+    <div class="card bad">
+      <h4>Trap 1 — The Jamming Wall</h4>
+      <p>
+        On a tight rigid grid, once you link enough pieces together to hold a useful 3D shape, every piece pins its
+        neighbors in place. In <code>NB-1</code>, <strong>0 out of 256</strong> assembled mechanisms managed to diffuse
+        intact through the crowd, and only <strong>2 out of 128</strong> joined pairs ever managed to separate cleanly.
+        A world where machines are bolted to the floor cannot assemble, meet partners, or reproduce.
+      </p>
+    </div>
+    <div class="card bad">
+      <h4>Trap 2 — The Thermal Luck Barrier</h4>
+      <p>
+        In ordinary chemistry-like rules, locking a new bond requires waiting for a lucky spike of random heat to push
+        particles over an energy barrier. Raise the heat enough for reactions to happen, and heat fires
+        <em>everywhere</em>—drowning out any subtle signal your machine tried to send.
+      </p>
+    </div>
+  </div>
+
+  <p>
+    <strong><code>NB-2</code>—The Gear Weather—was designed specifically to break both traps at once.</strong>
+    Instead of sticky molecules or rigid crystals, imagine a sparse 3D room filled with tiny floating <em>three-socket
+    gears</em> that link by stretchable, non-crossing shafts and pass signed twists of rotational torque directly into
+    physical work.
+  </p>
+
+  <!-- SECTION 2 -->
+  <h2 id="mechanics">2. How The Gear Weather actually works</h2>
+
+  <p>
+    There are no species, no genome strings, no hidden labels, and no cheat codes. Every single particle in the box is
+    an identical <strong>grain</strong> occupying one cell on a 3D grid (at 18% density—crowded enough to bump into
+    neighbors constantly, sparse enough to swim). Every grain obeys just four local rules, conserving energy and
+    exact microscopic reversibility at every step:
+  </p>
+
+  <h3>Rule 1 — A sliding mesh that bends instead of jamming</h3>
+  <p>
+    Every grain has <strong>3 sockets</strong>. Two neighboring grains can connect a pair of empty sockets with a
+    rigid-looking <strong>shaft</strong>—not just to their 6 face-to-face neighbors, but to <em>any</em> of their
+    <strong>26 neighbors</strong> in the surrounding 3&times;3&times;3 cube (distances 1, &radic;2, or &radic;3).
+    The only geometric veto is physical non-crossing: <strong>two shafts can never pass through each other</strong>.
+  </p>
+  <p>
+    Why is that 26-neighbor reach a game changer? On a strict 6-neighbor grid, a triangle or braced frame is
+    completely locked in place—moving any single corner stretches a bond illegally. In a 26-neighbor sliding mesh, a
+    grain can hop one step sideways while its attached shafts smoothly stretch from length 1 to &radic;2 or
+    &radic;3, and then its neighbors hop to catch up. <strong>Braced solid machines can flex and swim through a
+    crowd like supple chain mail.</strong>
+  </p>
+
+  <!-- INTERACTIVE VISUAL 1: SLIDING MESH -->
+  <figure class="figure-box">
+    <div class="fig-kicker">Interactive Diagram 1 · Why Sliding Meshes Move</div>
+    <div class="fig-title">Rigid 6-neighbor grid (frozen) vs. 26-neighbor sliding mesh (mobile)</div>
+    <div class="ctrl-bar">
+      <button type="button" class="btn teal-active" id="mesh-step-btn">Step Grain Forward &rarr;</button>
+      <button type="button" class="btn" id="mesh-auto-btn">Auto-Swim</button>
+      <button type="button" class="btn" id="mesh-cross-btn">Show Illegal Crossing</button>
+      <button type="button" class="btn" id="mesh-reset-btn">Reset</button>
+    </div>
+    <canvas id="mesh-canvas" class="sim-canvas" width="840" height="290" aria-label="Interactive comparison of a jammed rigid grid versus a flexible 26-neighbor sliding mesh"></canvas>
+    <div class="fig-caption" id="mesh-caption">
+      <strong>Left:</strong> On a rigid nearest-neighbor grid, a braced 4-grain loop has zero valid single-grain hops—every move breaks a bond length.
+      <strong>Right:</strong> In NB-2's sliding mesh, shafts adjust smoothly across distances <code>1</code>, <code>&radic;2</code>, and <code>&radic;3</code> while staying strictly non-crossing, letting the whole braced unit crawl across space one grain at a time.
+    </div>
+  </figure>
+
+  <h3>Rule 2 — Soft catches vs. durable seats</h3>
+  <p>
+    Every shaft exists in one of two depths:
+  </p>
+  <ul>
+    <li><strong>Shallow catch (energy 2):</strong> Light, tentative, and easy to break. Grains bumping in the soup constantly form and release catches. A shallow catch <em>cannot</em> transmit torque.</li>
+    <li><strong>Strong seat (energy 8):</strong> Deeply locked and durable. Strong seats rarely undo by random heat alone (1 in 4,096 per attempt), and they act as <strong>torque axles</strong> linking the two grains.</li>
+  </ul>
+
+  <h3>Rule 3 — Signed twists &amp; asymmetric socket handedness</h3>
+  <p>
+    Each grain contains a tiny internal torsion spring that can hold one of three states:
+    <strong><code>&minus;1</code></strong> (wound left), <strong><code>0</code></strong> (neutral), or
+    <strong><code>+1</code></strong> (wound right), costing 16 units of energy when wound. At one boundary of the 3D
+    box, a slow external drive occasionally winds passing grains; at the opposite boundary, a gentle sink absorbs
+    excess heat. That steady trickle of twist-in and heat-out is the "weather."
+  </p>
+  <p>
+    Here is the secret ingredient. The three sockets on every grain are <strong>not</strong> identical—they have a
+    built-in mechanical handedness:
+  </p>
+  <p style="font-family: var(--mono); font-size: 0.96rem; padding: 0.65rem 1rem; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; display: inline-block;">
+    Socket 0 = <strong>(+)</strong> &nbsp;&nbsp;|&nbsp;&nbsp; Socket 1 = <strong>(+)</strong> &nbsp;&nbsp;|&nbsp;&nbsp; Socket 2 = <strong>(&minus;)</strong>
+  </p>
+  <p>
+    When a twist hops across a strong shaft connecting socket <em>a</em> on one grain to socket <em>b</em> on its neighbor, its sign
+    multiplies by <code>&tau; = &minus;h<sub>a</sub>h<sub>b</sub></code>:
+  </p>
+  <ul>
+    <li><strong>Matching sockets</strong> (<code>+</code> to <code>+</code>, or <code>&minus;</code> to <code>&minus;</code>): the twist <strong>flips sign</strong> (just like two meshing gears turning opposite ways).</li>
+    <li><strong>Opposite sockets</strong> (<code>+</code> to <code>&minus;</code>): the twist <strong>keeps its sign</strong>.</li>
+  </ul>
+  <p>
+    Without adding a single "gene" or grain type, <strong>the way grains are plugged together becomes a physical
+    circuit</strong> that routes and transforms signs.
+  </p>
+
+  <h3>Rule 4 — Direct mechanical work (no thermal lottery)</h3>
+  <p>
+    What happens when a traveling twist arrives at a grain holding a <strong>shallow catch</strong>? If—and
+    <em>only</em> if—the twist's sign matches that socket's handedness (<code>+1</code> on a <code>+</code> socket,
+    or <code>&minus;1</code> on a <code>&minus;</code> socket), the spring can discharge directly into the catch:
+  </p>
+
+  <div class="callout teal">
+    <div class="callout-title">The Core Work Equation</div>
+    <p>
+      <strong>Wound spring (16) + Shallow catch (2) &rarr; Strong seat (8) + Heat released (10)</strong>
+    </p>
+    <p>
+      Because the reaction runs steeply downhill (18 energy in &rarr; 8 stored + 10 released as heat), it happens rapidly
+      the instant a matching twist arrives—<strong>no waiting for thermal luck</strong>. And because the reverse step
+      must borrow 10 units of heat all at once, newly locked strong links survive cleanly against background noise
+      (97.8% survive 64 full sweeps). A fleeting signal becomes a lasting structural change.
+    </p>
+  </div>
+
+  <!-- INTERACTIVE VISUAL 2: SIGNED TORQUE STEPPER -->
+  <figure class="figure-box">
+    <div class="fig-kicker">Interactive Diagram 2 · Mechanical Interpretation in Action</div>
+    <div class="fig-title">Watch how socket handedness decides whether a twist locks a target</div>
+    <div class="ctrl-bar">
+      <button type="button" class="btn active" id="tq-minus-btn">Inject &minus;1 Twist (Matches &rarr; Locks!)</button>
+      <button type="button" class="btn" id="tq-plus-btn">Inject +1 Twist (Mismatches &rarr; Blocked)</button>
+      <button type="button" class="btn" id="tq-step-btn">Step Next Hop &rarr;</button>
+      <button type="button" class="btn" id="tq-reset-btn">Reset</button>
+    </div>
+    <svg id="tq-svg" viewBox="0 0 820 235" role="img" aria-label="Interactive 4-grain torque routing diagram">
+      <rect x="6" y="6" width="808" height="223" rx="10" class="svg-bg" />
+      <!-- Shafts -->
+      <line x1="125" y1="115" x2="295" y2="115" stroke="#1d5b8c" stroke-width="7" stroke-linecap="round" />
+      <line x1="335" y1="115" x2="505" y2="115" stroke="#1d5b8c" stroke-width="7" stroke-linecap="round" />
+      <line id="tq-target-shaft" x1="545" y1="115" x2="705" y2="115" stroke="#b36b00" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" />
+
+      <!-- Coupling labels -->
+      <rect x="163" y="72" width="94" height="24" rx="6" class="svg-soft-red" />
+      <text x="210" y="88" text-anchor="middle" font-size="11.5" font-weight="700" class="svg-mono">FLIPS (&tau;=&minus;1)</text>
+      <text x="210" y="143" text-anchor="middle" font-size="11" class="svg-mono-muted">(+) &harr; (+)</text>
+
+      <rect x="370" y="72" width="100" height="24" rx="6" class="svg-soft-teal" />
+      <text x="420" y="88" text-anchor="middle" font-size="11.5" font-weight="700" class="svg-mono">KEEPS (&tau;=+1)</text>
+      <text x="420" y="143" text-anchor="middle" font-size="11" class="svg-mono-muted">(+) &harr; (&minus;)</text>
+
+      <rect id="tq-work-pill" x="572" y="72" width="106" height="24" rx="6" class="svg-soft-amber" />
+      <text id="tq-work-txt" x="625" y="88" text-anchor="middle" font-size="11" font-weight="700" class="svg-mono">NEEDS +1</text>
+      <text x="625" y="143" text-anchor="middle" font-size="11" class="svg-mono-muted">sock 1 (+) catch</text>
+
+      <!-- Grains -->
+      <g id="tq-g0">
+        <circle cx="105" cy="115" r="28" class="svg-card" />
+        <text x="105" y="111" text-anchor="middle" font-size="12" font-weight="700" class="svg-ink">Input</text>
+        <text id="tq-w0" x="105" y="128" text-anchor="middle" font-size="14" font-weight="700" class="svg-mono">0</text>
+        <text x="105" y="162" text-anchor="middle" font-size="11" class="svg-muted">Grain 0</text>
+      </g>
+      <g id="tq-g1">
+        <circle cx="315" cy="115" r="28" class="svg-card" />
+        <text x="315" y="111" text-anchor="middle" font-size="12" font-weight="700" class="svg-ink">Inverter</text>
+        <text id="tq-w1" x="315" y="128" text-anchor="middle" font-size="14" font-weight="700" class="svg-mono">0</text>
+        <text x="315" y="162" text-anchor="middle" font-size="11" class="svg-muted">Grain 1</text>
+      </g>
+      <g id="tq-g2">
+        <circle cx="525" cy="115" r="28" class="svg-card" />
+        <text x="525" y="111" text-anchor="middle" font-size="12" font-weight="700" class="svg-ink">Output</text>
+        <text id="tq-w2" x="525" y="128" text-anchor="middle" font-size="14" font-weight="700" class="svg-mono">0</text>
+        <text x="525" y="162" text-anchor="middle" font-size="11" class="svg-muted">Grain 3</text>
+      </g>
+      <g id="tq-g3">
+        <circle cx="725" cy="115" r="30" class="svg-card" />
+        <text x="725" y="111" text-anchor="middle" font-size="11.5" font-weight="700" class="svg-ink">Load A</text>
+        <text id="tq-w3" x="725" y="126" text-anchor="middle" font-size="10" class="svg-mono-muted">shallow</text>
+        <text x="725" y="164" text-anchor="middle" font-size="11" class="svg-muted">External Target</text>
+      </g>
+
+      <!-- Status bar -->
+      <rect x="26" y="182" width="768" height="34" rx="7" class="svg-card" />
+      <text id="tq-status" x="410" y="203" text-anchor="middle" font-size="12.5" class="svg-body">Click "Inject &minus;1 Twist" or "Inject +1 Twist", then step hop-by-hop to see why the same shaft selectively locks or ignores Load A.</text>
+    </svg>
+    <div class="fig-caption">
+      Every grain has identical rules. Because the first link connects two <code>(+)</code> sockets, it acts as a sign-inverter. A <code>&minus;1</code> input flips to <code>+1</code>, matches the output's <code>(+)</code> catch socket, and snaps Load A into a durable strong link; a <code>+1</code> input flips to <code>&minus;1</code> and is mechanically rejected.
+    </div>
+  </figure>
+
+  <!-- SECTION 3 -->
+  <h2 id="experiments">3. What we tested—and what actually happened</h2>
+
+  <p>
+    Before dreaming about evolution or self-replication, we lock every Olive substrate into a strict, pre-registered
+    <strong>Stage 1 gauntlet</strong>. A world must pass all three gates in <em>one single parameter regime</em>
+    (<code>G11</code>—full transmission and mechanical seating turned on, zero parameter tweaking between tests).
+  </p>
+
+  <h3>Experiment 1 (Gate 1) — Is the background alive, or frozen glass?</h3>
+  <p>
+    Drop 5,898 loose grains randomly into a <code>32&times;32&times;32</code> box with zero pre-built machines, turn on
+    the gentle boundary wind-up and heat sink, and let the world run for 65,536 sweeps. We want a "Goldilocks weather":
+    rich enough that multi-grain strong structures appear spontaneously, yet fluid enough that nothing freezes into a
+    dead crystal or clogs the box.
+  </p>
+  <p>
+    <strong>Result: 8 out of 8 independent worlds passed every single criterion.</strong>
+    In the mature <code>G11</code> weather, 37.6% of grains participate in persistent multi-grain assemblies and
+    16.2% in strong-linked clusters, yet <strong>0.0%</strong> freeze into periodic crystals, <strong>99.8%</strong> of
+    grains keep moving freely, and <strong>98.7%</strong> of baseline strong links eventually turn over and get
+    replaced. Most strikingly, out of 190,084 durable new strong links formed across the 8 runs,
+    <strong>190,050 (99.98%) were forged by mechanical work</strong> and only 34 by thermal luck. Switch off mechanical
+    seating (control <code>G10</code>) and strong assemblies collapse straight to <strong>0.0%</strong>.
+  </p>
+
+  <h3>Experiment 2 (Gate 2) — Can a real 20-grain machine swim and let go?</h3>
+  <p>
+    Next we built a test machine called <strong><code>GW20</code></strong>: a 20-grain twin-wing ring stiffened with
+    two diagonal cross-braces (22 strong shafts total). We dropped it into the bustling, mature <code>G11</code> crowd
+    and asked two questions that completely killed <code>NB-1</code>:
+  </p>
+  <ul>
+    <li><strong>Can it swim intact?</strong> Yes—<strong>236 out of 256 (92.2%)</strong> drifted at least 2 full lattice units (and 107/256 reached 4+ units) while staying structurally intact.</li>
+    <li><strong>Does mobility scale as machines get bigger?</strong> We tested braced rings from <strong>12 up to 28 grains</strong>. Rather than hitting an exponential jamming wall, diffusion slowed down smoothly like a classic flexible polymer (Rouse exponent <strong>&alpha; = 0.93</strong>, ratio <code>D(28)/D(12) = 0.48</code>). Even inside the crowded <code>G11</code> soup, strictly intact assemblies showed clean, smooth displacement at every size.</li>
+    <li><strong>Can two joined machines let go?</strong> We started 128 pairs of <code>GW20</code> mechanisms linked together by a temporary shallow catch. <strong>77 out of 128 (60.2%)</strong> broke free, drifted at least 3 lattice units apart, and stayed completely disconnected for 128 consecutive sweeps (compared to 2/128 in <code>NB-1</code>).</li>
+  </ul>
+
+  <!-- VISUAL 3: ROUSE SCALING CHART -->
+  <figure class="figure-box">
+    <div class="fig-kicker">Experiment 2 Data · Gate 2A Size Scaling (32³, 128 trials per size)</div>
+    <div class="fig-title">Diffusion slows gently like a flexible polymer—no exponential jamming wall</div>
+    <svg viewBox="0 0 820 250" role="img" aria-label="Mobility scaling chart across assembly sizes 12 to 28 grains">
+      <rect x="6" y="6" width="808" height="238" rx="10" class="svg-bg" />
+      <!-- Left panel: Motion-only D vs L_m -->
+      <text x="210" y="32" text-anchor="middle" font-size="12.5" font-weight="700" class="svg-ink">Motion-Only Diffusion D (Rouse &alpha; = 0.93)</text>
+      <line x1="62" y1="195" x2="380" y2="195" stroke="currentColor" stroke-opacity="0.25" />
+      <line x1="62" y1="50" x2="62" y2="195" stroke="currentColor" stroke-opacity="0.25" />
+      <!-- Reference guide lines -->
+      <line x1="62" y1="147" x2="380" y2="147" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4" />
+      <line x1="62" y1="98" x2="380" y2="98" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4" />
+      <text x="55" y="198" text-anchor="end" font-size="10" class="svg-mono-muted">0</text>
+      <text x="55" y="150" text-anchor="end" font-size="10" class="svg-mono-muted">0.005</text>
+      <text x="55" y="101" text-anchor="end" font-size="10" class="svg-mono-muted">0.010</text>
+      <text x="55" y="55" text-anchor="end" font-size="10" class="svg-mono-muted">0.015</text>
+      <!-- Smooth Rouse curve: L=12(1.348e-2)->y=64.7, 16(9.938e-3)->98.9, 20(8.524e-3)->112.6, 24(6.399e-3)->133.1, 28(6.415e-3)->133.0 -->
+      <polyline points="90,65 156,99 222,113 288,133 354,133" fill="none" stroke="#1d5b8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="90" cy="65" r="5.5" fill="#1d5b8c" /><text x="90" y="55" text-anchor="middle" font-size="10" class="svg-mono">1.35e-2</text>
+      <circle cx="156" cy="99" r="5.5" fill="#1d5b8c" /><text x="156" y="89" text-anchor="middle" font-size="10" class="svg-mono">9.94e-3</text>
+      <circle cx="222" cy="113" r="5.5" fill="#1d5b8c" /><text x="222" y="103" text-anchor="middle" font-size="10" class="svg-mono">8.52e-3</text>
+      <circle cx="288" cy="133" r="5.5" fill="#1d5b8c" /><text x="288" y="123" text-anchor="middle" font-size="10" class="svg-mono">6.40e-3</text>
+      <circle cx="354" cy="133" r="5.5" fill="#1d5b8c" /><text x="354" y="123" text-anchor="middle" font-size="10" class="svg-mono">6.42e-3</text>
+      <text x="90" y="212" text-anchor="middle" font-size="11" class="svg-mono-muted">12</text>
+      <text x="156" y="212" text-anchor="middle" font-size="11" class="svg-mono-muted">16</text>
+      <text x="222" y="212" text-anchor="middle" font-size="11" class="svg-mono-muted">20</text>
+      <text x="288" y="212" text-anchor="middle" font-size="11" class="svg-mono-muted">24</text>
+      <text x="354" y="212" text-anchor="middle" font-size="11" class="svg-mono-muted">28</text>
+      <text x="222" y="230" text-anchor="middle" font-size="11" class="svg-muted">Assembly size (grains)</text>
+
+      <!-- Divider -->
+      <line x1="412" y1="26" x2="412" y2="225" stroke="currentColor" stroke-opacity="0.14" />
+
+      <!-- Right panel: Crowded G11 intact reach >= 2 (%) & censored MSD(256) -->
+      <text x="615" y="32" text-anchor="middle" font-size="12.5" font-weight="700" class="svg-ink">Crowded G11: Intact Reach &ge; 2 Units</text>
+      <line x1="465" y1="195" x2="785" y2="195" stroke="currentColor" stroke-opacity="0.25" />
+      <!-- Bars: 12: 99.2% (h=139), 16: 96.1% (h=135), 20: 83.6% (h=117), 24: 81.3% (h=114), 28: 69.5% (h=97) -->
+      <rect x="485" y="56" width="38" height="139" rx="5" fill="#1f7a4c" fill-opacity="0.88" />
+      <text x="504" y="50" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-mono">99%</text>
+      <text x="504" y="212" text-anchor="middle" font-size="11" class="svg-mono-muted">12</text>
+
+      <rect x="547" y="60" width="38" height="135" rx="5" fill="#1f7a4c" fill-opacity="0.84" />
+      <text x="566" y="54" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-mono">96%</text>
+      <text x="566" y="212" text-anchor="middle" font-size="11" class="svg-mono-muted">16</text>
+
+      <rect x="609" y="78" width="38" height="117" rx="5" fill="#1f7a4c" fill-opacity="0.80" />
+      <text x="628" y="72" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-mono">84%</text>
+      <text x="628" y="212" text-anchor="middle" font-size="11" class="svg-mono-muted">20</text>
+
+      <rect x="671" y="81" width="38" height="114" rx="5" fill="#1f7a4c" fill-opacity="0.76" />
+      <text x="690" y="75" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-mono">81%</text>
+      <text x="690" y="212" text-anchor="middle" font-size="11" class="svg-mono-muted">24</text>
+
+      <rect x="733" y="98" width="38" height="97" rx="5" fill="#1f7a4c" fill-opacity="0.72" />
+      <text x="752" y="92" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-mono">70%</text>
+      <text x="752" y="212" text-anchor="middle" font-size="11" class="svg-mono-muted">28</text>
+      <text x="628" y="230" text-anchor="middle" font-size="11" class="svg-muted">Assembly size in mature G11 crowd (grains)</text>
+    </svg>
+    <div class="fig-caption">
+      <strong>Left:</strong> Pure sliding-mesh diffusion obeys a power law (<code>D &prop; L<sup>&minus;0.93</sup></code>, preferred over exponential arrest by <code>&Delta;AIC = &minus;3.52</code>).
+      <strong>Right:</strong> Even in the noisy mature <code>G11</code> crowd, 70% of 28-grain braced rings still travel &ge;2 lattice units intact (and strictly intact-only lag-256 MSD scales smoothly from <code>12.18</code> at size 12 to <code>4.61</code> at size 28).
+    </div>
+  </figure>
+
+  <h3>Experiment 3 (Gate 3) — One machine, two durable outcomes</h3>
+  <p>
+    This is the centerpiece result of NB-2. Can an assembled machine act as a genuine <strong>physical
+    interpreter</strong>—receiving a single signed twist at its input, routing it internally through its gear train,
+    and selectively building <em>one</em> durable external connection instead of another?
+  </p>
+  <p>
+    We take our 20-grain <code>GW20</code> arch inside a mature crowded <code>G11</code> soup and hang two identical
+    external load grains off its two wings—<strong>Target A</strong> on the right (grain 3), <strong>Target B</strong>
+    on the left (grain 17)—each attached by an identical shallow catch on a <code>(+)</code> socket.
+  </p>
+  <p>
+    Geometrically, the left and right wings look like mirror twins. Mechanically, their socket wiring is asymmetric:
+    the right wing includes a sign-inverter, while the left wing preserves sign.
+  </p>
+  <ul>
+    <li><strong>Send a <code>&minus;1</code> twist into the bottom hub (grain 0):</strong> The right wing flips it to <code>+1</code> (matches Target A's socket &rarr; <strong>Target A snaps into a durable strong link!</strong>). The left wing delivers <code>&minus;1</code> (mismatches Target B &rarr; rejected).</li>
+    <li><strong>Flip only the input twist to <code>+1</code>:</strong> Same machine, same crowded room—now the right wing delivers <code>&minus;1</code> (rejected at A), while the left wing delivers <code>+1</code> and <strong>locks Target B instead</strong>.</li>
+  </ul>
+
+  <!-- INTERACTIVE VISUAL 4: LIVE 3D REPLAY FROM REAL ZIG DATA -->
+  <figure class="figure-box" id="replay">
+    <div class="fig-kicker">Interactive 3D Replay · Authentic Zig GW-1.0 Trajectories</div>
+    <div class="fig-title">Watch the real 20-grain mechanism interpret a twist—and swim through the crowd</div>
+    <div class="ctrl-bar">
+      <button type="button" class="btn active" id="rp-mode-minus">Input &minus;1 &rarr; Locks Target A</button>
+      <button type="button" class="btn" id="rp-mode-plus">Input +1 &rarr; Locks Target B</button>
+      <button type="button" class="btn" id="rp-mode-swim">Intact 3D Swim (Gate 2A)</button>
+    </div>
+    <canvas id="replay-canvas" class="sim-canvas" width="840" height="400" aria-label="Interactive 3D replay of real GW-1.0 Zig simulation trajectories"></canvas>
+    <div class="hud-strip">
+      <span>Sweep: <strong id="rp-sw">0</strong></span>
+      <span id="rp-ta" class="hud-badge">Target A: shallow</span>
+      <span id="rp-tb" class="hud-badge">Target B: shallow</span>
+      <span id="rp-com" class="hud-badge">Drift: 0.00</span>
+      <span id="rp-val" class="hud-badge locked">Intact: YES</span>
+    </div>
+    <div class="scrubber-row">
+      <button type="button" class="btn" id="rp-play">Pause</button>
+      <button type="button" class="btn" id="rp-step">Step +1</button>
+      <button type="button" class="btn" id="rp-reset">Restart</button>
+      <input type="range" id="rp-slider" min="0" max="64" value="0" aria-label="Replay timeline" />
+      <span id="rp-frame-lbl">0 / 64</span>
+    </div>
+    <div class="fig-caption">
+      <strong>Drag anywhere on the canvas to orbit in 3D.</strong>
+      All three modes play back <em>exact frame-by-frame trajectories</em> exported directly from the frozen <code>GW-1.0</code> Zig simulator running inside a mature <code>24³</code> crowded <code>G11</code> soup (surrounding crowd omitted for clarity so you can see the 20-grain arch and its 2 loads flex in 3D).
+      Notice how the first two tabs use the <strong>exact same mature crowded background and random sequence</strong>—flipping only the single input twist from <span style="color:#6db3e8;font-weight:700">&minus;1 (blue)</span> to <span style="color:#f5a623;font-weight:700">+1 (amber)</span> switches the durable emerald lock from Target A (sweep 7) to Target B (sweep 29).
+    </div>
+  </figure>
+
+  <h3>Proving it isn't a fluke: 1,024 blocks &amp; 8 surgical ablations</h3>
+  <p>
+    A single pretty replay proves nothing in Artificial Life—you have to test statistical reliability across a thousand
+    independent crowded worlds and try to break the effect eight different ways. Across <strong>1,024 paired mature
+    <code>G11</code> blocks</strong> (each comparing signal vs. silent runs on identical crowded backgrounds), the
+    selectivity was unmistakable—and every single ablation killed it cleanly:
+  </p>
+
+  <!-- VISUAL 5: GATE 3 BAR CHART -->
+  <figure class="figure-box">
+    <div class="fig-kicker">Experiment 3 Data · Gate 3 Selectivity &amp; 8 Mechanistic Ablations (n = 1,024 blocks)</div>
+    <div class="fig-title">Net directional locking advantage (Target A &minus; Target B, signal minus silent)</div>
+    <div class="bar-chart" id="ablation-bars">
+      <div class="bar-row">
+        <div class="bar-name">Primary GW20 (Input &minus;1)</div>
+        <div class="bar-track"><div class="bar-fill primary" style="width:97%"></div></div>
+        <div class="bar-val">+24.2%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">Mirror GW20 V2 (Input &minus;1)</div>
+        <div class="bar-track"><div class="bar-fill primary" style="width:91%"></div></div>
+        <div class="bar-val">+22.7%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">Sign Reversal (Input +1 &rarr; B)</div>
+        <div class="bar-track"><div class="bar-fill reversal" style="width:98%"></div></div>
+        <div class="bar-val">+24.6%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">Robustness (Targets 4 &amp; 16)</div>
+        <div class="bar-track"><div class="bar-fill robust" style="width:83%"></div></div>
+        <div class="bar-val">+20.7%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name muted">C1 · Transmission off</div>
+        <div class="bar-track"><div class="bar-fill control" style="width:0.8%"></div></div>
+        <div class="bar-val muted">+0.1%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name muted">C2 · Mechanical work off</div>
+        <div class="bar-track"><div class="bar-fill control" style="width:0%"></div></div>
+        <div class="bar-val muted">0.0%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name muted">C3 · Randomize twist sign</div>
+        <div class="bar-track"><div class="bar-fill control" style="width:2%"></div></div>
+        <div class="bar-val muted">+0.5%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name muted">C4 · Scramble socket wiring</div>
+        <div class="bar-track"><div class="bar-fill control" style="width:5.5%"></div></div>
+        <div class="bar-val muted">+1.4%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name muted">C5 · Cut bridge shafts</div>
+        <div class="bar-track"><div class="bar-fill control" style="width:0.8%"></div></div>
+        <div class="bar-val muted">&minus;0.2%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name muted">C6 · Identical symmetric wings</div>
+        <div class="bar-track"><div class="bar-fill control" style="width:2.7%"></div></div>
+        <div class="bar-val muted">+0.7%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name muted">C7 · Loose unbound grains</div>
+        <div class="bar-track"><div class="bar-fill control" style="width:0.8%"></div></div>
+        <div class="bar-val muted">+0.2%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name muted">C8 · Same energy as raw heat</div>
+        <div class="bar-track"><div class="bar-fill control" style="width:3.1%"></div></div>
+        <div class="bar-val muted">+0.8%</div>
+      </div>
+    </div>
+    <div class="fig-caption">
+      Silent background firing stays near <code>1%</code>. Out of <strong>505</strong> primary causal target lockings across V1 &amp; V2, <strong>504 (99.8%)</strong> were delivered by the original input twist traveling strictly along intact original internal shafts of <code>GW20</code>, with <strong>0</strong> accidental load-side consumptions and <strong>97%+</strong> surviving 64 full sweeps after locking.
+    </div>
+  </figure>
+
+  <!-- SECTION 4 -->
+  <h2 id="stage2">4. Why we are convinced this deserves Stage 2—and what could still kill it</h2>
+
+  <p>
+    We have killed twenty-one proposals so far without blinking. So why are both our experimental evidence and our
+    independent adversarial auditor (Astra) convinced that <code>NB-2</code> deserves to advance into Stage 2?
+  </p>
+
+  <div class="three-col">
+    <div class="card teal">
+      <h4>1. First world to clear all three walls at once</h4>
+      <p>
+        In every prior Olive substrate, fixing one problem broke another: strong bonds killed mobility; mobility killed
+        stability; energy input drowned selectivity in heat. <code>NB-2</code> clears living turnover, flexible polymer-like
+        mobility, clean release, and selective mechanical work in <strong>one single frozen physics</strong>.
+      </p>
+    </div>
+    <div class="card teal">
+      <h4>2. Real physical interpretation</h4>
+      <p>
+        A single bit of rotational sign is decoded purely by the internal wiring of identical 3-socket grains into a
+        lasting physical edit—without special enzymes, labels, or thermal luck. Injecting the exact same energy as raw
+        heat produces zero selectivity (<code>+0.8%</code> vs. <code>+24.2%</code>).
+      </p>
+    </div>
+    <div class="card teal">
+      <h4>3. Fast enough to scale</h4>
+      <p>
+        Because every lattice site fits in just 8 bytes of exact integer state, the simulator runs at
+        <strong>313 sweeps/sec</strong> on a single CPU thread (<code>15.7&times;</code> above our Stage 1 speed floor).
+        We can run multi-million-sweep evolutionary experiments without hitting a compute wall.
+      </p>
+    </div>
+  </div>
+
+  <h3>Two honest threats that Stage 2 must confront head-on</h3>
+  <p>
+    Passing Stage 1 does <em>not</em> mean we have artificial life yet. Astra's adversarial audit flagged two sharp
+    vulnerabilities that make Stage 2 genuinely decisive—and scientifically exciting:
+  </p>
+
+  <!-- VISUAL 6: GW20 vs 5-GRAIN SHORTCUT -->
+  <figure class="figure-box">
+    <div class="fig-kicker">The Stage 2 Gauntlet · Astra's C13 Shortcut Threat</div>
+    <div class="fig-title">Why Stage 1 isn't enough: a 5-grain shortcut can mimic our 20-grain switch</div>
+    <svg viewBox="0 0 820 225" role="img" aria-label="Comparison between the 20-grain GW20 mechanism and Astra's 5-grain C13 shortcut">
+      <rect x="6" y="6" width="808" height="213" rx="10" class="svg-bg" />
+
+      <!-- Left: GW20 -->
+      <rect x="20" y="24" width="364" height="177" rx="9" class="svg-card" />
+      <text x="202" y="48" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">GW20 Arch (Stage 1 Testbed)</text>
+      <text x="202" y="66" text-anchor="middle" font-size="10.5" class="svg-mono-muted">20 internal + 2 loads · Cost: 180 energy</text>
+      <!-- Mini GW20 schematic -->
+      <g transform="translate(202,126)" stroke="#1d5b8c" stroke-width="2.5" fill="none">
+        <polyline points="0,24 26,24 52,24 78,24 104,24 104,0 104,-24 78,-24 52,-24 26,-24 0,-24 -26,-24 -52,-24 -78,-24 -104,-24 -104,0 -104,24 -78,24 -52,24 -26,24 0,24" />
+        <line x1="104" y1="0" x2="78" y2="-24" stroke="#0f7b72" />
+        <line x1="-104" y1="0" x2="-78" y2="-24" stroke="#0f7b72" />
+        <line x1="78" y1="24" x2="78" y2="48" stroke="#1f7a4c" stroke-dasharray="4 3" />
+        <line x1="-78" y1="24" x2="-78" y2="48" stroke="#b36b00" stroke-dasharray="4 3" />
+        <circle cx="0" cy="24" r="5.5" fill="#6db3e8" stroke="none" />
+        <circle cx="78" cy="48" r="5.5" fill="#1f7a4c" stroke="none" />
+        <circle cx="-78" cy="48" r="5.5" fill="#b36b00" stroke="none" />
+      </g>
+      <text x="202" y="191" text-anchor="middle" font-size="10.5" class="svg-muted">Long internal loop + cross-braces (~480-sweep intact lifetime)</text>
+
+      <!-- VS -->
+      <text x="410" y="118" text-anchor="middle" font-size="13.5" font-weight="700" class="svg-mono-muted">vs.</text>
+
+      <!-- Right: 5-grain C13 shortcut -->
+      <rect x="436" y="24" width="364" height="177" rx="9" class="svg-soft-amber" />
+      <text x="618" y="48" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">Astra's 5-Grain Shortcut (C13)</text>
+      <text x="618" y="66" text-anchor="middle" font-size="10.5" class="svg-mono-muted">3 internal + 2 loads · Cost: 20 (9&times; cheaper)</text>
+      <!-- Mini 5-grain schematic -->
+      <g transform="translate(618,122)">
+        <line x1="0" y1="-16" x2="54" y2="10" stroke="#1d5b8c" stroke-width="3.2" />
+        <line x1="0" y1="-16" x2="-54" y2="10" stroke="#1d5b8c" stroke-width="3.2" />
+        <line x1="54" y1="10" x2="54" y2="44" stroke="#1f7a4c" stroke-width="2.5" stroke-dasharray="4 3" />
+        <line x1="-54" y1="10" x2="-54" y2="44" stroke="#b36b00" stroke-width="2.5" stroke-dasharray="4 3" />
+        <circle cx="0" cy="-16" r="10" fill="#6db3e8" />
+        <text x="0" y="-12" text-anchor="middle" font-size="10" font-weight="700" fill="#0b0f16">I</text>
+        <circle cx="54" cy="10" r="10" fill="#1d5b8c" />
+        <text x="54" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">A</text>
+        <circle cx="-54" cy="10" r="10" fill="#1d5b8c" />
+        <text x="-54" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">B</text>
+        <circle cx="54" cy="44" r="8" fill="#1f7a4c" />
+        <circle cx="-54" cy="44" r="8" fill="#b36b00" />
+        <text x="38" y="-10" font-size="10" class="svg-mono">0&harr;0 (flip)</text>
+        <text x="-82" y="-10" font-size="10" class="svg-mono">1&harr;2 (keep)</text>
+      </g>
+      <text x="618" y="191" text-anchor="middle" font-size="10.5" class="svg-muted">Same input-to-output truth table, zero extended structure</text>
+    </svg>
+    <div class="fig-caption">
+      <strong>The crucial distinction:</strong> Stage 1 proved that <em>some</em> mechanical wiring is needed. Stage 2's <code>C13</code> test asks whether <em>extended, multi-part</em> organization can perform genuinely richer jobs (multi-step assembly, gating, repair, or copying) that tiny 3-to-5-grain shortcuts physically cannot match.
+    </div>
+  </figure>
+
+  <ol>
+    <li><strong>The 5-Grain Shortcut (<code>C13</code>):</strong> A single input grain plugged directly into two output grains (one flipping, one preserving) reproduces the same 1-bit switch at one-ninth the energy cost. In Stage 2, complex machines must earn their size by doing jobs—like multi-stage assembly, stateful gating, or boundary construction—that tiny 5-grain gadgets cannot fake.</li>
+    <li><strong>Finite Organizational Lifetime:</strong> In the mature <code>G11</code> weather, our 20-grain arch stays intact for roughly 480 sweeps on average before thermal wear gradually erodes it. That is plenty of time to move and act—but for open-ended life, a mechanism eventually has to <strong>repair or copy its own organization faster than the weather wears it down</strong>.</li>
+  </ol>
+
+  <div class="callout emerald">
+    <div class="callout-title">Immediate Next Steps</div>
+    <ul>
+      <li><strong>Finish formal Stage 1 certification (<code>R7</code>):</strong> Close out Astra's final engineering &amp; observer verification checklist (dynamic threaded scratch buffers, restoring two dropped Gate 0 edge checks, full sweep-boundary observer assertions) so Stage 1 earns an unconditional green stamp without changing a single physical rule.</li>
+      <li><strong>Enter Stage 2 (<code>Gates 4–6</code> + <code>C13</code>):</strong> Test whether Gear Weather machines can build <em>consequential artifacts &amp; boundaries</em> (Gate 4), survive and adapt under <em>wiring mutations</em> (Gate 5), reconstruct themselves from <em>loose free-feed grains</em> (Gate 6), and outperform minimal 5-grain shortcuts (<code>C13</code>).</li>
+    </ul>
+  </div>
+
+  <!-- EXPANDABLE TECHNICAL APPENDIX -->
+  <details class="appendix" id="appendix">
+    <summary>Technical Appendix — Frozen GW-1.0 Rulebook &amp; Complete Stage 1 Data</summary>
+    <div class="appendix-body">
+      <h3>A1. Exact <code>GW-1.0</code> Physical Rulebook</h3>
+      <ul>
+        <li><strong>Site representation:</strong> Exactly 8 bytes per lattice site (3 encoded sockets in <code>[0..156]</code>, integer heat <code>q &isin; [0..63]</code>, integer winding <code>p &isin; {-1, 0, +1}</code>, occupancy bit). Strictly zero floating-point physics, zero organism IDs.</li>
+        <li><strong>Geometry:</strong> 3D periodic cubic lattice, 26-neighbor Moore shafts (<code>1 &le; ||d||<sup>2</sup> &le; 3</code>), max degree 3, exact integer non-crossing &amp; swept-triangle checks.</li>
+        <li><strong>Socket handedness:</strong> <code>(h<sub>0</sub>, h<sub>1</sub>, h<sub>2</sub>) = (+1, +1, &minus;1)</code>; transmission sign <code>&tau;(a,b) = &minus;h<sub>a</sub>h<sub>b</sub></code>.</li>
+        <li><strong>Energies:</strong> <code>E<sub>wind</sub> = 16</code>, <code>E<sub>shallow</sub> = 2</code>, <code>E<sub>strong</sub> = 8</code>. Mechanical seating converts <code>16 + 2 &harr; 8 + 10</code> (strictly micro-reversible via local heat conservation).</li>
+        <li><strong>Frozen kinetic constants:</strong> Boundary wind-up denominator <code>1024</code>, boundary heat-sink denominator <code>768</code>, spring-heat relaxation denominator <code>64</code>; engagement categorical rates over 4,096: catch form <code>576/4096</code>, catch remove <code>64/4096</code>, passive seat/unseat <code>1/4096</code>, mechanical seat/reverse <code>1536/4096</code>, strong transmit <code>2048/4096</code>.</li>
+        <li><strong>Verification &amp; Throughput:</strong> Repaired Gate 0 passed with 0 failures across 15,756 incident-edge subsets, 846,048 swept triangles, 174,784 ordered thermal redistributions, 4.64M production pair checks, 64&times;262,144-sweep equilibrium runs, consolidated drift bounds (<code>0.0517</code> &amp; <code>0.0532 &lt; 0.100</code>), and full 4,096-sweep threaded/reversed-storage replay on <code>L = 16, 24, 32</code>. Scalar throughput: <code>313.3 sweeps/s</code> on <code>32³</code>.</li>
+      </ul>
+
+      <h3>A2. Gate 1 — 2&times;2 Causal Operating Regime (<code>32³</code>, 8 seeds &times; 65,536 sweeps)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Regime</th>
+              <th class="num">Pass</th>
+              <th class="num">F6-64</th>
+              <th class="num">F4-64S</th>
+              <th class="num">ExpS16k</th>
+              <th class="num">S64 Surv</th>
+              <th class="num">Periodic</th>
+              <th class="num">Mech vs Therm S64</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>G00</code> (tx=0, ms=0)</td><td class="num">0 / 8</td><td class="num">13.0%</td><td class="num">0.0%</td><td class="num">62.5%</td><td class="num">100.0%</td><td class="num">0.0%</td><td class="num">0 vs 46</td></tr>
+            <tr><td><code>G10</code> (tx=1, ms=0)</td><td class="num">0 / 8</td><td class="num">13.1%</td><td class="num">0.0%</td><td class="num">37.5%</td><td class="num">97.9%</td><td class="num">0.0%</td><td class="num">0 vs 42</td></tr>
+            <tr><td><code>G01</code> (tx=0, ms=1)</td><td class="num">8 / 8</td><td class="num">32.3%</td><td class="num">9.2%</td><td class="num">98.9%</td><td class="num">97.9%</td><td class="num">0.0%</td><td class="num">161,171 vs 50</td></tr>
+            <tr><td><strong><code>G11</code> (tx=1, ms=1)</strong></td><td class="num"><strong>8 / 8</strong></td><td class="num"><strong>37.6%</strong></td><td class="num"><strong>16.2%</strong></td><td class="num"><strong>98.7%</strong></td><td class="num"><strong>97.8%</strong></td><td class="num"><strong>0.0%</strong></td><td class="num"><strong>190,050 vs 34</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>A3. Gate 3 — Complete Paired Selectivity, Provenance &amp; Ablation Matrix</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Condition</th>
+              <th class="num">n</th>
+              <th class="num">D1 (95% CI)</th>
+              <th class="num">D2 (95% CI)</th>
+              <th class="num">Paired LCB (c1 / c2)</th>
+              <th class="num">Orig-Route Causal (V1 / V2)</th>
+              <th class="num">Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Primary (Mature G11)</strong></td><td class="num">1,024</td><td class="num"><strong>+0.2422</strong> [0.211, 0.274]</td><td class="num"><strong>+0.2266</strong> [0.196, 0.258]</td><td class="num">&mdash;</td><td class="num">256/257 &amp; 248/248</td><td class="num"><strong>PASS</strong></td></tr>
+            <tr><td>Source-OFF Diagnostic</td><td class="num">512</td><td class="num">+0.2422 [0.198, 0.286]</td><td class="num">+0.2402 [0.198, 0.283]</td><td class="num">&mdash;</td><td class="num">130/130 &amp; 122/122</td><td class="num">Diag</td></tr>
+            <tr><td>Sign Reversal (<code>p0 = +1</code>)</td><td class="num">1,024</td><td class="num">+0.2158 [0.184, 0.247]</td><td class="num">+0.2461 [0.214, 0.278]</td><td class="num">&mdash;</td><td class="num">231/232 &amp; 263/263</td><td class="num"><strong>PASS</strong></td></tr>
+            <tr><td>Robustness (Targets 4 &amp; 16)</td><td class="num">512</td><td class="num">+0.1777 [0.137, 0.219]</td><td class="num">+0.2070 [0.164, 0.250]</td><td class="num">&mdash;</td><td class="num">92/92 &amp; 110/110</td><td class="num"><strong>PASS</strong></td></tr>
+            <tr><td>C1 · Transmission disabled</td><td class="num">1,024</td><td class="num">+0.0010</td><td class="num">&minus;0.0010</td><td class="num">+0.202 / +0.189</td><td class="num">0 / 0</td><td class="num">PASS</td></tr>
+            <tr><td>C2 · Mechanical seating off</td><td class="num">1,024</td><td class="num">0.0000</td><td class="num">0.0000</td><td class="num">+0.204 / +0.189</td><td class="num">0 / 0</td><td class="num">PASS</td></tr>
+            <tr><td>C3 · Sign-randomized tx</td><td class="num">1,024</td><td class="num">+0.0049</td><td class="num">+0.0020</td><td class="num">+0.189 / +0.178</td><td class="num">132 / 141 (non-selective)</td><td class="num">PASS</td></tr>
+            <tr><td>C4 · Scrambled wiring (&ge;8)</td><td class="num">1,024</td><td class="num">+0.0137</td><td class="num">&minus;0.0283</td><td class="num">+0.181 / +0.206</td><td class="num">114 / 105 (non-selective)</td><td class="num">PASS</td></tr>
+            <tr><td>C5 · Fragmented (+32 heat)</td><td class="num">1,024</td><td class="num">&minus;0.0020</td><td class="num">&minus;0.0010</td><td class="num">+0.205 / +0.190</td><td class="num">0 / 0</td><td class="num">PASS</td></tr>
+            <tr><td>C6 · Symmetric inactive wings</td><td class="num">1,024</td><td class="num">+0.0068</td><td class="num">&minus;0.0068</td><td class="num">+0.195 / +0.196</td><td class="num">0 / 0</td><td class="num">PASS</td></tr>
+            <tr><td>C7 · Free grains (+176 heat)</td><td class="num">1,024</td><td class="num">+0.0020</td><td class="num">&minus;0.0020</td><td class="num">+0.201 / +0.190</td><td class="num">0 / 0</td><td class="num">PASS</td></tr>
+            <tr><td>C8 · Equal thermal (+16 q)</td><td class="num">1,024</td><td class="num">+0.0078</td><td class="num">&minus;0.0059</td><td class="num">+0.193 / +0.193</td><td class="num">0 / 0</td><td class="num">PASS</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>A4. Independent Audit Transparency Note</h3>
+      <p>
+        In its second independent audit (commit <code>25f619e</code>), Astra verified physical invariance, reproduced the
+        scaling and primary/ablation statistics (confirming all 16/16 ablation LCBs stay &ge; +0.1492 even under the
+        worst mathematically possible block pairing), and upgraded its scientific confidence in NB-2—while holding final
+        formal certification pending a narrowly scoped engineering &amp; verification closure pass (<code>R7</code>:
+        sizing the threaded worker scratch buffer dynamically, restoring two omitted Gate 0 edge checks, and running full
+        observer-vs-world consistency checks on every scientific sweep boundary).
+      </p>
+    </div>
+  </details>
+
+  <footer>
+    <span>Project Olive · Experiment NB-2 (<code>GW-1.0</code>) · CraftLinks / Artificial Life Lab</span>
+    <span><a href="../">&larr; Back to Olive Substrate Ledger</a> · <a href="../../open-ended-evolution/">The Uncrossed Threshold</a></span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  // === Theme toggle ===
+  var themeBtn = document.getElementById('theme-toggle');
+  function syncThemeLabel() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      (!document.documentElement.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
+  }
+  themeBtn.addEventListener('click', function () {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      (!document.documentElement.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+    syncThemeLabel();
+  });
+  syncThemeLabel();
+
+  // === Interactive Visual 1: Rigid Grid vs Sliding Mesh ===
+  (function () {
+    var canvas = document.getElementById('mesh-canvas');
+    var ctx = canvas.getContext('2d');
+    var caption = document.getElementById('mesh-caption');
+    var stepIdx = 0;
+    var showCross = false;
+    var autoTimer = null;
+
+    // Exact legal GW-1.0 2D Moore-neighborhood walk (every shaft is STRICTLY length 1 or √2 at every single step!)
+    var states = [
+      { pts: [[0, 1], [1, 0], [2, 1], [1, 2]], moved: -1, msg: 'Start: a 4-grain closed ring where every shaft has legal diagonal length √2 (inside the 26-neighbor cube).' },
+      { pts: [[1, 1], [1, 0], [2, 1], [1, 2]], moved: 0, msg: 'Step 1: Left grain hops right (+x). Two shafts contract cleanly from √2 to 1—zero stretched limits, zero crossings!' },
+      { pts: [[1, 1], [2, 0], [2, 1], [1, 2]], moved: 1, msg: 'Step 2: Top grain hops right (+x). Its shafts adjust smoothly between 1 and √2 while the ring stays closed.' },
+      { pts: [[1, 1], [2, 0], [2, 1], [2, 2]], moved: 3, msg: 'Step 3: Bottom grain hops right (+x). Every single shaft remains strictly within length 1 or √2.' },
+      { pts: [[1, 1], [2, 0], [3, 1], [2, 2]], moved: 2, msg: 'Step 4: Right grain completes the stride! The entire closed 4-grain ring translated +1 full unit right via exact GW-1.0 axial hops.' }
+    ];
+    var edges = [[0,1],[1,2],[2,3],[3,0]];
+
+    function drawMesh() {
+      var W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#0e141d';
+      ctx.fillRect(0, 0, W, H);
+
+      // Divider
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(W/2, 18); ctx.lineTo(W/2, H-18); ctx.stroke();
+
+      // Titles
+      ctx.font = '700 13px -apple-system, sans-serif';
+      ctx.fillStyle = '#e2786f';
+      ctx.textAlign = 'center';
+      ctx.fillText('Rigid 6-Neighbor Grid (Locked / Jammed)', W*0.25, 28);
+      ctx.fillStyle = '#4fd1c5';
+      ctx.fillText('NB-2 Sliding Mesh (26-Neighbor Stretch, Non-Crossing)', W*0.75, 28);
+
+      var cell = 58;
+      // Draw left rigid grid
+      var lx0 = 76, ly0 = 62;
+      drawGridDots(lx0, ly0, 5, 4, cell);
+      var rPts = [[1,2],[2,2],[2,1],[1,1]];
+      // Show blocked hop attempt on grain 1 -> (3,2)
+      var bx = lx0 + 3*cell, by = ly0 + 2*cell;
+      var rx1 = lx0 + 2*cell, ry1 = ly0 + 2*cell;
+      ctx.strokeStyle = 'rgba(226,120,111,0.75)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5,4]);
+      ctx.beginPath(); ctx.moveTo(rx1, ry1); ctx.lineTo(bx, by); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(lx0 + 2*cell, ly0 + 1*cell); ctx.lineTo(bx, by); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(bx, by, 13, 0, Math.PI*2);
+      ctx.strokeStyle = '#e2786f'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#e2786f'; ctx.font = '700 13px monospace';
+      ctx.fillText('✕', bx, by+5);
+      ctx.font = '600 11px monospace';
+      ctx.fillText('d = √2 illegal!', bx, by+27);
+
+      // Rigid edges
+      for (var i = 0; i < 4; i++) {
+        var e = edges[i];
+        var p = rPts[e[0]], q = rPts[e[1]];
+        ctx.strokeStyle = '#6c7a89';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(lx0 + p[0]*cell, ly0 + p[1]*cell);
+        ctx.lineTo(lx0 + q[0]*cell, ly0 + q[1]*cell);
+        ctx.stroke();
+      }
+      for (var k = 0; k < 4; k++) {
+        var gx = lx0 + rPts[k][0]*cell, gy = ly0 + rPts[k][1]*cell;
+        ctx.beginPath(); ctx.arc(gx, gy, 14, 0, Math.PI*2);
+        ctx.fillStyle = '#334155'; ctx.fill();
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.stroke();
+      }
+      ctx.fillStyle = '#9aa2ad'; ctx.font = '12px -apple-system, sans-serif';
+      ctx.fillText('Every single hop breaks bond length = 1', W*0.25, H-16);
+
+      // Draw right sliding mesh
+      var rx0 = W/2 + 96, ry0 = 76;
+      drawGridDots(rx0, ry0, 4, 3, cell);
+
+      if (showCross) {
+        // Show an illegal crossing shaft!
+        var pA = [rx0 + 1*cell, ry0 + 2*cell], pB = [rx0 + 2*cell, ry0 + 1*cell];
+        var pC = [rx0 + 1*cell, ry0 + 1*cell], pD = [rx0 + 2*cell, ry0 + 2*cell];
+        ctx.strokeStyle = '#4fd1c5'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]); ctx.stroke();
+        ctx.strokeStyle = '#e2786f'; ctx.lineWidth = 4; ctx.setLineDash([6,4]);
+        ctx.beginPath(); ctx.moveTo(pC[0], pC[1]); ctx.lineTo(pD[0], pD[1]); ctx.stroke();
+        ctx.setLineDash([]);
+        // X mark at midpoint
+        var mx = (pA[0]+pB[0])/2, my = (pA[1]+pB[1])/2;
+        ctx.beginPath(); ctx.arc(mx, my, 13, 0, Math.PI*2);
+        ctx.fillStyle = '#b83227'; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '700 13px monospace';
+        ctx.fillText('✕', mx, my+5);
+        [pA,pB,pC,pD].forEach(function(pt, idx){
+          ctx.beginPath(); ctx.arc(pt[0], pt[1], 14, 0, Math.PI*2);
+          ctx.fillStyle = idx < 2 ? '#1f7a4c' : '#7f1d1d'; ctx.fill();
+          ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.stroke();
+        });
+        ctx.fillStyle = '#e2786f'; ctx.font = '12px -apple-system, sans-serif';
+        ctx.fillText('Two shafts sharing a midpoint are strictly forbidden (exact integer veto)', W*0.75, H-16);
+        return;
+      }
+
+      var st = states[stepIdx];
+      var sPts = st.pts;
+      for (var ei = 0; ei < edges.length; ei++) {
+        var ed = edges[ei];
+        var a = sPts[ed[0]], b = sPts[ed[1]];
+        var dx = a[0]-b[0], dy = a[1]-b[1];
+        var d2 = dx*dx + dy*dy;
+        var ax = rx0 + a[0]*cell, ay = ry0 + a[1]*cell;
+        var bx2 = rx0 + b[0]*cell, by2 = ry0 + b[1]*cell;
+        ctx.strokeStyle = d2 > 1 ? '#f5a623' : '#4fd1c5';
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx2, by2); ctx.stroke();
+        if (d2 > 1) {
+          ctx.fillStyle = '#f5a623';
+          ctx.font = '700 10px monospace';
+          ctx.fillText('√'+d2, (ax+bx2)/2, (ay+by2)/2 - 6);
+        }
+      }
+      for (var j = 0; j < 4; j++) {
+        var cx = rx0 + sPts[j][0]*cell, cy = ry0 + sPts[j][1]*cell;
+        ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI*2);
+        ctx.fillStyle = (j === st.moved) ? '#52c184' : '#1d5b8c';
+        ctx.fill();
+        ctx.strokeStyle = (j === st.moved) ? '#ffffff' : '#93c5fd';
+        ctx.lineWidth = 2.2; ctx.stroke();
+      }
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '12px -apple-system, sans-serif';
+      ctx.fillText('Step ' + stepIdx + ' / 4 — braced solid crawls smoothly one hop at a time', W*0.75, H-16);
+    }
+
+    function drawGridDots(x0, y0, cols, rows, cell) {
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          ctx.beginPath();
+          ctx.arc(x0 + c*cell, y0 + r*cell, 2.3, 0, Math.PI*2);
+          ctx.fill();
+        }
+      }
+    }
+
+    document.getElementById('mesh-step-btn').addEventListener('click', function () {
+      showCross = false;
+      stepIdx = (stepIdx + 1) % states.length;
+      caption.innerHTML = '<strong>Sliding Mesh:</strong> ' + states[stepIdx].msg;
+      drawMesh();
+    });
+    document.getElementById('mesh-cross-btn').addEventListener('click', function () {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; document.getElementById('mesh-auto-btn').textContent = 'Auto-Swim'; }
+      showCross = !showCross;
+      caption.innerHTML = showCross
+        ? '<strong>Non-crossing rule:</strong> Shafts can stretch up to distance <code>&radic;3</code>, but exact integer geometry blocks any move or link that would pass through another shaft.'
+        : '<strong>Sliding Mesh:</strong> ' + states[stepIdx].msg;
+      drawMesh();
+    });
+    document.getElementById('mesh-auto-btn').addEventListener('click', function () {
+      showCross = false;
+      if (autoTimer) {
+        clearInterval(autoTimer); autoTimer = null;
+        this.textContent = 'Auto-Swim';
+        this.classList.remove('active');
+      } else {
+        this.textContent = 'Stop Auto-Swim';
+        this.classList.add('active');
+        autoTimer = setInterval(function () {
+          stepIdx = (stepIdx + 1) % states.length;
+          caption.innerHTML = '<strong>Sliding Mesh:</strong> ' + states[stepIdx].msg;
+          drawMesh();
+        }, 900);
+      }
+    });
+    document.getElementById('mesh-reset-btn').addEventListener('click', function () {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; document.getElementById('mesh-auto-btn').textContent = 'Auto-Swim'; document.getElementById('mesh-auto-btn').classList.remove('active'); }
+      showCross = false; stepIdx = 0;
+      caption.innerHTML = '<strong>Left:</strong> On a rigid nearest-neighbor grid, a braced 4-grain loop has zero valid single-grain hops—every move breaks a bond length. <strong>Right:</strong> In NB-2\'s sliding mesh, shafts adjust smoothly across distances <code>1</code>, <code>&radic;2</code>, and <code>&radic;3</code> while staying strictly non-crossing.';
+      drawMesh();
+    });
+    drawMesh();
+  })();
+
+  // === Interactive Visual 2: Signed Torque Stepper ===
+  (function () {
+    var mode = -1; // -1 or +1
+    var step = 0;  // 0: idle, 1: at g0, 2: at g1, 3: at g2, 4: reacted/rejected
+    var wEls = [document.getElementById('tq-w0'), document.getElementById('tq-w1'), document.getElementById('tq-w2')];
+    var gEls = [document.getElementById('tq-g0').querySelector('circle'), document.getElementById('tq-g1').querySelector('circle'), document.getElementById('tq-g2').querySelector('circle')];
+    var w3 = document.getElementById('tq-w3');
+    var shaft = document.getElementById('tq-target-shaft');
+    var workTxt = document.getElementById('tq-work-txt');
+    var status = document.getElementById('tq-status');
+    var btnM = document.getElementById('tq-minus-btn');
+    var btnP = document.getElementById('tq-plus-btn');
+
+    function renderTq() {
+      var vals = [0, 0, 0];
+      var locked = false;
+      var msg = 'Click "Inject −1 Twist" or "Inject +1 Twist", then step hop-by-hop to see how socket handedness selects the target.';
+      if (step === 1) {
+        vals[0] = mode;
+        msg = 'Hop 0: Input grain 0 is wound to ' + (mode > 0 ? '+1' : '−1') + '. Click "Step Next Hop" to cross the (+) ↔ (+) inverter shaft.';
+      } else if (step === 2) {
+        vals[1] = -mode;
+        msg = 'Hop 1: Crossing (+) ↔ (+) multiplies the sign by τ = −1! The twist arrives at Grain 1 flipped to ' + (vals[1] > 0 ? '+1' : '−1') + '.';
+      } else if (step === 3) {
+        vals[2] = -mode;
+        msg = 'Hop 2: Crossing (+) ↔ (−) preserves the sign (τ = +1). The twist arrives at Output Grain 3 as ' + (vals[2] > 0 ? '+1' : '−1') + '.';
+      } else if (step === 4) {
+        if (mode === -1) {
+          locked = true;
+          msg = 'SNAP! Arriving +1 matches socket 1 (+). Work fires (16 + 2 → 8 + 10): Load A locks into a durable STRONG seat!';
+        } else {
+          vals[2] = -1;
+          msg = 'BLOCKED! Arriving −1 mismatches socket 1 (+). Mechanical seating is forbidden—Load A stays untouched as a weak shallow catch.';
+        }
+      }
+
+      for (var i = 0; i < 3; i++) {
+        wEls[i].textContent = vals[i] === 0 ? '0' : (vals[i] > 0 ? '+1' : '−1');
+        gEls[i].style.fill = vals[i] === -1 ? 'var(--accent-soft)' : (vals[i] === 1 ? 'var(--amber-soft)' : '');
+        gEls[i].style.stroke = vals[i] === -1 ? 'var(--accent)' : (vals[i] === 1 ? 'var(--amber)' : '');
+        gEls[i].style.strokeWidth = vals[i] !== 0 ? '3' : '1.2';
+      }
+      if (locked) {
+        shaft.setAttribute('stroke', '#1f7a4c');
+        shaft.setAttribute('stroke-width', '8');
+        shaft.removeAttribute('stroke-dasharray');
+        w3.textContent = 'STRONG!';
+        workTxt.textContent = 'LOCKED (E=8)';
+      } else {
+        shaft.setAttribute('stroke', '#b36b00');
+        shaft.setAttribute('stroke-width', '4');
+        shaft.setAttribute('stroke-dasharray', '8 6');
+        w3.textContent = 'shallow';
+        workTxt.textContent = 'NEEDS +1';
+      }
+      status.textContent = msg;
+    }
+
+    btnM.addEventListener('click', function () {
+      mode = -1; step = 1;
+      btnM.classList.add('active'); btnP.classList.remove('active');
+      renderTq();
+    });
+    btnP.addEventListener('click', function () {
+      mode = 1; step = 1;
+      btnP.classList.add('active'); btnM.classList.remove('active');
+      renderTq();
+    });
+    document.getElementById('tq-step-btn').addEventListener('click', function () {
+      step = step < 4 ? step + 1 : 1;
+      renderTq();
+    });
+    document.getElementById('tq-reset-btn').addEventListener('click', function () {
+      step = 0; renderTq();
+    });
+    step = 1; renderTq();
+  })();
+
+  // === Interactive Visual 4: Real 3D Zig GW-1.0 Replay ===
+  (function () {
+    var canvas = document.getElementById('replay-canvas');
+    var ctx = canvas.getContext('2d');
+    var data = null;
+    var curKey = 'gate3_minus';
+    var frameIdx = 0;
+    var playing = true;
+    var yaw = -0.22, pitch = 0.28;
+    var dragging = false, lastX = 0, lastY = 0;
+    var lastTick = 0;
+
+    var elSw = document.getElementById('rp-sw');
+    var elTa = document.getElementById('rp-ta');
+    var elTb = document.getElementById('rp-tb');
+    var elCom = document.getElementById('rp-com');
+    var elVal = document.getElementById('rp-val');
+    var elSlider = document.getElementById('rp-slider');
+    var elFrameLbl = document.getElementById('rp-frame-lbl');
+    var btnPlay = document.getElementById('rp-play');
+    var btnModes = {
+      gate3_minus: document.getElementById('rp-mode-minus'),
+      gate3_plus: document.getElementById('rp-mode-plus'),
+      gate2_swim: document.getElementById('rp-mode-swim')
+    };
+
+    function setMode(key) {
+      curKey = key;
+      frameIdx = 0;
+      Object.keys(btnModes).forEach(function (k) {
+        btnModes[k].classList.toggle('active', k === key);
+      });
+      if (data && data[curKey]) {
+        elSlider.max = String(data[curKey].frames.length - 1);
+        elSlider.value = '0';
+      }
+      draw();
+    }
+
+    Object.keys(btnModes).forEach(function (k) {
+      btnModes[k].addEventListener('click', function () { setMode(k); });
+    });
+
+    btnPlay.addEventListener('click', function () {
+      playing = !playing;
+      btnPlay.textContent = playing ? 'Pause' : 'Play';
+    });
+    document.getElementById('rp-step').addEventListener('click', function () {
+      if (!data) return;
+      playing = false; btnPlay.textContent = 'Play';
+      var len = data[curKey].frames.length;
+      frameIdx = (frameIdx + 1) % len;
+      elSlider.value = String(frameIdx);
+      draw();
+    });
+    document.getElementById('rp-reset').addEventListener('click', function () {
+      frameIdx = 0; elSlider.value = '0'; draw();
+    });
+    elSlider.addEventListener('input', function () {
+      playing = false; btnPlay.textContent = 'Play';
+      frameIdx = parseInt(elSlider.value, 10) || 0;
+      draw();
+    });
+
+    // Pointer orbit controls
+    canvas.addEventListener('pointerdown', function (e) {
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      yaw += (e.clientX - lastX) * 0.008;
+      pitch = Math.max(-1.2, Math.min(1.2, pitch + (e.clientY - lastY) * 0.008));
+      lastX = e.clientX; lastY = e.clientY;
+      draw();
+    });
+    canvas.addEventListener('pointerup', function () { dragging = false; });
+
+    function project(pt, cx, cy, scale) {
+      var x = pt[0], y = -pt[1], z = pt[2];
+      var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      var x1 = x * cosY - z * sinY;
+      var z1 = x * sinY + z * cosY;
+      var cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+      var y2 = y * cosP - z1 * sinP;
+      var z2 = y * sinP + z1 * cosP;
+      var persp = 18 / (18 + z2);
+      return { x: cx + x1 * scale * persp, y: cy + y2 * scale * persp, z: z2, s: persp };
+    }
+
+    function draw() {
+      var W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#0c111a';
+      ctx.fillRect(0, 0, W, H);
+
+      if (!data || !data[curKey]) {
+        ctx.fillStyle = '#9aa2ad'; ctx.font = '14px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('Loading real GW-1.0 Zig trajectory...', W/2, H/2);
+        return;
+      }
+      var rec = data[curKey];
+      var f = rec.frames[frameIdx];
+      var cx = W * 0.5, cy = H * 0.52;
+      var scale = curKey === 'gate2_swim' ? 40 : 54;
+
+      // Subtle 3D origin reference cross + floor grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      for (var g = -5; g <= 5; g++) {
+        var a1 = project([g, -2.5, -4], cx, cy, scale), a2 = project([g, -2.5, 4], cx, cy, scale);
+        ctx.beginPath(); ctx.moveTo(a1.x, a1.y); ctx.lineTo(a2.x, a2.y); ctx.stroke();
+        var b1 = project([-5, -2.5, g*0.8], cx, cy, scale), b2 = project([5, -2.5, g*0.8], cx, cy, scale);
+        ctx.beginPath(); ctx.moveTo(b1.x, b1.y); ctx.lineTo(b2.x, b2.y); ctx.stroke();
+      }
+      // Starting COM ghost marker for Gate 2A swim
+      if (curKey === 'gate2_swim') {
+        var o0 = project([0, 0, 0], cx, cy, scale);
+        ctx.strokeStyle = 'rgba(79,209,197,0.45)';
+        ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.arc(o0.x, o0.y, 12, 0, Math.PI*2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(79,209,197,0.75)';
+        ctx.font = '600 10.5px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('Start COM', o0.x, o0.y - 16);
+      }
+
+      // Project all 22 grains
+      var proj = [];
+      for (var i = 0; i < 22; i++) proj.push(project(f.p[i], cx, cy, scale));
+
+      // Draw edges sorted by average depth
+      var eList = [];
+      for (var ei = 0; ei < f.e.length; ei++) {
+        var ed = f.e[ei];
+        if (!ed[2]) continue;
+        eList.push({ u: ed[0], v: ed[1], strong: ed[3], isTargetA: ei === 22, isTargetB: ei === 23, isBrace: ei === 20 || ei === 21, z: (proj[ed[0]].z + proj[ed[1]].z) * 0.5 });
+      }
+      eList.sort(function (a, b) { return b.z - a.z; });
+
+      eList.forEach(function (ed) {
+        var p1 = proj[ed.u], p2 = proj[ed.v];
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        if (ed.isTargetA || ed.isTargetB) {
+          if (ed.strong) {
+            ctx.strokeStyle = '#52c184';
+            ctx.lineWidth = 7 * p1.s;
+            ctx.setLineDash([]);
+          } else {
+            ctx.strokeStyle = 'rgba(226,164,71,0.85)';
+            ctx.lineWidth = 3 * p1.s;
+            ctx.setLineDash([6, 5]);
+          }
+        } else if (ed.isBrace) {
+          ctx.strokeStyle = ed.strong ? '#4fd1c5' : 'rgba(79,209,197,0.4)';
+          ctx.lineWidth = (ed.strong ? 4.2 : 2.2) * p1.s;
+          ctx.setLineDash(ed.strong ? [] : [4,4]);
+        } else {
+          ctx.strokeStyle = ed.strong ? 'rgba(109,179,232,0.88)' : 'rgba(148,163,184,0.45)';
+          ctx.lineWidth = (ed.strong ? 4.8 : 2.4) * p1.s;
+          ctx.setLineDash(ed.strong ? [] : [4,4]);
+        }
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      // Draw grains sorted back-to-front
+      var order = [];
+      for (var k = 0; k < 22; k++) order.push({ idx: k, z: proj[k].z });
+      order.sort(function (a, b) { return b.z - a.z; });
+
+      order.forEach(function (o) {
+        var k = o.idx;
+        var p = proj[k];
+        var w = f.w[k];
+        var isLoad = (k === 20 || k === 21);
+        var r = (k === 0 ? 13 : (isLoad ? 12 : 10)) * p.s;
+
+        // Glow for wound grains!
+        if (w !== 0) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r * 1.9, 0, Math.PI * 2);
+          ctx.fillStyle = w < 0 ? 'rgba(109,179,232,0.34)' : 'rgba(245,166,35,0.38)';
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        if (w < 0) ctx.fillStyle = '#4ea8f5';
+        else if (w > 0) ctx.fillStyle = '#f5a623';
+        else if (k === 20) ctx.fillStyle = f.ta ? '#52c184' : '#475569';
+        else if (k === 21) ctx.fillStyle = f.tb ? '#52c184' : '#475569';
+        else if (k === 0) ctx.fillStyle = '#94a3b8';
+        else ctx.fillStyle = '#2b394d';
+        ctx.fill();
+
+        ctx.strokeStyle = (w !== 0) ? '#ffffff' : (isLoad && ((k === 20 && f.ta) || (k === 21 && f.tb)) ? '#bbf7d0' : '#94a3b8');
+        ctx.lineWidth = (w !== 0 || k === 0 || isLoad) ? 2.2 : 1.3;
+        ctx.stroke();
+
+        // Crisp labels on key grains
+        ctx.font = '700 ' + Math.max(9, Math.round(10.5 * p.s)) + 'px monospace';
+        ctx.textAlign = 'center';
+        if (w !== 0) {
+          ctx.fillStyle = '#0b0f16';
+          ctx.fillText(w > 0 ? '+1' : '−1', p.x, p.y + 3.5);
+        } else if (k === 0) {
+          ctx.fillStyle = '#0b0f16'; ctx.fillText('IN', p.x, p.y + 3.5);
+        } else if (k === 20) {
+          ctx.fillStyle = '#ffffff'; ctx.fillText('A', p.x, p.y + 3.5);
+        } else if (k === 21) {
+          ctx.fillStyle = '#ffffff'; ctx.fillText('B', p.x, p.y + 3.5);
+        }
+      });
+
+      // Legend overlay
+      ctx.textAlign = 'left';
+      ctx.font = '600 11px monospace';
+      ctx.fillStyle = '#6db3e8'; ctx.fillText('● Twist −1', 16, 24);
+      ctx.fillStyle = '#f5a623'; ctx.fillText('● Twist +1', 108, 24);
+      ctx.fillStyle = '#52c184'; ctx.fillText('▬ Strong Locked Target', 202, 24);
+      ctx.fillStyle = '#e2a447'; ctx.fillText('┄ Shallow Catch', 376, 24);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.fillText('Drag to rotate 3D', W - 16, 24);
+
+      // Update HUD
+      elSw.textContent = String(f.sw);
+      elTa.textContent = f.ta ? 'Target A: STRONG LOCKED!' : 'Target A: shallow';
+      elTa.className = 'hud-badge' + (f.ta ? ' locked' : '');
+      elTb.textContent = f.tb ? 'Target B: STRONG LOCKED!' : 'Target B: shallow';
+      elTb.className = 'hud-badge' + (f.tb ? ' locked' : '');
+      elCom.textContent = 'Drift: ' + f.d.toFixed(2) + ' u';
+      elVal.textContent = f.v ? 'Intact: YES' : 'Intact: worn';
+      elVal.className = 'hud-badge' + (f.v ? ' locked' : '');
+      elSlider.value = String(frameIdx);
+      elFrameLbl.textContent = frameIdx + ' / ' + (rec.frames.length - 1);
+    }
+
+    function loop(ts) {
+      if (playing && data && data[curKey]) {
+        var interval = curKey === 'gate2_swim' ? 140 : 280;
+        if (ts - lastTick >= interval) {
+          lastTick = ts;
+          var len = data[curKey].frames.length;
+          frameIdx = (frameIdx + 1) % len;
+          draw();
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+
+    fetch('replays.json')
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        data = j;
+        setMode('gate3_minus');
+        requestAnimationFrame(loop);
+      })
+      .catch(function () {
+        ctx.fillStyle = '#e2786f'; ctx.font = '13px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('Could not load replays.json (serve via HTTP to enable live 3D replay)', canvas.width/2, canvas.height/2);
+      });
+  })();
+})();
+</script>
+</body>
+</html>
