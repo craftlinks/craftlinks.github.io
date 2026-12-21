@@ -921,28 +921,34 @@
     </div>
   </figure>
 
-  <h3>Rule 2 — Soft catches vs. durable seats</h3>
+  <h3>Rule 2 — A shaft's two states: loose "catch" vs. locked "seat"</h3>
   <p>
-    Every shaft exists in one of two depths:
+    Whenever two neighboring grains connect a pair of sockets, we call that link a <strong>shaft</strong>. Every shaft
+    is always in one of two locking states:
   </p>
   <ul>
-    <li><strong>Shallow catch (energy 2):</strong> Light, tentative, and easy to break. Grains bumping in the soup constantly form and release catches. A shallow catch <em>cannot</em> transmit torque.</li>
-    <li><strong>Strong seat (energy 8):</strong> Deeply locked and durable. Strong seats rarely undo by random heat alone (1 in 4,096 per attempt), and they act as <strong>torque axles</strong> linking the two grains.</li>
+    <li><strong>Loose state — a <em>shallow catch</em> (energy 2):</strong> Like a door resting lightly on its latch. Grains bumping in the soup constantly hook and unhook shallow catches, but a catch is <strong>too loose to transmit spin</strong> from one grain to the other.</li>
+    <li><strong>Locked state — a <em>strong seat</em> (energy 8):</strong> Like a socket wrench clicked all the way onto a bolt. Strong seats are durable (random heat undoes one only ~1 in 4,096 attempts), and they grip tightly enough to act as <strong>drive axles</strong> that pass spin between grains.</li>
   </ul>
 
-  <h3>Rule 3 — Signed twists, the "weather," &amp; socket handedness</h3>
+  <h3>Rule 3 — Wind-up springs, the "weather," &amp; socket handedness</h3>
   <p>
-    Each grain contains a tiny internal torsion spring that can hold one of three states:
-    <strong><code>&minus;1</code></strong> (wound left), <strong><code>0</code></strong> (neutral), or
-    <strong><code>+1</code></strong> (wound right), costing 16 units of energy when wound. At one boundary of the 3D
-    box, a slow external drive occasionally winds passing grains; at the opposite boundary, a gentle sink absorbs
-    excess heat. That steady trickle of twist-in and heat-out is the "weather."
+    Imagine every grain has a tiny wind-up <strong>coil spring</strong> inside it (like the mainspring in a mechanical
+    wristwatch). That spring can be <strong>unwound (<code>0</code>)</strong>, <strong>wound clockwise
+    (<code>+1</code>)</strong>, or <strong>wound counter-clockwise (<code>&minus;1</code>)</strong>—storing 16 units of
+    mechanical energy whenever it is wound. Throughout this page, <strong>a "twist" simply means one stored wind-up
+    (<code>+1</code> or <code>&minus;1</code>) sitting inside a grain's spring</strong>.
+  </p>
+  <p>
+    At one boundary wall of the 3D box, a slow external drive occasionally winds up passing grains; at the opposite
+    wall, a gentle cooling sink drains excess heat. That steady trickle of wind-ups entering on one side and waste heat
+    exiting on the other is what we call the <strong>"weather."</strong>
   </p>
 
   <!-- NEW VISUAL: THE GEAR WEATHER BOX -->
   <figure class="figure-box">
     <div class="fig-kicker">Visual Guide · Energy Flow Across the 3D Box</div>
-    <div class="fig-title">What "The Gear Weather" looks like: twists enter on the left, build links in the middle, and heat exits on the right</div>
+    <div class="fig-title">What "The Gear Weather" looks like: wind-ups enter on the left, lock shafts in the middle, and heat exits on the right</div>
     <svg viewBox="0 0 820 220" role="img" aria-label="Cross-section of the 3D Gear Weather box showing wind-up source wall, active interior, and cooling heat sink">
       <rect x="6" y="6" width="808" height="208" rx="10" class="svg-bg" />
 
@@ -962,7 +968,7 @@
 
       <!-- Middle Active Interior -->
       <rect x="210" y="24" width="398" height="172" rx="8" class="svg-card" />
-      <text x="409" y="46" text-anchor="middle" font-size="12" font-weight="700" class="svg-ink">Active Interior (18% filled — twisting, linking, swimming, unlinking)</text>
+      <text x="409" y="46" text-anchor="middle" font-size="12" font-weight="700" class="svg-ink">Active Interior (18% filled — winding, linking, swimming, unlinking)</text>
 
       <!-- Mini floating clusters inside interior -->
       <!-- Cluster 1: wound grain snapping a catch -->
@@ -971,7 +977,7 @@
       <circle cx="258" cy="98" r="11" fill="#4ea8f5" /><text x="258" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b0f16">&minus;1</text>
       <circle cx="314" cy="86" r="11" fill="#1d5b8c" />
       <circle cx="366" cy="108" r="11" fill="#1f7a4c" />
-      <text x="316" y="132" text-anchor="middle" font-size="10" class="svg-mono">twist snaps catch &rarr; strong</text>
+      <text x="316" y="132" text-anchor="middle" font-size="10" class="svg-mono">wind-up locks catch &rarr; seat</text>
 
       <!-- Cluster 2: multi-grain assembly drifting & radiating heat -->
       <line x1="448" y1="96" x2="496" y2="82" stroke="#1d5b8c" stroke-width="4.5" />
@@ -1000,29 +1006,56 @@
       <text x="731" y="164" text-anchor="middle" font-size="10.5" class="svg-muted">cool &amp; structured</text>
     </svg>
     <div class="fig-caption">
-      Without the wind-up wall, everything relaxes into thermal equilibrium and dies. Without the cooling sink, mechanical work heats the box until strong links melt. Together, they sustain a steady non-equilibrium "gear weather."
+      Without the wind-up wall, everything relaxes into thermal equilibrium and dies. Without the cooling sink, mechanical work heats the box until strong seats melt. Together, they sustain a steady non-equilibrium "gear weather."
     </div>
   </figure>
 
   <p>
-    Here is the secret ingredient. The three sockets on every grain are <strong>not</strong> identical—they have a
-    built-in mechanical handedness:
+    Notice that there are <strong>two separate "+ / &minus;" properties</strong> on every grain—and keeping them distinct
+    makes the whole mechanism click:
   </p>
-  <p style="font-family: var(--mono); font-size: 0.96rem; padding: 0.65rem 1rem; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; display: inline-block;">
-    Socket 0 = <strong>(+)</strong> &nbsp;&nbsp;|&nbsp;&nbsp; Socket 1 = <strong>(+)</strong> &nbsp;&nbsp;|&nbsp;&nbsp; Socket 2 = <strong>(&minus;)</strong>
+
+  <div class="two-col">
+    <div class="card teal">
+      <h4>1. Spring Wind-Up (<code>&minus;1</code>, <code>0</code>, <code>+1</code>) — <em>Moving Signal</em></h4>
+      <p>
+        Which direction a grain's internal coil spring is currently wound: counter-clockwise (<code>&minus;1</code>),
+        unwound (<code>0</code>), or clockwise (<code>+1</code>). This state <strong>changes and travels</strong>: when
+        a grain unwinds across a locked strong seat, its spring drops back to <code>0</code> and its neighbor's spring
+        winds up.
+      </p>
+    </div>
+    <div class="card teal">
+      <h4>2. Socket Handedness (<code>+</code>, <code>+</code>, <code>&minus;</code>) — <em>Fixed Port Hardware</em></h4>
+      <p>
+        A <strong>permanent</strong> mechanical type built into each grain's three ports: two clockwise-keyed ports
+        (Sockets 0 &amp; 1 = <code>+</code>) and one counter-clockwise-keyed port (Socket 2 = <code>&minus;</code>).
+        Socket handedness never changes—it determines how spin transfers across a shaft and which spin direction can
+        lock a catch.
+      </p>
+    </div>
+  </div>
+
+  <p>
+    When a wound grain passes its wind-up across a <strong>locked strong seat</strong> to its neighbor, the two
+    connected sockets determine whether the spin direction reverses or stays the same:
   </p>
+  <ul>
+    <li><strong>Matching sockets (<code>+</code> plugged into <code>+</code>, or <code>&minus;</code> into <code>&minus;</code>) — "flips the twist":</strong> The two grains mesh like directly touching spur gears. A clockwise wind-up (<code>+1</code>) drives the neighbor <strong>counter-clockwise (<code>&minus;1</code>)</strong>, and a counter-clockwise wind-up drives it clockwise.</li>
+    <li><strong>Opposite sockets (<code>+</code> plugged into <code>&minus;</code>) — "keeps the twist":</strong> The two grains couple like two pulleys on an open belt. A clockwise wind-up (<code>+1</code>) arrives at the neighbor still wound <strong>clockwise (<code>+1</code>)</strong>.</li>
+  </ul>
 
   <!-- NEW VISUAL: GEOMETRIC INTUITION FOR SOCKET HANDEDNESS -->
   <figure class="figure-box">
-    <div class="fig-kicker">Visual Guide · Physical Meaning of Handedness</div>
-    <div class="fig-title">Why matching sockets flip a twist—and opposite sockets preserve it</div>
+    <div class="fig-kicker">Visual Guide · Physical Meaning of Socket Handedness</div>
+    <div class="fig-title">What "flipping a twist" means: directly meshed gears reverse spin, while belt-coupled pulleys keep spin</div>
     <svg viewBox="0 0 820 225" role="img" aria-label="Geometric gear analogy showing why matching sockets flip rotation direction while opposite sockets keep rotation direction">
       <rect x="6" y="6" width="808" height="213" rx="10" class="svg-bg" />
 
       <!-- LEFT CARD: Matching (+)<->(+) = Direct Meshing Gears (FLIPS) -->
       <rect x="20" y="22" width="380" height="181" rx="9" class="svg-soft-red" />
       <text x="210" y="45" text-anchor="middle" font-size="12.5" font-weight="700" class="svg-ink">Matching Sockets: (+) &harr; (+) or (&minus;) &harr; (&minus;)</text>
-      <text x="210" y="62" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-mono">FLIPS SIGN (&tau; = &minus;1) · Like Two Directly Meshed Gears</text>
+      <text x="210" y="62" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-mono">FLIPS SPIN (&tau; = &minus;1) · Directly Meshed Gears</text>
 
       <!-- Two touching gears -->
       <g transform="translate(152,126)">
@@ -1032,7 +1065,7 @@
         <path d="M-12 -10 A15 15 0 1 1 12 -10" fill="none" stroke="#b36b00" stroke-width="2.5" />
         <polygon points="14,-7 15,-16 6,-11" fill="#b36b00" />
         <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" class="svg-mono">+1</text>
-        <text x="0" y="52" text-anchor="middle" font-size="10.5" class="svg-muted">Clockwise</text>
+        <text x="0" y="52" text-anchor="middle" font-size="10.5" class="svg-muted">Wound Clockwise</text>
       </g>
       <g transform="translate(266,126)">
         <circle cx="0" cy="0" r="36" fill="var(--surface)" stroke="#1d5b8c" stroke-width="5" stroke-dasharray="10 6" />
@@ -1041,7 +1074,7 @@
         <path d="M12 -10 A15 15 0 1 0 -12 -10" fill="none" stroke="#1d5b8c" stroke-width="2.5" />
         <polygon points="-14,-7 -15,-16 -6,-11" fill="#1d5b8c" />
         <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" class="svg-mono">&minus;1</text>
-        <text x="0" y="52" text-anchor="middle" font-size="10.5" class="svg-muted">Reverses to CCW!</text>
+        <text x="0" y="52" text-anchor="middle" font-size="10.5" class="svg-muted">Arrives CCW!</text>
       </g>
       <!-- Mesh contact spark -->
       <line x1="188" y1="126" x2="230" y2="126" stroke="#b83227" stroke-width="4" />
@@ -1049,7 +1082,7 @@
       <!-- RIGHT CARD: Opposite (+)<->(-) = Belt / Same-Sense Coupling (KEEPS) -->
       <rect x="420" y="22" width="380" height="181" rx="9" class="svg-soft-teal" />
       <text x="610" y="45" text-anchor="middle" font-size="12.5" font-weight="700" class="svg-ink">Opposite Sockets: (+) &harr; (&minus;)</text>
-      <text x="610" y="62" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-mono">KEEPS SIGN (&tau; = +1) · Like a Belt-Driven Pulley Pair</text>
+      <text x="610" y="62" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-mono">KEEPS SPIN (&tau; = +1) · Belt-Driven Pulleys</text>
 
       <!-- Belt loop connecting two pulleys -->
       <line x1="552" y1="92" x2="668" y2="92" stroke="#0f7b72" stroke-width="3.5" />
@@ -1060,7 +1093,7 @@
         <path d="M-12 -10 A15 15 0 1 1 12 -10" fill="none" stroke="#b36b00" stroke-width="2.5" />
         <polygon points="14,-7 15,-16 6,-11" fill="#b36b00" />
         <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" class="svg-mono">+1</text>
-        <text x="0" y="52" text-anchor="middle" font-size="10.5" class="svg-muted">Clockwise</text>
+        <text x="0" y="52" text-anchor="middle" font-size="10.5" class="svg-muted">Wound Clockwise</text>
       </g>
       <g transform="translate(668,126)">
         <circle cx="0" cy="0" r="34" fill="var(--surface)" stroke="#f5a623" stroke-width="3.5" />
@@ -1072,39 +1105,35 @@
       </g>
     </svg>
     <div class="fig-caption">
-      <strong>The mechanical intuition behind <code>&tau; = &minus;h<sub>a</sub>h<sub>b</sub></code>:</strong> Two matching-handed sockets mesh like spur gears—turning one clockwise drives the other counter-clockwise (sign flips). Opposite-handed sockets couple like two pulleys on an open belt (or a gear inside an internal ring)—both turn the exact same way (sign preserved).
+      <strong>In one formula, <code>&tau; = &minus;h<sub>a</sub>h<sub>b</sub></code>:</strong> Because every grain has two <code>+</code> ports and one <code>&minus;</code> port, the choice of which sockets you plug together decides whether each locked shaft reverses spin or preserves it—turning identical grains into a physical routing circuit.
     </div>
   </figure>
+
+  <h3>Rule 4 — Direct mechanical work (the one-way ratchet)</h3>
   <p>
-    When a twist hops across a strong shaft connecting socket <em>a</em> on one grain to socket <em>b</em> on its neighbor, its sign
-    multiplies by <code>&tau; = &minus;h<sub>a</sub>h<sub>b</sub></code>:
+    Socket handedness has one second job: acting like a <strong>one-way ratchet</strong> on any <strong>loose shaft
+    (shallow catch)</strong>. Suppose a wound grain is holding a loose catch in one of its sockets:
   </p>
   <ul>
-    <li><strong>Matching sockets</strong> (<code>+</code> to <code>+</code>, or <code>&minus;</code> to <code>&minus;</code>): the twist <strong>flips sign</strong> (just like two meshing gears turning opposite ways).</li>
-    <li><strong>Opposite sockets</strong> (<code>+</code> to <code>&minus;</code>): the twist <strong>keeps its sign</strong>.</li>
+    <li>If the catch sits in a <strong><code>+</code> socket</strong>, only a <strong>clockwise (<code>+1</code>) wind-up</strong> can snap it shut into a locked strong seat.</li>
+    <li>If the catch sits in a <strong><code>&minus;</code> socket</strong>, only a <strong>counter-clockwise (<code>&minus;1</code>) wind-up</strong> can snap it shut.</li>
   </ul>
   <p>
-    Without adding a single "gene" or grain type, <strong>the way grains are plugged together becomes a physical
-    circuit</strong> that routes and transforms signs.
-  </p>
-
-  <h3>Rule 4 — Direct mechanical work (no thermal lottery)</h3>
-  <p>
-    What happens when a traveling twist arrives at a grain holding a <strong>shallow catch</strong>? If—and
-    <em>only</em> if—the twist's sign matches that socket's handedness (<code>+1</code> on a <code>+</code> socket,
-    or <code>&minus;1</code> on a <code>&minus;</code> socket), the spring can discharge directly into the catch:
+    Turn the spring in the socket's matching direction, and the loose catch clicks permanently locked into a strong
+    seat (spending the spring's stored energy). Turn it the wrong way, and the ratchet simply slips—leaving the catch
+    loose:
   </p>
 
   <div class="callout teal">
     <div class="callout-title">The Core Work Equation</div>
     <p>
-      <strong>Wound spring (16) + Shallow catch (2) &rarr; Strong seat (8) + Heat released (10)</strong>
+      <strong>Wound spring (16) + Loose shallow catch (2) &rarr; Locked strong seat (8) + Heat released (10)</strong>
     </p>
     <p>
       Because the reaction runs steeply downhill (18 energy in &rarr; 8 stored + 10 released as heat), it happens rapidly
-      the instant a matching twist arrives—<strong>no waiting for thermal luck</strong>. And because the reverse step
-      must borrow 10 units of heat all at once, newly locked strong links survive cleanly against background noise
-      (97.8% survive 64 full sweeps). A fleeting signal becomes a lasting structural change.
+      the instant a matching wind-up arrives—<strong>no waiting for thermal luck</strong>. And because the reverse step
+      must borrow 10 units of heat all at once, newly locked strong seats survive cleanly against background noise
+      (97.8% survive 64 full sweeps). A fleeting spin signal becomes a lasting structural lock.
     </p>
   </div>
 
