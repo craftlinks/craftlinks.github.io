@@ -550,7 +550,7 @@
       font-size: 0.83rem;
     }
     .bar-chart.wide .bar-row {
-      grid-template-columns: 225px 1fr 142px;
+      grid-template-columns: 225px 1fr 162px;
     }
     .bar-chart.wide .bar-val {
       white-space: nowrap;
@@ -681,6 +681,121 @@
       justify-content: space-between;
       gap: 0.75rem;
     }
+
+    /* 6-Environment Vessel Explorer */
+    .env-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+    }
+    @media (max-width: 780px) { .env-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .env-grid { grid-template-columns: 1fr; } }
+    .env-card {
+      appearance: none;
+      text-align: left;
+      font-family: var(--sans);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.65rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      color: var(--ink);
+    }
+    .env-card:hover { border-color: var(--accent); }
+    .env-card.selected {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px var(--teal-soft);
+    }
+    .env-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+    .env-tag {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 0.1rem 0.42rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    .env-tag.bad { background: var(--crimson-soft); color: var(--crimson); border-color: var(--crimson); }
+    .env-tag.warn { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+    .env-tag.good { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
+    .env-tag.neutral { background: var(--surface); color: var(--ink-muted); }
+    .env-mini-canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border);
+    }
+    .env-stats {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+    }
+    .env-stats strong { color: var(--ink-strong); }
+    .env-stats strong.hot { color: var(--crimson); }
+    .env-detail {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 0.4rem;
+    }
+    @media (max-width: 720px) { .env-detail { grid-template-columns: 1fr; } }
+    .env-detail-canvas {
+      display: block;
+      width: 100%;
+      max-width: 220px;
+      aspect-ratio: 1 / 1;
+      border-radius: 7px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border-strong);
+      margin-inline: auto;
+    }
+    .env-profile-canvas {
+      display: block;
+      width: 100%;
+      height: 155px;
+      border-radius: 7px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border);
+    }
+    .env-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.45rem;
+    }
+    .env-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
   </style>
 </head>
 <body>
@@ -699,8 +814,9 @@
     </div>
     <div class="nav-right">
       <a href="#replay" class="nav-jump">Stage 1 Replay</a>
-      <a href="#stage2" class="nav-jump">Stage 2 Results ↓</a>
-      <a href="#gw2" class="nav-jump">GW-2.0 ↓</a>
+      <a href="#stage2" class="nav-jump">Stage 2 ↓</a>
+      <a href="#env-probe" class="nav-jump">Environments ↓</a>
+      <a href="#gw2" class="nav-jump">GW-2.0 &amp; Closure ↓</a>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
     </div>
   </div>
@@ -708,44 +824,46 @@
 
 <main>
   <header>
-    <div class="kicker">Project Olive · Non-Biomimetic Track · Experiment NB-2 (Stages 1 &amp; 2)</div>
+    <div class="kicker">Project Olive · Non-Biomimetic Track · Experiment NB-2 (Final Report — Closed)</div>
     <h1>The Gear Weather</h1>
     <p class="subtitle">
       After ten rounds of artificial chemistry jammed, dissolved, or drowned in heat, we threw away
       molecules and built a 3D sliding-mesh clockwork medium. In Stage 1, one frozen physics cleared
-      turnover, mobility, clean release, and selective mechanical work together. In Stage 2, we scaled
-      it bit-for-bit to an RTX 3060 GPU (<strong>199M site-sweeps/sec</strong>) to test detached relays,
-      mutations, 522-grain shells, self-repair, and a <strong>419-billion-step</strong> primordial soup—discovering
-      both what Gear Weather genuinely achieves and the exact kinetic wall that still blocks open-ended life.
+      turnover, mobility, clean release, and selective mechanical work together. In Stage 2, we pushed
+      the entire torsional-gear family to its absolute limit—scaling bit-exact to an RTX 3060 GPU across
+      <strong>1.26 trillion unseeded site-sweeps</strong>, testing open semi-permeable streams and
+      hydrothermal vents, and running two targeted <strong><code>GW-2.0</code></strong> physics redesigns
+      (<code>H1</code> &amp; <code>H2</code>)—before decisively closing the gear chapter with a crystal-clear
+      architectural lesson for <code>NB-3</code>.
     </p>
     <div class="meta-bar">
-      <span class="status-pill">Stage 1 Pass · Stage 2 Kinetic Ceiling Found</span>
-      <span><strong>Frozen Physics:</strong> <code>GW-1.0</code> (Zig + Vulkan 1.1 SPIR-V)</span>
-      <span><strong>GPU Scale:</strong> 199.3M site-sw/s (0 differing bits vs CPU)</span>
+      <span class="status-pill" style="background:var(--crimson-soft);color:var(--crimson);border-color:var(--crimson);">Chapter Closed · Stage 1 Pass · Maintenance Ceiling Proven</span>
+      <span><strong>Frozen Physics:</strong> <code>GW-1.0</code> + Isolated <code>GW-2.0 (H1 &amp; H2)</code></span>
+      <span><strong>GPU Scale:</strong> 1.26T site-sweeps @ 188–199M/s (0 diff bits)</span>
       <span><strong>December 2026</strong></span>
     </div>
   </header>
 
-  <section class="kpi-grid" aria-label="Headline Stage 1 and Stage 2 results">
+  <section class="kpi-grid" aria-label="Headline final NB-2 results">
     <div class="kpi-card emerald">
       <div class="kpi-val">+85.0%</div>
       <div class="kpi-label">Detached Relay Gain (4A)</div>
       <div class="kpi-sub"><code>GW20</code> builds, releases, and leaves behind an independent working 3-grain relay (<code>19/512</code> vs <code>0/512</code> controls).</div>
     </div>
     <div class="kpi-card accent">
-      <div class="kpi-val">199.3M/s</div>
-      <div class="kpi-label">Bit-Exact GPU Scale</div>
-      <div class="kpi-sub">Pure-integer Vulkan shaders on RTX 3060; <code>419B</code> site-sweeps in 38 min with 0 differing bits vs CPU.</div>
+      <div class="kpi-val">1.26T</div>
+      <div class="kpi-label">Unseeded Site-Sweeps</div>
+      <div class="kpi-sub"><code>U1 (64³)</code> + <code>U2 (128³)</code> on RTX 3060 stay fluid at <code>48.8%</code> strong grains (peaks at <code>V=19, 4 loops</code>), zero runaway life.</div>
     </div>
     <div class="kpi-card amber">
-      <div class="kpi-val">0.715</div>
-      <div class="kpi-label">Self-Repair Ratio (6A)</div>
-      <div class="kpi-sub">Supplied repair works (<code>29.7%</code>), but loses the race to erosion (&lt;<code>1.0</code>); ambient harvesting hits <code>V/(2E) &le; 1/2</code>.</div>
+      <div class="kpi-val">8.3&times;</div>
+      <div class="kpi-label">Hydrothermal Vent Gel (E4)</div>
+      <div class="kpi-sub">Separating hot twist vent &amp; cool sink condenses matter into a <code>2,166</code>-grain boiling gel—yet still <code>0</code> lineages past <code>1,024 sw</code>.</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-val">937</div>
-      <div class="kpi-label">Unseeded Multi-Ring Cores</div>
-      <div class="kpi-sub"><code>16&times;100k</code> @ <code>64³</code> soup stays fluid at <code>48.8%</code> strong grains (peaks at <code>V=16, 4 loops</code>), zero runaway life.</div>
+      <div class="kpi-val">0 / 256</div>
+      <div class="kpi-label">H2 Remote Core Repairs</div>
+      <div class="kpi-sub"><code>GW-2.0 H2</code>'s ratchet rectifies inward <code>53.5:1</code>, yet pays <code>0</code> remote repairs; dumb 5-grain rings outlive <code>GW20</code> by <code>1.83&times;</code>.</div>
     </div>
   </section>
 
@@ -1911,30 +2029,35 @@
     </div>
   </figure>
 
-  <h3>4.7 Test 6 — The 419-billion-step primordial soup (Gate 6C / <code>U1</code>)</h3>
+  <h3>4.7 Test 6 — 1.26 trillion unseeded site-sweeps: primordial soups at <code>64³</code> and <code>128³</code> (<code>U1</code> &amp; <code>U2</code>)</h3>
   <p>
     Wait—what if our hand-designed <code>GW20</code> simply isn't what the Gear Weather naturally favors? To check
-    whether the physics invents something better on its own, we ran <strong><code>U1</code></strong>:
-    <strong>16 independent <code>64&times;64&times;64</code> boxes</strong> (~47,186 loose single grains each,
-    <em>zero</em> pre-built machines), evolved on our RTX 3060 for <strong>100,000 sweeps</strong> each
-    (<strong>419.4 billion site-sweeps</strong> in 38 minutes).
+    whether the physics invents something better on its own, we ran two massive unseeded GPU campaigns starting from
+    purely random disconnected single grains (<em>zero</em> pre-built machines):
+    <strong><code>U1</code></strong> (<strong>16 independent <code>64³</code> worlds</strong> &times; 100,000 sweeps =
+    <strong>419.4 billion site-sweeps</strong> in 38 minutes) and <strong><code>U2</code></strong>
+    (<strong>4 huge <code>128³</code> worlds</strong>—over 377,000 grains each—&times; 100,000 sweeps =
+    <strong>838.9 billion site-sweeps</strong> in 74 minutes at 187.7M site-sw/s), totaling
+    <strong>1.258 trillion unseeded site-sweeps</strong>.
   </p>
   <p>
-    Every 64 sweeps after the 16,384-sweep warm-up, an automated read-only scanner stripped away all dangling chains
-    (using Tarjan's bridge-finding algorithm) to isolate true <strong>multi-ring structural cores</strong>
-    (<code>6&ndash;128</code> grains, at least <code>2</code> independent closed loops, at least <code>2</code>
-    three-way junctions), tracked whether each core held together across 5 straight snapshots (<strong>&ge;256 sweeps</strong>),
-    and checked that it wasn't a repeating crystal.
+    Every 64 sweeps, an automated read-only scanner stripped away dangling chains to isolate true
+    <strong>multi-ring structural cores</strong> (<code>6&ndash;128</code> grains, at least <code>2</code> independent
+    closed loops, at least <code>2</code> three-way junctions), tracked whether each core persisted across 5 straight
+    snapshots (<strong>&ge;256 sweeps</strong>), checked full 3D anti-periodicity so crystals couldn't masquerade as
+    machinery, and flood-filled every large strong component (<code>20&ndash;4,096</code> grains) to hunt for
+    spontaneous enclosed compartments.
   </p>
   <p>
-    <strong>Result: A rich, fluid, mechanically active soup—capped by the exact same ceiling.</strong>
-    By sweep 24,000, the soup settled into a rock-solid steady state where <strong>48.8% of all grains</strong>
-    participate in strong-linked assemblies—with <strong>99.98% of all strong shafts forged by mechanical work</strong>
-    and zero crystal freezing. Across 100,000 sweeps, the soup spontaneously assembled <strong>10,410 raw multi-ring
-    cores</strong> and <strong>937 non-periodic persistent cores</strong> (peaking at <strong>16 grains</strong>,
-    <strong>4 independent closed loops</strong>, and <strong>~1,024 sweeps</strong> of continuous survival). Yet from
-    sweep 24,000 all the way to sweep 100,000, every metric stayed completely flat: zero upward size growth, zero
-    persistence breakout, and zero spontaneous transition to self-maintaining or replicating life.
+    <strong>Result: A rich, fluid, mechanically active soup—capped by the exact same ceiling at both scales.</strong>
+    By sweep 24,000, both <code>64³</code> and <code>128³</code> settled into an identical stationary steady state:
+    <strong>48.8&ndash;48.9% of all grains</strong> linked in strong assemblies, <strong>99.98% forged by mechanical
+    work</strong>, and zero crystal freezing. Across <code>U2</code>'s 838.9 billion site-sweeps, the soup produced
+    <strong>21,066 raw multi-ring snapshots</strong>, <strong>83 persistent non-periodic candidates</strong>
+    (<code>80.7%</code> sign-frustrated, peaking at <strong>19 grains</strong>, <strong>4 loops</strong>, and one
+    standout <strong>1,984-sweep</strong> knot), and <code>133</code> fleeting cavity hits across <code>18,424</code>
+    large clusters—with <strong>zero persistent compartments</strong> and zero upward growth from sweep 24,000 to
+    sweep 100,000.
   </p>
 
   <!-- VISUAL 12A: FULL U1 100,000-SWEEP TRAJECTORY CHART -->
@@ -2022,59 +2145,183 @@
     </div>
   </figure>
 
-  <!-- SECTION 5: LOOKING AHEAD TO GW-2.0 (PROPOSAL H1) -->
-  <h2 id="gw2">5. What comes next: the <code>GW-2.0</code> hypothesis (<code>Proposal H1</code>)</h2>
-
+  <h3>4.8 Escape checks on frozen <code>GW-1.0</code>: collectors and free-feed copying</h3>
   <p>
-    Stage 2 sharpened the central puzzle of Project Olive down to one crystal-clear physical bottleneck.
-    <code>GW-1.0</code> already gave us almost everything prior artificial chemistries failed to achieve:
-    fluid non-glassy turnover, flexible polymer-like swimming, clean separation, signed mechanical decoding,
-    detached working relays (<code>+85.0%</code>), single-socket behavioral mutations, and directed mechanical
-    self-repair (<code>29.7%</code>).
+    Before retiring <code>GW-1.0</code>, we tested the two remaining architectural escapes possible without touching the
+    laws of physics:
+  </p>
+  <div class="two-col">
+    <div class="card bad">
+      <h4>Escape A — Antenna Collectors (<code>C-Tree</code> &amp; <code>C-Skirt</code>)</h4>
+      <p>
+        We bolted a 12-grain branching collector tree (<code>C-Tree</code>) and a 12-grain loose skirt
+        (<code>C-Skirt</code>) onto <code>GW20</code> across <strong>256 matched <code>24³</code> worlds</strong>
+        (8 arms, exact energy &amp; matter parity). In controlled 5-hop wiring tests, the antenna genuinely routed
+        remote twists into the core (<code>53/256</code> strict remote repairs vs. <code>0/256</code> silent). Yet in
+        ambient weather, <code>C-Tree</code> transmitted <strong>326 ambient twists</strong> into the core and achieved
+        only <strong>6 pre-failure antenna-paid repairs</strong> (matching scrambled controls' 6) against
+        <strong>3,731</strong> total strong losses—yielding <strong>0.980&times;</strong> bare lifetime (decisively
+        rejecting the <code>1.25&times;</code> target, <code>Z = &minus;150.5 sw</code>).
+      </p>
+    </div>
+    <div class="card bad">
+      <h4>Escape B — Free-Feed Copying (Gate 6B)</h4>
+      <p>
+        Could an intact <code>GW20</code> copy its own organization from loose free-feed grains faster than it erodes?
+        Across <strong>128 matched <code>32³</code> worlds &times; 4,096 sweeps</strong> in both normal mature soup and
+        a dense 64-monomer local feeding cube (verified 75/75 bit-exact between GPU and CPU), we recorded
+        <strong>0 / 128 qualified births</strong> in both environments (<code>R<sub>build</sub> = 0.135</code>,
+        far below break-even <code>1.0</code>). Loose grains never self-assemble a working daughter before the parent
+        dissolves.
+      </p>
+    </div>
+  </div>
+
+  <h3 id="env-probe">4.9 Wait—was the closed uniform box too boring? (The 6-Environment Isolation Probe)</h3>
+  <p>
+    One honest question remained before closing <code>GW-1.0</code>: up to this point, every single run lived inside a
+    <strong>closed, fixed-matter, spatially uniform box</strong> where twist drive and heat sink fired identically
+    everywhere. In real origin-of-life physics (hydrothermal rock pores, thermophoresis, wet-dry tides), a uniform
+    well-mixed flask is famously sterile. What if we keep <code>GW-1.0</code>'s exact microscopic rules untouched and
+    change <em>only the vessel</em>—testing a purely local monomer dialysis membrane, a semi-permeable ring sieve that
+    flushes small junk (<code>V &le; 4</code>) while retaining larger rings (<code>V &ge; 5</code>), a closed
+    hydrothermal vent gradient, and a pulsed storm/calm tidal cycle?
   </p>
   <p>
-    What is missing is one specific physical capability: <strong>a way for an organized machine to harvest twists from
-    passing, expendable grains without locking them on as permanent strong shafts</strong>. In <code>GW-1.0</code>, a
-    loose shallow catch (<code>W</code>) cannot pass a twist—only a strong shaft (<code>S</code>) can. So to capture
-    more ambient twists, a machine has to build more permanent strong arms, which triggers Astra's
-    <code>V / (2E) &le; 1/2</code> trap and makes erosion grow faster than energy income.
+    We ran all <strong>6 environments side-by-side</strong> across 48 unseeded <code>32³</code> worlds
+    (<code>16,384</code> sweeps each) plus 96 seeded <code>GW20</code> worlds (<code>4,096</code> sweeps each).
+    Click any vessel below to inspect its authentic <code>sw = 8,192</code> spatial cross-section and exact density
+    profile from inlet/vent (<code>x = 0</code>) across the outlet/sink (<code>x = 16</code>):
   </p>
 
-  <!-- VISUAL 13: GW-2.0 PROPOSAL H1 BLUEPRINT -->
+  <!-- INTERACTIVE VISUAL 12C: 6-ENVIRONMENT AUTHENTIC SPATIAL EXPLORER -->
+  <figure class="figure-box" id="env-explorer">
+    <div class="fig-kicker">Stage 2 Live Spatial Explorer · 6 Unmodified GW-1.0 Environments (Authentic sw = 8,192 @ 32³ Snapshots)</div>
+    <div class="fig-title">Changing only the vessel produces washout, twig pileup, 8.3&times; hydrothermal gelation, or clean pulsed knots—yet never rescues <code>GW20</code></div>
+    <div class="ctrl-bar">
+      <button type="button" class="btn active" id="env-mode-slice">Cross-Section (Bonds &amp; Grains)</button>
+      <button type="button" class="btn" id="env-mode-heat">Full 32-Depth Density Map</button>
+      <button type="button" class="btn" id="env-mode-gel">Strong vs. Giant Gel (V&ge;64)</button>
+    </div>
+    <div class="env-grid" id="env-grid"></div>
+    <div class="env-detail">
+      <div>
+        <canvas id="env-detail-canvas" class="env-detail-canvas" width="256" height="256" aria-label="Zoomed spatial slice of selected GW-1.0 environment"></canvas>
+      </div>
+      <div style="min-width:0;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.4rem;margin-bottom:0.35rem;">
+          <strong id="env-detail-title" style="font-size:0.95rem;color:var(--ink-strong);">E4: Closed Hydrothermal Vent</strong>
+          <span id="env-detail-tag" class="env-tag bad">8.3&times; Condensation &rarr; Boiling Gel</span>
+        </div>
+        <canvas id="env-profile-canvas" class="env-profile-canvas" width="520" height="155" aria-label="Spatial density, strong-linked, and giant gel profile across x = 0..31"></canvas>
+        <p id="env-detail-text" style="font-size:0.83rem;color:var(--ink);margin:0.5rem 0 0;line-height:1.52;"></p>
+      </div>
+    </div>
+    <div class="env-legend">
+      <span><span class="env-dot" style="background:#94a3b8"></span>Free grain</span>
+      <span><span class="env-dot" style="background:#2dd4bf"></span>Strong cluster (<code>V &lt; 64</code>)</span>
+      <span><span class="env-dot" style="background:#f43f5e"></span>Giant polymer gel (<code>V &ge; 64</code>)</span>
+      <span><span class="env-dot" style="background:#f59e0b"></span>Wound spring</span>
+    </div>
+    <div class="fig-caption">
+      <strong>Two dramatic discoveries from opening the box:</strong>
+      (1) Simply separating the twist source (<code>x = 0..3</code>) and heat sink (<code>x = 16..19</code>) in closed <strong><code>E4</code></strong> triggers spontaneous <strong>8.3&times; assembly-driven phase separation</strong> (<code>36.7%</code> vs. <code>4.4%</code> density) straight into a <strong>2,166-grain percolating polymer gel</strong>—yet zero cores survive 1,024 sweeps because internal shafts churn randomly inside a hot hairball.
+      (2) Pulsed storm/calm cycles (<strong><code>E5</code></strong>) avoid gelation and boost raw multi-ring cores <strong>8&times;</strong> (<code>291</code> vs. <code>36</code>, producing the sole <code>&ge;1,024</code>-sweep knot at <code>1,344 sw</code>), yet stay capped at <code>V = 13, 3 loops</code>.
+    </div>
+  </figure>
+
+  <!-- VISUAL 12D: PART 2 SEEDED GW20 ENVIRONMENT SURVIVAL PARADOX -->
   <figure class="figure-box">
-    <div class="fig-kicker">Theoretical Hypothesis (On Hold Pending Final GW-1.0 Escape Checks) · Astra Proposal H1</div>
-    <div class="fig-title">How <code>GW-2.0</code> could break the <code>V/(2E) &le; 1/2</code> ceiling: braced shallow-catch torque harvesting</div>
-    <svg viewBox="0 0 820 245" role="img" aria-label="Comparison between GW-1.0 where shallow catches cannot transmit twists and proposed GW-2.0 H1 where a 3D-braced 7-grain backbone can reversibly exchange a twist across a cheap temporary shallow catch">
+    <div class="fig-kicker">Stage 2 Data · Seeded GW20 Across All 6 Environments (16 reps &times; 4,096 sw @ 32³ per arm)</div>
+    <div class="fig-title">The open-reactor paradox: 3&ndash;4&times; more core repairs, yet <code>GW20</code> dies faster in every non-uniform environment</div>
+    <div class="bar-chart wide">
+      <div class="bar-row">
+        <div class="bar-name">E0 · Closed Uniform (GW-1.0)</div>
+        <div class="bar-track"><div class="bar-fill primary" style="width:95%"></div></div>
+        <div class="bar-val">1,187 sw (3 rep)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">E1 · Local Dialysis (deg=0)</div>
+        <div class="bar-track"><div class="bar-fill robust" style="width:82.4%"></div></div>
+        <div class="bar-val">1,030 sw (2 rep)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">E3 · Driven Weather + Sieve</div>
+        <div class="bar-track"><div class="bar-fill robust" style="width:77.2%"></div></div>
+        <div class="bar-val">966 sw (5 rep)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">E4 · Closed Hydrothermal Vent</div>
+        <div class="bar-track"><div class="bar-fill amber" style="width:72.7%"></div></div>
+        <div class="bar-val">908 sw (7 rep)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">E5 · Pulsed Storm/Calm + Sieve</div>
+        <div class="bar-track"><div class="bar-fill amber" style="width:70.5%"></div></div>
+        <div class="bar-val">881 sw (10 rep)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">E2 · Wound-Stream Sieve (V&le;4)</div>
+        <div class="bar-track"><div class="bar-fill crimson" style="width:60.5%"></div></div>
+        <div class="bar-val">756 sw (13 rep!)</div>
+      </div>
+    </div>
+    <div class="fig-caption">
+      <strong>Why extra fuel hurts instead of helps:</strong> Feeding fresh wound monomers (<code>E2</code>) or storm bursts (<code>E5</code>) triples or quadruples core strong-link repairs (<code>10&ndash;13</code> vs. <code>3</code>), but the accompanying local heat spikes (<code>Q&#772; = 0.7&ndash;1.0</code> vs. <code>0.3</code>) and dense monomer crowding trigger reverse-mechanical unseating and stray socket capture faster than repairs can mend broken shafts. With this probe complete, frozen <strong><code>GW-1.0</code> was formally retired</strong>.
+    </div>
+  </figure>
+
+  <!-- SECTION 5: THE GW-2.0 EPILOGUE (PROPOSALS H1 & H2) & CLOSURE -->
+  <h2 id="gw2">5. The <code>GW-2.0</code> epilogue: testing two minimal physics rescues (<code>H1</code> &amp; <code>H2</code>)</h2>
+
+  <p>
+    With <code>GW-1.0</code> retired across closed, open-sieve, hydrothermal-vent, and pulsed environments, Astra
+    identified the exact missing ingredient: <strong>a way for an organized machine to harvest twists from passing,
+    expendable grains across a cheap shallow catch (<code>W</code>) without welding those passing grains on as
+    permanent strong shafts</strong>. Rather than drifting into endless parameter tweaking, we agreed to test at most
+    two sharply falsifiable, strictly micro-reversible, isolated <code>GW-2.0</code> prototypes—and terminate the
+    entire torsional-gear family immediately if both failed.
+  </p>
+
+  <h3>5.1 Act 1 — Proposal <code>H1</code>: 3D-braced shallow-catch harvesting (Falsified on two laws)</h3>
+  <p>
+    <code>Proposal H1</code> kept <code>GW-1.0</code>'s exact energies and 8-byte site, adding a single new local rule:
+    if a grain sits at the center of a rigid <strong>7-grain 3D-braced scaffold</strong> (two opposing transverse
+    shoulders plus four outward 3D struts), it can reversibly exchange a twist with a passing donor across a cheap
+    shallow catch (<code>W</code>) and then let the spent donor drift away.
+  </p>
+
+  <!-- VISUAL 13: GW-2.0 PROPOSAL H1 BLUEPRINT & FALSIFICATION -->
+  <figure class="figure-box">
+    <div class="fig-kicker">Isolated Prototype Tested &amp; Falsified · GW-2.0 Proposal H1 (128 Blocks @ 24³)</div>
+    <div class="fig-title">Why <code>Proposal H1</code> failed: geometric fragility in sliding meshes + symmetric outward twist drainage</div>
+    <svg viewBox="0 0 820 245" role="img" aria-label="Comparison between GW-1.0 where shallow catches cannot transmit twists and tested GW-2.0 H1 where exact 3D bracing broke under thermal hopping and unrestricted equal-energy exchange drained twists outward">
       <rect x="6" y="6" width="808" height="233" rx="10" class="svg-bg" />
 
       <!-- Left: GW-1.0 -->
       <rect x="20" y="22" width="368" height="200" rx="9" class="svg-card" />
-      <text x="204" y="46" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">Frozen GW-1.0 (Current)</text>
+      <text x="204" y="46" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">Frozen GW-1.0 (Retired)</text>
       <text x="204" y="64" text-anchor="middle" font-size="10.5" class="svg-mono-muted">Loose catch W cannot conduct a twist</text>
-      <!-- Simple donor + catch + machine -->
       <line x1="120" y1="128" x2="210" y2="128" stroke="#b36b00" stroke-width="3.5" stroke-dasharray="6 4" />
       <line x1="210" y1="128" x2="296" y2="128" stroke="#1d5b8c" stroke-width="5" />
       <circle cx="120" cy="128" r="15" fill="#f5a623" /><text x="120" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="#0b0f16">+1</text>
       <circle cx="210" cy="128" r="13" fill="#1d5b8c" /><text x="210" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">C</text>
       <circle cx="296" cy="128" r="13" fill="#1d5b8c" />
       <text x="165" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crimson)" font-family="var(--mono)">W BLOCKED</text>
-      <text x="204" y="175" text-anchor="middle" font-size="11" class="svg-body">To import a passing grain's twist, you must</text>
-      <text x="204" y="192" text-anchor="middle" font-size="11" class="svg-body">spend the twist welding it on—zero net gain</text>
-      <text x="204" y="209" text-anchor="middle" font-size="11" class="svg-body">for repairing a different broken shaft.</text>
+      <text x="204" y="175" text-anchor="middle" font-size="11" class="svg-body">Importing a twist requires welding the</text>
+      <text x="204" y="192" text-anchor="middle" font-size="11" class="svg-body">donor on as a strong shaft—hitting</text>
+      <text x="204" y="209" text-anchor="middle" font-size="11" class="svg-body">the V / (2E) &le; 1/2 scaling ceiling.</text>
 
       <!-- Right: GW-2.0 H1 -->
-      <rect x="432" y="22" width="368" height="200" rx="9" class="svg-soft-teal" />
-      <text x="616" y="46" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">Proposed GW-2.0 (Astra Proposal H1)</text>
-      <text x="616" y="64" text-anchor="middle" font-size="10.5" class="svg-mono-muted">3D-braced hub conducts reversibly across cheap W</text>
-      <!-- Passing donor on top -->
-      <line x1="616" y1="88" x2="616" y2="132" stroke="#52c184" stroke-width="3.5" stroke-dasharray="6 4" />
-      <!-- Opposed shoulders r and -r + 4 3D outward struts -->
+      <rect x="432" y="22" width="368" height="200" rx="9" class="svg-soft-red" />
+      <text x="616" y="46" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">GW-2.0 Proposal H1 (Falsified)</text>
+      <text x="616" y="64" text-anchor="middle" font-size="10.5" class="svg-mono-muted">Braced W-swap: 1 event in 128k sw · Unrestricted: drains OUT</text>
+      <line x1="616" y1="88" x2="616" y2="132" stroke="#b83227" stroke-width="3.5" stroke-dasharray="6 4" />
       <line x1="554" y1="132" x2="678" y2="132" stroke="#1d5b8c" stroke-width="5.5" />
       <line x1="554" y1="132" x2="504" y2="108" stroke="#0f7b72" stroke-width="4" />
       <line x1="554" y1="132" x2="512" y2="158" stroke="#0f7b72" stroke-width="4" />
       <line x1="678" y1="132" x2="728" y2="108" stroke="#0f7b72" stroke-width="4" />
       <line x1="678" y1="132" x2="720" y2="158" stroke="#0f7b72" stroke-width="4" />
-      <!-- Nodes -->
       <circle cx="616" cy="88"  r="13" fill="#f5a623" /><text x="616" y="92"  text-anchor="middle" font-size="10" font-weight="800" fill="#0b0f16">&minus;1</text>
       <circle cx="616" cy="132" r="13" fill="#4ea8f5" /><text x="616" y="136" text-anchor="middle" font-size="10" font-weight="800" fill="#0b0f16">C</text>
       <circle cx="554" cy="132" r="10" fill="#1d5b8c" />
@@ -2083,21 +2330,88 @@
       <circle cx="512" cy="158" r="7.5" fill="#0f7b72" />
       <circle cx="728" cy="108" r="7.5" fill="#0f7b72" />
       <circle cx="720" cy="158" r="7.5" fill="#0f7b72" />
-      <text x="636" y="92" font-size="9.5" font-weight="700" fill="var(--emerald)" font-family="var(--mono)">W SWAP OK!</text>
-      <text x="616" y="182" text-anchor="middle" font-size="11" class="svg-body">Needs 7 braced grains + 1 donor (8 min) &rarr; immune</text>
-      <text x="616" y="199" text-anchor="middle" font-size="11" class="svg-body">to 4&ndash;5 grain shortcuts; zero new energy levels or</text>
-      <text x="616" y="216" text-anchor="middle" font-size="11" class="svg-body">state bytes; passing donor stays cheap to shed.</text>
+      <text x="636" y="92" font-size="9.5" font-weight="700" fill="var(--crimson)" font-family="var(--mono)">1,719 IN / 1,860 OUT</text>
+      <text x="616" y="182" text-anchor="middle" font-size="11" class="svg-body">1) Exact collinear bracing breaks under hopping.</text>
+      <text x="616" y="199" text-anchor="middle" font-size="11" class="svg-body">2) Removing bracing (Unrestricted-W) drains</text>
+      <text x="616" y="216" text-anchor="middle" font-size="11" class="svg-body">net &minus;141 twists OUT &amp; cuts repairs (28 vs 34).</text>
     </svg>
     <div class="fig-caption">
-      <strong>Strict scientific discipline still applies:</strong> <code>Proposal H1</code> is strictly a theoretical design document—not yet implemented. Even if authorized, it carries its own honest risks: microscopic reversibility means a passing unwound grain can also <em>drain</em> a twist back out across <code>W</code>, and an 8-grain braced tree becomes a new minimal rival to beat.
+      <strong>Two independent kills in 9 minutes of CPU testing (128 blocks @ <code>24³</code>):</strong>
+      Even though all 128 fixtures started strictly 3D-braced, thermal sliding broke exact alignment almost immediately—producing only <strong>1 braced exchange across 128,000 sweeps</strong> (<code>0/0</code> in ambient weather). Worse, stripping away the bracing rule entirely (<code>Unrestricted-W</code>) proved that an equal-energy shallow swap acts as a <strong>net outward leak</strong> (<code>1,719 IN</code> vs. <code>1,860 OUT</code>), cutting durable repairs from <code>34</code> to <code>28</code> and shortening lifetime from <code>547.8</code> to <code>543.7 sw</code>.
+    </div>
+  </figure>
+
+  <h3>5.2 Act 2 — Proposal <code>H2</code>: The molecular ratchet &amp; load-dependent slip (Final decisive test)</h3>
+  <p>
+    <code>H1</code>'s outward-drainage failure taught a deep thermodynamics lesson: an equal-energy swap can never
+    rectify a uniform bath into net inward work. So Astra designed one final, strictly fail-fast gear hypothesis—<strong><code>Proposal H2</code></strong>—attacking both halves of the maintenance budget at once while still fitting inside the exact same 8-byte site:
+  </p>
+  <ol>
+    <li><strong>Two-stage dissipative capture (a true micro-reversible molecular ratchet):</strong> Split rotor excitations into <strong>High (<code>H&plusmn;</code>, energy 16)</strong>—injected by the weather—and <strong>Low (<code>L&plusmn;</code>, energy 12)</strong>. Whenever an unloaded passing monomer (<code>d<sup>S</sup> = 0</code>) touches a strongly linked grain (<code>d<sup>S</sup> &ge; 1</code>) via a shallow catch, <code>H &rarr; L + 4q</code> drops 4 heat quanta to ratchet twist energy <em>inward</em>. Reversing it requires <code>q &ge; 4</code>, which is rare in a cool bath (<code>Q&#772; &approx; 0.24</code>). Retained <code>L</code> travels losslessly along strong shafts and can repair a broken internal shaft (<code>W + L &rarr; S + 6q</code>) only when both endpoints are already strongly supported.</li>
+    <li><strong>Symmetric coordination-dependent slip (<code>4<sup>&minus;B</sup></code> / <code>4<sup>&minus;C</sup></code>):</strong> Balanced degree-2 through-bearing shafts resist passive slip <code>4&times;</code> per balanced endpoint (<code>16&times;</code> for a degree-2/degree-2 link), cutting <code>GW20</code>'s effective passive erosion from <code>22</code> down to <code>4.75</code>—while over-coordinated degree-3 branch points suffer a <code>4<sup>&minus;C</sup></code> penalty to prevent <code>E4</code>-style polymer gelation.</li>
+  </ol>
+  <p>
+    In unseeded Gate 1 (<code>32³</code>), <code>H2</code> passed cleanly with <strong>0.0% gelation</strong>, full
+    mobility (<code>1.51</code>), <code>99.9%</code> turnover, and genuine <strong>13.4 : 1 inward ratchet
+    rectification</strong> (<code>884</code> forward vs. <code>66</code> reverse captures per world). Then we ran
+    Astra's single sharpest killer test: <strong>256 matched <code>24³</code> blocks &times; 4,096 sweeps</strong>
+    comparing <strong>Full <code>H2</code> (Arm A)</strong> directly against <strong>equally-protected Capture-Off
+    (Arm B)</strong>, plus transmission-off, scrambled <code>GW20</code>, four <strong>5-grain short rings
+    (Arm E)</strong>, and <strong>Source-Off (Arm F)</strong>.
+  </p>
+
+  <!-- VISUAL 14: DECISIVE 6-ARM H2 FALSIFICATION CHART -->
+  <figure class="figure-box">
+    <div class="fig-kicker">Final Decisive Test · GW-2.0 Proposal H2 (256 Matched 24³ Blocks &times; 4,096 sw · Exact E &amp; N Parity)</div>
+    <div class="fig-title">The ratchet worked (53.5:1 inward)—and still killed <code>H2</code> on all five criteria</div>
+    <div class="bar-chart wide">
+      <div class="bar-row">
+        <div class="bar-name">E · Short 5-Grain Rings (4&times;5)</div>
+        <div class="bar-track"><div class="bar-fill amber" style="width:97%"></div></div>
+        <div class="bar-val">3,876 sw (1.83&times;!)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">F · GW20 Source-Off (No Weather)</div>
+        <div class="bar-track"><div class="bar-fill robust" style="width:71.3%"></div></div>
+        <div class="bar-val">2,851 sw (+34%!)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">B · GW20 H2 Cap-Off (Control)</div>
+        <div class="bar-track"><div class="bar-fill reversal" style="width:54.5%"></div></div>
+        <div class="bar-val">2,179 sw (0 cap)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">C · GW20 H2 Tx-Off</div>
+        <div class="bar-track"><div class="bar-fill control" style="width:53.3%"></div></div>
+        <div class="bar-val">2,133 sw (+216 net)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name"><strong>A · GW20 Full H2</strong></div>
+        <div class="bar-track"><div class="bar-fill crimson" style="width:53.0%"></div></div>
+        <div class="bar-val"><strong>2,122 sw (0 ext rep)</strong></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name muted">D · GW20 Scrambled</div>
+        <div class="bar-track"><div class="bar-fill control" style="width:52.8%"></div></div>
+        <div class="bar-val muted">2,113 sw (3 ext rep)</div>
+      </div>
+    </div>
+    <div class="fig-caption">
+      <strong>Five independent kills in one clean experiment:</strong>
+      (1) Despite <strong>53.5 : 1</strong> inward capture (<code>214 IN</code> vs. <code>4 OUT</code>), Full <code>H2</code> achieved <strong>0 externally captured <code>L</code>-funded remote core repairs</strong> across all 256 worlds (vs. 7 stray attachments).
+      (2) Full <code>H2</code> (<code>2,122 sw</code>) lost to equally-protected <code>Cap-Off</code> (<code>2,179 sw</code>; direct contrast <code>Z<sub>org</sub> = &minus;601.9 &plusmn; 123.5 sw</code>, <code>95% CI [&minus;844, &minus;360]</code>)—proving the <code>4&times;</code> lifetime jump over <code>GW-1.0</code> was 100% passive stabilization.
+      (3) Turning off the weather completely (<code>Source-Off = 2,851 sw</code>) made <code>GW20</code> live <strong>+34% longer</strong> because ambient heat triggered <code>262</code> reverse-mechanical breaks (<code>184 revH + 78 revL</code>) against only <code>84</code> repairs.
+      (4) Dumb 5-grain rings (<code>3,876 sw</code>) crushed <code>GW20</code> by <strong>1.83&times;</strong> because 100% degree-2 rings get full <code>16&times;</code> slip protection on every shaft while braced machines lose protection at degree-3 junctions.
+      (5) Scrambled and transmission-off architectures tied Full <code>H2</code>.
     </div>
   </figure>
 
   <div class="callout emerald">
-    <div class="callout-title">Where Project Olive Stands Right Now</div>
+    <div class="callout-title">Final Verdict — Closing the Gear Weather Chapter &amp; Setting the Bar for <code>NB-3</code></div>
     <ul>
-      <li><strong>Four of six escalation conditions met in frozen <code>GW-1.0</code>:</strong> Directed repair works (<code>29.7%</code>), kinetics fail (<code>R<sub>maint</sub> = 0.715</code>), the 522-grain shell fails (<code>0/32</code>), and 419 billion site-sweeps of unseeded <code>U1</code> show a completely stationary plateau (<code>maxV = 16</code>, <code>~1,024 sw</code>).</li>
-      <li><strong>Two narrow <code>GW-1.0</code> escape checks remain</strong> before deciding whether to prototype <code>GW-2.0 (Proposal H1)</code>: (1) a bounded expendable-contact collector architecture under unchanged <code>GW-1.0</code>, and (2) whether a founder can copy itself from loose free-feed grains faster than it erodes (<em>Gate 6B</em>).</li>
+      <li><strong>What <code>NB-2</code> permanently achieved:</strong> Frozen <code>GW-1.0</code> broke the jamming and thermal-luck walls that killed ten rounds of artificial chemistry. It demonstrated fluid non-crystalline turnover, flexible 3D swimming, clean release, signed mechanical decoding, independent detached working relays (<code>+85.0%</code>), single-socket behavioral reversal, assembly-driven spatial condensation (<code>8.3&times;</code>), and bit-exact GPU scale (<code>199M site-sw/s</code>).</li>
+      <li><strong>Why the torsional-gear family is now closed:</strong> Across <strong>1.26 trillion unseeded site-sweeps</strong>, 6 open/gradient/pulsed reactor geometries, bounded collectors, free-feed copying, and two isolated <code>GW-2.0</code> physics redesigns (<code>H1</code> &amp; <code>H2</code>), one deep structural wall never budged: <em>routing mechanical work through fixed three-socket gears is naturally good at directing signals, but fundamentally weak at preferentially rebuilding and copying the router itself</em>.</li>
+      <li><strong>The non-negotiable principle for <code>NB-3</code>:</strong> Per Astra's closing synthesis, we leave the gear family behind—no <code>H3</code>, no parameter rescue—and move to a genuinely different substrate where <strong>the same composite physical degrees of freedom that capture and direct energy participate directly in constructing the heritable material organization itself</strong>.</li>
     </ul>
   </div>
 
@@ -2208,7 +2522,12 @@
             <tr><td><strong>Gate 4B · 522-Grain Deformable Shell</strong></td><td class="num">32 &times; 1,024 sw</td><td class="num"><code>0/32</code> valid @ 256/512; <code>LSC=28%</code></td><td><strong>Fails</strong> (ring wobble &le;16 sw + erosion)</td></tr>
             <tr><td><strong>Gate 5 · Exhaustive <code>S1</code> (32 Mutants)</strong></td><td class="num">33 &times; 64 blks</td><td class="num"><code>S1[27]</code> flips <code>+0.281 &rarr; &minus;0.172</code>; <code>0/13</code> P-EQ flips</td><td><strong>Reversal Found</strong> (handedness rules)</td></tr>
             <tr><td><strong>Gate 6A · Self-Repair &amp; Ambient</strong></td><td class="num">512 / 128 blks</td><td class="num"><code>29.7%</code> repair; <code>R<sub>maint</sub>=0.715</code>; <code>A<sub>life</sub>=0.994</code></td><td><strong>Kinetic Ceiling</strong> (<code>V/(2E) &le; 1/2</code>)</td></tr>
-            <tr><td><strong>Gate 6C · Full <code>U1</code> Unseeded Soup</strong></td><td class="num">16 &times; 100k @ <code>64³</code></td><td class="num"><code>48.8%</code> strong; <code>937</code> non-per cores; <code>maxV=16</code></td><td><strong>Stationary Plateau</strong> (419B site-sw)</td></tr>
+            <tr><td><strong>Gate 6C · Full <code>U1</code> + <code>U2</code> Unseeded Soup</strong></td><td class="num">1.258T site-sw</td><td class="num"><code>48.8%</code> strong; <code>maxV=19, 4 loops</code>; <code>0</code> pers. E7</td><td><strong>Stationary Plateau</strong> (<code>64³</code> &amp; <code>128³</code>)</td></tr>
+            <tr><td><strong>Collectors · 8-Arm <code>C-Tree</code> &amp; <code>C-Skirt</code></strong></td><td class="num">256 &times; 2,048 sw</td><td class="num"><code>6</code> pre-fail rep / <code>3,731</code> losses; <code>Z=&minus;150.5 sw</code></td><td><strong>Fails</strong> (<code>0.980&times;</code> bare lifetime)</td></tr>
+            <tr><td><strong>Gate 6B · Free-Feed Copying (Env A &amp; B)</strong></td><td class="num">128 &times; 4,096 sw</td><td class="num"><code>0/128</code> births; <code>R<sub>build</sub>=0.135</code>; <code>75/75</code> exact</td><td><strong>Fails</strong> (parent erodes first)</td></tr>
+            <tr><td><strong>Open-Env Probe · 6 Reactor Regimes</strong></td><td class="num">48u + 96s @ <code>32³</code></td><td class="num"><code>E4</code>: <code>8.3&times;</code> vent gel (<code>2,166</code> gr); all <code>E1–E5 &lt; E0</code></td><td><strong>Retire <code>GW-1.0</code></strong></td></tr>
+            <tr><td><strong><code>GW-2.0</code> Proposal <code>H1</code> (Braced W-Swap)</strong></td><td class="num">128 &times; 2,048 sw</td><td class="num"><code>1</code> braced tx; Unrest-W: <code>1,719 IN / 1,860 OUT</code></td><td><strong>Falsified</strong> (fragile + leaks out)</td></tr>
+            <tr><td><strong><code>GW-2.0</code> Proposal <code>H2</code> (Ratchet + Slip)</strong></td><td class="num">256 &times; 4,096 sw</td><td class="num"><code>53.5:1</code> in, <code>0</code> ext rep; <code>Z<sub>org</sub>=&minus;601.9</code>; Short <code>1.83&times;</code></td><td><strong>Killed</strong> &rarr; Pivot to <code>NB-3</code></td></tr>
           </tbody>
         </table>
       </div>
@@ -2216,7 +2535,7 @@
   </details>
 
   <footer>
-    <span>Project Olive · Experiment NB-2 (<code>GW-1.0</code>) · CraftLinks / Artificial Life Lab</span>
+    <span>Project Olive · Experiment NB-2 (<code>GW-1.0</code> &amp; <code>GW-2.0</code> — Closed) · CraftLinks / Artificial Life Lab</span>
     <span><a href="../">&larr; Back to Olive Substrate Ledger</a> · <a href="../../open-ended-evolution/">The Uncrossed Threshold</a></span>
   </footer>
 </main>
@@ -3423,6 +3742,205 @@
         v.setOnRot(draw);
         draw();
       })();
+    })
+    .catch(function () {});
+
+  // === Interactive Visual 12C: 6-Environment Authentic Spatial Explorer ===
+  fetch('env_snaps.json')
+    .then(function (r) { return r.json(); })
+    .then(function (snaps) {
+      var META = [
+        { short: 'E0', name: 'Closed Uniform (GW-1.0)', tag: 'Control', cls: 'neutral', str: '47.6%', gel: '0.0%', mc: '17',
+          zones: [],
+          text: 'Closed 18% torus with uniform drive and sink everywhere: stays a fluid, well-mixed soup (47.6% strong, 0% gel) with longest seeded GW20 survival (1,187 sw), but caps at tiny knots.' },
+        { short: 'E1', name: 'Local Dialysis (deg=0 Out)', tag: 'Twig Pileup', cls: 'warn', str: '80.1%', gel: '0.0%', mc: '22',
+          zones: [{ lo: 0, hi: 1, col: 'rgba(245,158,11,0.22)', lbl: 'Wound In' }, { lo: 16, hi: 17, col: 'rgba(56,189,248,0.18)', lbl: 'deg=0 Out' }],
+          text: '100% local monomer-only outlet + wound inlet builds a clear density slope (29% → 15%) and retains bonded chains (80.1% strong), yet produces fewer multi-ring cores than E0 (4 vs 36).' },
+        { short: 'E2', name: 'Wound-Stream Sieve (V≤4)', tag: 'Inlet Pileup', cls: 'warn', str: '78.4%', gel: '0.0%', mc: '27',
+          zones: [{ lo: 0, hi: 1, col: 'rgba(245,158,11,0.22)', lbl: 'Wound In' }, { lo: 16, hi: 17, col: 'rgba(56,189,248,0.18)', lbl: 'V≤4 Flush' }],
+          text: 'Periodic flushing of small V≤4 junk clears the outlet (4.7% density) and raises GW20 repairs 4.3× (13 vs 3), but piles sticky hot twigs at the inlet (39.3% density) and gives GW20 its shortest lifetime (756 sw).' },
+        { short: 'E3', name: 'Driven Weather + Sieve', tag: 'Washout', cls: 'bad', str: '3.4%', gel: '0.0%', mc: '6',
+          zones: [{ lo: 0, hi: 1, col: 'rgba(245,158,11,0.20)', lbl: 'Refill' }, { lo: 16, hi: 17, col: 'rgba(56,189,248,0.18)', lbl: 'V≤4 Flush' }],
+          text: 'Classic chemostat washout: flushing V≤4 precursors every 16 sweeps outpaces standard weather nucleation, collapsing strong bonding from 47.6% straight down to 3.4% (zero rings).' },
+        { short: 'E4', name: 'Closed Hydrothermal Vent', tag: '8.3× Boiling Gel', cls: 'bad', str: '82.8%', gel: '32.4%', mc: '2,166',
+          zones: [{ lo: 0, hi: 3, col: 'rgba(244,63,94,0.22)', lbl: '8× Vent' }, { lo: 16, hi: 19, col: 'rgba(56,189,248,0.18)', lbl: '8× Sink' }],
+          text: 'Same fixed matter and total drive/sink budget as E0, separated in space: monomers migrate into the hot vent, bind, and trap themselves at 36.7% density vs 4.4% cold ocean—condensing into a boiling 2,166-grain gel with 0 lineages reaching 1,024 sw.' },
+        { short: 'E5', name: 'Pulsed Storm/Calm + Sieve', tag: 'Cleanest Boost', cls: 'good', str: '34.7%', gel: '0.0%', mc: '22',
+          zones: [{ lo: 0, hi: 1, col: 'rgba(245,158,11,0.20)', lbl: 'Storm In' }, { lo: 16, hi: 17, col: 'rgba(56,189,248,0.18)', lbl: 'Calm Flush' }],
+          text: 'Alternating 128-sweep storms with 128-sweep calm flushes avoids gelation (0% gel), boosts raw multi-ring cores 8× (291 vs 36), and yields the sole ≥1,024-sw knot (1,344 sw)—yet still peaks at V=13 and shortens GW20 life (881 sw).' }
+      ];
+      var mode = 'slice';
+      var sel = 4; // Start on dramatic E4 Hydrothermal Vent!
+      var gridEl = document.getElementById('env-grid');
+      if (!gridEl) return;
+
+      function b36(ch) {
+        var c = ch.charCodeAt(0);
+        return (c >= 48 && c <= 57) ? c - 48 : c - 55;
+      }
+
+      function drawVessel(cv, idx, isBig) {
+        var ctx = cv.getContext('2d');
+        var W = cv.width, H = cv.height, cell = W / 32;
+        var m = META[idx], sn = snaps[idx];
+        ctx.fillStyle = '#0c111a';
+        ctx.fillRect(0, 0, W, H);
+        for (var zi = 0; zi < m.zones.length; zi++) {
+          var z = m.zones[zi];
+          ctx.fillStyle = z.col;
+          ctx.fillRect(z.lo * cell, 0, (z.hi - z.lo + 1) * cell, H);
+        }
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.lineWidth = 1;
+        for (var g = 8; g < 32; g += 8) {
+          ctx.beginPath(); ctx.moveTo(g * cell, 0); ctx.lineTo(g * cell, H); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, g * cell); ctx.lineTo(W, g * cell); ctx.stroke();
+        }
+        if (mode === 'heat') {
+          for (var y = 0; y < 32; y++) {
+            for (var x = 0; x < 32; x++) {
+              var k = y * 32 + x, tot = b36(sn.ct[k]), gel = b36(sn.cg[k]);
+              if (!tot) continue;
+              ctx.fillStyle = gel > 0
+                ? 'rgba(244,63,94,' + Math.min(0.95, 0.3 + gel / 12).toFixed(2) + ')'
+                : 'rgba(56,189,248,' + Math.min(0.92, tot / 18).toFixed(2) + ')';
+              ctx.fillRect(x * cell + 0.4, y * cell + 0.4, cell - 0.8, cell - 0.8);
+            }
+          }
+        } else if (mode === 'gel') {
+          for (var y2 = 0; y2 < 32; y2++) {
+            for (var x2 = 0; x2 < 32; x2++) {
+              var k2 = y2 * 32 + x2, st = b36(sn.cs[k2]), gl = b36(sn.cg[k2]), ng = Math.max(0, st - gl);
+              if (gl > 0) {
+                ctx.fillStyle = 'rgba(244,63,94,' + Math.min(0.96, 0.35 + gl / 10).toFixed(2) + ')';
+                ctx.fillRect(x2 * cell + 0.4, y2 * cell + 0.4, cell - 0.8, cell - 0.8);
+              } else if (ng > 0) {
+                ctx.fillStyle = 'rgba(45,212,191,' + Math.min(0.75, 0.14 + ng / 14).toFixed(2) + ')';
+                ctx.fillRect(x2 * cell + 0.4, y2 * cell + 0.4, cell - 0.8, cell - 0.8);
+              }
+            }
+          }
+        } else {
+          ctx.lineCap = 'round';
+          for (var ei = 0; ei < sn.e.length; ei++) {
+            var ev = sn.e[ei];
+            var x1 = ev & 31, y1 = (ev >> 5) & 31, x2e = (ev >> 10) & 31, y2e = (ev >> 15) & 31, ig = (ev >> 20) & 1;
+            ctx.strokeStyle = ig ? '#f43f5e' : '#2dd4bf';
+            ctx.globalAlpha = ig ? 0.92 : 0.72;
+            ctx.lineWidth = isBig ? (ig ? 2.1 : 1.5) : (ig ? 1.7 : 1.15);
+            ctx.beginPath();
+            ctx.moveTo((x1 + 0.5) * cell, (y1 + 0.5) * cell);
+            ctx.lineTo((x2e + 0.5) * cell, (y2e + 0.5) * cell);
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          var rb = isBig ? 2.4 : 1.85;
+          for (var gi = 0; gi < sn.g.length; gi++) {
+            var gv = sn.g[gi];
+            var gx = gv & 31, gy = (gv >> 5) & 31, isS = (gv >> 10) & 1, isG = (gv >> 11) & 1, isW = (gv >> 12) & 1;
+            ctx.beginPath();
+            ctx.arc((gx + 0.5) * cell, (gy + 0.5) * cell, isG ? rb * 1.15 : (isS ? rb : rb * 0.78), 0, Math.PI * 2);
+            ctx.fillStyle = isG ? '#f43f5e' : (isS ? '#2dd4bf' : 'rgba(148,163,184,0.45)');
+            ctx.fill();
+            if (isW) {
+              ctx.beginPath();
+              ctx.arc((gx + 0.5) * cell, (gy + 0.5) * cell, rb * 1.45, 0, Math.PI * 2);
+              ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.1; ctx.stroke();
+            }
+          }
+        }
+        ctx.font = '700 9.5px monospace';
+        for (var zj = 0; zj < m.zones.length; zj++) {
+          var zz = m.zones[zj];
+          var lx = Math.max(3, Math.min(W - 56, zz.lo * cell + 2));
+          ctx.fillStyle = 'rgba(12,17,26,0.82)';
+          ctx.fillRect(lx, 3, ctx.measureText(zz.lbl).width + 6, 13);
+          ctx.fillStyle = zz.lo === 0 ? '#f59e0b' : '#38bdf8';
+          ctx.fillText(zz.lbl, lx + 3, 12.5);
+        }
+      }
+
+      function drawProfile(idx) {
+        var cv = document.getElementById('env-profile-canvas');
+        var ctx = cv.getContext('2d');
+        var W = cv.width, H = cv.height, m = META[idx], sn = snaps[idx];
+        ctx.fillStyle = '#0c111a';
+        ctx.fillRect(0, 0, W, H);
+        var pad = { l: 36, r: 12, t: 16, b: 22 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b, maxP = 55;
+        for (var zi = 0; zi < m.zones.length; zi++) {
+          var z = m.zones[zi];
+          ctx.fillStyle = z.col;
+          ctx.fillRect(pad.l + (z.lo / 32) * pw, pad.t, ((z.hi - z.lo + 1) / 32) * pw, ph);
+        }
+        ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px monospace';
+        [0, 15, 30, 45].forEach(function (pct) {
+          var y = pad.t + ph - (pct / maxP) * ph;
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+          ctx.fillText(pct + '%', 4, y + 3.5);
+        });
+        [0, 8, 16, 24, 31].forEach(function (xt) {
+          ctx.fillText('x=' + xt, pad.l + ((xt + 0.5) / 32) * pw - 10, H - 6);
+        });
+        function plot(arr, col, alpha) {
+          ctx.beginPath();
+          for (var x = 0; x < 32; x++) {
+            var pct = (arr[x] / 1024) * 100;
+            var px = pad.l + ((x + 0.5) / 32) * pw;
+            var py = pad.t + ph - (Math.min(maxP, pct) / maxP) * ph;
+            if (x === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+          ctx.lineTo(pad.l + (31.5 / 32) * pw, pad.t + ph);
+          ctx.lineTo(pad.l + (0.5 / 32) * pw, pad.t + ph);
+          ctx.closePath();
+          ctx.fillStyle = col; ctx.globalAlpha = alpha; ctx.fill(); ctx.globalAlpha = 1;
+        }
+        plot(sn.xd, '#94a3b8', 0.14);
+        plot(sn.xs, '#2dd4bf', 0.16);
+        if (sn.xg.some(function (v) { return v > 0; })) plot(sn.xg, '#f43f5e', 0.30);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '600 10px monospace';
+        ctx.fillText('Density (slate) · Strong (teal) · Gel V≥64 (red)', pad.l + 6, 11);
+      }
+
+      function renderEnv() {
+        gridEl.innerHTML = '';
+        META.forEach(function (m, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'env-card' + (idx === sel ? ' selected' : '');
+          btn.innerHTML =
+            '<div class="env-card-head"><span>' + m.short + ' · ' + m.name + '</span><span class="env-tag ' + m.cls + '">' + m.tag + '</span></div>' +
+            '<canvas class="env-mini-canvas" width="224" height="224"></canvas>' +
+            '<div class="env-stats"><span>Str <strong>' + m.str + '</strong></span><span>Gel <strong class="' + (m.gel !== '0.0%' ? 'hot' : '') + '">' + m.gel + '</strong></span><span>Max <strong>' + m.mc + '</strong></span></div>';
+          btn.addEventListener('click', function () { sel = idx; renderEnv(); });
+          gridEl.appendChild(btn);
+          drawVessel(btn.querySelector('canvas'), idx, false);
+        });
+        var cur = META[sel];
+        document.getElementById('env-detail-title').textContent = cur.short + ': ' + cur.name;
+        var tg = document.getElementById('env-detail-tag');
+        tg.textContent = cur.tag;
+        tg.className = 'env-tag ' + cur.cls;
+        document.getElementById('env-detail-text').textContent = cur.text;
+        drawVessel(document.getElementById('env-detail-canvas'), sel, true);
+        drawProfile(sel);
+      }
+
+      ['slice', 'heat', 'gel'].forEach(function (mk) {
+        var b = document.getElementById('env-mode-' + mk);
+        if (!b) return;
+        b.addEventListener('click', function () {
+          mode = mk;
+          ['slice', 'heat', 'gel'].forEach(function (k) {
+            var el = document.getElementById('env-mode-' + k);
+            if (el) el.classList.toggle('active', k === mk);
+          });
+          renderEnv();
+        });
+      });
+      renderEnv();
     })
     .catch(function () {});
 })();
