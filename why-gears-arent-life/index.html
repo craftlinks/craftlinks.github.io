@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="What a 1.26-trillion-step clockwork simulation taught us about organic chemistry and the Origin of Life: the Asphalt Paradox, kinetically trapped fuel (ATP), copying vs. self-repair, 1D templates, Spiegelman's Monster, and self-healing boundaries." />
+  <meta name="description" content="What a 1.26-trillion-step simulation of floating gears taught us about organic chemistry and the Origin of Life: the Asphalt Paradox, kinetically trapped fuel (ATP), copying vs. self-repair, 1D templates, Spiegelman's Monster, and self-healing boundaries." />
   <link rel="icon" type="image/svg+xml" href="../alabs.svg" />
   <title>What a Dead Clockwork World Taught Us About the Origin of Life | CraftLinks</title>
   <script>
@@ -226,16 +226,6 @@
     }
     a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
 
-    code {
-      font-family: var(--mono);
-      font-size: 0.84em;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.08em 0.34em;
-      border-radius: 4px;
-      color: var(--ink-strong);
-    }
-
     blockquote.thesis {
       margin: 1.8rem 0;
       padding: 1.15rem 1.35rem;
@@ -295,7 +285,7 @@
       padding: 0.85rem 1rem;
       border-radius: 8px;
       font-size: 0.9rem;
-      line-height: 1.6;
+      line-height: 1.62;
     }
     .wall-col.sim {
       background: var(--crimson-soft);
@@ -354,7 +344,6 @@
     .svg-soft-red { fill: var(--crimson-soft); stroke: var(--crimson); stroke-width: 1.3; }
     .svg-soft-green { fill: var(--emerald-soft); stroke: var(--emerald); stroke-width: 1.3; }
     .svg-soft-teal { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.3; }
-    .svg-soft-amber { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.3; }
     .svg-ink { fill: var(--ink-strong); font-family: var(--sans); }
     .svg-body { fill: var(--ink); font-family: var(--sans); }
     .svg-muted { fill: var(--ink-muted); font-family: var(--sans); }
@@ -409,50 +398,60 @@
 
 <main>
   <header>
-    <div class="kicker">Project Olive · Pamphlet No. 02 · Reflections on Experiment NB-2</div>
+    <div class="kicker">Project Olive · Pamphlet No. 02 · Artificial Life &amp; the Origin of Life</div>
     <h1>What a Dead Clockwork World Taught Us About the Origin of Life</h1>
     <p class="deck">
-      We threw away molecules and built a 3D universe of floating gears to escape the traps of fake chemistry.
-      After 1.26 trillion simulated steps, six reactor environments, and two physics redesigns, our clockwork world
-      died anyway—and in dying, ran head-first into the exact five thermodynamic walls that real prebiotic chemistry
-      had to solve four billion years ago.
+      To escape the recurring traps of artificial chemistry, we threw away molecules and built a 3D universe of
+      floating gears. After 1.26 trillion simulated steps, six reactor environments, and two physics redesigns, our
+      clockwork world died anyway—and in dying, ran head-first into the exact five thermodynamic walls that real
+      prebiotic chemistry had to solve four billion years ago.
     </p>
     <div class="byline">
       <span><strong>CraftLinks / CraftLife</strong> — Independent Artificial Life Lab</span>
       <span>&middot;</span>
       <span>December 2026</span>
       <span>&middot;</span>
-      <span>Companion to <a href="../olive-ledger/gear-weather/">The Gear Weather (NB-2)</a></span>
+      <span>Technical data in <a href="../olive-ledger/gear-weather/">The Gear Weather</a></span>
     </div>
   </header>
 
   <p>
-    For ten rounds of <a href="../olive-ledger/">Project Olive</a>, we tried to spark open-ended Artificial Life
-    by imitating real biochemistry: sticky beads on strings, chiral rings, artificial enzymes, and lipid-like doors.
-    Every single time, the simulations jammed solid, froze into sterile crystals, or drowned in thermal noise.
+    In <a href="../olive-ledger/">Project Olive</a>, we are trying to answer a deceptively simple question: can a
+    minimal 3D physics with strictly local, energy-conserving rules give rise to open-ended life—matter that invents
+    its own machinery, builds its own boundaries, copies itself, and keeps evolving without us hard-coding "organisms"
+    or "genes" into the simulator?
   </p>
 
   <p>
-    So we tried something radical. What if mimicking real chemistry was the mistake? What if we threw away molecules
-    entirely and invented a clean, non-biomimetic physics from scratch? That experiment became
-    <a href="../olive-ledger/gear-weather/"><strong>NB-2: The Gear Weather</strong></a>—a sparse 3D room filled with
-    tiny floating three-socket gears connected by stretchable, non-crossing shafts, powered by a gentle weather of
-    rotational twists.
+    For our first <a href="../olive-ledger/ten-rounds/">ten rounds</a>, we tried imitating real biochemistry: sticky
+    beads on strings, folded rings, artificial enzymes, and membrane doorways. Every single time, the simulated
+    chemistry jammed solid, froze into sterile crystals, or drowned in thermal noise.
   </p>
 
   <p>
-    Astonishingly, the gears broke almost every barrier that had killed ten rounds of artificial chemistry. They
-    never jammed. They never froze into crystals. A 20-grain gear arch (<code>GW20</code>) could swim freely through
-    a crowded room, decode a signed twist into a lasting mechanical edit, manufacture and release an independent
-    working 3-grain tool (<code>+85.0%</code> causal gain), flip its behavior from a single socket mutation, and even
-    repair a broken shaft inside itself.
+    So we tried a radical detour. What if copying real chemistry was the wrong starting point? What if we threw away
+    molecules entirely and invented a completely alien, non-biomimetic physics from scratch? That experiment became
+    <a href="../olive-ledger/gear-weather/"><strong>The Gear Weather</strong></a>: a sparse 3D room filled with tiny
+    floating three-socket gears that link together by stretchable, non-crossing shafts. Passing twists of rotational
+    torque—injected by a gentle ambient "weather" and drained as heat—travel along strong shafts and snap loose
+    connections ("catches") into sturdy mechanical joints.
   </p>
 
   <p>
-    And yet, when we scaled it bit-for-bit on a GPU across <strong>1.26 trillion unseeded site-sweeps</strong>,
-    tested it inside open semi-permeable streams, hydrothermal vents, and pulsed tides, and even rebuilt its laws
-    twice (<code>GW-2.0 H1</code> and <code>H2</code>), the entire gear family hit an immovable wall.
-    <strong>Nothing ever became alive.</strong>
+    Astonishingly, the gears cleared almost every hurdle that had killed ten rounds of artificial chemistry. They
+    never jammed. They never froze into crystals. A 20-grain arched gear assembly could swim freely through a crowded
+    room, decode a left- or right-handed twist into a targeted mechanical weld, manufacture and release a separate
+    working 3-grain tool (with an <a href="../olive-ledger/gear-weather/#replay-4a">+85% downstream signal gain</a>),
+    flip its behavior from a <a href="../olive-ledger/gear-weather/#replay-g5">single wiring mutation</a>, and even
+    route a twist back inside itself to repair a broken shaft.
+  </p>
+
+  <p>
+    And yet, when we scaled this world bit-for-bit on a GPU across <strong>1.26 trillion unseeded steps</strong>,
+    tested it inside open semi-permeable streams, hydrothermal vents, and pulsed tidal cycles, and even redesigned its
+    laws twice—first letting gears trade twists through loose temporary catches, and then adding a micro-reversible
+    one-way energy ratchet plus rust-resistant bearings—the entire clockwork family hit an immovable ceiling.
+    <strong>Nothing ever became self-sustaining or alive.</strong>
   </p>
 
   <p>
@@ -462,62 +461,64 @@
   </p>
 
   <blockquote class="thesis">
-    <strong>The single core lesson of NB-2:</strong> Routing energy is not the same thing as rebuilding the router.
+    <strong>The single core lesson:</strong> Routing energy is not the same thing as rebuilding the router.
     Construction, signal transmission, spatial concentration, and even a working molecular ratchet can all be present
-    while the machinery that does the work still fails to sustain or copy itself.
+    while the machinery doing the work still fails to sustain or copy itself.
   </blockquote>
 
   <h2>Why floating gears could not be rescued</h2>
 
   <p>
-    Think of our 20-grain gear arch as a <strong>tiny Swiss watch made of floating Lego axles inside a warm washing
-    machine</strong>. Every strong shaft slowly rusts loose on an internal clock (<code>1 / 4,096</code> per sweep).
-    To stay alive without human help, a machine has to harvest enough twists from the ambient weather to mend its
-    joints faster than they rust.
+    Picture our 20-grain gear arch as a <strong>tiny Swiss watch made of floating Lego axles inside a warm washing
+    machine</strong>. Every strong mechanical joint slowly wears loose at random—on average once every few thousand
+    simulation ticks. To stay intact without human help, a machine has to harvest enough twists from the surrounding
+    weather to mend its joints faster than they wear out.
   </p>
 
   <p>
-    We tried every clean escape physics allows. Bolt on a branching collector antenna to harvest more ambient twists?
-    The antenna itself is made of rusting strong shafts, so every grain you add increases erosion twice as fast as
-    energy income (<code>V / (2E) &le; 1/2</code>). Open the walls and pump in fresh wound monomers or build a
-    concentrated hydrothermal vent? The room either washes out, piles up twigs, or collapses into a giant boiling
-    hairball of tangled polymer gel. Add a genuinely working, micro-reversible <strong>one-way molecular ratchet</strong>
-    (<code>GW-2.0 H2</code>) that pulls twists inward <strong>53.5 to 1</strong> and makes balanced shafts
-    <strong>16&times; harder to rust</strong>? The machine lived four times longer—only because passive rust-proofing
-    helped <em>dumb, featureless 5-grain rings</em> nearly twice as much (<code>1.83&times;</code>), while turning
-    the weather off completely made our machine live <strong>+34% longer</strong> still.
+    We tested every clean physical escape we could invent. Bolt on a branching antenna to harvest more twists from the
+    room? The antenna itself is built from wearing strong shafts, so every gear you add to gather fuel adds new joints
+    that break twice as fast as the extra fuel they bring in (<a href="../olive-ledger/gear-weather/#stage2">the
+    collector scaling ceiling</a>). Open the borders to stream fresh wound gears in and flush small debris out, or
+    concentrate the energy source into a localized hydrothermal vent? The vessel either washes out, clogs at the inlet,
+    or collapses into a boiling hairball of random tangled polymer gel
+    (<a href="../olive-ledger/gear-weather/#env-probe">the 6-environment probe</a>). Add a genuinely working
+    <strong>one-way molecular ratchet</strong> that pulls twists inward <strong>53.5 to 1</strong> and slows joint wear
+    <strong>16-fold</strong>? Our 20-grain machine lived four times longer—only because the rust-proofing helped
+    <em>dumb, featureless 5-grain rings</em> nearly twice as much, while turning the external weather off completely
+    made our machine live <strong>34% longer</strong> still (<a href="../olive-ledger/gear-weather/#gw2">the two
+    physics-upgrade tests</a>).
   </p>
 
   <p>
-    Every single one of those five failures turns out to be a 1-to-1 mirror of a classic unsolved wall in prebiotic
-    organic chemistry and the Origin of Life.
+    Every single one of those five failures turns out to be a 1-to-1 mirror of a classic wall in prebiotic organic
+    chemistry and the Origin of Life.
   </p>
 
   <!-- DIAGRAM 1: 5-WALL MIRROR -->
   <figure class="diagram">
     <div class="fig-kicker">Figure 1 · Empirical Convergence</div>
-    <div class="fig-title">Five failures in floating gears—and the exact Origin-of-Life walls they rediscovered</div>
-    <svg viewBox="0 0 760 315" role="img" aria-label="Five-row correspondence table linking NB-2 Gear Weather failures directly to classic Origin-of-Life chemistry principles">
+    <div class="fig-title">Five failures in our clockwork world—and the exact Origin-of-Life walls they rediscovered</div>
+    <svg viewBox="0 0 760 315" role="img" aria-label="Five-row correspondence table linking five failures of the floating-gear simulation directly to classic Origin-of-Life chemistry principles">
       <rect x="4" y="4" width="752" height="307" rx="10" class="svg-bg" />
 
-      <!-- Column headers -->
-      <text x="190" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crimson)" font-family="var(--mono)">WHAT KILLED NB-2 (FLOATING GEARS)</text>
+      <text x="190" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--crimson)" font-family="var(--mono)">WHAT KILLED THE FLOATING GEARS</text>
       <text x="570" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--emerald)" font-family="var(--mono)">WHAT REAL LIFE HAD TO INVENT</text>
       <line x1="20" y1="40" x2="740" y2="40" stroke="currentColor" stroke-opacity="0.16" />
 
       <!-- Row 1 -->
       <rect x="20" y="50" width="330" height="42" rx="7" class="svg-soft-red" />
-      <text x="34" y="68" font-size="11.5" font-weight="700" class="svg-ink">1. Hydrothermal Vent Gel (E4: 2,166 grains)</text>
+      <text x="34" y="68" font-size="11.5" font-weight="700" class="svg-ink">1. Hydrothermal Vent Gel (2,166-grain blob)</text>
       <text x="34" y="83" font-size="10.2" class="svg-muted">Concentrated energy condenses into boiling random tar</text>
       <text x="380" y="75" text-anchor="middle" font-size="15" font-weight="700" class="svg-muted">&harr;</text>
       <rect x="410" y="50" width="330" height="42" rx="7" class="svg-soft-green" />
       <text x="424" y="68" font-size="11.5" font-weight="700" class="svg-ink">Benner's Asphalt Paradox &amp; Wet-Dry Tides</text>
-      <text x="424" y="83" font-size="10.2" class="svg-muted">Pulsed storm/calm cycles (E5) break up polymer tar</text>
+      <text x="424" y="83" font-size="10.2" class="svg-muted">Pulsed storm-and-calm cycles break up polymer tar</text>
 
       <!-- Row 2 -->
       <rect x="20" y="102" width="330" height="42" rx="7" class="svg-soft-red" />
-      <text x="34" y="120" font-size="11.5" font-weight="700" class="svg-ink">2. Source-Off Lives +34% Longer (H2)</text>
-      <text x="34" y="135" font-size="10.2" class="svg-muted">Fast-relaxing twists dump heat that breaks 262 shafts</text>
+      <text x="34" y="120" font-size="11.5" font-weight="700" class="svg-ink">2. Turning Energy Off Extends Life +34%</text>
+      <text x="34" y="135" font-size="10.2" class="svg-muted">Unstable twists shed heat that breaks 262 joints</text>
       <text x="380" y="127" text-anchor="middle" font-size="15" font-weight="700" class="svg-muted">&harr;</text>
       <rect x="410" y="102" width="330" height="42" rx="7" class="svg-soft-green" />
       <text x="424" y="120" font-size="11.5" font-weight="700" class="svg-ink">Kinetically Trapped Fuel (ATP / NTPs)</text>
@@ -525,17 +526,17 @@
 
       <!-- Row 3 -->
       <rect x="20" y="154" width="330" height="42" rx="7" class="svg-soft-red" />
-      <text x="34" y="172" font-size="11.5" font-weight="700" class="svg-ink">3. Immortal Self-Repair Loses (R_maint = 0.71)</text>
-      <text x="34" y="187" font-size="10.2" class="svg-muted">Mending one fragile machine loses to steady erosion</text>
+      <text x="34" y="172" font-size="11.5" font-weight="700" class="svg-ink">3. Self-Repair Always Loses to Erosion</text>
+      <text x="34" y="187" font-size="10.2" class="svg-muted">Mending one fragile machine loses the kinetic race</text>
       <text x="380" y="179" text-anchor="middle" font-size="15" font-weight="700" class="svg-muted">&harr;</text>
       <rect x="410" y="154" width="330" height="42" rx="7" class="svg-soft-green" />
-      <text x="424" y="172" font-size="11.5" font-weight="700" class="svg-ink">Exponential Copying (&tau;_copy &lt; &tau;_decay)</text>
+      <text x="424" y="172" font-size="11.5" font-weight="700" class="svg-ink">Exponential Copying Over Immortality</text>
       <text x="424" y="187" font-size="10.2" class="svg-muted">Early strands don't self-repair—they copy before breaking</text>
 
       <!-- Row 4 -->
       <rect x="20" y="206" width="330" height="42" rx="7" class="svg-soft-red" />
-      <text x="34" y="224" font-size="11.5" font-weight="700" class="svg-ink">4. 3D Wiring Can't Copy Itself (0/128 births)</text>
-      <text x="34" y="239" font-size="10.2" class="svg-muted">1 twist welds 1 joint; wiring never rebuilds its own map</text>
+      <text x="34" y="224" font-size="11.5" font-weight="700" class="svg-ink">4. 3D Wiring Can't Copy Itself (0 / 128 runs)</text>
+      <text x="34" y="239" font-size="10.2" class="svg-muted">One twist welds one joint; wiring never copies its own map</text>
       <text x="380" y="231" text-anchor="middle" font-size="15" font-weight="700" class="svg-muted">&harr;</text>
       <rect x="410" y="206" width="330" height="42" rx="7" class="svg-soft-green" />
       <text x="424" y="224" font-size="11.5" font-weight="700" class="svg-ink">1D Modular Polymer Tape (RNA / DNA)</text>
@@ -543,16 +544,16 @@
 
       <!-- Row 5 -->
       <rect x="20" y="258" width="330" height="42" rx="7" class="svg-soft-red" />
-      <text x="34" y="276" font-size="11.5" font-weight="700" class="svg-ink">5. Dumb 5-Rings Win 1.83&times; &amp; Shell Shatters</text>
-      <text x="34" y="291" font-size="10.2" class="svg-muted">Short loops beat GW20; 522-grain cage leaks in 16 sw</text>
+      <text x="34" y="276" font-size="11.5" font-weight="700" class="svg-ink">5. Dumb 5-Rings Win 1.8&times; &amp; Shell Shatters</text>
+      <text x="34" y="291" font-size="10.2" class="svg-muted">Simple loops outlast switches; 522-grain cage leaks fast</text>
       <text x="380" y="283" text-anchor="middle" font-size="15" font-weight="700" class="svg-muted">&harr;</text>
       <rect x="410" y="258" width="330" height="42" rx="7" class="svg-soft-green" />
       <text x="424" y="276" font-size="11.5" font-weight="700" class="svg-ink">Spiegelman's Monster &amp; Lipid Vesicles</text>
       <text x="424" y="291" font-size="10.2" class="svg-muted">Passive self-healing membranes protect complex lineages</text>
     </svg>
     <div class="fig-caption">
-      Even with zero biochemistry coded into the simulator, local conservation laws and thermodynamics steered our
-      clockwork world into the exact same five design constraints that shaped early terrestrial life.
+      With zero biochemistry coded into the simulator, local conservation laws and thermodynamics steered our floating
+      gears straight into the exact five design constraints that shaped early terrestrial life.
     </div>
   </figure>
 
@@ -574,19 +575,19 @@
     </p>
     <div class="wall-pair">
       <div class="wall-col sim">
-        <div class="wall-col-lbl">What happened in NB-2</div>
-        When we separated the twist source (<code>x = 0..3</code>) from the cold heat sink (<code>x = 16..19</code>)
-        in our closed hydrothermal vent test (<code>E4</code>), grains spontaneously migrated into the hot vent,
-        condensed <strong>8.3&times;</strong> in density (<code>36.7%</code> vs. <code>4.4%</code>), and glued
-        themselves into a <strong>2,166-grain boiling polymer gel</strong>—lots of bonds, zero lineages surviving
-        <code>1,024</code> sweeps.
+        <div class="wall-col-lbl">What happened in our clockwork world</div>
+        When we separated the energy source on one side of a closed box from the cooling sink on the other
+        (<a href="../olive-ledger/gear-weather/#env-probe">the hydrothermal vent test</a>), loose gears spontaneously
+        migrated into the hot zone, condensed <strong>8.3-fold</strong> in density, and glued themselves into a single
+        <strong>2,166-grain boiling polymer gel</strong>—packed with strong bonds, yet producing zero coherent
+        structures surviving a thousand ticks.
       </div>
       <div class="wall-col bio">
         <div class="wall-col-lbl">How prebiotic chemistry escapes</div>
         Not by finding a magic steady temperature, but through <strong>environmental cycling</strong>—wet-dry tides,
-        freeze-thaw cycles, and selective mineral stabilization. Strikingly, our <strong>pulsed storm/calm cycle
-        (<code>E5</code>)</strong> was the <em>only</em> environment in <code>NB-2</code> that prevented gelation
-        (<code>0.0%</code> gel) while boosting structured multi-ring knots <strong>8&times;</strong>.
+        freeze-thaw cycles, and selective mineral stabilization. Strikingly, when we alternated short driving storms
+        with quiet cooling and flushing pauses, that <strong>pulsed tidal cycle</strong> was the <em>only</em> reactor
+        that prevented gelation completely while multiplying clean multi-ring knots eightfold.
       </div>
     </div>
   </section>
@@ -600,26 +601,26 @@
       </div>
     </div>
     <p>
-      In our final gear redesign (<code>GW-2.0 H2</code>), we added a genuinely micro-reversible two-stage molecular
-      ratchet: passing wound grains dropped 4 quanta of heat across a shallow catch to pump usable mechanical work
-      inward. The ratchet actually worked—rectifying energy inward <strong>53.5 to 1</strong>. Yet when we turned the
-      external weather <strong>completely off</strong>, our 20-grain machine lived <strong>+34% longer</strong>
-      (<code>2,851</code> vs. <code>2,122</code> sweeps).
+      In our <a href="../olive-ledger/gear-weather/#gw2">final clockwork redesign</a>, we built a micro-reversible
+      two-stage molecular ratchet: whenever an energized passing gear brushed against a larger assembly, it could shed
+      a small puff of heat to hand its remaining twist energy inward. The ratchet worked—pulling energy inward
+      <strong>53.5 times more often than it leaked back out</strong>. Yet when we switched the external energy drive
+      <strong>completely off</strong>, our 20-grain gear arch lived <strong>34% longer</strong>.
     </p>
     <div class="wall-pair">
       <div class="wall-col sim">
-        <div class="wall-col-lbl">What happened in NB-2</div>
-        Our "fuel" (wound torsion springs) discharged into raw heat way too easily (<code>1/64–1/128</code> sweeps),
-        and the driven weather dumped heat right next to strong shafts—triggering <strong>262 reverse-mechanical
-        thermal breaks</strong> against only <strong>84 repairs</strong>. The fuel literally burned the house down
-        faster than it fixed the roof.
+        <div class="wall-col-lbl">What happened in our clockwork world</div>
+        Our "fuel" (wound torsion springs) discharged spontaneously into raw heat far too quickly, and every driven
+        reaction released heat right next to fragile shafts—causing <strong>262 heat-driven breaks</strong> against
+        only <strong>84 repairs</strong> across 256 trials. The energy supply literally burned the house down faster
+        than it mended the roof.
       </div>
       <div class="wall-col bio">
         <div class="wall-col-lbl">How real life solves it</div>
         Biology decouples energy into <strong>kinetically trapped, diffusible fuel molecules</strong>—ATP,
-        polyphosphates, thioesters, activated nucleotides. ATP is loaded with free energy like a cocked spring, yet
-        <em>kinetically locked</em>: it can float in water for hours without heating the room, releasing its work
-        <strong>only inside a specific catalytic geometry</strong> right where a new bond is being forged.
+        polyphosphates, thioesters, and activated nucleotides. ATP is loaded with chemical energy like a cocked spring,
+        yet <em>kinetically locked</em>: it floats in water for hours without heating its surroundings, releasing work
+        <strong>only inside a specific catalytic pocket</strong> right where a new bond is being forged.
       </div>
     </div>
   </section>
@@ -633,25 +634,25 @@
       </div>
     </div>
     <p>
-      Across all of Stage 2—from Gate 6A through bounded collectors to <code>H1</code> and <code>H2</code>—we kept
-      asking a single fragile 20-grain machine to mend its own rusting joints faster than it fell apart
-      (<code>&tau;<sub>repair</sub> &lt; &tau;<sub>decay</sub></code>). Even when hand-fed a twist, repair took
-      <code>743.5</code> sweeps while decay took <code>531.5</code>; in ambient weather, external capture delivered
-      <strong>0 remote core repairs across 256 worlds</strong>.
+      Throughout our clockwork experiments, we kept asking a single fragile 20-grain machine to mend its own wearing
+      joints faster than it fell apart. Even when we deliberately hand-fed a twist into a damaged arch,
+      <a href="../olive-ledger/gear-weather/#stage2">self-repair lost the race to erosion</a> (taking 744 ticks on
+      average against a 532-tick lifetime). Under natural ambient driving—even with our working 53.5-to-1 molecular
+      ratchet—externally captured energy paid for <strong>zero remote core repairs across 256 trials</strong>.
     </p>
     <div class="wall-pair">
       <div class="wall-col sim">
-        <div class="wall-col-lbl">What happened in NB-2</div>
-        Waiting for a wandering energy packet to happen upon the exact shaft that just eroded—before three other
-        shafts erode—is fighting uphill against combinatorics and entropy. Maintaining one fixed 3D body forever
-        demands precision diagnostics that tiny early structures do not possess.
+        <div class="wall-col-lbl">What happened in our clockwork world</div>
+        Hoping a wandering energy packet happens to land on the exact joint that just wore loose—before three other
+        joints fail—is fighting uphill against combinatorics and entropy. Keeping one intricate 3D machine alive
+        indefinitely demands precision diagnostics that primitive structures do not possess.
       </div>
       <div class="wall-col bio">
         <div class="wall-col-lbl">How real life solves it</div>
         A single RNA strand or primitive enzyme floating in prebiotic water <strong>does not repair its own broken
-        covalent backbone</strong> (dedicated DNA repair arrived much later, requiring dozens of evolved enzymes).
-        Early life beat erosion through <strong>exponential copying (<code>&tau;<sub>copy</sub> &lt; &tau;<sub>decay</sub></code>)</strong>:
-        one parent doesn't need to live forever if it manufactures two fresh daughters before hydrolysis snaps it.
+        backbone</strong> (dedicated DNA repair arrived much later, built from dozens of specialized enzymes). Early
+        life beat erosion through <strong>exponential copying</strong>: one parent never needs to live forever if it
+        can assemble two fresh daughters before hydrolysis snaps it apart.
       </div>
     </div>
   </section>
@@ -665,24 +666,25 @@
       </div>
     </div>
     <p>
-      <code>GW20</code> encodes its behavior in a delicate 3D wiring diagram of shafts and socket handedness. When we
-      dropped intact <code>GW20</code> into dense loose monomers (<code>Gate 6B</code>), it produced
-      <strong>0 copies out of 128 runs</strong>. Think about why: how could a tangled 3D sculpture of shafts possibly
-      copy its own 3D wiring diagram out of loose parts floating by?
+      Our 20-grain arch stored its "program" in a delicate 3D wiring diagram of shafts and socket handedness. When we
+      dropped an intact arch into a rich cloud of loose spare gears to see if it could assemble a copy of itself
+      (<a href="../olive-ledger/gear-weather/#stage2">the free-feed copying test</a>), it produced <strong>zero copies
+      in 128 independent trials</strong>. Think about why: how could a tangled 3D sculpture of axles possibly template
+      an identical 3D wiring diagram out of loose parts drifting past?
     </p>
     <div class="wall-pair">
       <div class="wall-col sim">
-        <div class="wall-col-lbl">What happened in NB-2</div>
-        In Gear Weather, one twist welds one local joint—an expressive switchboard, not a duplicator. Nothing in the
-        physics makes a machine's wiring diagram physically guide the assembly of an identical wiring diagram next to
-        it.
+        <div class="wall-col-lbl">What happened in our clockwork world</div>
+        In the Gear Weather, one twist welds one local joint—a crisp mechanical switchboard, not a duplicator. Nothing
+        in the laws makes a machine's wiring diagram physically guide the construction of a matching wiring diagram
+        beside it.
       </div>
       <div class="wall-col bio">
         <div class="wall-col-lbl">How real life solves it</div>
         Nature solved <em>preferential return</em> via <strong>dimensional reduction</strong>: storing heritable
-        specifications on a <strong>1D modular tape</strong> (RNA/DNA) with a uniform backbone. Because every monomer
-        uses the exact same backbone chemistry regardless of what letter it carries, one simple local pairing rule
-        copies <em>any</em> arbitrary sequence—even before that sequence folds into a 3D machine.
+        instructions on a <strong>1D modular tape</strong> (RNA and DNA) with a uniform backbone. Because every
+        building block uses the exact same backbone chemistry regardless of what letter it carries, one simple local
+        pairing rule can copy <em>any</em> arbitrary sequence—even before that sequence folds into a 3D machine.
       </div>
     </div>
   </section>
@@ -696,28 +698,27 @@
       </div>
     </div>
     <p>
-      Two of our sharpest <code>NB-2</code> failures landed squarely on two pillars of evolutionary theory. First,
-      every time we made the physics friendlier, tiny featureless structures crushed complex machines: 4- and 5-grain
-      shortcuts beat <code>GW20</code> by <strong>23&ndash;45&times;</strong> in Stage 2, and dumb 5-grain rings
-      outlived <code>GW20</code> by <strong>1.83&times;</strong> in <code>H2</code> (<code>3,876</code> vs.
-      <code>2,122</code> sweeps). Second, when we tried enclosing <code>GW20</code> inside a 522-grain welded mechanical
-      shell (<code>Gate 4B</code>), thermal wobble opened leaks in <strong>16 sweeps</strong> and erosion shattered the
-      cage to 28% fragments.
+      Two of our sharpest clockwork failures landed squarely on two pillars of evolutionary theory. First, every time
+      we made the physics friendlier, tiny featureless structures crushed complex machines: 4- and 5-grain shortcuts
+      beat our 20-grain arch by <strong>23 to 45 times</strong> on basic switching tasks, and under our rust-resistant
+      upgrade, <strong>dumb 5-grain rings outlived the 20-grain arch by 1.83&times;</strong>. Second, when we tried
+      enclosing the arch inside a <a href="../olive-ledger/gear-weather/#replay-4b">522-grain welded mechanical
+      shell</a>, thermal wobble opened leaks within 16 ticks and erosion shattered the cage into loose ribbons.
     </p>
     <div class="wall-pair">
       <div class="wall-col sim">
-        <div class="wall-col-lbl">What happened in NB-2</div>
-        Complex machines need 3-way junctions (braces, switches), which cost extra energy and lose load-bearing
-        stability—so stripped-down 2-connected loops always win in an open bath. Meanwhile, building a protective
-        compartment out of precision-welded struts creates 548 rusting joints that collapse immediately.
+        <div class="wall-col-lbl">What happened in our clockwork world</div>
+        Complex machines require three-way junctions (braces, hubs, switches), which cost extra energy and weaken
+        load-bearing symmetry—so stripped-down simple loops always win in an open bath. Meanwhile, building a protective
+        wall out of precision-welded girders creates hundreds of wearing joints that collapse immediately.
       </div>
       <div class="wall-col bio">
         <div class="wall-col-lbl">How real life solves it</div>
-        In Sol Spiegelman's classic 1967 test-tube experiments, short, dumb RNA parasites ("Spiegelman's Monster")
-        always wiped out functional viral genomes—until <strong>compartments</strong> kept the benefits of complex
-        machinery private to its own lineage. And real protocell membranes (fatty-acid vesicles) are never welded
-        cages: they <strong>self-assemble and self-heal passively for free</strong> through oily-vs-watery phase
-        separation, requiring zero blueprints and zero repair energy.
+        In Sol Spiegelman's classic 1967 test-tube experiments, stripped-down, fast-copying RNA parasites
+        ("Spiegelman's Monster") always wiped out functional viral genomes—until <strong>compartments</strong> kept the
+        payoff of complex machinery private to its own lineage. And real protocell membranes (fatty-acid vesicles) are
+        never welded cages: they <strong>self-assemble and self-heal passively for free</strong> through oily-vs-watery
+        phase separation, needing zero blueprints and zero repair energy.
       </div>
     </div>
   </section>
@@ -725,13 +726,13 @@
   <!-- DIAGRAM 2: ROUTING VS PREFERENTIAL RETURN -->
   <figure class="diagram">
     <div class="fig-kicker">Figure 2 · The Architectural Shift</div>
-    <div class="fig-title">Why we are leaving gears behind: from a switchboard (<code>NB-2</code>) to preferential return (<code>NB-3</code>)</div>
-    <svg viewBox="0 0 760 225" role="img" aria-label="Comparison diagram contrasting NB-2 switchboard routing where energy does one local weld and dissipates against NB-3 preferential return where the same physical pattern that unlocks trapped fuel directly constructs its own heritable copy">
+    <div class="fig-title">Why we are leaving gears behind: from a switchboard world to preferential return</div>
+    <svg viewBox="0 0 760 225" role="img" aria-label="Comparison diagram contrasting a floating-gear switchboard where energy does one local weld and dissipates against preferential return where the same physical pattern that unlocks trapped fuel directly constructs its own heritable copy">
       <rect x="4" y="4" width="752" height="217" rx="10" class="svg-bg" />
 
-      <!-- Left: NB-2 Switchboard -->
+      <!-- Left: Switchboard -->
       <rect x="18" y="20" width="346" height="185" rx="9" class="svg-soft-red" />
-      <text x="191" y="44" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">NB-2: The Switchboard Architecture</text>
+      <text x="191" y="44" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">The Switchboard World (Floating Gears)</text>
       <text x="191" y="61" text-anchor="middle" font-size="10.5" class="svg-mono-muted">Routing &ne; Rebuilding the Router</text>
       <rect x="38" y="78" width="92" height="36" rx="6" class="svg-card" />
       <text x="84" y="100" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-ink">Hot Weather</text>
@@ -745,9 +746,9 @@
       <text x="191" y="160" text-anchor="middle" font-size="11" class="svg-body">3D wiring cannot copy itself from loose parts;</text>
       <text x="191" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="var(--crimson)">dumb 5-grain loops always win.</text>
 
-      <!-- Right: NB-3 Preferential Return -->
+      <!-- Right: Preferential Return -->
       <rect x="396" y="20" width="346" height="185" rx="9" class="svg-soft-teal" />
-      <text x="569" y="44" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">NB-3: Preferential Return Principle</text>
+      <text x="569" y="44" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">Next Architecture: Preferential Return</text>
       <text x="569" y="61" text-anchor="middle" font-size="10.5" class="svg-mono-muted">Work Unlocks Directly Into Copy Construction</text>
       <rect x="414" y="78" width="96" height="36" rx="6" class="svg-card" />
       <text x="462" y="100" text-anchor="middle" font-size="10.5" font-weight="700" class="svg-ink">Trapped Fuel</text>
@@ -759,47 +760,46 @@
       <text x="569" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">passive self-healing boundaries localize payoff.</text>
     </svg>
     <div class="fig-caption">
-      Adding a fourth socket, stronger gears, or fancier vents stays trapped on the left. Moving to <code>NB-3</code>
-      means changing the physics so that the same physical degrees of freedom that unlock energy directly construct
-      the heritable organization that carries them.
+      Adding a fourth socket, stronger gears, or fancier vents stays trapped on the left. Moving forward means
+      changing the physics so that the same physical features that unlock energy directly construct the heritable
+      organization that carries them.
     </div>
   </figure>
 
-  <h2>The bridge to <code>NB-3</code></h2>
+  <h2>Where we go from here</h2>
 
   <p>
-    It is easy to treat a failed simulation as wasted compute. In reality, <code>NB-2</code> earned every hour of GPU
-    time it spent. Before Gear Weather, we only <em>theorized</em> that mobility, turnover, and mechanical
-    interpretation might be enough to spark self-maintaining life if we just scaled up the box and waited long enough.
-    Now we know—across <strong>1.26 trillion site-sweeps</strong>, six reactor regimes, and two physics redesigns—that
-    they are not.
+    It is easy to treat a failed simulation as wasted compute. In reality, our clockwork world earned every hour of
+    GPU time it spent. Before building it, we could only guess whether fluid mobility, non-crystalline turnover, and
+    mechanical signal routing might be enough to spark self-maintaining life if we just scaled up the box and waited
+    long enough. Now we know—across <strong>1.26 trillion steps</strong>, six reactor regimes, and two physics
+    redesigns—that they are not.
   </p>
 
   <p>
-    Even better, we now know <em>why</em> they are not—not as a vague philosophical slogan, but as five crisp,
+    Even better, we now know <em>why</em> they are not—not as a vague philosophical slogan, but as three crisp,
     experimentally measured design laws shared by both artificial worlds and early Earth:
   </p>
 
   <div class="callout">
-    <div class="callout-title">Three Non-Negotiable Requirements for <code>NB-3</code></div>
+    <div class="callout-title">Three Non-Negotiable Requirements for Our Next Artificial World</div>
     <ol>
       <li><strong>Kinetically trapped fuel:</strong> Energy must arrive in a metastable form that does not spontaneously dump destructive heat everywhere—releasing work selectively at structured active interfaces.</li>
-      <li><strong>Modular copying &amp; preferential return:</strong> Beat erosion by reproduction (<code>&tau;<sub>copy</sub> &lt; &tau;<sub>decay</sub></code>), not immortal self-repair, using physical degrees of freedom that directly template their own heritable organization rather than merely routing signals to unrelated joints.</li>
-      <li><strong>Passive spatial localization (anti-Spiegelman defense):</strong> Complex machinery must be protected from short, dumb loops by boundaries or niches that form and heal passively through bulk physics—never 500-part welded cages.</li>
+      <li><strong>Modular copying &amp; preferential return:</strong> Beat erosion by reproduction rather than immortal self-repair, using physical degrees of freedom that directly template their own heritable organization instead of merely routing signals to unrelated joints.</li>
+      <li><strong>Passive spatial localization:</strong> Complex machinery must be sheltered from stripped-down parasitic loops by boundaries or niches that form and heal passively through bulk physics—never 500-part welded cages.</li>
     </ol>
   </div>
 
   <p>
-    The goal of <code>NB-3</code> is not to retreat into the jammed, brittle fake-biochemistry we left behind in
-    Rounds 1&ndash;10. It is to find a genuinely clean, fast, non-biomimetic physics that satisfies these three
-    origin-of-life principles from day one. The gear chapter is closed; the next ideation workshop is already
-    underway.
+    The goal ahead is not to retreat into the jammed, brittle fake-biochemistry we left behind after ten rounds. It is
+    to discover a clean, fast, genuinely non-biomimetic physics that obeys these three origin-of-life principles from
+    day one. The gear chapter is closed; the search for its successor is already underway.
   </p>
 
   <footer>
     <span>Project Olive · Pamphlet No. 02 · CraftLinks / Artificial Life Lab</span>
     <span>
-      <a href="../olive-ledger/gear-weather/">&larr; Full NB-2 Gear Weather Report</a> &middot;
+      <a href="../olive-ledger/gear-weather/">&larr; Full Gear Weather Experiment Report</a> &middot;
       <a href="../open-ended-evolution/">Pamphlet No. 01</a> &middot;
       <a href="../olive-ledger/">Olive Ledger</a>
     </span>
