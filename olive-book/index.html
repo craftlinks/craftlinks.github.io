@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>The Olive Student Guide — Provisional Table of Contents (Book PoC)</title>
+<style>
+:root {
+  --bg: #fcfbf8;
+  --nav-bg: #f3efe6;
+  --surface: #ffffff;
+  --surface-alt: #f5f2eb;
+  --ink: #1d2228;
+  --ink-strong: #14181d;
+  --ink-muted: #525b66;
+  --border: #e3ded3;
+  --border-strong: #cfc8b8;
+  --accent: #1d5b8c;
+  --accent-fg: #ffffff;
+  --accent-soft: #f0f6fb;
+  --accent-underline: #b8d0e4;
+  --accent-hover: #b83227;
+  --emerald: #1f7a4c;
+  --emerald-soft: #eef8f2;
+  --amber: #9e5d00;
+  --amber-soft: #fef8eb;
+  --violet: #5e3b9c;
+  --violet-soft: #f4effc;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a;
+    --nav-bg: #1a1d21;
+    --surface: #1d2025;
+    --surface-alt: #24282f;
+    --ink: #e6e2d8;
+    --ink-strong: #f3efe6;
+    --ink-muted: #9aa2ad;
+    --border: #2c313a;
+    --border-strong: #3d4450;
+    --accent: #6db3e8;
+    --accent-fg: #0d1620;
+    --accent-soft: #1b2836;
+    --accent-underline: #355876;
+    --accent-hover: #e2786f;
+    --emerald: #52c184;
+    --emerald-soft: #182b22;
+    --amber: #e2a447;
+    --amber-soft: #2d2416;
+    --violet: #bca0f0;
+    --violet-soft: #241d33;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #15171a;
+  --nav-bg: #1a1d21;
+  --surface: #1d2025;
+  --surface-alt: #24282f;
+  --ink: #e6e2d8;
+  --ink-strong: #f3efe6;
+  --ink-muted: #9aa2ad;
+  --border: #2c313a;
+  --border-strong: #3d4450;
+  --accent: #6db3e8;
+  --accent-fg: #0d1620;
+  --accent-soft: #1b2836;
+  --accent-underline: #355876;
+  --accent-hover: #e2786f;
+  --emerald: #52c184;
+  --emerald-soft: #182b22;
+  --amber: #e2a447;
+  --amber-soft: #2d2416;
+  --violet: #bca0f0;
+  --violet-soft: #241d33;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16.5px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 1.5rem;
+}
+
+.site-nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-muted);
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--emerald);
+  display: inline-block;
+  box-shadow: 0 0 0 3px var(--emerald-soft);
+}
+
+.sep { color: var(--border-strong); }
+
+.nav-link {
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.nav-link:hover { color: var(--accent); border-bottom-color: var(--accent-underline); }
+
+.nav-btn {
+  appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.nav-btn:hover { color: var(--ink-strong); border-color: var(--border-strong); }
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.6rem 1.5rem 5rem;
+}
+
+.hero {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.2rem;
+}
+
+.kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.14rem 0.54rem;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-underline);
+}
+
+.pill.green { background: var(--emerald-soft); color: var(--emerald); border-color: transparent; }
+.pill.amber { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+.pill.violet { background: var(--violet-soft); color: var(--violet); border-color: transparent; }
+.pill.muted { background: var(--surface-alt); color: var(--ink-muted); border-color: var(--border); }
+
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  line-height: 1.15;
+  color: var(--ink-strong);
+  margin: 0 0 0.85rem;
+  letter-spacing: -0.015em;
+}
+
+.lead {
+  font-size: 1.07rem;
+  color: var(--ink-muted);
+  margin: 0 0 1.4rem;
+  max-width: 72ch;
+}
+
+.notice {
+  background: var(--amber-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--amber);
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.notice strong { color: var(--amber); }
+
+.cta-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--accent-underline);
+  border-left: 4px solid var(--emerald);
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.cta-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.cta-meta { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--emerald); margin-bottom: 0.25rem; }
+.cta-title { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: var(--ink-strong); margin: 0 0 0.25rem; }
+.cta-desc { font-size: 0.88rem; color: var(--ink-muted); margin: 0; max-width: 56ch; }
+.cta-btn {
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 0.5rem 1rem;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+.map-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin: 1.8rem 0 2.4rem;
+}
+.map-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  margin: 0 0 0.65rem;
+}
+.map-pre {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+/* Parts & Chapters */
+.part {
+  margin: 2.6rem 0;
+}
+
+.part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.part-title {
+  font-family: var(--serif);
+  font-size: 1.38rem;
+  color: var(--ink-strong);
+  margin: 0;
+}
+
+.part-num {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--accent);
+  margin-right: 0.45rem;
+}
+
+.ch-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.ch-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1.05rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.9rem;
+  align-items: start;
+}
+
+.ch-item.live {
+  border-color: var(--accent-underline);
+  border-left: 4px solid var(--emerald);
+  background: var(--emerald-soft);
+}
+
+.ch-num {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: 0.15rem;
+  min-width: 2.3rem;
+}
+
+.ch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.ch-title {
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  margin: 0;
+}
+
+.ch-title a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-underline);
+}
+.ch-title a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+
+.ch-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.ch-anchors {
+  margin-top: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--surface-alt);
+  padding: 0.08em 0.32em;
+  border-radius: 4px;
+}
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+footer a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-underline); }
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Book Navigation">
+  <div class="site-nav-inner">
+    <div class="breadcrumbs">
+      <a class="nav-link" href="https://www.craftlinks.art/">CraftLinks</a>
+      <span class="sep">/</span>
+      <a class="brand" href="index.html"><span class="brand-dot"></span>The Olive Student Guide</a>
+    </div>
+    <button class="nav-btn" id="themeToggle" type="button" title="Toggle light/dark theme">Theme: Auto</button>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="kicker">
+      <span>Project Olive · Companion Textbook</span>
+      <span class="pill amber">Proof of Concept</span>
+      <span class="pill">Provisional Table of Contents</span>
+    </div>
+    <h1>Computational &amp; Simulation Foundations from Project Olive</h1>
+    <p class="lead">
+      A programmer-friendly student guide to the computation, simulation, physics, and statistical measurement techniques used across past and future experiments in the Olive Artificial Life project—written code-first, with interactive labs and plain-English math translations.
+    </p>
+
+    <div class="notice">
+      <strong>Provisional PoC Notice:</strong> This Table of Contents and Chapter 1 are an initial proof-of-concept draft. Structure, pacing, and chapter boundaries are actively evolving as we test what works best for programmers getting up to speed on theoretical and computational biology.
+    </div>
+
+    <a class="cta-card" href="ch01-deterministic-randomness.html">
+      <div>
+        <div class="cta-meta">Live Draft · Part I, Chapter 1 · 6 Interactive Labs · Astra-Audited</div>
+        <h2 class="cta-title">Deterministic Randomness: State-Based &amp; Counter-Based PRNGs</h2>
+        <p class="cta-desc">
+          From a 4-line toy loop up to SplitMix64, Xoshiro256++, Lemire’s unbiased sampling, Box–Muller bell curves, Fisher–Yates shuffling, Philox4x32-10 space-time addressing, and pure 32-bit GPU <code>mulWide</code>.
+        </p>
+      </div>
+      <span class="cta-btn">Read Chapter 1 &rarr;</span>
+    </a>
+  </header>
+
+  <div class="map-box">
+    <p class="map-title">Provisional Dependency &amp; Reading Map</p>
+<pre class="map-pre">Part I: Computational Foundations (Ch 1–3)              [Foundational Spine]
+   ├──► Part II:  Continuous MD &amp; Soft Matter (Ch 4 → 5 → 6)        [Sequential Group]
+   ├──► Part III: Lattice Models &amp; Automata (Ch 7 → {8, 9} | 10)    [Hub + Branches]
+   ├──► Part IV:  Fields, Fluids &amp; Hybrids (Ch 11 | 12)             [Independent · Future/Brief]
+   ├──► Part V:   Spatial Indexing, Geometry &amp; GPU (Ch 13 | 14 | 15)[Independent Reference]
+   ├──► Part VI:  Topology, Mobility &amp; Kinetics (Ch 16 | 17 | 18)   [Independent Modules]
+   └──► Part VII: Statistics, Info &amp; Falsification (Ch 19 → 20 → 21)[Sequential Group]
+                                │
+                                ▼
+        Part VIII: Synthesis &amp; Physical No-Go Theorems (Ch 22)      [Capstone]</pre>
+  </div>
+
+  <!-- PART I -->
+  <section class="part">
+    <div class="part-head">
+      <h2 class="part-title"><span class="part-num">Part I</span>Computational Foundations for Reproducible Science</h2>
+      <span class="pill green">Foundational Spine</span>
+    </div>
+    <ol class="ch-list">
+      <li class="ch-item live">
+        <span class="ch-num">Ch 01</span>
+        <div>
+          <div class="ch-head">
+            <h3 class="ch-title"><a href="ch01-deterministic-randomness.html">Deterministic Randomness: State-Based &amp; Counter-Based PRNGs</a></h3>
+            <span class="pill green">Draft Live</span>
+            <span class="pill muted">Independent</span>
+          </div>
+          <p class="ch-desc">4-bit toy cycles, SplitMix64 seed blending, Xoshiro256++, modulo bias, Lemire’s method, exact coin flips &amp; Boltzmann bits, Box–Muller thermal kicks, Fisher–Yates, stream isolation, Philox4x32-10 space-time addressing, and 32-bit GPU <code>mulWide</code>.</p>
+          <div class="ch-anchors">Olive anchors: src/core/prng.zig · d_tensegrity_25d · f_phonon_matter · n_coop_reader · nb1 · nb2</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 02</span>
+        <div>
+          <div class="ch-head">
+            <h3 class="ch-title">Exact Arithmetic, State Hashing &amp; Zero-Interference Observers</h3>
+            <span class="pill muted">Planned · Independent</span>
+          </div>
+          <p class="ch-desc">Controlling floating-point rounding &amp; summation order, integer &amp; fixed-point tables, FNV-1a / Wyhash state fingerprints, restartable checkpoints, and keeping measurement observers 100% decoupled from physics.</p>
+          <div class="ch-anchors">Olive anchors: src/core/hash.zig · f_phonon_matter/lab3 · nb2_gear_weather/observer.zig</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 03</span>
+        <div>
+          <div class="ch-head">
+            <h3 class="ch-title">Conservation Ledgers, Detailed Balance &amp; Gate-0 Verification</h3>
+            <span class="pill muted">Planned · Builds on Ch 1–2</span>
+          </div>
+          <p class="ch-desc">Closed-loop energy &amp; matter ledgers (E + Q = E₀ + I), unpowered decay audits, microscopic reversibility, numerical force-gradient tests, timestep halving, and exhaustive brute-force oracle checks.</p>
+          <div class="ch-anchors">Olive anchors: src/core/ledger.zig · g3_allosteric_lattice · nb1 · nb2/verification.zig</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- PART II -->
+  <section class="part">
+    <div class="part-head">
+      <h2 class="part-title"><span class="part-num">Part II</span>Continuous-Space Molecular Dynamics &amp; Soft Matter</h2>
+      <span class="pill">Sequential Group: Ch 4 &rarr; 5 &rarr; 6</span>
+    </div>
+    <ol class="ch-list">
+      <li class="ch-item">
+        <span class="ch-num">Ch 04</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Interatomic Potentials: Pairwise Wells to Many-Body Valence Saturation</h3><span class="pill muted">Planned · Starts sequence</span></div>
+          <p class="ch-desc">Hard cores (WCA), smooth cutoffs, Morse potentials, springs &amp; bending angles, why pairwise attractions collapse into crystals, and two-pass O(N) embedded-atom (EAM) / valence-2 saturation.</p>
+          <div class="ch-anchors">Olive anchors: d_tensegrity_25d · f_phonon_matter/lab2.zig</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 05</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Symplectic Integration, Thermostats &amp; Local Dissipation</h3><span class="pill muted">Planned · After Ch 4</span></div>
+          <p class="ch-desc">Why Euler explodes, Velocity Verlet &amp; BAOAB Langevin splitting, exact Ornstein–Uhlenbeck steps, momentum-conserving DPD damping, frequency-selective local viscoelastic memory drag, and stiff timescales.</p>
+          <div class="ch-anchors">Olive anchors: d_tensegrity_25d · f_phonon_matter (labs 1–5) · l_dry_cleft_3d</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 06</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Hybrid Mechanochemistry, Vibrational Modes &amp; Phonon Transport</h3><span class="pill muted">Planned · After Ch 4–5</span></div>
+          <p class="ch-desc">Stochastic bond-making/breaking coupled to continuous MD, Bell–Evans force-tilted barriers, exact external-clamp force subtraction, anharmonic softening, normal modes, IVR, and velocity time-reversal controls.</p>
+          <div class="ch-anchors">Olive anchors: d_tensegrity_25d · f_phonon_matter (labs 1–5)</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- PART III -->
+  <section class="part">
+    <div class="part-head">
+      <h2 class="part-title"><span class="part-num">Part III</span>Lattice Models, Monte Carlo &amp; Microcanonical Automata</h2>
+      <span class="pill">Hub (Ch 7) + Branches</span>
+    </div>
+    <ol class="ch-list">
+      <li class="ch-item">
+        <span class="ch-num">Ch 07</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Canonical Lattice Monte Carlo &amp; Exact Boltzmann Sampling</h3><span class="pill muted">Planned · Part III Hub</span></div>
+          <p class="ch-desc">Metropolis–Hastings &amp; Glauber updates, exact bitwise β = ln 2 sampling, Ising &amp; symplectic conformational spin chains, exact 2ᴺ partition checks, and glassy freezing traps.</p>
+          <div class="ch-anchors">Olive anchors: g3_allosteric_lattice · h_voxel_fold · n_coop_reader · r7–r10</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 08</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">The 3D Bond-Fluctuation Model (BFM) &amp; Lattice Polymer Chemistry</h3><span class="pill muted">Planned · After Ch 7</span></div>
+          <p class="ch-desc">Carmesin–Kremer 2×2×2 beads and B₁₀₈ bond vectors, valency-1 recognition, inline Sₙ2 exchange, polar directors for membranes, 3D transition-state tensors, and Juritz–Ouldridge activation-discount release.</p>
+          <div class="ch-anchors">Olive anchors: h_voxel_fold · m_steric_clamp · n_coop_reader · r7–r10</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 09</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Microcanonical Creutz-Demon Lattice Gases &amp; Non-Biomimetic Matter</h3><span class="pill muted">Planned · After Ch 7</span></div>
+          <p class="ch-desc">Conserved local integer heat pockets, Creutz temperature &amp; multi-mode partitioning, pairwise heat mixing, FCC ice-rule frustrated networks (NB-1), and 3D sliding-mesh mechanical gear lattices (NB-2 / GW-2.0).</p>
+          <div class="ch-anchors">Olive anchors: g_ext_chiral_rings · nb1_stress_ice · nb2_gear_weather · nb2_gw2</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 10</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Ballistic, Wave &amp; Event-Driven Automata (Past &amp; Future Tracks)</h3><span class="pill violet">Independent · Incl. Future</span></div>
+          <p class="ch-desc">Bijective Reflect∘Stream photon lattice gases, Liouville’s étendue limit, Stokes fluorescence, Gillespie KMC / τ-leaping, and discrete wave-interference scattering automata (NB-3).</p>
+          <div class="ch-anchors">Olive anchors: j_photon_loom · g_coacervate_loom · workshop/ASTRA_PHASE3_DESIGNS.md</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- PART IV -->
+  <section class="part">
+    <div class="part-head">
+      <h2 class="part-title"><span class="part-num">Part IV</span>Fields, Fluids &amp; Hybrid Continuum–Discrete Solvers</h2>
+      <span class="pill violet">Independent · Brief &amp; Future Tracks</span>
+    </div>
+    <ol class="ch-list">
+      <li class="ch-item">
+        <span class="ch-num">Ch 11</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Particle-Mesh Fields, Screened Electrostatics &amp; Continuum Pitfalls</h3><span class="pill muted">Planned · Independent</span></div>
+          <p class="ch-desc">Cloud-in-Cell scatter/gather, screened Poisson vs. FFT elliptic solves, retarded-wake self-acceleration, the Elliptic Maximum Principle, Debye screening, and Bjerrum dimer condensation.</p>
+          <div class="ch-anchors">Olive anchors: e_electro_loom · CONSTRAINTS.md (C03, C05, C06)</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 12</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Phase Separation, Active Droplets &amp; Lattice Boltzmann Hydrodynamics</h3><span class="pill muted">Planned · Independent</span></div>
+          <p class="ch-desc">Cahn–Hilliard ∇⁴ stiffness, Lattice Boltzmann (D2Q9/D3Q19) fluids, interface-width scale separation, Ostwald ripening, Zwicker active-droplet division, and the suicide-dissolution cliff.</p>
+          <div class="ch-anchors">Olive anchors: k_emulsion_fold · g_coacervate_loom · l_dry_cleft_3d</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- PART V -->
+  <section class="part">
+    <div class="part-head">
+      <h2 class="part-title"><span class="part-num">Part V</span>Spatial Data Structures, Exact Geometry &amp; Parallel Compute</h2>
+      <span class="pill green">Independent Reference Modules</span>
+    </div>
+    <ol class="ch-list">
+      <li class="ch-item">
+        <span class="ch-num">Ch 13</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Spatial Indexing, Bitpacking &amp; Cache-Oriented Layouts</h3><span class="pill muted">Planned · Independent</span></div>
+          <p class="ch-desc">Linked cell lists &amp; half-shell stencils, coarse single-occupancy exclusion grids, query-stamp spatial hashing, 4-byte/8-byte cache-packed structs, and deterministic pair caching.</p>
+          <div class="ch-anchors">Olive anchors: d · f · g_ext · h · j · nb1 · nb2</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 14</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Exact Computational Geometry, Symmetry Groups &amp; Non-Crossing Topology</h3><span class="pill muted">Planned · Independent</span></div>
+          <p class="ch-desc">Exact 64/128-bit integer 3D segment, box &amp; SAT triangle predicates, compile-time CROSSING_TABLE[108], doubled-midpoint exclusion, swept-segment certification, and SO(3, Z) rotation tables.</p>
+          <div class="ch-anchors">Olive anchors: d/release.zig · g_ext/geom.zig · r7–r10/bfm.zig · nb1/fcc.zig · nb2/geometry.zig</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 15</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Conflict-Free Parallel Scheduling, Domain Decomposition &amp; GPU Compute</h3><span class="pill muted">Planned · Uses Ch 1–2</span></div>
+          <p class="ch-desc">Multi-color sublattice schedules, request–listen random matching, bounded-halo domain decomposition, two-pass Vulkan SPIR-V integer pipelines with CAS patching, and Clang-NVPTX CUDA kernels.</p>
+          <div class="ch-anchors">Olive anchors: j_photon_loom · nb1 · nb2/gpu/ · f_phonon_matter/pulses.cu</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- PART VI -->
+  <section class="part">
+    <div class="part-head">
+      <h2 class="part-title"><span class="part-num">Part VI</span>Graph Topology, Physical Observables &amp; Dynamical Measurements</h2>
+      <span class="pill green">Independent Modules</span>
+    </div>
+    <ol class="ch-list">
+      <li class="ch-item">
+        <span class="ch-num">Ch 16</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Graph &amp; Topological Analysis of Emergent Matter</h3><span class="pill muted">Planned · Independent</span></div>
+          <p class="ch-desc">Connected components, canonical path extraction, iterative Tarjan bridges &amp; 2-edge-connected cores (β₁), 3D morphological closing &amp; flood-fill cavities, and full-sphere / graph-word periodicity detectors.</p>
+          <div class="ch-anchors">Olive anchors: h_voxel_fold · r9_membrane_transport · nb2 (E1, E2, E7)</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 17</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Diffusion, Polymer Relaxation &amp; Anti-Glass Diagnostics</h3><span class="pill muted">Planned · Independent</span></div>
+          <p class="ch-desc">Unwrapped center-of-mass trajectories, censored intact-only MSD, AIC comparison of Rouse scaling vs. exponential freezing, radius of gyration, autocorrelations, and neighbor-replacement metrics.</p>
+          <div class="ch-anchors">Olive anchors: h_voxel_fold · r10_oriented_pore · nb1 · nb2/gate2.zig</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 18</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Kinetics, Turnover, Survival &amp; Multi-Cycle Release Assays</h3><span class="pill muted">Planned · Independent</span></div>
+          <p class="ch-desc">Unique-edge turnover vs. recrossing flicker, strict free-feed release scoring, Restricted Mean Survival Time (RMST), maintenance-vs-erosion ratios, and 3-tier GPU telemetry with pre-nucleation replay.</p>
+          <div class="ch-anchors">Olive anchors: src/core/ledger.zig · d · f (labs 3–5) · j/harvest.zig · nb2 · tools/live_monitor.py</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- PART VII -->
+  <section class="part">
+    <div class="part-head">
+      <h2 class="part-title"><span class="part-num">Part VII</span>Statistical Inference, Information Theory &amp; Falsification</h2>
+      <span class="pill">Sequential Group: Ch 19 &rarr; 20 &rarr; 21</span>
+    </div>
+    <ol class="ch-list">
+      <li class="ch-item">
+        <span class="ch-num">Ch 19</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Exact &amp; Nonparametric Statistical Inference for Simulations</h3><span class="pill muted">Planned · Starts sequence</span></div>
+          <p class="ch-desc">Independent experimental units (no pseudoreplication), Clopper–Pearson &amp; Wilson bounds, zero-event bounds, Bonferroni FWER, Hoeffding &amp; discordant-pair bounds, zero-safe linearized ratio tests, and block bootstrap.</p>
+          <div class="ch-anchors">Olive anchors: nb2/ASTRA_NB2_STAGE2_SPEC.md §11 · gate3.zig · f/lab5.py · g3</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 20</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Information Theory, Heredity &amp; Evolutionary Population Dynamics</h3><span class="pill violet">Planned · Past &amp; Future</span></div>
+          <p class="ch-desc">Entropy, supply-conditioned mutual information with permutation bias correction, tri-matrix causal ancestry, mutational landscapes, Pólya urns, Perron–Frobenius branching eigenvalues, and Route A vs. Route B leverage.</p>
+          <div class="ch-anchors">Olive anchors: workshop/PHASE2_THEORY_BRIEF.md · j/ancestry.zig · nb2 §16 &amp; §21</div>
+        </div>
+      </li>
+      <li class="ch-item">
+        <span class="ch-num">Ch 21</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Adversarial Controls, Matched-Block Parity &amp; Falsification Engineering</h3><span class="pill muted">Planned · After Ch 3, 19</span></div>
+          <p class="ch-desc">Exact energy+matter equalization, cubic symmetry randomization, arrival-mask intersection, zero-input silent controls, the Equal-Material Adversary Zoo, 2×2 causal matrices, and preregistered stop gates.</p>
+          <div class="ch-anchors">Olive anchors: CONSTRAINTS.md §V · f/lab · g_ext/r24 · nb1 (K00–K11) · nb2/gate3</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- PART VIII -->
+  <section class="part">
+    <div class="part-head">
+      <h2 class="part-title"><span class="part-num">Part VIII</span>Synthesis — Design by Elimination</h2>
+      <span class="pill amber">Capstone Field Guide</span>
+    </div>
+    <ol class="ch-list">
+      <li class="ch-item">
+        <span class="ch-num">Ch 22</span>
+        <div>
+          <div class="ch-head"><h3 class="ch-title">Physical No-Go Theorems &amp; Recurring Traps in Artificial Life</h3><span class="pill muted">Planned · Synthesizes Parts II–VII</span></div>
+          <p class="ch-desc">An atlas of the hard physical barriers uncovered across Olive—the Biomimetic Single-CPU Trilemma, Active-Site Packing vs. Product Inhibition, Liouville’s Étendue Wall, the One-Half Maintenance Ceiling, and the Preferential-Return Barrier.</p>
+          <div class="ch-anchors">Olive anchors: CONSTRAINTS.md · workshop/ASTRA_WORKSHOP_R1 &amp; R2 · nb2_gw2_h2</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>The Olive Student Guide · Provisional Book PoC (Dec 2026)</span>
+    <span><a href="ch01-deterministic-randomness.html">Start Chapter 1 &rarr;</a> · <a href="https://www.craftlinks.art/olive-ledger/">Olive Ledger</a></span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const modes = ['auto', 'light', 'dark'];
+  function getS(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+  function setS(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+  let idx = modes.indexOf(getS('olive-book-theme') || 'auto');
+  if (idx < 0) idx = 0;
+  function apply() {
+    const m = modes[idx];
+    if (m === 'auto') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', m);
+    btn.textContent = 'Theme: ' + m[0].toUpperCase() + m.slice(1);
+    setS('olive-book-theme', m);
+  }
+  btn.addEventListener('click', () => { idx = (idx + 1) % modes.length; apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>

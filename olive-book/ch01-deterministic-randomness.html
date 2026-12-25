@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1 · Deterministic Randomness — The Olive Student Guide</title>
+<style>
+:root {
+  --bg: #fcfbf8;
+  --nav-bg: #f3efe6;
+  --surface: #ffffff;
+  --surface-alt: #f5f2eb;
+  --code-bg: #f7f4ec;
+  --ink: #1d2228;
+  --ink-strong: #14181d;
+  --ink-muted: #525b66;
+  --border: #e3ded3;
+  --border-strong: #cfc8b8;
+  --accent: #1d5b8c;
+  --accent-fg: #ffffff;
+  --accent-soft: #f0f6fb;
+  --accent-underline: #b8d0e4;
+  --accent-hover: #b83227;
+  --crimson: #b83227;
+  --crimson-soft: #fdf2f1;
+  --emerald: #1f7a4c;
+  --emerald-soft: #eef8f2;
+  --amber: #9e5d00;
+  --amber-soft: #fef8eb;
+  --violet: #5e3b9c;
+  --violet-soft: #f4effc;
+  --tok-kw: #8b2f5f;
+  --tok-ty: #1d5b8c;
+  --tok-fn: #1f6440;
+  --tok-num: #a65200;
+  --tok-cm: #69737d;
+  --tok-str: #9e3d1a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a;
+    --nav-bg: #1a1d21;
+    --surface: #1d2025;
+    --surface-alt: #24282f;
+    --code-bg: #181b20;
+    --ink: #e6e2d8;
+    --ink-strong: #f3efe6;
+    --ink-muted: #9aa2ad;
+    --border: #2c313a;
+    --border-strong: #3d4450;
+    --accent: #6db3e8;
+    --accent-fg: #0d1620;
+    --accent-soft: #1b2836;
+    --accent-underline: #355876;
+    --accent-hover: #e2786f;
+    --crimson: #e8837a;
+    --crimson-soft: #2e1d1d;
+    --emerald: #52c184;
+    --emerald-soft: #182b22;
+    --amber: #e2a447;
+    --amber-soft: #2d2416;
+    --violet: #bca0f0;
+    --violet-soft: #241d33;
+    --tok-kw: #e082b4;
+    --tok-ty: #6db3e8;
+    --tok-fn: #66c992;
+    --tok-num: #e8aa54;
+    --tok-cm: #8b95a1;
+    --tok-str: #e39574;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #15171a;
+  --nav-bg: #1a1d21;
+  --surface: #1d2025;
+  --surface-alt: #24282f;
+  --code-bg: #181b20;
+  --ink: #e6e2d8;
+  --ink-strong: #f3efe6;
+  --ink-muted: #9aa2ad;
+  --border: #2c313a;
+  --border-strong: #3d4450;
+  --accent: #6db3e8;
+  --accent-fg: #0d1620;
+  --accent-soft: #1b2836;
+  --accent-underline: #355876;
+  --accent-hover: #e2786f;
+  --crimson: #e8837a;
+  --crimson-soft: #2e1d1d;
+  --emerald: #52c184;
+  --emerald-soft: #182b22;
+  --amber: #e2a447;
+  --amber-soft: #2d2416;
+  --violet: #bca0f0;
+  --violet-soft: #241d33;
+  --tok-kw: #e082b4;
+  --tok-ty: #6db3e8;
+  --tok-fn: #66c992;
+  --tok-num: #e8aa54;
+  --tok-cm: #8b95a1;
+  --tok-str: #e39574;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16.5px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.74;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Sticky Top Navigation */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 1.5rem;
+}
+
+.site-nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-muted);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  text-decoration: none;
+  border-bottom: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--emerald);
+  display: inline-block;
+  box-shadow: 0 0 0 3px var(--emerald-soft);
+}
+
+.sep { color: var(--border-strong); }
+
+.nav-btn {
+  appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-btn:hover { color: var(--ink-strong); border-color: var(--border-strong); }
+
+/* Main Article Layout */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+.chapter-header {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.2rem;
+}
+
+.chapter-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-underline);
+}
+
+.pill.green { background: var(--emerald-soft); color: var(--emerald); border-color: transparent; }
+.pill.amber { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.95rem, 4vw, 2.6rem);
+  line-height: 1.18;
+  color: var(--ink-strong);
+  margin: 0 0 0.85rem;
+  letter-spacing: -0.015em;
+}
+
+.chapter-lead {
+  font-size: 1.07rem;
+  color: var(--ink-muted);
+  margin: 0 0 1.35rem;
+  max-width: 72ch;
+}
+
+/* Inline Chapter TOC */
+.chapter-toc {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.05rem 1.3rem;
+}
+
+.chapter-toc-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  margin: 0 0 0.6rem;
+}
+
+.chapter-toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.25rem 1.5rem;
+  font-size: 0.88rem;
+}
+
+.chapter-toc a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.chapter-toc a:hover { color: var(--accent); border-bottom-color: var(--accent-underline); }
+
+/* Section Typography */
+section {
+  margin: 3.1rem 0;
+  scroll-margin-top: 4.5rem;
+}
+
+h2 {
+  font-family: var(--serif);
+  font-size: 1.58rem;
+  line-height: 1.26;
+  color: var(--ink-strong);
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sec-num {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin-right: 0.45rem;
+}
+
+h3 {
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  color: var(--ink-strong);
+  margin: 1.85rem 0 0.55rem;
+}
+
+p { margin: 0 0 1rem; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-underline);
+}
+
+a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--surface-alt);
+  padding: 0.1em 0.34em;
+  border-radius: 4px;
+  color: var(--ink-strong);
+}
+
+/* Inline Jargon Tag */
+.jargon {
+  font-weight: 600;
+  color: var(--violet);
+}
+
+/* Math Equations */
+.math-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.8rem 1.1rem;
+  margin: 1.1rem 0;
+  font-family: var(--serif);
+  font-size: 1.04rem;
+  overflow-x: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.math-eq { white-space: nowrap; }
+.math-tag { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-muted); flex-shrink: 0; }
+.math-inline { font-family: var(--serif); font-style: italic; }
+
+/* Code Blocks */
+.code-card {
+  margin: 1.2rem 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--code-bg);
+}
+
+.code-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.48rem 0.9rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.code-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.code-tag {
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 0.1rem 0.42rem;
+  border-radius: 4px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.code-tag.adapted { background: var(--amber-soft); color: var(--amber); }
+.code-tag.toy { background: var(--violet-soft); color: var(--violet); }
+
+.code-lang {
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.69rem;
+  letter-spacing: 0.05em;
+}
+
+.copy-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  border-radius: 5px;
+  padding: 0.16rem 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.copy-btn:hover { color: var(--ink-strong); border-color: var(--border-strong); }
+
+pre {
+  margin: 0;
+  padding: 0.95rem 1.05rem;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.81rem;
+  line-height: 1.56;
+  tab-size: 4;
+}
+
+pre code { background: none; padding: 0; font-size: inherit; color: var(--ink); }
+
+.kw { color: var(--tok-kw); font-weight: 600; }
+.ty { color: var(--tok-ty); }
+.fn { color: var(--tok-fn); }
+.num { color: var(--tok-num); }
+.cm { color: var(--tok-cm); font-style: italic; }
+.str { color: var(--tok-str); }
+
+/* Callouts */
+.callout {
+  margin: 1.3rem 0;
+  padding: 0.95rem 1.15rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  background: var(--surface);
+}
+
+.callout-title {
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.015em;
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.callout.olive { border-left-color: var(--emerald); background: var(--emerald-soft); }
+.callout.olive .callout-title { color: var(--emerald); }
+
+.callout.warn { border-left-color: var(--crimson); background: var(--crimson-soft); }
+.callout.warn .callout-title { color: var(--crimson); }
+
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.note .callout-title { color: var(--accent); }
+
+.callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.amber .callout-title { color: var(--amber); }
+
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+/* Optional Math Deep Dive Drawers (keeps main text jargon-light!) */
+details.deep-dive {
+  margin: 1.15rem 0 1.4rem;
+  background: var(--violet-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--violet);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+}
+
+details.deep-dive summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--violet);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+details.deep-dive summary::after {
+  content: "Open math deep dive";
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--violet);
+  flex-shrink: 0;
+}
+
+details.deep-dive[open] summary::after { content: "Hide deep dive"; }
+
+.deep-dive-body {
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.91rem;
+  color: var(--ink);
+}
+
+.deep-dive-body p:last-child { margin-bottom: 0; }
+
+/* Interactive Lab Containers */
+.lab {
+  margin: 1.55rem 0 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.035);
+}
+
+.lab-header {
+  padding: 0.75rem 1.15rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.lab-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.03rem;
+  color: var(--ink-strong);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lab-badge {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.14rem 0.48rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.lab-body { padding: 1.1rem 1.15rem 1.2rem; }
+
+.lab-prompt {
+  font-size: 0.84rem;
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: 0.48rem 0.78rem;
+  border-radius: 0 6px 6px 0;
+  margin: 0 0 0.9rem;
+}
+
+.lab-error {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--crimson);
+  background: var(--crimson-soft);
+  border: 1px solid var(--crimson);
+  border-radius: 6px;
+  padding: 0.42rem 0.7rem;
+  margin-bottom: 0.75rem;
+  display: none;
+}
+
+.lab-error.show { display: block; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-bottom: 0.95rem;
+  font-size: 0.84rem;
+}
+
+.ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-muted);
+}
+
+.ctrl label { font-weight: 600; color: var(--ink); font-size: 0.79rem; }
+
+input[type="number"], input[type="text"], select {
+  background: var(--bg);
+  color: var(--ink-strong);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 0.26rem 0.48rem;
+  font-family: var(--mono);
+  font-size: 0.79rem;
+}
+
+input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--ink-strong);
+  border-radius: 6px;
+  padding: 0.34rem 0.72rem;
+  font-family: var(--sans);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.primary:hover { filter: brightness(1.07); color: var(--accent-fg); }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* Bit Grids */
+.bit-compare { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+.bit-lane {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.6rem 0.75rem;
+}
+.bit-lane-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  margin-bottom: 0.4rem;
+  color: var(--ink-muted);
+}
+.bit-row { display: grid; grid-template-columns: repeat(64, 1fr); gap: 1.5px; margin: 2px 0; }
+.bit-cell { height: 11px; border-radius: 1.5px; background: var(--border); }
+.bit-cell.one { background: var(--accent); }
+.bit-cell.diff { outline: 1px solid var(--crimson); background: var(--crimson); }
+.bit-cell.diff.zero { background: var(--crimson-soft); outline: 1px solid var(--crimson); }
+
+.stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--surface-alt);
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.77rem;
+  margin-top: 0.75rem;
+}
+.stat-item strong { color: var(--ink-strong); }
+
+/* Responsive 2-column grid */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1rem;
+}
+
+.canvas-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.65rem;
+}
+
+.canvas-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+canvas { display: block; width: 100%; height: auto; border-radius: 4px; }
+
+.map-strip { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.55rem; }
+
+.map-chip {
+  appearance: none;
+  background: var(--surface);
+  color: var(--ink-strong);
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  padding: 0.16rem 0.34rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  min-width: 2.35rem;
+  text-align: center;
+}
+
+.map-chip:hover, .map-chip:focus-visible {
+  border-color: var(--ink-strong);
+  outline: 2px solid var(--accent-underline);
+}
+.map-chip.selected { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
+.map-chip.rej { background: var(--crimson-soft); color: var(--crimson); text-decoration: line-through; border-color: transparent; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 1.15rem 0; font-size: 0.85rem; }
+th, td { text-align: left; padding: 0.5rem 0.68rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  background: var(--surface-alt);
+  font-weight: 700;
+}
+td.mono, th.mono { font-family: var(--mono); font-size: 0.77rem; }
+.table-scroll { overflow-x: auto; }
+
+.round-table-wrap {
+  max-height: 290px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  margin-top: 0.75rem;
+}
+.round-table-wrap table { margin: 0; font-size: 0.76rem; }
+.round-table-wrap th { position: sticky; top: 0; z-index: 2; }
+
+/* Exercises */
+details.exercise {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1.05rem;
+  margin: 0.9rem 0;
+}
+details.exercise summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink-strong);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+details.exercise summary::after {
+  content: "Show answer";
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+details.exercise[open] summary::after { content: "Hide answer"; }
+.exercise-body { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.92rem; }
+
+/* Pitfalls Grid */
+.pitfalls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+}
+.pitfall-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--crimson);
+  border-radius: 8px;
+  padding: 0.85rem 0.95rem;
+  font-size: 0.87rem;
+}
+.pitfall-card h4 { margin: 0 0 0.35rem; font-size: 0.91rem; color: var(--ink-strong); }
+.pitfall-card p { margin: 0; color: var(--ink-muted); line-height: 1.55; }
+
+.sr-summary { margin-top: 0.5rem; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-muted); }
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .bit-row { grid-template-columns: repeat(32, 1fr); }
+  main { padding: 1.6rem 1rem 4rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Chapter Navigation">
+  <div class="site-nav-inner">
+    <div class="breadcrumbs">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>The Olive Student Guide</a>
+      <span class="sep">/</span>
+      <span>Part I · Foundations</span>
+      <span class="sep">/</span>
+      <strong style="color:var(--ink-strong)">Chapter 1</strong>
+    </div>
+    <button class="nav-btn" id="themeToggle" type="button" title="Toggle light/dark theme">Theme: Auto</button>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="chapter-header">
+    <div class="chapter-kicker">
+      <span>Part I · Computational Foundations</span>
+      <span class="pill">Chapter 1</span>
+      <span class="pill green">Programmer-First Guide</span>
+      <span class="pill amber">6 Live Interactive Labs</span>
+    </div>
+    <h1>Deterministic Randomness: State-Based &amp; Counter-Based PRNGs</h1>
+    <p class="chapter-lead">
+      You know how to write loops, arrays, and structs—now you want to simulate molecules, cells, and ecosystems without tripping over mathematical jargon. This chapter builds the foundations of scientific randomness from scratch: starting from a 4-line toy generator, working up to the exact CPU and GPU engines inside Olive, and translating every formal math term along the way.
+    </p>
+
+    <div class="chapter-toc">
+      <p class="chapter-toc-title">Roadmap for This Chapter</p>
+      <ol>
+        <li><a href="#sec-1">How Can a Program Be Both Random and Repeatable?</a></li>
+        <li><a href="#sec-2">Real Sequential Generators: SplitMix64 &amp; Xoshiro256++</a></li>
+        <li><a href="#sec-3">Picking a Fair Random Index (0 to N−1)</a></li>
+        <li><a href="#sec-4">Coins, Uphill Moves &amp; Bell-Curve Noise</a></li>
+        <li><a href="#sec-5">Fair Shuffling &amp; Keeping Paired Experiments in Sync</a></li>
+        <li><a href="#sec-6">Stateless Random Access: Philox4x32-10</a></li>
+        <li><a href="#sec-7">Matching CPU &amp; GPU Bit-for-Bit (32-Bit <code>mulWide</code>)</a></li>
+        <li><a href="#sec-8">Cheat Sheet, Jargon Translator &amp; Exercises</a></li>
+      </ol>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 1.1 -->
+  <!-- ====================================================================== -->
+  <section id="sec-1">
+    <h2><span class="sec-num">1.1</span>How Can a Program Be Both Random and Repeatable?</h2>
+    <p>
+      Imagine you write a simulation of 10,000 bouncing molecules. On step <code>84,210</code>, something amazing happens: a ring spontaneously snaps shut and floats away. Excited, you add print statements and re-run the program to watch it happen in slow motion—and <em>nothing happens</em>. Because you used a clock-seeded <code>random()</code>, every run lives in a different parallel universe.
+    </p>
+    <p>
+      In scientific simulations—especially in Olive (<code>CONSTRAINTS.md</code>, <code>C01</code> &amp; <code>C11</code>)—we want the exact opposite:
+    </p>
+    <ul>
+      <li><strong>Looks random inside a run:</strong> Molecules jiggle without favoring left over right, and coin flips don’t repeat predictable patterns.</li>
+      <li><strong>Replays identically across runs:</strong> Give the simulation the same starting number (called a <strong>seed</strong>), and you can reload a checkpoint at step <code>83,968</code>, turn on heavy logging, and watch the exact same event unfold to the very last bit.</li>
+      <li><strong>Proves your measurements don’t cheat:</strong> Turning observers <code>ON</code> vs <code>OFF</code> must change the simulated world by <em>zero bits</em>.</li>
+    </ul>
+
+    <h3>Build a Tiny Generator in 4 Lines of Code</h3>
+    <p>
+      Computers don’t naturally roll dice—they only execute deterministic formulas. A <strong>Pseudorandom Number Generator (PRNG)</strong> is just a deterministic function that keeps an internal variable called its <strong>state</strong>, scrambles that state with arithmetic on every call, and hands you back the scrambled number:
+    </p>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-meta"><span class="code-tag toy">Toy Example</span> A complete 4-bit PRNG (only 16 possible states: 0..15)</span>
+        <div><span class="code-lang">Pseudocode</span> <button class="copy-btn" data-copy>Copy</button></div>
+      </div>
+<pre><code><span class="kw">var</span> state = seed % <span class="num">16</span>;          <span class="cm">// Start from any seed 0..15</span>
+
+<span class="kw">fn</span> <span class="fn">next</span>() {
+    state = (a * state + c) % <span class="num">16</span>;  <span class="cm">// Scramble state using multiplier a and addend c</span>
+    <span class="kw">return</span> state;
+}</code></pre>
+    </div>
+
+    <p>
+      That tiny snippet already demonstrates the three core concepts of every PRNG in history:
+    </p>
+    <ol>
+      <li><strong>State:</strong> The memory the generator carries from one call to the next (here, just 4 bits—one number from <code>0</code> to <code>15</code>).</li>
+      <li><strong>Seed:</strong> The starting value you plug into <code>state</code> at the beginning. Same seed → same sequence forever.</li>
+      <li><strong>Period:</strong> Because there are only finitely many states (here, 16), the sequence <em>must</em> eventually land on a state it already visited and loop forever. The length of that loop is its <strong>period</strong>.</li>
+    </ol>
+
+    <!-- INTERACTIVE LAB 0 -->
+    <div class="lab" id="lab-toy">
+      <div class="lab-header">
+        <div class="lab-title"><span class="lab-badge">Lab 0</span> Watch a Tiny 4-Bit PRNG Loop Around Its States</div>
+        <div style="font-size:0.78rem; color:var(--ink-muted)"><code>state = (a * state + c) % 16</code></div>
+      </div>
+      <div class="lab-body">
+        <p class="lab-prompt">
+          <strong>Try this:</strong> Start with the <em>Full-Period</em> preset (<code>a=5, c=1</code>) and click <strong>Run Full Cycle</strong>—it visits all 16 numbers before repeating! Then switch to <em>Short Loop</em> (<code>a=3, c=2</code>) or <em>Stuck Trap</em> (<code>a=4, c=1</code>) to see what happens when someone picks bad generator constants.
+        </p>
+        <div class="controls">
+          <button class="btn active" id="l0Good" type="button">Full Period (a=5, c=1)</button>
+          <button class="btn" id="l0Short" type="button">Short Loop (a=3, c=2)</button>
+          <button class="btn" id="l0Trap" type="button">Stuck Trap (a=4, c=1)</button>
+          <span class="ctrl"><label for="l0Seed">Seed</label><input id="l0Seed" type="number" value="0" min="0" max="15" style="width:3.8rem"></span>
+          <button class="btn primary" id="l0Step" type="button">Step +1</button>
+          <button class="btn" id="l0Run" type="button">Run Full Cycle</button>
+          <button class="btn" id="l0Reset" type="button">Reset</button>
+        </div>
+        <div class="grid-2">
+          <div class="canvas-box">
+            <div class="canvas-label"><span>State Cycle Ring (Numbers 0..15)</span><span class="mono" id="l0PeriodTag"></span></div>
+            <canvas id="l0Canvas" width="340" height="240"></canvas>
+          </div>
+          <div class="canvas-box">
+            <div class="canvas-label"><span>Output Sequence Generated So Far</span><span class="mono" id="l0StepTag">Step 0</span></div>
+            <div id="l0History" style="font-family:var(--mono); font-size:0.8rem; line-height:1.7; min-height:140px; word-break:break-word;"></div>
+            <div class="sr-summary" id="l0Note" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Two Big Ways to Organize a PRNG</h3>
+    <p>
+      Real simulation code uses two main styles of PRNG (they aren’t mutually exclusive, just two very useful patterns):
+    </p>
+    <ul>
+      <li><strong>State-Based (Sequential):</strong> Just like our 4-bit toy, it keeps a hidden cursor (<code>state</code>) and updates it every time you ask for the next number. Super fast in a single-threaded loop (<code>Xoshiro256++</code>).</li>
+      <li><strong>Counter-Based (Stateless):</strong> Instead of updating a saved state, you pass an explicit <em>address</em>—like <code>(seed, step, x, y, z)</code>—into a pure scrambling function and immediately get random numbers for that exact spot in space and time. No saved cursor at all! Ideal for multi-threading and GPUs (<code>Philox4x32-10</code>).</li>
+    </ul>
+
+    <div class="callout note">
+      <div class="callout-title">Heads-Up: Identical Random Numbers Aren’t Enough By Themselves</div>
+      <p>
+        Bit-exact replay actually has <strong>three layers</strong>: (1) the PRNG gives the same raw bits, (2) every <code>if</code>-check and loop makes the same stochastic choices, and (3) the rest of your simulator uses deterministic math and tie-breaking (fixed floating-point addition order, <code>-ffp-contract=off</code>, or pure integer math, and no thread races). Two threads can read the exact same random numbers and still produce different worlds if they race to write to the same grid cell!
+      </p>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-title">Safety Note: Simulation PRNGs Are Not for Security</div>
+      <p>
+        All generators in this chapter (<code>SplitMix64</code>, <code>Xoshiro256++</code>, <code>Philox4x32-10</code>) are built for speed, repeatability, and statistical quality in science—<strong>not</strong> for keeping secrets. Never use them for passwords, session tokens, or encryption keys.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 1.2 -->
+  <!-- ====================================================================== -->
+  <section id="sec-2">
+    <h2><span class="sec-num">1.2</span>Real Sequential Generators: SplitMix64 &amp; Xoshiro256++</h2>
+    <p>
+      Our 4-bit toy repeated after just 16 numbers. A real simulation draws billions or trillions of random numbers, so Olive’s core CPU generator (<code>src/core/prng.zig</code>) uses <strong>Xoshiro256++</strong>, which keeps <strong>four 64-bit unsigned integers</strong> (<code>[4]u64</code> = 256 bits of state) and runs for <span class="math-inline">2<sup>256</sup> &minus; 1</span> steps before repeating—more steps than atoms in the observable universe.
+    </p>
+
+    <h3>Step 1: Why You Need a “Seed Blender” (<code>SplitMix64</code>)</h3>
+    <p>
+      Programmers almost always pass small, tidy seeds like <code>seed = 1</code>, <code>42</code>, or <code>43</code>. What happens if you lazily put <code>seed = 1</code> directly into Xoshiro’s 4-slot state as <code>[1, 0, 0, 0]</code>?
+    </p>
+    <p>
+      Almost every bit starts as <code>0</code>! The first dozen 64-bit numbers that come out have way too few <code>1</code>-bits—specifically <code>2, 2, 1, 5, 7, 6, 18, 16, 26, 26, 25, 21, 26, 39</code> ones out of 64 bits (a healthy random 64-bit number should hover around 32 ones). Worse, if you ever passed <code>[0, 0, 0, 0]</code>, Xoshiro’s shifts and XORs would output <code>0</code> forever!
+    </p>
+    <p>
+      <strong><code>SplitMix64</code></strong> solves both problems in 5 lines of code. Think of it as a <em>seed blender</em>: you drop in one 64-bit seed, and each time you call <code>splitMix64(&amp;sm)</code>, it adds a big odd constant (<code>0x9e3779b97f4a7c15</code>) and scrambles the bits with shifts, XORs, and multiplications. Calling it 4 times fills all four <code>u64</code> slots of <code>Xoshiro256++</code> with thoroughly mixed bits. Even flipping a single bit in the seed (say <code>42</code> → <code>43</code>) flips roughly half of all 256 starting bits (in fact, <code>131/256 = 51.2%</code>)—a property engineers call the <span class="jargon">avalanche effect</span>.
+    </p>
+
+    <h3>Step 2: How <code>Xoshiro256++</code> Produces Each Number</h3>
+    <p>
+      Each call to <code>nextU64()</code> does two simple jobs:
+    </p>
+    <ol>
+      <li><strong>Compute the output using <code>+</code> and rotate:</strong> <code>rotl(s[0] +% s[3], 23) +% s[0]</code>. Wrapping addition (<code>+%</code>) creates carry bits that ripple left across the word, destroying simple XOR patterns that statistical tests otherwise catch.</li>
+      <li><strong>Advance the 4 state lanes:</strong> A handful of XORs, a left shift by 17, and a 45-bit bit-rotation update <code>s[0..3]</code> in just a few CPU instructions.</li>
+    </ol>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-meta"><span class="code-tag">Verbatim</span> <code>src/core/prng.zig:5–35, 74–82</code> · SplitMix64 + Xoshiro256++ + state fingerprint</span>
+        <div><span class="code-lang">Zig</span> <button class="copy-btn" data-copy>Copy</button></div>
+      </div>
+<pre><code><span class="kw">pub const</span> <span class="ty">Rng</span> = <span class="kw">struct</span> {
+    s: [<span class="num">4</span>]<span class="ty">u64</span>,
+
+    <span class="kw">pub fn</span> <span class="fn">init</span>(seed: <span class="ty">u64</span>) <span class="ty">Rng</span> {
+        <span class="kw">var</span> sm = seed;
+        <span class="kw">var</span> out: [<span class="num">4</span>]<span class="ty">u64</span> = <span class="kw">undefined</span>;
+        <span class="kw">for</span> (&amp;out) |*slot| {
+            slot.* = <span class="fn">splitMix64</span>(&amp;sm);
+        }
+        <span class="kw">return</span> .{ .s = out };
+    }
+
+    <span class="kw">fn</span> <span class="fn">splitMix64</span>(state: *<span class="ty">u64</span>) <span class="ty">u64</span> {
+        state.* +%= <span class="num">0x9e3779b97f4a7c15</span>;
+        <span class="kw">var</span> z = state.*;
+        z = (z ^ (z &gt;&gt; <span class="num">30</span>)) *% <span class="num">0xbf58476d1ce4e5b9</span>;
+        z = (z ^ (z &gt;&gt; <span class="num">27</span>)) *% <span class="num">0x94d049bb133111eb</span>;
+        <span class="kw">return</span> z ^ (z &gt;&gt; <span class="num">31</span>);
+    }
+
+    <span class="kw">pub fn</span> <span class="fn">nextU64</span>(self: *<span class="ty">Rng</span>) <span class="ty">u64</span> {
+        <span class="kw">const</span> result = std.math.<span class="fn">rotl</span>(<span class="ty">u64</span>, self.s[<span class="num">0</span>] +% self.s[<span class="num">3</span>], <span class="num">23</span>) +% self.s[<span class="num">0</span>];
+        <span class="kw">const</span> t = self.s[<span class="num">1</span>] &lt;&lt; <span class="num">17</span>;
+        self.s[<span class="num">2</span>] ^= self.s[<span class="num">0</span>];
+        self.s[<span class="num">3</span>] ^= self.s[<span class="num">1</span>];
+        self.s[<span class="num">1</span>] ^= self.s[<span class="num">2</span>];
+        self.s[<span class="num">0</span>] ^= self.s[<span class="num">3</span>];
+        self.s[<span class="num">2</span>] ^= t;
+        self.s[<span class="num">3</span>] = std.math.<span class="fn">rotl</span>(<span class="ty">u64</span>, self.s[<span class="num">3</span>], <span class="num">45</span>);
+        <span class="kw">return</span> result;
+    }
+
+    <span class="cm">/// Compact 64-bit fingerprint of the 4 state words (used to verify exact replay).</span>
+    <span class="kw">pub fn</span> <span class="fn">stateHash</span>(self: <span class="ty">Rng</span>) <span class="ty">u64</span> {
+        <span class="kw">var</span> h: <span class="ty">u64</span> = <span class="num">0xcbf29ce484222325</span>;
+        <span class="kw">for</span> (self.s) |word| {
+            h ^= word;
+            h *%= <span class="num">0x100000001b3</span>;
+        }
+        <span class="kw">return</span> h;
+    }
+};</code></pre>
+    </div>
+
+    <details class="deep-dive">
+      <summary>Why can’t SplitMix64 ever produce [0, 0, 0, 0], and what belongs in a checkpoint?</summary>
+      <div class="deep-dive-body">
+        <p>
+          <strong>Zero-state safety:</strong> Every step of <code>splitMix64</code> is a one-to-one mapping (a <span class="jargon">bijection</span>) on 64-bit integers: two different inputs can never give the same output. That means at most <em>one</em> of the 4 calls in <code>init()</code> can return <code>0</code>—so <code>s</code> can never be all zeros for any 64-bit seed. (Do note that a single 64-bit seed picks at most <span class="math-inline">2<sup>64</sup></span> starting points out of Xoshiro’s <span class="math-inline">2<sup>256</sup>&minus;1</span> states.)
+        </p>
+        <p>
+          <strong>Why the <code>++</code> scrambler exists:</strong> Pure XOR/shift transitions are linear over mod-2 arithmetic (<span class="math-inline">&#x1D53D;<sub>2</sub></span>). Xoshiro’s specific transition matrix has been verified to achieve maximal period <span class="math-inline">2<sup>256</sup>&minus;1</span>, but raw linear outputs fail statistical tests like TestU01’s <code>MatrixRank</code> and <code>LinearComp</code>. Adding <code>+%</code> breaks that linearity.
+        </p>
+        <p>
+          <strong>Checkpointing mid-run:</strong> To pause at step <code>50,000</code> and resume identically, save: the generator version, all four current <code>s[0..3]</code> words (or partially consumed block/lane), any cached Gaussian value, physical state, step/phase counters, pending event queues, and numerical settings. Comparing <code>stateHash()</code> (an FNV-1a-style word-wise fingerprint—note standard FNV-1a hashes byte-by-byte) gives fast evidence of replay match (with tiny 64-bit collision risk).
+        </p>
+      </div>
+    </details>
+
+    <!-- INTERACTIVE LAB 1 -->
+    <div class="lab" id="lab-xoshiro">
+      <div class="lab-header">
+        <div class="lab-title"><span class="lab-badge">Lab 1</span> See the Seed Blender &amp; Bit Avalanche Live</div>
+        <div style="font-size:0.78rem; color:var(--ink-muted)">Exact 64-bit port of <code>src/core/prng.zig</code></div>
+      </div>
+      <div class="lab-body">
+        <p class="lab-prompt">
+          <strong>What you’re seeing:</strong> Each row shows all 64 bits (<code>0</code> or <code>1</code>) of one state lane. Blue = <code>1</code> in Stream A; <strong style="color:var(--crimson)">red</strong> = Stream A and Stream B disagree on that bit. Notice how <code>Seed A = 42</code> and <code>Seed B = 43</code> differ by just 1 bit, yet SplitMix64 already makes ~50% of all 256 bits disagree before Draw #1! Click <strong>Seed B = A ⊕ 1</strong> or try huge hex seeds like <code>0x8000000000000000</code>.
+        </p>
+        <div class="lab-error" id="l1Err" role="alert"></div>
+        <div class="controls">
+          <span class="ctrl"><label for="l1SeedA">Seed A (u64)</label><input id="l1SeedA" type="text" value="42" style="width:11.5rem"></span>
+          <span class="ctrl"><label for="l1SeedB">Seed B (u64)</label><input id="l1SeedB" type="text" value="43" style="width:11.5rem"></span>
+          <button class="btn" id="l1FlipBit" type="button" title="Flip just the lowest bit of Seed A">Seed B = A ⊕ 1</button>
+          <button class="btn primary" id="l1Step" type="button">Step +1 Draw</button>
+          <button class="btn" id="l1Step10" type="button">Step +10</button>
+          <button class="btn" id="l1Reset" type="button">Reset</button>
+        </div>
+        <div class="bit-compare" id="l1Grids"></div>
+        <div class="stat-strip" id="l1Stats" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 1.3 -->
+  <!-- ====================================================================== -->
+  <section id="sec-3">
+    <h2><span class="sec-num">1.3</span>Picking a Fair Random Index (0 to <code>bound − 1</code>)</h2>
+    <p>
+      A raw PRNG hands you a giant unsigned integer—say, a 32-bit or 64-bit integer. Usually you don’t want a number from 0 to 18 quintillion; you want a fair random choice from <code>0</code> to <code>bound - 1</code> (like picking one of 6 directions on a 3D grid, or one of 12 neighbors on an FCC crystal lattice).
+    </p>
+
+    <h3>The Trap Every Programmer Writes Once: <code>r % bound</code></h3>
+    <p>
+      Suppose your PRNG outputs a 5-bit number from <code>0</code> to <code>31</code> (32 possible values), and you want to pick one of <strong>6 directions</strong> (<code>0, 1, 2, 3, 4, 5</code>) by writing <code>r % 6</code>. Count how many of the 32 inputs land in each direction:
+    </p>
+    <ul>
+      <li><code>32 = 5 × 6 + 2</code> — there are <strong>2 leftovers</strong>!</li>
+      <li>Directions <code>0</code> and <code>1</code> get <strong>6 hits each</strong> (<code>6/32 = 18.75%</code>).</li>
+      <li>Directions <code>2, 3, 4, 5</code> get only <strong>5 hits each</strong> (<code>5/32 = 15.625%</code>).</li>
+    </ul>
+    <p>
+      That leftover skew is called <span class="jargon">modulo bias</span>. Whenever <code>bound</code> does not divide <span class="math-inline">2<sup>W</sup></span> evenly, lower numbers happen slightly more often. If those indices map directly to directions or moves without a correction, your simulated particles can quietly drift!
+    </p>
+
+    <h3>Fix 1: Throw Away the Leftovers (Classic Rejection Sampling)</h3>
+    <p>
+      The fix is wonderfully simple: if there are <code>2</code> leftovers out of 32, just <strong>throw away <code>0</code> and <code>1</code></strong> and roll again! The remaining <code>30</code> numbers divide evenly into 6 buckets of exactly 5 each.
+    </p>
+    <p>
+      How do you compute the number of leftovers (<span class="math-inline">2<sup>W</sup> mod bound</span>) in code when <span class="math-inline">2<sup>W</sup></span> itself overflows a <span class="math-inline">W</span>-bit integer? Subtract <code>bound</code> once using wrapping unsigned math: <code>(0 -% bound) % bound</code>. Check it on our 5-bit example: <code>(32 - 6) % 6 = 26 % 6 = 2</code>—the exact same remainder! And if <code>bound</code> is a power of two (like <code>4</code> or <code>16</code>), there are zero leftovers, so a fast bitmask <code>r &amp; (bound - 1)</code> works immediately.
+    </p>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-meta"><span class="code-tag">Verbatim</span> <code>proposals/nb2_gear_weather/philox.zig:94–104</code> · Classic rejection sampling</span>
+        <div><span class="code-lang">Zig</span> <button class="copy-btn" data-copy>Copy</button></div>
+      </div>
+<pre><code><span class="kw">pub inline fn</span> <span class="fn">uniformU32</span>(self: *<span class="ty">SiteRng</span>, bound: <span class="ty">u32</span>) <span class="ty">u32</span> {
+    <span class="kw">if</span> (bound &lt;= <span class="num">1</span>) <span class="kw">return</span> <span class="num">0</span>;
+    <span class="kw">if</span> ((bound &amp; (bound - <span class="num">1</span>)) == <span class="num">0</span>) {
+        <span class="kw">return</span> self.<span class="fn">nextU32</span>() &amp; (bound - <span class="num">1</span>);
+    }
+    <span class="kw">const</span> threshold: <span class="ty">u32</span> = (@as(<span class="ty">u32</span>, <span class="num">0</span>) -% bound) % bound;
+    <span class="kw">while</span> (<span class="kw">true</span>) {
+        <span class="kw">const</span> r = self.<span class="fn">nextU32</span>();
+        <span class="kw">if</span> (r &gt;= threshold) <span class="kw">return</span> r % bound;
+    }
+}</code></pre>
+    </div>
+
+    <h3>Fix 2: Multiply Instead of Divide (Lemire’s Shortcut)</h3>
+    <p>
+      Integer division (<code>%</code>) is much slower on CPUs than multiplication. In 2019, Daniel Lemire showed a clever way to avoid <code>%</code> almost every single time:
+    </p>
+    <ol>
+      <li>Think of a 64-bit random integer <code>x</code> as a fraction <code>x / 2^64</code> between <code>0</code> and <code>1</code>.</li>
+      <li>Multiply it by <code>bound</code> in 128-bit math: <code>m = x * bound</code>. The top 64 bits (<code>m &gt;&gt; 64</code>) give you the integer bucket in <code>[0, bound)</code>, and the bottom 64 bits (<code>l</code>) are the leftover fraction.</li>
+      <li>Just like before, a few extra points need to be discarded whenever <code>l &lt; threshold</code>. Because <code>threshold</code> is always smaller than <code>bound</code>, we first check <code>if (l &lt; bound)</code>. If <code>l &gt;= bound</code>—which happens <strong>99.9999999999%+</strong> of the time for typical bounds (all <code>bound &lesssim; 184,467</code>)—we return immediately without ever running a single <code>%</code> instruction!</li>
+    </ol>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-meta"><span class="code-tag">Verbatim</span> <code>src/core/prng.zig:38–52</code> · Lemire’s nearly-divisionless method</span>
+        <div><span class="code-lang">Zig</span> <button class="copy-btn" data-copy>Copy</button></div>
+      </div>
+<pre><code><span class="kw">pub fn</span> <span class="fn">uintLessThan</span>(self: *<span class="ty">Rng</span>, bound: <span class="ty">u64</span>) <span class="ty">u64</span> {
+    std.debug.<span class="fn">assert</span>(bound &gt; <span class="num">0</span>);
+    <span class="kw">var</span> x = self.<span class="fn">nextU64</span>();
+    <span class="kw">var</span> m = @as(<span class="ty">u128</span>, x) * @as(<span class="ty">u128</span>, bound);
+    <span class="kw">var</span> l: <span class="ty">u64</span> = @truncate(m);
+    <span class="kw">if</span> (l &lt; bound) {
+        <span class="kw">const</span> threshold = (<span class="num">0</span> -% bound) % bound;
+        <span class="kw">while</span> (l &lt; threshold) {
+            x = self.<span class="fn">nextU64</span>();
+            m = @as(<span class="ty">u128</span>, x) * @as(<span class="ty">u128</span>, bound);
+            l = @truncate(m);
+        }
+    }
+    <span class="kw">return</span> @intCast(m &gt;&gt; <span class="num">64</span>);
+}</code></pre>
+    </div>
+
+    <details class="deep-dive">
+      <summary>Math Deep Dive: Exact Uniformity Proof, Expected Retries (&lt; 2) &amp; Randomness Assumptions</summary>
+      <div class="deep-dive-body">
+        <p>
+          <strong>Standing assumption:</strong> All exactness proofs in §§1.3–1.5 assume idealized independent uniform input words on <span class="math-inline">[0, 2<sup>W</sup>)</span>. An “exact sampler” introduces <em>zero extra arithmetic bias</em> under that model. A real finite-seed PRNG only approximates it (for instance, with a 64-bit seed, any single fixed event has probability of the form <span class="math-inline">k / 2<sup>64</sup></span>), which is why PRNG quality is tested separately (§1.8).
+        </p>
+        <p>
+          <strong>Why Lemire’s output is perfectly uniform:</strong> Let <span class="math-inline">N = 2<sup>W</sup></span>, <span class="math-inline">t = N mod b</span>, and <span class="math-inline">q = &lfloor;N/b&rfloor;</span>. Output bucket <span class="math-inline">j</span> accepts products <span class="math-inline">x &middot; b</span> satisfying <span class="math-inline">jN + t &le; x &middot; b &lt; (j+1)N</span>. That half-open interval has length <span class="math-inline">N &minus; t = q &middot; b</span>, so it contains <em>exact</em> <span class="math-inline">q</span> multiples of <span class="math-inline">b</span> for every bucket <span class="math-inline">j</span>!
+        </p>
+        <p>
+          <strong>How many retries does rejection take?</strong> Each roll rejects with probability <span class="math-inline">t / 2<sup>W</sup> &lt; 1/2</span> (worst case: <span class="math-inline">b = 2<sup>W&minus;1</sup> + 1</span>, almost 50% rejection). The average number of draws is <span class="math-inline">2<sup>W</sup> / (2<sup>W</sup> &minus; t) &lt; 2</span>—always less than 2 draws on average! However, there is no fixed worst-case retry cap, so on a GPU warp (32 lanes running in lockstep), every lane waits if one lane retries.
+        </p>
+      </div>
+    </details>
+
+    <!-- INTERACTIVE LAB 2 -->
+    <div class="lab" id="lab-modulo">
+      <div class="lab-header">
+        <div class="lab-title"><span class="lab-badge">Lab 2</span> See Modulo Bias Disappear (Classic Rejection vs. Lemire)</div>
+        <div style="font-size:0.78rem; color:var(--ink-muted)">Shows every single output of a tiny 4/5/6-bit RNG</div>
+      </div>
+      <div class="lab-body">
+        <p class="lab-prompt">
+          <strong>Try this:</strong> Start on <strong>Naive x % b</strong> with 5-bit words and <code>b = 6</code>—notice buckets <code>0</code> and <code>1</code> are taller (red)! Click <strong>Classic Rejection</strong> (discards <code>0, 1</code> at the start) and then <strong>Lemire’s Method</strong> (discards one point per excess slab) to watch all 6 bars snap completely flat. Bonus: slide <code>b</code> to <code>17</code> to see the worst-case ~50% rejection rate!
+        </p>
+        <div class="controls">
+          <span class="ctrl">
+            <label for="l2Bits">Word width W</label>
+            <select id="l2Bits">
+              <option value="4">4-bit (16 states)</option>
+              <option value="5" selected>5-bit (32 states)</option>
+              <option value="6">6-bit (64 states)</option>
+            </select>
+          </span>
+          <span class="ctrl">
+            <label for="l2Bound">Bound b = <span id="l2BoundVal">6</span></label>
+            <input id="l2Bound" type="range" min="2" max="20" value="6">
+          </span>
+          <span class="ctrl">
+            <button class="btn active" data-l2mode="mod" type="button">Naive x % b</button>
+            <button class="btn" data-l2mode="rej" type="button">Classic Rejection</button>
+            <button class="btn" data-l2mode="lemire" type="button">Lemire’s Method</button>
+          </span>
+        </div>
+        <div class="grid-2">
+          <div class="canvas-box">
+            <div class="canvas-label">
+              <span>Hits per Bucket (all 2<sup>W</sup> inputs)</span>
+              <span id="l2UniformTag" class="mono"></span>
+            </div>
+            <canvas id="l2Canvas" width="420" height="205"></canvas>
+            <div class="sr-summary" id="l2Summary" aria-live="polite"></div>
+          </div>
+          <div class="canvas-box">
+            <div class="canvas-label">
+              <span>Click any raw input x to inspect its math</span>
+              <span id="l2RejTag" class="mono"></span>
+            </div>
+            <div class="map-strip" id="l2Map"></div>
+            <div id="l2Inspect" style="margin-top:0.65rem; font-family:var(--mono); font-size:0.75rem; color:var(--ink-muted);" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 1.4 -->
+  <!-- ====================================================================== -->
+  <section id="sec-4">
+    <h2><span class="sec-num">1.4</span>Coins, Uphill Moves &amp; Bell-Curve Thermal Noise</h2>
+    <p>
+      Once you can draw unbiased integers, almost every random choice in biology or physics boils down to three everyday primitives: flipping a biased coin, deciding whether to accept an uphill energy move, or kicking a particle with bell-curve thermal noise.
+    </p>
+
+    <h3>1. Exact Biased Coins Without Floating-Point Rounding</h3>
+    <p>
+      Suppose a hot grid site with <code>q</code> units of heat cools down by 1 unit with probability <code>q / 768</code> (that’s the real heat sink in Olive’s <code>NB-2</code> engine, <code>world.zig:667–678</code>). Rather than converting <code>q / 768.0</code> to a float, simply draw a fair integer from <code>0..767</code> and test <code>r &lt; q</code>! Similarly, a 1-in-<span class="math-inline">2<sup>k</sup></span> chance is just checking whether the lowest <code>k</code> bits are all zero (like flipping <code>k</code> heads in a row).
+    </p>
+    <p>
+      Look carefully at the two early returns in Olive’s helpers below: when a probability is <code>0%</code> or <code>100%</code>, they return immediately <strong>without pulling a number from the PRNG</strong>. If a port removes those early returns, the math stays right, but every future draw shifts by one slot and breaks bit-exact replay!
+    </p>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-meta"><span class="code-tag">Verbatim</span> <code>src/core/prng.zig:54–67</code> · Exact power-of-two &amp; fraction coin flips</span>
+        <div><span class="code-lang">Zig</span> <button class="copy-btn" data-copy>Copy</button></div>
+      </div>
+<pre><code><span class="cm">/// True with probability 2^(-shift) (shift in 0..63). shift==0 uses 0 draws!</span>
+<span class="kw">pub fn</span> <span class="fn">chancePow2</span>(self: *<span class="ty">Rng</span>, shift: <span class="ty">u6</span>) <span class="ty">bool</span> {
+    <span class="kw">if</span> (shift == <span class="num">0</span>) <span class="kw">return true</span>;
+    <span class="kw">const</span> mask = (@as(<span class="ty">u64</span>, <span class="num">1</span>) &lt;&lt; shift) - <span class="num">1</span>;
+    <span class="kw">return</span> (self.<span class="fn">nextU64</span>() &amp; mask) == <span class="num">0</span>;
+}
+
+<span class="cm">/// True with probability num / denom (0 &lt;= num &lt;= denom). Endpoints use 0 draws!</span>
+<span class="kw">pub fn</span> <span class="fn">chanceRatio</span>(self: *<span class="ty">Rng</span>, num: <span class="ty">u64</span>, denom: <span class="ty">u64</span>) <span class="ty">bool</span> {
+    std.debug.<span class="fn">assert</span>(denom &gt; <span class="num">0</span> <span class="kw">and</span> num &lt;= denom);
+    <span class="kw">if</span> (num == <span class="num">0</span>) <span class="kw">return false</span>;
+    <span class="kw">if</span> (num == denom) <span class="kw">return true</span>;
+    <span class="kw">return</span> self.<span class="fn">uintLessThan</span>(denom) &lt; num;
+}</code></pre>
+    </div>
+
+    <h3>2. Uphill Energy Moves &amp; The 53-Bit Cutoff Bug</h3>
+    <p>
+      In lattice simulations (Metropolis Monte Carlo), a move that lowers energy (<span class="math-inline">&Delta;U &le; 0</span>) is always accepted. A move that <em>raises</em> energy (<span class="math-inline">&Delta;U &gt; 0</span>) is still accepted occasionally—with probability <span class="math-inline">e<sup>&minus;&beta;&Delta;U</sup></span> (where <span class="math-inline">&beta; = 1/(k<sub>B</sub>T)</span> is inverse temperature)—so molecules can jiggle out of traps and every microscopic step stays reversible.
+    </p>
+    <p>
+      To avoid calling <code>exp()</code> millions of times, programmers often precompute a lookup table of 53-bit thresholds: <code>thresh[dU] = floor(2^53 * exp(-beta * dU))</code>. Here’s the catch: once <span class="math-inline">&beta; &middot; &Delta;U &gt; 53 ln 2 &approx; 36.74</span>, that floored integer drops to <strong>exact <code>0</code></strong>! (For <span class="math-inline">&beta; = 1</span>, that happens starting at <span class="math-inline">&Delta;U = 37</span>; at <span class="math-inline">&beta; = ln 2</span>, at <code>54</code>; at <span class="math-inline">&beta; = 0.5</span>, at <code>74</code>.)
+    </p>
+
+    <div class="callout warn">
+      <div class="callout-title">Real Olive Audit Catch (<code>m_steric_clamp/M0_ASTRA_AUDIT.md:489–522</code>)</div>
+      <p>
+        In an audit of Proposal M0’s design (using Proposal H’s 53-bit table at <span class="math-inline">&beta; = 1</span>), Astra constructed a legal move with <span class="math-inline">&Delta;U = 42</span>. The real number <span class="math-inline">2<sup>53</sup> e<sup>&minus;42</sup> &approx; 0.00518</span> is totally fine as a float, yet flooring it into an integer table turned it into <code>0</code>—forbidding the uphill move completely while its downhill reverse still worked, which breaks microscopic reversibility!
+      </p>
+    </div>
+
+    <p>
+      If you parameterize your integer energy units at <span class="math-inline">&beta; = ln 2</span> (so every +1 of energy cuts the acceptance chance in half: <span class="math-inline">2<sup>&minus;&Delta;U</sup></span>), Olive’s <code>acceptPow2</code> avoids any fixed 53-bit cutoff completely: just require <code>du</code> fair coin flips in a row to come up zero, checking 64 bits at a time!
+    </p>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-meta"><span class="code-tag">Verbatim</span> <code>proposals/n_coop_reader/world.zig:52–63</code> · No-cutoff Boltzmann test at β = ln 2</span>
+        <div><span class="code-lang">Zig</span> <button class="copy-btn" data-copy>Copy</button></div>
+      </div>
+<pre><code><span class="kw">pub inline fn</span> <span class="fn">acceptPow2</span>(rng: *core.<span class="ty">Rng</span>, du: <span class="ty">i64</span>, zero_temp: <span class="ty">bool</span>) <span class="ty">bool</span> {
+    <span class="kw">if</span> (du &lt;= <span class="num">0</span>) <span class="kw">return true</span>;
+    <span class="kw">if</span> (zero_temp) <span class="kw">return false</span>;
+    <span class="kw">var</span> rem: <span class="ty">u64</span> = @intCast(du);
+    <span class="kw">while</span> (rem &gt;= <span class="num">64</span>) {
+        <span class="kw">if</span> (rng.<span class="fn">nextU64</span>() != <span class="num">0</span>) <span class="kw">return false</span>;
+        rem -= <span class="num">64</span>;
+    }
+    <span class="kw">if</span> (rem == <span class="num">0</span>) <span class="kw">return true</span>;
+    <span class="kw">const</span> mask = (@as(<span class="ty">u64</span>, <span class="num">1</span>) &lt;&lt; @intCast(rem)) - <span class="num">1</span>;
+    <span class="kw">return</span> (rng.<span class="fn">nextU64</span>() &amp; mask) == <span class="num">0</span>;
+}</code></pre>
+    </div>
+
+    <h3>3. Turning Flat Numbers into Bell-Curve Kicks (Box–Muller)</h3>
+    <p>
+      In continuous molecular dynamics (<code>d_tensegrity_25d</code>, <code>f_phonon_matter/lab5</code>), thermal collisions don’t follow a flat uniform distribution—they follow a <strong>bell curve</strong> (Gaussian / normal distribution): most kicks are small, big kicks are rare, and left/right are symmetric.
+    </p>
+    <p>
+      First, how do you safely turn a 64-bit integer into a float between <code>0</code> and <code>1</code>? If you use <code>[0, 1)</code> (<code>(nextU64() &gt;&gt; 11) * 2^-53</code>, as in Proposal D), you can occasionally hit exact <code>0.0</code>—and calling <code>log(0.0)</code> produces <code>-inf</code> and blows up your physics! Proposal D guards against that with <code>@max(1e-15, u)</code>. Even cleaner is <code>f_phonon_matter/lab5.zig</code>’s <strong>midpoint trick</strong>: take 52 random bits, add <code>0.5</code>, and divide by <span class="math-inline">2<sup>52</sup></span>. Every output sits strictly inside <code>(0, 1)</code>—never <code>0.0</code>, never <code>1.0</code>, and perfectly symmetric around <code>0.5</code>!
+    </p>
+    <p>
+      Now how do you turn two flat uniforms <code>U1, U2</code> into two independent bell-curve kicks <code>(vx, vy)</code>? Think of throwing darts at a 2D bullseye: pick a random <strong>angle</strong> around the circle (<code>phi = 2π * U2</code>) and a random <strong>distance</strong> from the center (<code>r = sqrt(-2 * ln(U1))</code>). That recipe is the <strong>Box–Muller transform</strong>, and in 2D physics it directly gives you both velocity kicks at once (scaled by <code>sqrt(variance / mass)</code> for the particle’s temperature and mass):
+    </p>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-meta"><span class="code-tag">Verbatim</span> <code>proposals/f_phonon_matter/lab5.zig:21–23, 40–45</code> · Safe (0,1) float + 2D Box–Muller kick</span>
+        <div><span class="code-lang">Zig</span> <button class="copy-btn" data-copy>Copy</button></div>
+      </div>
+<pre><code><span class="kw">fn</span> <span class="fn">unit</span>(r: *<span class="ty">Rng</span>) <span class="ty">f64</span> {
+    <span class="kw">return</span> (@as(<span class="ty">f64</span>, @floatFromInt(r.<span class="fn">nextU64</span>() &gt;&gt; <span class="num">12</span>)) + <span class="num">0.5</span>) * <span class="num">0x1.0p-52</span>;
+}
+
+<span class="kw">fn</span> <span class="fn">kick</span>(a: *<span class="ty">Atom</span>, r: *<span class="ty">Rng</span>, variance: <span class="ty">f64</span>) <span class="ty">void</span> {
+    <span class="kw">const</span> speed = @sqrt(-<span class="num">2</span> * variance * @log(<span class="fn">unit</span>(r)) / <span class="fn">mass</span>(a.*));
+    <span class="kw">const</span> phi = <span class="num">2</span> * std.math.pi * <span class="fn">unit</span>(r);
+    a.vx += speed * @cos(phi);
+    a.vy += speed * @sin(phi);
+}</code></pre>
+    </div>
+
+    <details class="deep-dive">
+      <summary>Math Deep Dive: Why <code>sqrt(-2 ln U1)</code> Works, Detailed Balance &amp; Finite-Grid Limits</summary>
+      <div class="deep-dive-body">
+        <p>
+          <strong>Box–Muller derivation:</strong> Two independent standard normals have joint density <span class="math-inline">f(x,y) = (1/2&pi;) e<sup>&minus;(x<sup>2</sup>+y<sup>2</sup>)/2</sup></span>. Switching to polar coordinates <span class="math-inline">(r, &theta;)</span> multiplies by the area factor (Jacobian) <span class="math-inline">r</span>: <span class="math-inline">f(r, &theta;) = (1/2&pi;) r e<sup>&minus;r<sup>2</sup>/2</sup></span>. So the angle <span class="math-inline">&theta;</span> is uniform on <span class="math-inline">[0, 2&pi;)</span>, and the chance of landing farther out than <span class="math-inline">r</span> is <span class="math-inline">P(R &gt; r) = &int;<sub>r</sub><sup>&infin;</sup> s e<sup>&minus;s<sup>2</sup>/2</sup> ds = e<sup>&minus;r<sup>2</sup>/2</sup></span>. Setting <span class="math-inline">e<sup>&minus;R<sup>2</sup>/2</sup> = U<sub>1</sub></span> and solving for <span class="math-inline">R</span> gives <span class="math-inline">R = &radic;(&minus;2 ln U<sub>1</sub>)</span>!
+        </p>
+        <p>
+          <strong>Finite-precision tails:</strong> Because <code>unit()</code> sits on a finite grid with smallest value <span class="math-inline">2<sup>&minus;53</sup></span>, the largest possible radius is <span class="math-inline">R<sub>max</sub> = &radic;(106 ln 2) &approx; 8.5717&sigma;</span> (whereas Proposal D’s <code>1e-15</code> clamp caps it at <span class="math-inline">8.3113&sigma;</span> and piles tiny draws onto one ring). Also note that transcendental functions (<code>log</code>, <code>cos</code>, <code>sin</code>) can differ by 1 ULP across math libraries.
+        </p>
+        <p>
+          <strong>Detailed balance note:</strong> Equilibrium requires <span class="math-inline">&pi;(x) P(x &rarr; y) = &pi;(y) P(y &rarr; x)</span>. Metropolis <span class="math-inline">min(1, e<sup>&minus;&beta;&Delta;U</sup>)</span> assumes symmetric proposals <span class="math-inline">q(x &rarr; y) = q(y &rarr; x)</span>; asymmetric proposals need the extra Metropolis–Hastings factor <span class="math-inline">q(y &rarr; x) / q(x &rarr; y)</span>. Also, picking <span class="math-inline">&beta; = ln 2</span> sets the physical temperature—changing <span class="math-inline">&beta;</span> changes the physics!
+        </p>
+      </div>
+    </details>
+
+    <!-- INTERACTIVE LAB 3 -->
+    <div class="lab" id="lab-boxmuller">
+      <div class="lab-header">
+        <div class="lab-title"><span class="lab-badge">Lab 3</span> Drag a Point Inside the Flat Square → Watch the Bell Curve Form</div>
+        <div style="font-size:0.78rem; color:var(--ink-muted)">Interactive Box–Muller geometry</div>
+      </div>
+      <div class="lab-body">
+        <p class="lab-prompt">
+          <strong>Try this:</strong> Drag the red dot left toward <code>U₁ = 0.01</code> (it rockets far out into the tail!) and then right toward <code>U₁ = 0.95</code> (it pulls right into the bullseye). Notice how the bottom histogram automatically climbs into the red bell curve as you click <strong>Sample +2,000</strong>!
+        </p>
+        <div class="controls">
+          <button class="btn primary" id="l3Add200" type="button">Sample +200</button>
+          <button class="btn" id="l3Add2000" type="button">Sample +2,000</button>
+          <button class="btn" id="l3Reset" type="button">Reset (Seed 1337)</button>
+          <span class="ctrl"><label for="l3U1In">U₁</label><input id="l3U1In" type="number" step="0.001" min="0.0001" max="0.9999" value="0.250" style="width:5.2rem"></span>
+          <span class="ctrl"><label for="l3U2In">U₂</label><input id="l3U2In" type="number" step="0.01" min="0.001" max="0.999" value="0.125" style="width:4.8rem"></span>
+        </div>
+        <div class="grid-2">
+          <div class="canvas-box">
+            <div class="canvas-label"><span>Flat Square (U₁, U₂) ∈ (0, 1)²</span><span class="mono">U₁ → Distance, U₂ → Angle</span></div>
+            <canvas id="l3Left" width="320" height="320" style="cursor:crosshair; max-width:320px; margin:0 auto;"></canvas>
+          </div>
+          <div class="canvas-box">
+            <div class="canvas-label"><span>2D Target (Z₁, Z₂) + Marginal Bell Curve</span><span class="mono" id="l3Count"></span></div>
+            <canvas id="l3Right" width="380" height="320"></canvas>
+          </div>
+        </div>
+        <div class="stat-strip" id="l3Probe" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 1.5 -->
+  <!-- ====================================================================== -->
+  <section id="sec-5">
+    <h2><span class="sec-num">1.5</span>Fair Shuffling &amp; Keeping Paired Experiments in Sync</h2>
+
+    <h3>Don’t Let Array Index <code>0</code> Cheat: Fisher–Yates Shuffling</h3>
+    <p>
+      Suppose two molecules both want to bind the same free monomer on the same step. If your loop runs <code>for (0..N) |i|</code> and commits bonds immediately, whoever happens to live at index <code>0</code> wins every tie—an unphysical bug! So Olive collects candidate bond events first and processes them in a shuffled order.
+    </p>
+    <p>
+      Here is the most famous shuffling bug in programming: writing <code>for i in 0..n: swap(a[i], a[rand(n)])</code>. Why is it broken? Test it on just <strong>3 cards</strong> <code>[A, B, C]</code>:
+    </p>
+    <ul>
+      <li>There are <code>3 × 2 × 1 = 6</code> possible card orders.</li>
+      <li>The buggy loop picks from <code>3</code> choices three times: <code>3 × 3 × 3 = 27</code> equally likely paths.</li>
+      <li>Can you divide <code>27</code> evenly by <code>6</code>? <strong>No!</strong> Three orders happen <code>5/27 (18.5%)</code> of the time and the other three happen only <code>4/27 (14.8%)</code>! (In fact, for any <span class="math-inline">n &ge; 3</span>, <span class="math-inline">n!</span> never divides <span class="math-inline">n<sup>n</sup></span>.)</li>
+    </ul>
+    <p>
+      The fix—<strong>Fisher–Yates shuffling</strong>—shrinks the random range by 1 on each step (<code>3</code> choices, then <code>2</code>, then <code>1</code> → <code>6</code> paths for <code>6</code> orders!). Both the <em>descending</em> loop below (requiring <code>slice.len &le; maxInt(u32)</code>) and Proposal D’s <em>forward</em> loop (<code>d_tensegrity_25d/sim.zig:819–824</code>, which swaps and commits bond events as it walks forward) make every permutation equally likely in <span class="math-inline">O(n)</span> expected time and <span class="math-inline">O(1)</span> extra memory.
+    </p>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-meta"><span class="code-tag">Verbatim</span> <code>proposals/nb2_gear_weather/philox.zig:107–114</code> · Unbiased Fisher–Yates shuffle</span>
+        <div><span class="code-lang">Zig</span> <button class="copy-btn" data-copy>Copy</button></div>
+      </div>
+<pre><code><span class="kw">pub fn</span> <span class="fn">shuffle</span>(self: *<span class="ty">SiteRng</span>, <span class="kw">comptime</span> <span class="ty">T</span>: <span class="ty">type</span>, slice: []<span class="ty">T</span>) <span class="ty">void</span> {
+    <span class="kw">if</span> (slice.len &lt;= <span class="num">1</span>) <span class="kw">return</span>;
+    <span class="kw">var</span> i: <span class="ty">usize</span> = slice.len - <span class="num">1</span>;
+    <span class="kw">while</span> (i &gt; <span class="num">0</span>) : (i -= <span class="num">1</span>) {
+        <span class="kw">const</span> j: <span class="ty">usize</span> = self.<span class="fn">uniformU32</span>(@intCast(i + <span class="num">1</span>));
+        std.mem.<span class="fn">swap</span>(<span class="ty">T</span>, &amp;slice[i], &amp;slice[j]);
+    }
+}</code></pre>
+    </div>
+
+    <!-- INTERACTIVE LAB 4 -->
+    <div class="lab" id="lab-shuffle">
+      <div class="lab-header">
+        <div class="lab-title"><span class="lab-badge">Lab 4</span> Catch the Broken Shuffle Statistically</div>
+        <div style="font-size:0.78rem; color:var(--ink-muted)">Deterministic seed + exact fractions + fairness score</div>
+      </div>
+      <div class="lab-body">
+        <p class="lab-prompt">
+          <strong>What you’re testing:</strong> We shuffle <code>[A, B, C]</code> thousands of times and measure a “lopsidedness score” (<span class="jargon">chi-square χ²</span>). The <code>p</code>-value answers: <em>“If this shuffle were truly fair, how often would random luck look this lopsided?”</em> Bars turn red when <code>p &lt; 0.05</code> (χ² &gt; 11.07). Try <code>600</code> trials (too noisy to tell!) vs <code>60,000</code> trials (the buggy shuffle gets caught red-handed every time).
+        </p>
+        <div class="controls">
+          <span class="ctrl"><label for="l4Seed">Seed</label><input id="l4Seed" type="number" value="2026" min="0" max="9007199254740991" style="width:6.2rem"></span>
+          <span class="ctrl">
+            <label for="l4Trials">Trials</label>
+            <select id="l4Trials">
+              <option value="600">600</option>
+              <option value="6000">6,000</option>
+              <option value="60000" selected>60,000</option>
+              <option value="240000">240,000</option>
+            </select>
+          </span>
+          <button class="btn primary" id="l4Run" type="button">Replay Seed</button>
+          <button class="btn" id="l4NextSeed" type="button">Next Seed (+1)</button>
+        </div>
+        <div class="grid-2">
+          <div class="canvas-box">
+            <div class="canvas-label"><span>Buggy: <code>swap(i, rand(3))</code></span><span class="mono" id="l4ChiBad"></span></div>
+            <canvas id="l4Bad" width="380" height="195"></canvas>
+          </div>
+          <div class="canvas-box">
+            <div class="canvas-label"><span>Fisher–Yates: <code>swap(i, rand(i+1))</code></span><span class="mono" id="l4ChiGood"></span></div>
+            <canvas id="l4Good" width="380" height="195"></canvas>
+          </div>
+        </div>
+        <div class="stat-strip" id="l4Summary" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <h3>Keeping Paired Controls in Sync: Stream Isolation &amp; Jump-Ahead</h3>
+    <p>
+      In experiments, you constantly run two worlds side by side: <strong>World A</strong> has a 17-atom catalyst chain (<code>max_n = 17</code> in <code>f_phonon_matter/lab5.zig</code>), and <strong>World B</strong> is an empty control chamber. Giving both worlds the <em>same</em> incoming dimers and thermal noise helps cancel out background randomness—as long as both worlds move together (in statistics, positive <span class="jargon">covariance</span> shrinks the variance of the difference: <span class="math-inline">Var(A&minus;B) = Var(A) + Var(B) &minus; 2 Cov(A,B)</span>).
+    </p>
+    <p>
+      Here’s the snag: if both worlds pull from <em>one</em> shared <code>w.rng</code>, the 17 extra catalyst atoms in World A eat 34 extra random draws on the very first thermal tick—instantly knocking every incoming dimer in World A out of sync with World B!
+    </p>
+    <p>
+      <code>f_phonon_matter/lab5.zig</code> fixes this by giving every support atom and every incoming dimer atom its <strong>own private RNG cursor</strong> (97 preallocated streams total: <code>17</code> support + <code>2 × 40</code> arrival slots, initialized right after drawing the 40 arrival offers):
+    </p>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-meta"><span class="code-tag adapted">Assembled</span> <code>proposals/f_phonon_matter/lab5.zig:223–226, 242–245</code> · Private per-atom RNG streams</span>
+        <div><span class="code-lang">Zig</span> <button class="copy-btn" data-copy>Copy</button></div>
+      </div>
+<pre><code><span class="kw">var</span> offers: [slots]<span class="ty">Arrival</span> = <span class="kw">undefined</span>;
+<span class="kw">for</span> (&amp;offers, <span class="num">0</span>..) |*a, i| a.* = <span class="ty">Arrival</span>.<span class="fn">draw</span>(&amp;w.rng, i, speed);
+<span class="kw">var</span> streams: [max_n + <span class="num">2</span> * slots]<span class="ty">Rng</span> = <span class="kw">undefined</span>;
+<span class="kw">for</span> (&amp;streams) |*r| r.* = <span class="ty">Rng</span>.<span class="fn">init</span>(w.rng.<span class="fn">nextU64</span>());
+
+<span class="cm">// Every particle always pulls thermal kicks from its own fixed slot stream:</span>
+<span class="kw">for</span> (w.atoms, <span class="num">0</span>..) |*a, i| {
+    <span class="kw">const</span> index = <span class="kw">if</span> (i &lt; n) i <span class="kw">else</span> max_n + <span class="num">2</span> * ids[(i - n) / <span class="num">2</span>] + (i - n) % <span class="num">2</span>;
+    <span class="fn">kick</span>(a, &amp;streams[index], variance);
+}</code></pre>
+    </div>
+
+    <p>
+      <strong>Good to know about splitting streams:</strong> Initializing separate <code>Rng</code> structs keeps their cursors isolated (great for small atom counts!), though it doesn’t mathematically prove their sequences never overlap. When you want <em>proven</em> non-overlapping substreams from <code>Xoshiro256++</code>, its authors provide <code>jump()</code> (which fast-forwards the state by <span class="math-inline">2<sup>128</sup></span> steps in one go) and <code>long_jump()</code> (<span class="math-inline">2<sup>192</sup></span> steps). Still, storing a 32-byte RNG for each of 1,000,000 grid cells would eat 32 MB of memory and ~64 MB of traffic per sweep—which brings us to our next big idea!
+    </p>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 1.6 -->
+  <!-- ====================================================================== -->
+  <section id="sec-6">
+    <h2><span class="sec-num">1.6</span>Stateless Random Access: <code>Philox4x32-10</code></h2>
+    <p>
+      Imagine running a 3D lattice simulation on 16 CPU cores or a GPU with thousands of parallel threads. Every cell <code>(x, y, z)</code> updates at the same time. You don’t want to store a 32-byte RNG state in every grid cell, and you definitely don’t want the results to change depending on which thread finishes first.
+    </p>
+    <p>
+      In 2011, engineers building the Anton supercomputer for molecular dynamics (Salmon et al., <strong>Random123</strong>) flipped the whole problem upside down with <strong><code>Philox4x32-10</code></strong>:
+    </p>
+    <div class="callout olive">
+      <div class="callout-title">The Big Idea Behind Counter-Based PRNGs</div>
+      <p>
+        Don’t store any mutable RNG state at all! Treat random number generation as a <strong>pure hash-like function of a space-time address</strong>: pass in <code>(seed, sweep, phase, x, y, z, block)</code>, run 10 fast mixing rounds, and out pop <strong>4 independent-looking 32-bit random integers</strong>. Any CPU thread or GPU core can ask for cell <code>(12, 7, 3)</code> at sweep <code>4,000</code> in any order and get the <em>exact same 4 numbers</em>!
+      </p>
+    </div>
+
+    <h3>How One Round of <code>Philox4x32-10</code> Mixes 4 Numbers</h3>
+    <p>
+      <code>Philox4x32-10</code> takes a 4-number <strong>counter</strong> <code>(c0, c1, c2, c3)</code> and a 2-number <strong>key</strong> <code>(k0, k1)</code> (your 64-bit seed). In each of 10 rounds:
+    </p>
+    <ol>
+      <li>Multiply <code>c0</code> by a big odd constant <code>M0 = 0xD2511F53</code>, and <code>c2</code> by <code>M1 = 0xCD9E8D57</code>, keeping both the high 32 bits (<code>hi</code>) and low 32 bits (<code>lo</code>) of each 64-bit product.</li>
+      <li>Cross-wire the four lanes with XOR and the round key: <code>c0' = hi1 ^ c1 ^ k0</code>, <code>c1' = lo1</code>, <code>c2' = hi0 ^ c3 ^ k1</code>, <code>c3' = lo0</code>.</li>
+      <li>Between rounds (rounds 0..8), bump the round keys by two fixed constants: <code>k0 +%= 0x9E3779B9</code> and <code>k1 +%= 0xBB67AE85</code>.</li>
+    </ol>
+
+    <details class="deep-dive">
+      <summary>Math Deep Dive: Why Every Philox Round Is Reversible (No Two Counters Can Collide)</summary>
+      <div class="deep-dive-body">
+        <p>
+          Because <code>M0</code> and <code>M1</code> are odd numbers, multiplying by them modulo <span class="math-inline">2<sup>32</sup></span> is invertible (every odd number has a modular inverse mod <span class="math-inline">2<sup>32</sup></span>). So from the round outputs <code>c3' = lo0</code> and <code>c1' = lo1</code>, you can uniquely recover the original <code>c0</code> and <code>c2</code>! Once you have <code>c0</code> and <code>c2</code>, you recompute <code>hi0</code> and <code>hi1</code> and XOR them back out of <code>c0'</code> and <code>c2'</code> to recover <code>c1</code> and <code>c3</code>.
+        </p>
+        <p>
+          That proves <code>Philox4x32-10</code> is a <strong>bijection</strong> on 128-bit counters for any fixed key: two different <code>(c0, c1, c2, c3)</code> inputs can <em>never</em> produce the exact same 4-word block. (Individual 32-bit lanes can still match by normal chance—just like two different dice rolls can both include a <code>6</code>—and bijectivity does not stop your own code from accidentally calling Philox twice with the same address!)
+        </p>
+      </div>
+    </details>
+
+    <h3>How Olive Packs Space and Time Into the 4 Counter Words</h3>
+    <p>
+      Philox defines the mixing function; <em>your simulation</em> decides what to pack into <code>(c0, c1, c2, c3)</code>. The golden rule is simple: every logically independent 32-bit random draw must get its own unique 6-part address:
+    </p>
+    <div class="math-block">
+      <div class="math-eq">(key, sweep, phase, coordinate, block, lane), &emsp; lane &isin; {0, 1, 2, 3}</div>
+      <div class="math-tag">(1.1)</div>
+    </div>
+    <p>
+      Even within Olive, two different projects pack coordinates differently—so always document your layout! Reproducing <strong>NB-1 Stress Ice</strong> with <strong>NB-2 Gear Weather’s</strong> bit shifts gives a totally different world:
+    </p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Setting</th><th>NB-1 Stress Ice (<code>nb1_stress_ice/</code>)</th><th>NB-2 Gear Weather (<code>nb2_gear_weather/</code>)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Coordinate packing (<code>c2</code>)</strong></td><td class="mono">x | (y &lt;&lt; 10) | (z &lt;&lt; 20)</td><td class="mono">x | (y &lt;&lt; 9) | (z &lt;&lt; 18)</td></tr>
+          <tr><td><strong>Max grid size</strong></td><td><code>0..1023</code> per axis (10 bits)</td><td><code>0..511</code> per axis (9 bits); sentinel <code>0xFFFFFFFF</code></td></tr>
+          <tr><td><strong>Phases per sweep</strong></td><td><code>0..9</code></td><td><code>0..79</code> + phase <code>80</code> schedule (plus init/test phases like <code>240</code>)</td></tr>
+          <tr><td><strong>Overflow guards</strong></td><td>Debug assert on sweep; wrapping <code>draw_idx +%= 1</code></td><td>Zig: explicit release panics on coord, sweep &amp; block <code>0xffffffff</code> · GLSL: relies on host bounds</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-meta"><span class="code-tag">Verbatim</span> <code>proposals/nb2_gear_weather/philox.zig:5–19, 64–77</code> · NB-2 address packing</span>
+        <div><span class="code-lang">Zig</span> <button class="copy-btn" data-copy>Copy</button></div>
+      </div>
+<pre><code><span class="kw">pub const</span> MAX_SWEEP: <span class="ty">u64</span> = (@as(<span class="ty">u64</span>, <span class="num">1</span>) &lt;&lt; <span class="num">56</span>) - <span class="num">1</span>;
+<span class="kw">pub const</span> SCHED_COORD: <span class="ty">u32</span> = <span class="num">0xffff_ffff</span>;
+<span class="kw">pub const</span> MAX_COORD: <span class="ty">u32</span> = <span class="num">511</span>;
+
+<span class="kw">pub inline fn</span> <span class="fn">canonCoord</span>(x: <span class="ty">u32</span>, y: <span class="ty">u32</span>, z: <span class="ty">u32</span>) <span class="ty">u32</span> {
+    <span class="kw">if</span> (x &gt; MAX_COORD <span class="kw">or</span> y &gt; MAX_COORD <span class="kw">or</span> z &gt; MAX_COORD) {
+        @panic(<span class="str">"GW-1.0 canonical coordinate exceeds 511"</span>);
+    }
+    <span class="kw">return</span> x | (y &lt;&lt; <span class="num">9</span>) | (z &lt;&lt; <span class="num">18</span>);
+}
+
+<span class="cm">// inside SiteRng:</span>
+<span class="kw">pub inline fn</span> <span class="fn">init</span>(seed: <span class="ty">u64</span>, sweep: <span class="ty">u64</span>, phase: <span class="ty">u8</span>, canonical_coord: <span class="ty">u32</span>) <span class="ty">SiteRng</span> {
+    <span class="kw">if</span> (sweep &gt; MAX_SWEEP) {
+        @panic(<span class="str">"GW-1.0 sweep counter exceeds 2^56 - 1"</span>);
+    }
+    <span class="kw">return</span> .{
+        .key = .{ @truncate(seed), @truncate(seed &gt;&gt; <span class="num">32</span>) },
+        .c0 = @truncate(sweep),
+        .c1 = (@as(<span class="ty">u32</span>, @truncate(sweep &gt;&gt; <span class="num">32</span>)) &lt;&lt; <span class="num">8</span>) | @as(<span class="ty">u32</span>, phase),
+        .c2 = canonical_coord,
+        .block = <span class="num">0</span>,
+        .buf = .{ <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span> },
+        .idx = <span class="num">4</span>,
+    };
+}</code></pre>
+    </div>
+
+    <div class="callout amber">
+      <div class="callout-title">Why Bounds Checks Matter Even in Release Mode</div>
+      <p>
+        If <code>x = 512</code> were packed without checking, its overflow bit would spill into <code>y</code>’s bitfield—giving site <code>(512, 0, 0)</code> the <em>exact same</em> random numbers as <code>(0, 1, 0)</code>! NB-2’s Zig code panics in all build modes; because GPU shaders don’t panic (<code>common.glsl:68–105</code>), the CPU host checks grid sizes and sweep limits before launching the GPU.
+      </p>
+    </div>
+
+    <!-- INTERACTIVE LAB 5 -->
+    <div class="lab" id="lab-philox">
+      <div class="lab-header">
+        <div class="lab-title"><span class="lab-badge">Lab 5</span> Query Any Point in Space-Time Instantly (<code>Philox4x32-10</code>)</div>
+        <div style="font-size:0.78rem; color:var(--ink-muted)" id="l5KatStatus">Checking official test vectors…</div>
+      </div>
+      <div class="lab-body">
+        <p class="lab-prompt">
+          <strong>Try this:</strong> Click any square on the 16×16 slice to jump straight to that cell’s random numbers without computing any neighbors! Then watch the right-hand chart: starting from a 1-bit difference (<code>c2 ⊕ 1</code>), by Round 5–6 the outputs already differ in ~64 of 128 bits (50%). Also try the <code>2³²</code> and <code>MAX_SWEEP</code> boundary presets!
+        </p>
+        <div class="lab-error" id="l5Err" role="alert"></div>
+        <div class="controls">
+          <span class="ctrl"><label for="l5Seed">Seed (u64)</label><input id="l5Seed" type="text" value="0" style="width:9.2rem"></span>
+          <span class="ctrl"><label for="l5Sweep">Sweep (u56)</label><input id="l5Sweep" type="text" value="0" style="width:10.5rem"></span>
+          <span class="ctrl"><label for="l5Phase">Phase</label><input id="l5Phase" type="number" value="0" min="0" max="255" style="width:4.2rem"></span>
+          <span class="ctrl"><label for="l5X">x</label><input id="l5X" type="number" value="0" min="0" max="511" style="width:3.8rem"></span>
+          <span class="ctrl"><label for="l5Y">y</label><input id="l5Y" type="number" value="0" min="0" max="511" style="width:3.8rem"></span>
+          <span class="ctrl"><label for="l5Z">z</label><input id="l5Z" type="number" value="0" min="0" max="511" style="width:3.8rem"></span>
+        </div>
+        <div class="controls">
+          <button class="btn" id="l5KatBtn" type="button">Official All-0 Test Vector</button>
+          <button class="btn" id="l5SchedBtn" type="button">NB-2 Schedule (Phase 80, Blk 0)</button>
+          <button class="btn" id="l5Sw32Btn" type="button">Sweep 2³² Boundary</button>
+          <button class="btn" id="l5SwMaxBtn" type="button">MAX_SWEEP (2⁵⁶−1)</button>
+          <span class="ctrl" style="margin-left:auto">
+            <label for="l5CmpMode">Compare:</label>
+            <select id="l5CmpMode">
+              <option value="bit" selected>1-Bit Flip (c2 ⊕ 1)</option>
+              <option value="nbr">Spatial Neighbor (x+1)</option>
+            </select>
+          </span>
+        </div>
+
+        <div class="grid-2">
+          <div class="canvas-box">
+            <div class="canvas-label">
+              <span id="l5SliceTitle">16×16 Spatial Slice</span>
+              <span class="mono" id="l5SliceSub">Click any cell → instant lookup</span>
+            </div>
+            <canvas id="l5Slice" width="352" height="240" style="cursor:pointer"></canvas>
+          </div>
+          <div class="canvas-box">
+            <div class="canvas-label">
+              <span id="l5AvalTitle">How Fast 1 Flipped Bit Spreads Across Rounds</span>
+              <span class="mono" id="l5DiffBits"></span>
+            </div>
+            <canvas id="l5Avalanche" width="352" height="240"></canvas>
+          </div>
+        </div>
+
+        <div class="round-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="mono">Step</th>
+                <th class="mono">c0</th>
+                <th class="mono">c1</th>
+                <th class="mono">c2</th>
+                <th class="mono">c3</th>
+                <th class="mono">Key Applied (k0 / k1)</th>
+                <th class="mono">Bits Different</th>
+              </tr>
+            </thead>
+            <tbody id="l5Rounds"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 1.7 -->
+  <!-- ====================================================================== -->
+  <section id="sec-7">
+    <h2><span class="sec-num">1.7</span>Matching CPU &amp; GPU Bit-for-Bit (32-Bit <code>mulWide</code>)</h2>
+    <p>
+      To run <code>Philox4x32-10</code> on a GPU in Vulkan SPIR-V, we hit one hardware quirk: Philox needs the full 64-bit product of two 32-bit unsigned integers (<code>u32 × u32 → u64</code>), but 64-bit integers (<code>shaderInt64</code>) are an optional feature in Vulkan that not every GPU or driver supports cleanly.
+    </p>
+    <p>
+      How do you multiply two 32-bit numbers and get the full 64-bit answer using <em>only</em> 32-bit integers? The exact same way you multiply two 2-digit numbers on paper! Just as <code>42 × 37 = (40 + 2)(30 + 7)</code> splits into four small products, split each 32-bit number into a top 16-bit half and a bottom 16-bit half:
+    </p>
+    <div class="math-block">
+      <div class="math-eq">
+        a = a<sub>1</sub> &middot; 2<sup>16</sup> + a<sub>0</sub>, &emsp; b = b<sub>1</sub> &middot; 2<sup>16</sup> + b<sub>0</sub> &ensp;&rarr;&ensp; a &middot; b = a<sub>1</sub>b<sub>1</sub> 2<sup>32</sup> + (a<sub>0</sub>b<sub>1</sub> + a<sub>1</sub>b<sub>0</sub>) 2<sup>16</sup> + a<sub>0</sub>b<sub>0</sub>
+      </div>
+      <div class="math-tag">(1.2)</div>
+    </div>
+    <p>
+      Each 16-bit half is at most <code>65,535</code>, so multiplying any two halves fits inside a normal 32-bit unsigned integer (<code>65,535 × 65,535 = 4,294,836,225 &lt; 2^32</code>). Then we group the middle bits into <code>mid</code>: notice that <code>mid &lt;&lt; 16</code> <em>intentionally</em> drops the top carry bits when building <code>lo</code>, because <code>mid &gt;&gt; 16</code> adds those exact carry bits into <code>hi</code>!
+    </p>
+
+    <div class="code-card">
+      <div class="code-head">
+        <span class="code-meta"><span class="code-tag">Verbatim</span> <code>proposals/nb2_gear_weather/gpu/shaders/common.glsl:11–26</code> · Pure 32-bit mulWide</span>
+        <div><span class="code-lang">GLSL</span> <button class="copy-btn" data-copy>Copy</button></div>
+      </div>
+<pre><code><span class="ty">uvec2</span> <span class="fn">mulWide</span>(<span class="ty">uint</span> a, <span class="ty">uint</span> b) {
+    <span class="ty">uint</span> a0 = a &amp; <span class="num">65535u</span>;
+    <span class="ty">uint</span> a1 = a &gt;&gt; <span class="num">16u</span>;
+    <span class="ty">uint</span> b0 = b &amp; <span class="num">65535u</span>;
+    <span class="ty">uint</span> b1 = b &gt;&gt; <span class="num">16u</span>;
+
+    <span class="ty">uint</span> p00 = a0 * b0;
+    <span class="ty">uint</span> p01 = a0 * b1;
+    <span class="ty">uint</span> p10 = a1 * b0;
+    <span class="ty">uint</span> p11 = a1 * b1;
+
+    <span class="ty">uint</span> mid = (p00 &gt;&gt; <span class="num">16u</span>) + (p01 &amp; <span class="num">65535u</span>) + (p10 &amp; <span class="num">65535u</span>);
+    <span class="ty">uint</span> lo = (p00 &amp; <span class="num">65535u</span>) | (mid &lt;&lt; <span class="num">16u</span>);
+    <span class="ty">uint</span> hi = p11 + (p01 &gt;&gt; <span class="num">16u</span>) + (p10 &gt;&gt; <span class="num">16u</span>) + (mid &gt;&gt; <span class="num">16u</span>);
+    <span class="kw">return</span> <span class="ty">uvec2</span>(lo, hi);
+}</code></pre>
+    </div>
+
+    <details class="deep-dive">
+      <summary>Math Deep Dive: Proof That <code>mid</code> and <code>hi</code> Can Never Overflow 32 Bits</summary>
+      <div class="deep-dive-body">
+        <p>
+          1. Each of the three terms in <code>mid</code> is at most <code>65,535</code>, so <code>mid &le; 3 &times; 65,535 = 196,605 &lt; 2<sup>18</sup></code>. Therefore <code>mid</code> never overflows <code>uint</code>, and its carry <code>mid &gt;&gt; 16</code> is at most <code>2</code>.
+        </p>
+        <p>
+          2. The top 16 bits of <code>65,535² = 0xFFFE_0001</code> are <code>65,534</code>. Summing the maximum of every term in <code>hi</code> gives <code>65,535² + 2(65,534) + 2 = 4,294,967,295 = 2<sup>32</sup> &minus; 1</code>—which already fits in 32 bits! And since <span class="math-inline">hi &middot; 2<sup>32</sup> + lo = a &middot; b &le; (2<sup>32</sup>&minus;1)<sup>2</sup></span>, the exact largest value <code>hi</code> can ever reach is <span class="math-inline">2<sup>32</sup> &minus; 2</span>.
+        </p>
+      </div>
+    </details>
+
+    <div class="callout olive">
+      <div class="callout-title">How Olive Tests CPU/GPU Parity (<code>nb2_gear_weather/gpu/verify.zig:37–170</code>)</div>
+      <p>
+        Before trusting any GPU physics run, Olive’s <code>verifyPhiloxGpu</code> dispatches <strong>2,065,536</strong> test cases to Vulkan: 1,000,000 <code>mulWide</code> pairs, 1,000,000 raw Philox counters, and 65,536 bounded-sampling cases evaluating 4 outputs each (<strong>262,144</strong> <code>uniformU32</code> draws across 19 representative bounds), requiring <strong>0 mismatches</strong> against the Zig CPU code. Tip when writing your own parity test: pair extreme sweeps like <code>MAX_SWEEP</code> with nontrivial bounds (not <code>bound = 1</code>, which returns <code>0</code> early!) and include a ~50%-rejection bound like <code>0x80000001</code> to stress multi-block retries.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 1.8 -->
+  <!-- ====================================================================== -->
+  <section id="sec-8">
+    <h2><span class="sec-num">1.8</span>Cheat Sheet, Jargon Translator &amp; Practice Exercises</h2>
+
+    <h3>Which PRNG Should You Pick?</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Question</th><th>State-Based (<code>Xoshiro256++</code>)</th><th>Counter-Based (<code>Philox4x32-10</code>)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>How much memory per stream?</strong></td><td>32 bytes (great in CPU registers)</td><td>0 bytes saved (recomputed from coordinates)</td></tr>
+          <tr><td><strong>Safe across threads / GPUs?</strong></td><td>Only if you pre-split or <code>jump()</code> streams</td><td><strong>Yes by design</strong>—independent of thread or loop order</td></tr>
+          <tr><td><strong>Where Olive uses it</strong></td><td>Single-world MD &amp; BFM prototypes (<code>d</code>, <code>f</code>, <code>h</code>, <code>n</code>, <code>r7</code>–<code>r10</code>)</td><td>Multi-core &amp; Vulkan GPU lattice worlds (<code>nb1</code>, <code>nb2</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>How Do Researchers Know a PRNG Is Actually Good?</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Test Layer</th><th>What It Proves</th><th>Real Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Known-Answer Tests (KATs)</strong></td><td>You implemented the algorithm without typos</td><td>Random123’s published Philox test vectors</td></tr>
+          <tr><td><strong>2. CPU/GPU Parity</strong></td><td>Your GPU shader agrees bit-for-bit with CPU</td><td>Olive’s <code>verifyPhiloxGpu</code> harness</td></tr>
+          <tr><td><strong>3. Statistical Test Suites</strong></td><td>No obvious patterns found across gigabytes of output</td><td><strong>TestU01</strong> (SmallCrush/Crush/BigCrush) &amp; <strong>PractRand</strong></td></tr>
+          <tr><td><strong>4. Physics Sanity Checks</strong></td><td>Your full simulation obeys thermodynamics</td><td>Boltzmann histograms, zero-drift checks, detailed balance</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Six Bugs to Always Check For</h3>
+    <div class="pitfalls">
+      <div class="pitfall-card">
+        <h4>1. Raw <code>r % bound</code> Bias</h4>
+        <p>Skews smaller indices whenever <code>bound</code> isn’t a power of two. Always use rejection sampling or Lemire’s method.</p>
+      </div>
+      <div class="pitfall-card">
+        <h4>2. Shared-RNG Desync</h4>
+        <p>Two paired experiments sharing one sequential RNG drift apart the instant one arm makes an extra draw.</p>
+      </div>
+      <div class="pitfall-card">
+        <h4>3. Silent Coordinate Aliasing</h4>
+        <p>Packing <code>(x, y, z)</code> without checking bit widths lets distant grid cells secretly share identical random draws.</p>
+      </div>
+      <div class="pitfall-card">
+        <h4>4. Broken <code>swap(i, rand(n))</code></h4>
+        <p>Splits <span class="math-inline">n<sup>n</sup></span> paths unevenly over <span class="math-inline">n!</span> orders. Always shrink the swap range with Fisher–Yates.</p>
+      </div>
+      <div class="pitfall-card">
+        <h4>5. <code>log(0)</code> &amp; Table Cutoffs</h4>
+        <p><code>[0,1)</code> can hit <code>0.0</code> inside Box–Muller’s <code>log</code>, and 53-bit Boltzmann tables floor rare uphill moves to exact <code>0</code>.</p>
+      </div>
+      <div class="pitfall-card">
+        <h4>6. Unblended Small Seeds</h4>
+        <p>Putting <code>seed = 1</code> straight into a 256-bit state starts in “zeroland.” Always run seeds through <code>SplitMix64</code>.</p>
+      </div>
+    </div>
+
+    <h3>Programmer-to-Math Jargon Translator</h3>
+    <p>
+      Whenever you read scientific simulation papers or Astra audit reports, you’ll bump into these terms. Here is what each one actually means in plain programmer English:
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Math / Stats Term</th><th>Plain Programmer Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Period</strong></td><td>How many calls a PRNG makes before its internal state repeats and loops forever.</td></tr>
+          <tr><td><strong>Bijection</strong></td><td>A reversible 1-to-1 mapping—no two inputs ever produce the same output (like a lossless shuffle).</td></tr>
+          <tr><td><strong>Hamming weight / distance</strong></td><td>How many <code>1</code> bits are in a number (weight), or how many bits differ between two numbers (distance: <code>popcount(a ^ b)</code>).</td></tr>
+          <tr><td><strong>Avalanche effect</strong></td><td>Flipping 1 input bit flips roughly 50% of the output bits—so nearby seeds or coordinates look completely unrelated.</td></tr>
+          <tr><td><strong>Modulo bias</strong></td><td>The uneven leftover hits you get when taking <code>r % bound</code> and <code>bound</code> doesn’t divide <span class="math-inline">2<sup>W</sup></span> evenly.</td></tr>
+          <tr><td><strong>Rejection sampling</strong></td><td>“If the random draw lands in the bad leftover zone, throw it away and try again.”</td></tr>
+          <tr><td><strong>Bernoulli trial</strong></td><td>A single yes/no coin flip with probability <code>p</code> of returning <code>true</code>.</td></tr>
+          <tr><td><strong>Detailed balance</strong></td><td>In thermal equilibrium, the flow from state A → B equals the reverse flow B → A (no secret one-way ratchets!).</td></tr>
+          <tr><td><strong>Gaussian / Normal</strong></td><td>The classic symmetric bell curve—used for thermal velocity kicks and measurement noise.</td></tr>
+          <tr><td><strong>Covariance</strong></td><td>Whether two measurements tend to wiggle up and down together (positive covariance helps paired controls cancel noise!).</td></tr>
+          <tr><td><strong>Chi-square (χ²) &amp; p-value</strong></td><td>A score for how lopsided observed bucket counts are vs. expected counts, plus the chance pure luck would look that lopsided.</td></tr>
+          <tr><td><strong>KAT (Known-Answer Test)</strong></td><td>A published input→output pair from a paper used as a unit test to confirm your implementation has zero typos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Practice Exercises</h3>
+
+    <details class="exercise">
+      <summary>Exercise 1.1 · Catch the Leftovers in a 32-Bit RNG</summary>
+      <div class="exercise-body">
+        <p>
+          Suppose a 32-bit PRNG outputs uniform integers from <code>0</code> to <span class="math-inline">2<sup>32</sup> &minus; 1</span> and you pick from <code>{0, 1, 2}</code> using naive <code>r % 3</code>. Which outcome happens slightly too often, and what threshold does <code>(0 -% 3) % 3</code> compute to fix it?
+        </p>
+        <p>
+          <strong>Answer:</strong> Since <span class="math-inline">2<sup>32</sup> = 4,294,967,296 = 3 &times; 1,431,655,765 + 1</span>, there is <strong>1 leftover</strong>, so <code>0</code> happens once more than <code>1</code> or <code>2</code>. Classic rejection computes <code>threshold = (0 -% 3) % 3 = 1</code>, discarding only <code>r == 0</code> and splitting the remaining <span class="math-inline">2<sup>32</sup> &minus; 1</span> numbers evenly into 3 buckets.
+        </p>
+      </div>
+    </details>
+
+    <details class="exercise">
+      <summary>Exercise 1.2 · Why Does Lemire’s <code>if (l &lt; bound)</code> Fast Path Work?</summary>
+      <div class="exercise-body">
+        <p>
+          In <code>uintLessThan(bound)</code>, why can we skip computing <code>threshold = (0 -% bound) % bound</code> whenever <code>l &gt;= bound</code>?
+        </p>
+        <p>
+          <strong>Answer:</strong> Because any remainder modulo <code>bound</code> is strictly less than <code>bound</code> (<code>threshold &lt; bound</code>). So if <code>l &gt;= bound</code>, we already know <code>l &gt;= threshold</code> without ever running the slow <code>%</code> division!
+        </p>
+      </div>
+    </details>
+
+    <details class="exercise">
+      <summary>Exercise 1.3 · Designing a Collision-Free Philox Layout (Blocks vs. Lanes)</summary>
+      <div class="exercise-body">
+        <p>
+          You are porting a 2D simulation with <code>50,000</code> particles and <span class="math-inline">10<sup>9</sup></span> timesteps to a GPU using <code>Philox4x32-10</code>. Each particle needs two 64-bit Box–Muller uniforms (for <code>vx, vy</code>) plus one 32-bit reaction check (which may retry via rejection sampling) per timestep. Design the counter layout so no two raw 32-bit draws ever reuse the same <code>(key, counter, lane)</code>.
+        </p>
+        <p>
+          <strong>Answer:</strong> Both <span class="math-inline">10<sup>9</sup> &lt; 2<sup>30</sup></span> and <code>50,000 &lt; 2<sup>16</sup></code> fit easily inside 32 bits. Use <code>key = (seed_lo, seed_hi)</code>, <code>c0 = step</code>, <code>c1 = phase</code>, <code>c2 = immutable_particle_id</code>, <code>c3 = block</code>:
+        </p>
+        <ul>
+          <li><strong>Phase 0 (Box–Muller), Block 0:</strong> Lanes <code>0, 1</code> build 64-bit <code>U1</code>; lanes <code>2, 3</code> build 64-bit <code>U2</code>. Both uniforms share one Philox block because they use disjoint lanes!</li>
+          <li><strong>Phase 1 (Reaction), Block 0+:</strong> Lane <code>0</code> gives the first draw; any rejection retries use lanes <code>1, 2, 3</code> and then increment <code>block = 1, 2, …</code>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="exercise">
+      <summary>Exercise 1.4 · Budgeting 1,000 Parallel Runs &amp; Checkpointing</summary>
+      <div class="exercise-body">
+        <p>
+          Suppose you launch <code>1,000</code> independent CPU replicas using <code>Xoshiro256++</code>’s <code>jump()</code> (<span class="math-inline">2<sup>128</sup></span> steps per jump), and each run uses <span class="math-inline">10<sup>12</sup></span> draws. (a) Can any two replicas ever overlap? (b) What must you save at step <code>50,000</code> so resuming matches a non-stop run bit-for-bit?
+        </p>
+        <p>
+          <strong>Answer:</strong> (a) Never—each replica gets <span class="math-inline">2<sup>128</sup> &approx; 3.4 &times; 10<sup>38</sup></span> draws before catching the next replica, over 26 orders of magnitude bigger than <span class="math-inline">10<sup>12</sup></span>. (b) Save the physical state, step/phase counters, pending events, PRNG algorithm version, all four current <code>s[0..3]</code> words (plus any cached Gaussian variate), and numerical config—then assert both physical and PRNG <code>stateHash()</code> values match after resuming!
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <span><a href="index.html">&larr; Provisional Table of Contents</a> · Part I, Chapter 1 (Draft · Astra-verified)</span>
+    <span>Grounded in <code>src/core/prng.zig</code>, <code>d_tensegrity_25d</code>, <code>f_phonon_matter</code>, <code>n_coop_reader</code>, <code>nb1_stress_ice</code> &amp; <code>nb2_gear_weather</code></span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  /* ========================================================================
+   * Theme Toggle & Clipboard Helper (safe when localStorage is blocked)
+   * ======================================================================== */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  const modes = ['auto', 'light', 'dark'];
+
+  function safeGetStorage(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+  function safeSetStorage(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+
+  let modeIdx = modes.indexOf(safeGetStorage('olive-book-theme') || 'auto');
+  if (modeIdx < 0) modeIdx = 0;
+
+  function applyTheme() {
+    const m = modes[modeIdx];
+    if (m === 'auto') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', m);
+    themeBtn.textContent = 'Theme: ' + m[0].toUpperCase() + m.slice(1);
+    safeSetStorage('olive-book-theme', m);
+    if (window._redrawAllLabs) window._redrawAllLabs();
+  }
+  themeBtn.addEventListener('click', () => {
+    modeIdx = (modeIdx + 1) % modes.length;
+    applyTheme();
+  });
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const codeEl = btn.closest('.code-card').querySelector('pre code');
+      const code = codeEl ? codeEl.innerText : '';
+      const flash = (msg) => {
+        const old = btn.textContent;
+        btn.textContent = msg;
+        setTimeout(() => { btn.textContent = old; }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => flash('Copied'), () => flash('Copy blocked'));
+      } else {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          flash(ok ? 'Copied' : 'Copy unavailable');
+        } catch (_) { flash('Copy unavailable'); }
+      }
+    });
+  });
+
+  /* ========================================================================
+   * LAB 0: Tiny 4-Bit PRNG Cycle Explorer: state = (a * state + c) % 16
+   * ======================================================================== */
+  const l0Canvas = document.getElementById('l0Canvas');
+  const l0SeedEl = document.getElementById('l0Seed');
+  const l0HistoryEl = document.getElementById('l0History');
+  const l0PeriodTag = document.getElementById('l0PeriodTag');
+  const l0StepTag = document.getElementById('l0StepTag');
+  const l0Note = document.getElementById('l0Note');
+  let l0A = 5, l0C = 1, l0Seq = [], l0LoopIdx = -1;
+
+  function l0Reset() {
+    const seed = Math.max(0, Math.min(15, Math.floor(Number(l0SeedEl.value) || 0)));
+    l0SeedEl.value = String(seed);
+    l0Seq = [seed];
+    l0LoopIdx = -1;
+    l0Draw();
+  }
+
+  function l0StepOne() {
+    if (l0LoopIdx >= 0) return;
+    const cur = l0Seq[l0Seq.length - 1];
+    const nxt = (l0A * cur + l0C) % 16;
+    const seenAt = l0Seq.indexOf(nxt);
+    l0Seq.push(nxt);
+    if (seenAt >= 0) l0LoopIdx = seenAt;
+    l0Draw();
+  }
+
+  function l0RunCycle() {
+    l0Reset();
+    let guard = 0;
+    while (l0LoopIdx < 0 && guard < 20) { l0StepOne(); guard++; }
+  }
+
+  function l0SetPreset(a, c, btnId) {
+    l0A = a; l0C = c;
+    ['l0Good','l0Short','l0Trap'].forEach(id => document.getElementById(id).classList.toggle('active', id === btnId));
+    l0RunCycle();
+  }
+
+  function l0Draw() {
+    const ctx = l0Canvas.getContext('2d');
+    const w = l0Canvas.width, h = l0Canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, R = 88;
+    const pos = [];
+    for (let i = 0; i < 16; i++) {
+      const ang = -Math.PI / 2 + (i / 16) * Math.PI * 2;
+      pos.push({ x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) });
+    }
+
+    // Draw transitions
+    for (let k = 0; k < l0Seq.length - 1; k++) {
+      const p1 = pos[l0Seq[k]], p2 = pos[l0Seq[k + 1]];
+      const isClosing = (k === l0Seq.length - 2 && l0LoopIdx >= 0);
+      ctx.strokeStyle = isClosing ? cssVar('--crimson') : cssVar('--accent');
+      ctx.lineWidth = isClosing ? 2.2 : 1.5;
+      ctx.beginPath();
+      if (l0Seq[k] === l0Seq[k + 1]) {
+        ctx.arc(p1.x + 12, p1.y - 12, 10, 0, Math.PI * 2);
+      } else {
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+      }
+      ctx.stroke();
+    }
+
+    // Draw nodes 0..15
+    const visited = new Set(l0Seq);
+    const cur = l0Seq[l0Seq.length - 1];
+    ctx.font = '11px ' + cssVar('--mono');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < 16; i++) {
+      const p = pos[i];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 13, 0, Math.PI * 2);
+      if (i === cur) ctx.fillStyle = l0LoopIdx >= 0 ? cssVar('--crimson') : cssVar('--emerald');
+      else if (visited.has(i)) ctx.fillStyle = cssVar('--accent');
+      else ctx.fillStyle = cssVar('--surface-alt');
+      ctx.fill();
+      ctx.strokeStyle = cssVar('--border-strong');
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = (i === cur || visited.has(i)) ? cssVar('--accent-fg') : cssVar('--ink-muted');
+      if (i === cur && l0LoopIdx >= 0) ctx.fillStyle = '#ffffff';
+      ctx.fillText(String(i), p.x, p.y + 0.5);
+    }
+
+    l0StepTag.textContent = `Step ${l0Seq.length - 1}`;
+    const period = l0LoopIdx >= 0 ? (l0Seq.length - 1 - l0LoopIdx) : null;
+    l0PeriodTag.textContent = period !== null ? `Period = ${period}/16` : `Visited ${visited.size}/16`;
+    l0PeriodTag.style.color = period === 16 ? 'var(--emerald)' : (period !== null ? 'var(--crimson)' : 'var(--ink-muted)');
+
+    l0HistoryEl.innerHTML = l0Seq.map((v, idx) => {
+      if (idx === l0Seq.length - 1 && l0LoopIdx >= 0) return `<strong style="color:var(--crimson)">${v} (repeat!)</strong>`;
+      if (idx === 0) return `<strong>${v}</strong>`;
+      return String(v);
+    }).join(' → ');
+
+    if (period === 16) l0Note.textContent = `Full period! Every single state 0..15 was visited once before repeating.`;
+    else if (period === 1) l0Note.textContent = `Trapped! This bad multiplier gets stuck outputting ${cur} forever.`;
+    else if (period !== null) l0Note.textContent = `Short cycle of length ${period}—${16 - visited.size} states are completely unreachable from this seed!`;
+    else l0Note.textContent = `Formula: next = (${l0A} * ${cur} + ${l0C}) % 16 = ${(l0A * cur + l0C) % 16}`;
+  }
+
+  document.getElementById('l0Good').addEventListener('click', () => l0SetPreset(5, 1, 'l0Good'));
+  document.getElementById('l0Short').addEventListener('click', () => l0SetPreset(3, 2, 'l0Short'));
+  document.getElementById('l0Trap').addEventListener('click', () => l0SetPreset(4, 1, 'l0Trap'));
+  document.getElementById('l0Step').addEventListener('click', l0StepOne);
+  document.getElementById('l0Run').addEventListener('click', l0RunCycle);
+  document.getElementById('l0Reset').addEventListener('click', l0Reset);
+  l0SeedEl.addEventListener('change', l0RunCycle);
+
+  /* ========================================================================
+   * Bit-Exact Olive PRNG Engines in JavaScript (BigInt u64 & Pure 32-bit Philox)
+   * ======================================================================== */
+  const MASK64 = (1n << 64n) - 1n;
+  const MAX_SWEEP_BI = (1n << 56n) - 1n;
+
+  function parseUnsignedBigInt(raw, maxVal, label) {
+    const s = String(raw ?? '').trim().replace(/_/g, '');
+    if (!/^(?:0[xX][0-9a-fA-F]+|[0-9]+)$/.test(s)) {
+      throw new RangeError(`${label}: expected non-negative decimal or 0x hex integer`);
+    }
+    const v = BigInt(s);
+    if (v < 0n || v > maxVal) {
+      throw new RangeError(`${label}: must be in [0, ${maxVal.toString()}]`);
+    }
+    return v;
+  }
+
+  function rotl64(x, k) { return (((x << k) | (x >> (64n - k))) & MASK64); }
+  function splitMix64Step(smObj) {
+    smObj.v = (smObj.v + 0x9e3779b97f4a7c15n) & MASK64;
+    let z = smObj.v;
+    z = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & MASK64;
+    z = ((z ^ (z >> 27n)) * 0x94d049bb133111ebn) & MASK64;
+    return (z ^ (z >> 31n)) & MASK64;
+  }
+
+  class Xoshiro256pp {
+    constructor(seedBigInt) {
+      const sm = { v: BigInt(seedBigInt) & MASK64 };
+      this.s = [splitMix64Step(sm), splitMix64Step(sm), splitMix64Step(sm), splitMix64Step(sm)];
+    }
+    nextU64() {
+      const s = this.s;
+      const result = (rotl64((s[0] + s[3]) & MASK64, 23n) + s[0]) & MASK64;
+      const t = (s[1] << 17n) & MASK64;
+      s[2] ^= s[0]; s[3] ^= s[1]; s[1] ^= s[2]; s[0] ^= s[3];
+      s[2] ^= t;
+      s[3] = rotl64(s[3], 45n);
+      return result;
+    }
+    unitOpen() {
+      const top52 = Number(this.nextU64() >> 12n);
+      return (top52 + 0.5) * Math.pow(2, -52);
+    }
+    uintLessThan(bound) {
+      if (typeof bound === 'number' && !Number.isSafeInteger(bound)) {
+        throw new RangeError('Unsafe numeric bound');
+      }
+      const b = BigInt(bound);
+      if (b < 1n || b > MASK64) throw new RangeError('Expected positive u64 bound in [1, 2^64 - 1]');
+      let m = this.nextU64() * b;
+      let l = m & MASK64;
+      if (l < b) {
+        const threshold = (1n << 64n) % b;
+        while (l < threshold) {
+          m = this.nextU64() * b;
+          l = m & MASK64;
+        }
+      }
+      return m >> 64n;
+    }
+    stateHash() {
+      let h = 0xcbf29ce484222325n;
+      for (const word of this.s) {
+        h ^= word;
+        h = (h * 0x100000001b3n) & MASK64;
+      }
+      return h;
+    }
+  }
+
+  const PHILOX_M0 = 0xD2511F53, PHILOX_M1 = 0xCD9E8D57;
+  const PHILOX_W0 = 0x9E3779B9, PHILOX_W1 = 0xBB67AE85;
+
+  function mulWide(a, b) {
+    a = a >>> 0; b = b >>> 0;
+    const a0 = a & 0xFFFF, a1 = a >>> 16;
+    const b0 = b & 0xFFFF, b1 = b >>> 16;
+    const p00 = Math.imul(a0, b0) >>> 0;
+    const p01 = Math.imul(a0, b1) >>> 0;
+    const p10 = Math.imul(a1, b0) >>> 0;
+    const p11 = Math.imul(a1, b1) >>> 0;
+    const mid = ((p00 >>> 16) + (p01 & 0xFFFF) + (p10 & 0xFFFF)) >>> 0;
+    const lo = ((p00 & 0xFFFF) | ((mid & 0xFFFF) << 16)) >>> 0;
+    const hi = (p11 + (p01 >>> 16) + (p10 >>> 16) + (mid >>> 16)) >>> 0;
+    return [lo, hi];
+  }
+
+  function philox4x32Trace(ctr, key) {
+    let c0 = ctr[0] >>> 0, c1 = ctr[1] >>> 0, c2 = ctr[2] >>> 0, c3 = ctr[3] >>> 0;
+    let k0 = key[0] >>> 0, k1 = key[1] >>> 0;
+    const rounds = [{ r: 0, c: [c0, c1, c2, c3], keyUsed: null }];
+    for (let r = 0; r < 10; r++) {
+      const keyUsed = [k0, k1];
+      const [lo0, hi0] = mulWide(PHILOX_M0, c0);
+      const [lo1, hi1] = mulWide(PHILOX_M1, c2);
+      const nc0 = (hi1 ^ c1 ^ k0) >>> 0;
+      const nc1 = lo1;
+      const nc2 = (hi0 ^ c3 ^ k1) >>> 0;
+      const nc3 = lo0;
+      c0 = nc0; c1 = nc1; c2 = nc2; c3 = nc3;
+      rounds.push({ r: r + 1, c: [c0, c1, c2, c3], keyUsed });
+      if (r < 9) {
+        k0 = (k0 + PHILOX_W0) >>> 0;
+        k1 = (k1 + PHILOX_W1) >>> 0;
+      }
+    }
+    return rounds;
+  }
+
+  function popcount32(x) {
+    x = x >>> 0;
+    x = x - ((x >>> 1) & 0x55555555);
+    x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
+    return (((x + (x >>> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24;
+  }
+  function popcount64(x) {
+    return popcount32(Number(x & 0xFFFFFFFFn)) + popcount32(Number((x >> 32n) & 0xFFFFFFFFn));
+  }
+  function hex64(x) { return '0x' + x.toString(16).padStart(16, '0'); }
+  function hex32(x) { return '0x' + (x >>> 0).toString(16).padStart(8, '0'); }
+
+  function erfcApprox(x) {
+    const t = 1 / (1 + 0.3275911 * x);
+    const poly = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))));
+    return poly * Math.exp(-x * x);
+  }
+  function chi2Df5Pval(x) {
+    if (x <= 0) return 1;
+    const p = erfcApprox(Math.sqrt(x / 2)) + Math.sqrt(2 * x / Math.PI) * Math.exp(-x / 2) * (1 + x / 3);
+    return Math.min(1, Math.max(0, p));
+  }
+
+  /* ========================================================================
+   * LAB 1: SplitMix64 + Xoshiro256++ Bit-Avalanche Explorer
+   * ======================================================================== */
+  let rngA, rngB, l1Draws = 0, lastA = null, lastB = null;
+  const l1SeedA = document.getElementById('l1SeedA');
+  const l1SeedB = document.getElementById('l1SeedB');
+  const l1Err = document.getElementById('l1Err');
+  const l1Grids = document.getElementById('l1Grids');
+  const l1Stats = document.getElementById('l1Stats');
+
+  function l1Init() {
+    try {
+      const a = parseUnsignedBigInt(l1SeedA.value, MASK64, 'Seed A');
+      const b = parseUnsignedBigInt(l1SeedB.value, MASK64, 'Seed B');
+      l1Err.classList.remove('show');
+      rngA = new Xoshiro256pp(a);
+      rngB = new Xoshiro256pp(b);
+      l1Draws = 0; lastA = null; lastB = null;
+      l1Render();
+    } catch (e) {
+      l1Err.textContent = e.message;
+      l1Err.classList.add('show');
+    }
+  }
+
+  function l1StepN(n) {
+    if (!rngA || !rngB) return;
+    for (let i = 0; i < n; i++) {
+      lastA = rngA.nextU64(); lastB = rngB.nextU64(); l1Draws++;
+    }
+    l1Render();
+  }
+
+  function makeBitRow(valA, valB) {
+    const row = document.createElement('div');
+    row.className = 'bit-row';
+    for (let bit = 63; bit >= 0; bit--) {
+      const ba = Number((valA >> BigInt(bit)) & 1n);
+      const bb = Number((valB >> BigInt(bit)) & 1n);
+      const cell = document.createElement('div');
+      cell.className = 'bit-cell' + (ba ? ' one' : ' zero') + (ba !== bb ? ' diff' : '');
+      cell.title = `bit ${bit}: A=${ba}, B=${bb}`;
+      row.appendChild(cell);
+    }
+    return row;
+  }
+
+  function l1Render() {
+    l1Grids.innerHTML = '';
+    let totalDiff = 0;
+    for (let lane = 0; lane < 4; lane++) {
+      const va = rngA.s[lane], vb = rngB.s[lane];
+      const diff = popcount64(va ^ vb);
+      totalDiff += diff;
+      const box = document.createElement('div');
+      box.className = 'bit-lane';
+      box.innerHTML = `<div class="bit-lane-head"><span><strong>s[${lane}]</strong> · A=${hex64(va)}</span><span>B=${hex64(vb)} · <strong>${diff}/64</strong> bits differ</span></div>`;
+      box.appendChild(makeBitRow(va, vb));
+      l1Grids.appendChild(box);
+    }
+    if (lastA !== null) {
+      const od = popcount64(lastA ^ lastB);
+      const box = document.createElement('div');
+      box.className = 'bit-lane';
+      box.style.borderColor = 'var(--accent)';
+      box.innerHTML = `<div class="bit-lane-head"><span><strong>Output #${l1Draws}</strong> · A=${hex64(lastA)}</span><span>B=${hex64(lastB)} · <strong>${od}/64</strong> bits differ</span></div>`;
+      box.appendChild(makeBitRow(lastA, lastB));
+      l1Grids.appendChild(box);
+    }
+    const pct = (100 * totalDiff / 256).toFixed(1);
+    l1Stats.innerHTML = `
+      <span class="stat-item">Draws: <strong>${l1Draws}</strong></span>
+      <span class="stat-item">Disagreeing state bits: <strong>${totalDiff}/256 (${pct}%)</strong></span>
+      <span class="stat-item">stateHash(A): <strong>${hex64(rngA.stateHash())}</strong></span>
+    `;
+  }
+
+  document.getElementById('l1Step').addEventListener('click', () => l1StepN(1));
+  document.getElementById('l1Step10').addEventListener('click', () => l1StepN(10));
+  document.getElementById('l1Reset').addEventListener('click', l1Init);
+  document.getElementById('l1FlipBit').addEventListener('click', () => {
+    try {
+      const a = parseUnsignedBigInt(l1SeedA.value, MASK64, 'Seed A');
+      l1SeedB.value = (a ^ 1n).toString();
+      l1Init();
+    } catch (e) { l1Err.textContent = e.message; l1Err.classList.add('show'); }
+  });
+  l1SeedA.addEventListener('change', l1Init);
+  l1SeedB.addEventListener('change', l1Init);
+
+  /* ========================================================================
+   * LAB 2: Modulo Bias vs. Rejection vs. Lemire
+   * ======================================================================== */
+  let l2Mode = 'mod', l2SelectedX = 0;
+  const l2BitsEl = document.getElementById('l2Bits');
+  const l2BoundEl = document.getElementById('l2Bound');
+  const l2BoundVal = document.getElementById('l2BoundVal');
+  const l2Canvas = document.getElementById('l2Canvas');
+  const l2Map = document.getElementById('l2Map');
+  const l2Inspect = document.getElementById('l2Inspect');
+  const l2UniformTag = document.getElementById('l2UniformTag');
+  const l2RejTag = document.getElementById('l2RejTag');
+  const l2Summary = document.getElementById('l2Summary');
+
+  document.querySelectorAll('[data-l2mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-l2mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      l2Mode = btn.dataset.l2mode;
+      l2Render();
+    });
+  });
+  l2BitsEl.addEventListener('change', () => {
+    const W = Number(l2BitsEl.value);
+    const maxB = Math.min(20, (1 << W) - 1);
+    l2BoundEl.max = String(maxB);
+    if (Number(l2BoundEl.value) > maxB) {
+      l2BoundEl.value = String(maxB); l2BoundVal.textContent = String(maxB);
+    }
+    l2Render();
+  });
+  l2BoundEl.addEventListener('input', () => { l2BoundVal.textContent = l2BoundEl.value; l2Render(); });
+
+  function l2Render() {
+    const W = Number(l2BitsEl.value), N = 1 << W, b = Math.min(N - 1, Number(l2BoundEl.value));
+    const thresh = (N - b) % b;
+    const counts = new Array(b).fill(0), items = [];
+    let rejected = 0;
+
+    for (let x = 0; x < N; x++) {
+      if (l2Mode === 'mod') {
+        const out = x % b; counts[out]++;
+        items.push({ x, out, rej: false, info: `x=${x} → ${x} % ${b} = ${out}` });
+      } else if (l2Mode === 'rej') {
+        const rej = x < thresh, out = rej ? -1 : (x % b);
+        if (rej) rejected++; else counts[out]++;
+        items.push({ x, out, rej, info: `x=${x}, threshold=${thresh} → ${rej ? 'DISCARD & RETRY (x < threshold)' : `KEEP → ${x} % ${b} = ${out}`}` });
+      } else {
+        const m = x * b, l = m & (N - 1), q = m >>> W, rej = l < thresh;
+        if (rej) rejected++; else counts[q]++;
+        const fast = l >= b ? 'fast path (skipped %!)' : (rej ? 'slow path → RETRY' : 'slow path → KEEP');
+        items.push({ x, out: rej ? -1 : q, rej, info: `x=${x}: ${x}×${b}=${m} → bucket=${q}, frac l=${l} (thresh=${thresh}) [${fast}]` });
+      }
+    }
+
+    const minC = Math.min(...counts), maxC = Math.max(...counts), exact = minC === maxC;
+    const eWords = (N / (N - rejected)).toFixed(3);
+    l2UniformTag.textContent = exact ? `PERFECTLY FAIR (${minC} each)` : `BIASED (${minC} vs ${maxC})`;
+    l2UniformTag.style.color = exact ? 'var(--emerald)' : 'var(--crimson)';
+    l2RejTag.textContent = `Discarded: ${rejected}/${N} (${(100*rejected/N).toFixed(1)}%) · Avg draws=${eWords}`;
+    l2Summary.textContent = `Hits: [${counts.join(', ')}] · leftovers = ${N} % ${b} = ${thresh}`;
+
+    const ctx = l2Canvas.getContext('2d'), w = l2Canvas.width, h = l2Canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const padL = 34, padR = 14, padT = 18, padB = 28, plotW = w - padL - padR, plotH = h - padT - padB;
+    const yMax = Math.max(maxC + 1, 2);
+
+    ctx.strokeStyle = cssVar('--border'); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
+
+    const avg = (N - rejected) / b, avgY = h - padB - (avg / yMax) * plotH;
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = cssVar('--ink-muted');
+    ctx.beginPath(); ctx.moveTo(padL, avgY); ctx.lineTo(w - padR, avgY); ctx.stroke(); ctx.restore();
+
+    const slotW = plotW / b, barW = Math.max(6, slotW * 0.68);
+    ctx.font = '10px ' + cssVar('--mono'); ctx.textAlign = 'center';
+    for (let i = 0; i < b; i++) {
+      const bh = (counts[i] / yMax) * plotH, bx = padL + i * slotW + (slotW - barW) / 2, by = h - padB - bh;
+      const over = !exact && counts[i] === maxC;
+      ctx.fillStyle = over ? cssVar('--crimson') : (exact ? cssVar('--emerald') : cssVar('--accent'));
+      ctx.fillRect(bx, by, barW, bh);
+      ctx.fillStyle = cssVar('--ink'); ctx.fillText(String(counts[i]), bx + barW / 2, by - 4);
+      ctx.fillStyle = cssVar('--ink-muted'); ctx.fillText(String(i), bx + barW / 2, h - 10);
+    }
+
+    if (l2SelectedX >= N) l2SelectedX = 0;
+    l2Map.innerHTML = '';
+    const palette = ['#1d5b8c','#1f7a4c','#9e5d00','#5e3b9c','#2c7a7b','#8b2f5f','#4a5568'];
+    for (const it of items) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'map-chip' + (it.rej ? ' rej' : '') + (it.x === l2SelectedX ? ' selected' : '');
+      chip.textContent = it.rej ? `${it.x}×` : `${it.x}→${it.out}`;
+      if (!it.rej) chip.style.borderColor = palette[it.out % palette.length];
+      chip.addEventListener('click', () => { l2SelectedX = it.x; l2Render(); });
+      l2Map.appendChild(chip);
+    }
+    l2Inspect.textContent = items[l2SelectedX].info;
+  }
+
+  /* ========================================================================
+   * LAB 3: Box-Muller Geometry
+   * ======================================================================== */
+  const l3Left = document.getElementById('l3Left'), l3Right = document.getElementById('l3Right');
+  const l3Probe = document.getElementById('l3Probe'), l3Count = document.getElementById('l3Count');
+  const l3U1In = document.getElementById('l3U1In'), l3U2In = document.getElementById('l3U2In');
+  const L3_RETAIN_CAP = 10000, L3_PLOT_CAP = 2500;
+  let l3Rng = new Xoshiro256pp(1337n), l3Samples = [], l3Generated = 0, l3Hover = { u1: 0.25, u2: 0.125 };
+
+  function l3Reset() { l3Rng = new Xoshiro256pp(1337n); l3Samples = []; l3Generated = 0; l3Add(600); }
+  function l3Add(n) {
+    for (let i = 0; i < n; i++) {
+      const u1 = l3Rng.unitOpen(), u2 = l3Rng.unitOpen();
+      const r = Math.sqrt(-2 * Math.log(u1)), th = 2 * Math.PI * u2;
+      l3Samples.push({ u1, u2, z1: r * Math.cos(th), z2: r * Math.sin(th) });
+      l3Generated++;
+    }
+    if (l3Samples.length > L3_RETAIN_CAP) l3Samples = l3Samples.slice(-L3_RETAIN_CAP);
+    l3Draw();
+  }
+
+  function l3Draw() {
+    const cL = l3Left.getContext('2d'), cR = l3Right.getContext('2d');
+    const wL = l3Left.width, hL = l3Left.height, pad = 28, sqW = wL - 2 * pad, sqH = hL - 2 * pad;
+    cL.clearRect(0, 0, wL, hL);
+    cL.strokeStyle = cssVar('--border-strong'); cL.strokeRect(pad, pad, sqW, sqH);
+
+    const sigmas = [1, 2, 3];
+    cL.font = '10px ' + cssVar('--mono');
+    sigmas.forEach(s => {
+      const gx = pad + Math.exp(-0.5 * s * s) * sqW;
+      cL.save(); cL.setLineDash([3, 3]); cL.strokeStyle = cssVar('--accent-underline');
+      cL.beginPath(); cL.moveTo(gx, pad); cL.lineTo(gx, hL - pad); cL.stroke(); cL.restore();
+      cL.fillStyle = cssVar('--ink-muted'); cL.fillText(`R=${s}σ`, gx + 2, pad + 11);
+    });
+
+    const showMax = Math.min(l3Samples.length, L3_PLOT_CAP);
+    cL.fillStyle = cssVar('--accent'); cL.globalAlpha = 0.32;
+    for (let i = l3Samples.length - showMax; i < l3Samples.length; i++) {
+      const p = l3Samples[i];
+      cL.fillRect(pad + p.u1 * sqW - 1, hL - pad - p.u2 * sqH - 1, 2, 2);
+    }
+    cL.globalAlpha = 1;
+
+    cL.fillStyle = cssVar('--crimson');
+    cL.beginPath(); cL.arc(pad + l3Hover.u1 * sqW, hL - pad - l3Hover.u2 * sqH, 5, 0, Math.PI * 2); cL.fill();
+    cL.fillStyle = cssVar('--ink-muted');
+    cL.fillText('U₁→0 (far tail)', pad, hL - 8);
+    cL.fillText('U₁→1 (center)', wL - pad - 76, hL - 8);
+
+    const wR = l3Right.width, hR = l3Right.height;
+    cR.clearRect(0, 0, wR, hR);
+    const scatterH = 195, cx = wR / 2, cy = scatterH / 2 + 8, scale = 22;
+
+    sigmas.forEach(s => {
+      cR.beginPath(); cR.arc(cx, cy, s * scale, 0, Math.PI * 2);
+      cR.strokeStyle = cssVar('--border'); cR.stroke();
+    });
+    cR.strokeStyle = cssVar('--border');
+    cR.beginPath(); cR.moveTo(20, cy); cR.lineTo(wR - 20, cy); cR.moveTo(cx, 10); cR.lineTo(cx, scatterH + 4); cR.stroke();
+
+    cR.fillStyle = cssVar('--emerald'); cR.globalAlpha = 0.32;
+    let scatterClipped = 0;
+    for (let i = l3Samples.length - showMax; i < l3Samples.length; i++) {
+      const p = l3Samples[i], px = cx + p.z1 * scale, py = cy - p.z2 * scale;
+      if (px > 12 && px < wR - 12 && py > 8 && py < scatterH + 4) cR.fillRect(px - 1, py - 1, 2, 2);
+      else scatterClipped++;
+    }
+    cR.globalAlpha = 1;
+
+    const hr = Math.sqrt(-2 * Math.log(l3Hover.u1)), hth = 2 * Math.PI * l3Hover.u2;
+    const hz1 = hr * Math.cos(hth), hz2 = hr * Math.sin(hth);
+    cR.strokeStyle = cssVar('--crimson'); cR.lineWidth = 1.5;
+    cR.beginPath(); cR.moveTo(cx, cy); cR.lineTo(cx + hz1 * scale, cy - hz2 * scale); cR.stroke();
+    cR.fillStyle = cssVar('--crimson');
+    cR.beginPath(); cR.arc(cx + hz1 * scale, cy - hz2 * scale, 5, 0, Math.PI * 2); cR.fill();
+
+    const histTop = scatterH + 22, histBot = hR - 18, histH = histBot - histTop;
+    const bins = 36, zMin = -4, zMax = 4, dz = (zMax - zMin) / bins;
+    const hist = new Array(bins).fill(0);
+    let tailExcluded = 0;
+    for (const p of l3Samples) {
+      const bi = Math.floor((p.z1 - zMin) / dz);
+      if (bi >= 0 && bi < bins) hist[bi]++; else tailExcluded++;
+    }
+    const peakDensity = l3Samples.length > 0 ? Math.max(...hist) / (l3Samples.length * dz) : 0;
+    const pdfMax = Math.max(0.45, 1.1 * peakDensity);
+
+    cR.strokeStyle = cssVar('--border'); cR.lineWidth = 1;
+    cR.beginPath(); cR.moveTo(cx + zMin * scale, histBot); cR.lineTo(cx + zMax * scale, histBot); cR.stroke();
+
+    if (l3Samples.length > 0) {
+      cR.fillStyle = cssVar('--accent-underline');
+      for (let i = 0; i < bins; i++) {
+        const density = hist[i] / (l3Samples.length * dz), bh = (density / pdfMax) * histH;
+        cR.fillRect(cx + (zMin + i * dz) * scale, histBot - bh, dz * scale - 1, bh);
+      }
+    }
+    cR.strokeStyle = cssVar('--crimson'); cR.lineWidth = 1.6;
+    cR.beginPath();
+    for (let k = 0; k <= 80; k++) {
+      const px = zMin + (k / 80) * (zMax - zMin);
+      const pdf = Math.exp(-0.5 * px * px) / Math.sqrt(2 * Math.PI);
+      const sx = cx + px * scale, sy = histBot - (pdf / pdfMax) * histH;
+      if (k === 0) cR.moveTo(sx, sy); else cR.lineTo(sx, sy);
+    }
+    cR.stroke();
+
+    cR.fillStyle = cssVar('--ink-muted'); cR.font = '9.5px ' + cssVar('--mono');
+    cR.fillText(`y-max=${pdfMax.toFixed(2)}`, 10, histTop + 4);
+    cR.fillText(`|Z₁|>4: ${tailExcluded}`, wR - 72, histTop + 4);
+
+    l3Count.textContent = `gen=${l3Generated.toLocaleString()} · hist=${l3Samples.length.toLocaleString()} · pts=${showMax.toLocaleString()}`;
+    l3Probe.innerHTML = `
+      <span class="stat-item">Red dot: <strong>U=(${l3Hover.u1.toFixed(4)}, ${l3Hover.u2.toFixed(3)}) → distance=${hr.toFixed(2)}σ, Z=(${hz1.toFixed(2)}, ${hz2.toFixed(2)})</strong></span>
+      <span class="stat-item">Outside scatter view: <strong>${scatterClipped}</strong> · Tail |Z₁|&gt;4: <strong>${tailExcluded}</strong></span>
+    `;
+  }
+
+  function setL3Probe(u1, u2) {
+    l3Hover = { u1: Math.max(0.0001, Math.min(0.9999, u1)), u2: Math.max(0.001, Math.min(0.999, u2)) };
+    l3U1In.value = l3Hover.u1.toFixed(4); l3U2In.value = l3Hover.u2.toFixed(3);
+    l3Draw();
+  }
+  function updateL3FromPointer(evt) {
+    const rect = l3Left.getBoundingClientRect(), pad = 28;
+    const x = (evt.clientX - rect.left) * (l3Left.width / rect.width);
+    const y = (evt.clientY - rect.top) * (l3Left.height / rect.height);
+    setL3Probe((x - pad) / (l3Left.width - 2 * pad), 1 - (y - pad) / (l3Left.height - 2 * pad));
+  }
+  let l3Dragging = false;
+  l3Left.addEventListener('pointerdown', e => {
+    l3Dragging = true;
+    if (l3Left.setPointerCapture) l3Left.setPointerCapture(e.pointerId);
+    updateL3FromPointer(e);
+  });
+  l3Left.addEventListener('pointerup', e => {
+    l3Dragging = false;
+    if (l3Left.releasePointerCapture && l3Left.hasPointerCapture?.(e.pointerId)) l3Left.releasePointerCapture(e.pointerId);
+  });
+  l3Left.addEventListener('pointercancel', () => { l3Dragging = false; });
+  l3Left.addEventListener('pointermove', e => { if (l3Dragging) updateL3FromPointer(e); });
+  l3U1In.addEventListener('input', () => setL3Probe(Number(l3U1In.value) || 0.25, l3Hover.u2));
+  l3U2In.addEventListener('input', () => setL3Probe(l3Hover.u1, Number(l3U2In.value) || 0.125));
+  document.getElementById('l3Add200').addEventListener('click', () => l3Add(200));
+  document.getElementById('l3Add2000').addEventListener('click', () => l3Add(2000));
+  document.getElementById('l3Reset').addEventListener('click', l3Reset);
+
+  /* ========================================================================
+   * LAB 4: Deterministic Shuffle Bias Detector
+   * ======================================================================== */
+  const perms = ['ABC', 'ACB', 'BAC', 'BCA', 'CAB', 'CBA'];
+  const naiveExactFrac = ['4/27', '5/27', '5/27', '5/27', '4/27', '4/27'];
+  const permIdx = Object.fromEntries(perms.map((p, i) => [p, i]));
+  const l4SeedEl = document.getElementById('l4Seed');
+  let l4Last = null;
+
+  function runL4() {
+    const seed = Math.max(0, Math.floor(Number(l4SeedEl.value) || 0));
+    l4SeedEl.value = String(seed);
+    const trials = Number(document.getElementById('l4Trials').value);
+    const rBad = new Xoshiro256pp(BigInt(seed) * 2n + 1n);
+    const rGood = new Xoshiro256pp(BigInt(seed) * 2n + 2n);
+    const cBad = new Array(6).fill(0), cGood = new Array(6).fill(0);
+
+    for (let t = 0; t < trials; t++) {
+      const a = ['A', 'B', 'C'];
+      for (let i = 0; i < 3; i++) {
+        const j = Number(rBad.uintLessThan(3n));
+        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      cBad[permIdx[a[0] + a[1] + a[2]]]++;
+
+      const b = ['A', 'B', 'C'];
+      for (let i = 2; i > 0; i--) {
+        const j = Number(rGood.uintLessThan(BigInt(i + 1)));
+        const tmp = b[i]; b[i] = b[j]; b[j] = tmp;
+      }
+      cGood[permIdx[b[0] + b[1] + b[2]]]++;
+    }
+    l4Last = { seed, trials, cBad, cGood };
+    drawL4();
+  }
+
+  function chiSq(counts, expected) {
+    return counts.reduce((acc, c) => acc + ((c - expected) ** 2) / expected, 0);
+  }
+  function fmtP(p) { return p < 1e-4 ? 'p < 0.0001' : `p = ${p.toFixed(4)}`; }
+
+  function drawPermChart(canvas, counts, expected, rejected, exactLabels) {
+    const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const padL = 34, padR = 12, padT = 22, padB = 34, plotW = w - padL - padR, plotH = h - padT - padB;
+    const yMax = Math.max(...counts, expected * 1.28);
+
+    ctx.strokeStyle = cssVar('--border');
+    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
+
+    const expY = h - padB - (expected / yMax) * plotH;
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = cssVar('--ink-muted');
+    ctx.beginPath(); ctx.moveTo(padL, expY); ctx.lineTo(w - padR, expY); ctx.stroke(); ctx.restore();
+
+    const slotW = plotW / 6, barW = slotW * 0.62;
+    ctx.font = '10.5px ' + cssVar('--mono'); ctx.textAlign = 'center';
+    for (let i = 0; i < 6; i++) {
+      const bh = (counts[i] / yMax) * plotH, bx = padL + i * slotW + (slotW - barW) / 2, by = h - padB - bh;
+      const pct = (100 * counts[i] / (expected * 6)).toFixed(1) + '%';
+      ctx.fillStyle = rejected ? cssVar('--crimson') : cssVar('--emerald');
+      ctx.fillRect(bx, by, barW, bh);
+      ctx.fillStyle = cssVar('--ink'); ctx.fillText(pct, bx + barW / 2, by - 4);
+      ctx.fillStyle = cssVar('--ink-strong'); ctx.fillText(perms[i], bx + barW / 2, h - 18);
+      ctx.fillStyle = cssVar('--ink-muted'); ctx.font = '9.5px ' + cssVar('--mono');
+      ctx.fillText(exactLabels[i], bx + barW / 2, h - 6);
+      ctx.font = '10.5px ' + cssVar('--mono');
+    }
+  }
+
+  function drawL4() {
+    if (!l4Last) return;
+    const { seed, trials, cBad, cGood } = l4Last, exp = trials / 6;
+    const xBad = chiSq(cBad, exp), pBad = chi2Df5Pval(xBad);
+    const xGood = chiSq(cGood, exp), pGood = chi2Df5Pval(xGood);
+    const badRej = pBad < 0.05, goodRej = pGood < 0.05;
+
+    const badEl = document.getElementById('l4ChiBad');
+    badEl.textContent = `χ²=${xBad.toFixed(1)}, ${fmtP(pBad)}`;
+    badEl.style.color = badRej ? 'var(--crimson)' : 'var(--emerald)';
+    const goodEl = document.getElementById('l4ChiGood');
+    goodEl.textContent = `χ²=${xGood.toFixed(1)}, ${fmtP(pGood)}`;
+    goodEl.style.color = goodRej ? 'var(--crimson)' : 'var(--emerald)';
+
+    document.getElementById('l4Summary').innerHTML = `
+      <span class="stat-item">Seed: <strong>${seed}</strong> · Trials: <strong>${trials.toLocaleString()}</strong></span>
+      <span class="stat-item">Red = unfair at 95% confidence (<strong>χ² &gt; 11.07, p &lt; 0.05</strong>)</span>
+    `;
+    drawPermChart(document.getElementById('l4Bad'), cBad, exp, badRej, naiveExactFrac);
+    drawPermChart(document.getElementById('l4Good'), cGood, exp, goodRej, perms.map(() => '1/6'));
+  }
+
+  document.getElementById('l4Run').addEventListener('click', runL4);
+  document.getElementById('l4NextSeed').addEventListener('click', () => {
+    l4SeedEl.value = String((Math.max(0, Math.floor(Number(l4SeedEl.value) || 0))) + 1);
+    runL4();
+  });
+
+  /* ========================================================================
+   * LAB 5: Philox4x32-10 Space-Time Inspector
+   * ======================================================================== */
+  const l5Seed = document.getElementById('l5Seed'), l5Sweep = document.getElementById('l5Sweep');
+  const l5Phase = document.getElementById('l5Phase'), l5X = document.getElementById('l5X');
+  const l5Y = document.getElementById('l5Y'), l5Z = document.getElementById('l5Z');
+  const l5CmpMode = document.getElementById('l5CmpMode'), l5Err = document.getElementById('l5Err');
+  const l5Slice = document.getElementById('l5Slice'), l5Avalanche = document.getElementById('l5Avalanche');
+  const l5Rounds = document.getElementById('l5Rounds'), l5DiffBits = document.getElementById('l5DiffBits');
+  const l5SliceTitle = document.getElementById('l5SliceTitle'), l5SliceSub = document.getElementById('l5SliceSub');
+  const l5AvalTitle = document.getElementById('l5AvalTitle');
+  let l5UseSchedCoord = false;
+
+  const kat0 = philox4x32Trace([0, 0, 0, 0], [0, 0])[10].c;
+  const kat1 = philox4x32Trace([0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF], [0xFFFFFFFF, 0xFFFFFFFF])[10].c;
+  const katOk = kat0[0] === 0x6627e8d5 && kat0[1] === 0xe169c58d && kat0[2] === 0xbc57ac4c && kat0[3] === 0x9b00dbd8
+             && kat1[0] === 0x408f276d && kat1[1] === 0x41c83b0e && kat1[2] === 0xa20bc7c6 && kat1[3] === 0x6d5451fd;
+  const katEl = document.getElementById('l5KatStatus');
+  katEl.textContent = katOk ? '✓ Official Random123 KATs Verified' : '✗ KAT mismatch';
+  katEl.style.color = katOk ? 'var(--emerald)' : 'var(--crimson)';
+
+  function canonCoordJS(x, y, z) { return ((x & 511) | ((y & 511) << 9) | ((z & 511) << 18)) >>> 0; }
+  function parseL5Inputs() {
+    return {
+      seed: parseUnsignedBigInt(l5Seed.value, MASK64, 'Seed'),
+      sweep: parseUnsignedBigInt(l5Sweep.value, MAX_SWEEP_BI, 'Sweep'),
+      phase: Number(parseUnsignedBigInt(l5Phase.value, 255n, 'Phase')),
+      x: Number(parseUnsignedBigInt(l5X.value, 511n, 'x')),
+      y: Number(parseUnsignedBigInt(l5Y.value, 511n, 'y')),
+      z: Number(parseUnsignedBigInt(l5Z.value, 511n, 'z')),
+    };
+  }
+
+  function l5Render() {
+    let parsed;
+    try { parsed = parseL5Inputs(); l5Err.classList.remove('show'); }
+    catch (e) { l5Err.textContent = e.message; l5Err.classList.add('show'); return; }
+
+    const { seed, sweep, phase, x, y, z } = parsed;
+    const key = [Number(seed & 0xFFFFFFFFn) >>> 0, Number((seed >> 32n) & 0xFFFFFFFFn) >>> 0];
+    const c0 = Number(sweep & 0xFFFFFFFFn) >>> 0;
+    const c1 = ((Number((sweep >> 32n) & 0xFFFFFFn) << 8) | phase) >>> 0;
+    const c2 = l5UseSchedCoord ? 0xFFFFFFFF : canonCoordJS(x, y, z);
+
+    const cmpBit = l5UseSchedCoord || l5CmpMode.value === 'bit';
+    const c2Cmp = cmpBit ? ((c2 ^ 1) >>> 0) : canonCoordJS((x + 1) & 511, y, z);
+    const inBitDiff = popcount32(c2 ^ c2Cmp);
+
+    l5AvalTitle.textContent = l5UseSchedCoord
+      ? 'Sentinel vs 0xFFFFFFFE (1 flipped bit)'
+      : (cmpBit ? '1-Bit Flip: c2 vs c2 ⊕ 1 (1 input bit)' : `Neighbor: (${x},${y},${z}) vs (${(x+1)&511},${y},${z}) (${inBitDiff} input bits)`);
+    l5SliceTitle.textContent = l5UseSchedCoord
+      ? 'Schedule Sentinel Mode (c2 = 0xFFFFFFFF · Phase 80, Block 0)'
+      : `16×16 Spatial Slice at z=${z}`;
+    l5SliceSub.textContent = l5UseSchedCoord ? 'Click any cell to exit sentinel' : 'Click any cell → instant lookup';
+
+    const traceA = philox4x32Trace([c0, c1, c2, 0], key);
+    const traceB = philox4x32Trace([c0, c1, c2Cmp, 0], key);
+
+    const diffs = [];
+    l5Rounds.innerHTML = '';
+    for (let i = 0; i <= 10; i++) {
+      const a = traceA[i], b = traceB[i];
+      const d = popcount32(a.c[0] ^ b.c[0]) + popcount32(a.c[1] ^ b.c[1]) +
+                popcount32(a.c[2] ^ b.c[2]) + popcount32(a.c[3] ^ b.c[3]);
+      diffs.push(d);
+      const tr = document.createElement('tr');
+      if (i === 10) tr.style.fontWeight = '700';
+      const keyTxt = a.keyUsed ? `${hex32(a.keyUsed[0])} / ${hex32(a.keyUsed[1])}` : '— (raw counter)';
+      tr.innerHTML = `
+        <td class="mono">${i === 0 ? 'In' : 'R' + i}</td>
+        <td class="mono">${hex32(a.c[0])}</td>
+        <td class="mono">${hex32(a.c[1])}</td>
+        <td class="mono">${hex32(a.c[2])}</td>
+        <td class="mono">${hex32(a.c[3])}</td>
+        <td class="mono">${keyTxt}</td>
+        <td class="mono" style="color:${d >= 52 && d <= 76 ? 'var(--emerald)' : 'var(--amber)'}">${d}/128</td>
+      `;
+      l5Rounds.appendChild(tr);
+    }
+    l5DiffBits.textContent = `R10: ${diffs[10]}/128 (${(100*diffs[10]/128).toFixed(1)}%)`;
+
+    const sCtx = l5Slice.getContext('2d'), sw = l5Slice.width, sh = l5Slice.height;
+    sCtx.clearRect(0, 0, sw, sh);
+    const cell = 13, ox = Math.floor((sw - 16 * cell) / 2), oy = 14;
+    const baseX = x & ~15, baseY = y & ~15;
+    for (let gy = 0; gy < 16; gy++) {
+      for (let gx = 0; gx < 16; gx++) {
+        const cc = canonCoordJS(baseX + gx, baseY + gy, z);
+        const w0 = philox4x32Trace([c0, c1, cc, 0], key)[10].c[0];
+        const lum = Math.round((w0 / 4294967295) * 210) + 25;
+        sCtx.fillStyle = `rgb(${Math.round(lum*0.45)}, ${Math.round(lum*0.72)}, ${lum})`;
+        sCtx.fillRect(ox + gx * cell, oy + gy * cell, cell - 1, cell - 1);
+        if (!l5UseSchedCoord && (baseX + gx) === x && (baseY + gy) === y) {
+          sCtx.strokeStyle = cssVar('--crimson'); sCtx.lineWidth = 2;
+          sCtx.strokeRect(ox + gx * cell + 0.5, oy + gy * cell + 0.5, cell - 2, cell - 2);
+        }
+      }
+    }
+    sCtx.fillStyle = cssVar('--ink-muted'); sCtx.font = '10px ' + cssVar('--mono');
+    sCtx.fillText(
+      l5UseSchedCoord ? 'Sentinel c2 = 0xFFFFFFFF (not a spatial site)' : `x∈[${baseX}..${baseX+15}], y∈[${baseY}..${baseY+15}], z=${z}`,
+      ox, sh - 4
+    );
+
+    const aCtx = l5Avalanche.getContext('2d'), aw = l5Avalanche.width, ah = l5Avalanche.height;
+    aCtx.clearRect(0, 0, aw, ah);
+    const pL = 34, pR = 14, pT = 18, pB = 28, pw = aw - pL - pR, ph = ah - pT - pB;
+    aCtx.strokeStyle = cssVar('--border');
+    aCtx.beginPath(); aCtx.moveTo(pL, pT); aCtx.lineTo(pL, ah - pB); aCtx.lineTo(aw - pR, ah - pB); aCtx.stroke();
+
+    const midY = ah - pB - (64 / 128) * ph;
+    aCtx.save(); aCtx.setLineDash([4, 4]); aCtx.strokeStyle = cssVar('--emerald');
+    aCtx.beginPath(); aCtx.moveTo(pL, midY); aCtx.lineTo(aw - pR, midY); aCtx.stroke(); aCtx.restore();
+    aCtx.fillStyle = cssVar('--emerald'); aCtx.font = '10px ' + cssVar('--mono');
+    aCtx.fillText('64 (50%)', pL + 4, midY - 4);
+
+    aCtx.strokeStyle = cssVar('--accent'); aCtx.lineWidth = 2;
+    aCtx.beginPath();
+    for (let i = 0; i <= 10; i++) {
+      const px = pL + (i / 10) * pw, py = ah - pB - (diffs[i] / 128) * ph;
+      if (i === 0) aCtx.moveTo(px, py); else aCtx.lineTo(px, py);
+    }
+    aCtx.stroke();
+    for (let i = 0; i <= 10; i++) {
+      const px = pL + (i / 10) * pw, py = ah - pB - (diffs[i] / 128) * ph;
+      aCtx.fillStyle = cssVar('--accent');
+      aCtx.beginPath(); aCtx.arc(px, py, 3.2, 0, Math.PI * 2); aCtx.fill();
+      aCtx.fillStyle = cssVar('--ink-muted'); aCtx.fillText(String(i), px - 3, ah - 10);
+    }
+  }
+
+  l5Slice.addEventListener('click', evt => {
+    let parsed; try { parsed = parseL5Inputs(); } catch (_) { return; }
+    const rect = l5Slice.getBoundingClientRect();
+    const mx = (evt.clientX - rect.left) * (l5Slice.width / rect.width);
+    const my = (evt.clientY - rect.top) * (l5Slice.height / rect.height);
+    const cell = 13, ox = Math.floor((l5Slice.width - 16 * cell) / 2), oy = 14;
+    const gx = Math.floor((mx - ox) / cell), gy = Math.floor((my - oy) / cell);
+    if (gx >= 0 && gx < 16 && gy >= 0 && gy < 16) {
+      l5UseSchedCoord = false;
+      l5X.value = String((parsed.x & ~15) + gx);
+      l5Y.value = String((parsed.y & ~15) + gy);
+      l5Render();
+    }
+  });
+
+  [l5Seed, l5Sweep, l5Phase, l5X, l5Y, l5Z].forEach(el => {
+    el.addEventListener('input', () => { l5UseSchedCoord = false; l5Render(); });
+  });
+  l5CmpMode.addEventListener('change', l5Render);
+
+  document.getElementById('l5KatBtn').addEventListener('click', () => {
+    l5UseSchedCoord = false; l5Seed.value = '0'; l5Sweep.value = '0'; l5Phase.value = '0';
+    l5X.value = '0'; l5Y.value = '0'; l5Z.value = '0'; l5Render();
+  });
+  document.getElementById('l5SchedBtn').addEventListener('click', () => {
+    l5UseSchedCoord = true; l5Seed.value = '0x12345678'; l5Sweep.value = '42'; l5Phase.value = '80'; l5Render();
+  });
+  document.getElementById('l5Sw32Btn').addEventListener('click', () => {
+    l5UseSchedCoord = false; l5Seed.value = '0x123456789ABCDEF0'; l5Sweep.value = '4294967296'; l5Phase.value = '0';
+    l5X.value = '0'; l5Y.value = '0'; l5Z.value = '0'; l5Render();
+  });
+  document.getElementById('l5SwMaxBtn').addEventListener('click', () => {
+    l5UseSchedCoord = false; l5Seed.value = '0x123456789ABCDEF0'; l5Sweep.value = '72057594037927935'; l5Phase.value = '79';
+    l5X.value = '511'; l5Y.value = '511'; l5Z.value = '511'; l5Render();
+  });
+
+  window._redrawAllLabs = () => { l0Draw(); l2Render(); l3Draw(); drawL4(); l5Render(); };
+
+  /* Initial deterministic render */
+  applyTheme();
+  l0RunCycle();
+  l1Init();
+  l2Render();
+  l3Reset();
+  runL4();
+  l5Render();
+})();
+</script>
+</body>
+</html>
