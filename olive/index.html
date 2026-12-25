@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Project Olive Archive — CraftLinks' bottom-up 3D Artificial Life research campaign (27 physical substrates designed, 18 implemented, 0 generations of autonomous life). Read the closing retrospective, essays, illustrated capstone, research ledger, and student guide." />
+  <link rel="icon" type="image/svg+xml" href="../alabs.svg" />
+  <title>Project Olive (Archive) — CraftLinks Notebook</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --nav-bg: #f3efe6;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
+      --ink: #1d2228;
+      --ink-strong: #14181d;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1d5b8c;
+      --accent-soft: #f0f6fb;
+      --accent-underline: #b8d0e4;
+      --accent-hover: #b83227;
+      --teal: #0f7b72;
+      --teal-soft: #ebf7f5;
+      --crimson: #b83227;
+      --crimson-soft: #fdf2f1;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --nav-bg: #1a1d21;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-soft: #1b2836;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+        --teal: #4fd1c5;
+        --teal-soft: #142a2a;
+        --crimson: #e2786f;
+        --crimson-soft: #2e1d1d;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --nav-bg: #1a1d21;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-soft: #1b2836;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
+      --teal: #4fd1c5;
+      --teal-soft: #142a2a;
+      --crimson: #e2786f;
+      --crimson-soft: #2e1d1d;
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 16.5px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .site-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .site-nav-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.84rem;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+    .breadcrumbs a {
+      color: var(--ink-strong);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .breadcrumbs a:hover { color: var(--accent); }
+    .theme-toggle {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-strong);
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.4rem 4.5rem;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.4vw, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--ink-strong);
+      margin: 0 0 0.85rem;
+    }
+
+    .deck {
+      font-family: var(--serif);
+      font-size: 1.14rem;
+      line-height: 1.56;
+      color: var(--ink-muted);
+      margin: 0 0 1.6rem;
+    }
+
+    .score-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.7rem;
+      margin: 1.4rem 0 2.4rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 600px) { .score-strip { grid-template-columns: repeat(2, 1fr); } }
+    .score-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.8rem 0.9rem;
+    }
+    .score-num {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-strong);
+    }
+    .score-num.zero { color: var(--crimson); }
+    .score-num.teal { color: var(--teal); }
+    .score-lbl {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.2rem;
+      line-height: 1.35;
+    }
+
+    section { margin-bottom: 2.4rem; }
+
+    h2 {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 0.95rem;
+    }
+
+    .archive-card {
+      display: block;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 1.15rem 1.3rem;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .archive-card + .archive-card { margin-top: 0.85rem; }
+    .archive-card:hover {
+      border-color: var(--border-strong);
+      border-left-color: var(--accent-hover);
+      background: var(--surface-alt);
+    }
+    .archive-card.closing { border-left-color: var(--crimson); }
+    .archive-card.closing:hover { border-left-color: var(--crimson); }
+    .archive-card.teal { border-left-color: var(--teal); }
+
+    .card-kicker {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+    .card-title {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.24rem;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--accent);
+      transition: color 0.16s ease;
+    }
+    .archive-card:hover .card-title { color: var(--accent-hover); }
+    .card-desc {
+      margin: 0.45rem 0 0.65rem;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+    .card-cta {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .archive-card:hover .card-cta {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    .link-row {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .link-row li {
+      padding: 0.9rem 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .link-row a {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-underline);
+    }
+    .link-row a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+    .link-row p {
+      margin: 0.35rem 0 0;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    footer a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+    footer a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  </style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Breadcrumb">
+  <div class="site-nav-inner">
+    <div class="breadcrumbs">
+      <a href="../">
+        <img src="../alabs.svg" alt="" width="20" height="20" />
+        <span>CraftLinks</span>
+      </a>
+      <span>/</span>
+      <a href="../#notebook-heading">Notebook</a>
+      <span>/</span>
+      <span>Project Olive</span>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle">Theme</button>
+  </div>
+</nav>
+
+<main>
+  <div class="kicker">
+    <span>CraftLinks Notebook &middot; Research Archive</span>
+    <span class="status-pill">Paused &middot; Dec 2026</span>
+  </div>
+  <h1>Project Olive</h1>
+  <p class="deck">
+    A bottom-up search for a 3D physical simulation substrate capable of open-ended Artificial Life—with strictly
+    conserved matter, local reversible thermodynamics, and zero hand-coded biology. Closed for now at zero
+    generations, with every experiment, audit, and dead end preserved here in full.
+  </p>
+
+  <div class="score-strip" aria-label="Project Olive summary numbers">
+    <div class="score-box">
+      <div class="score-num">27</div>
+      <div class="score-lbl">3D physical worlds designed &amp; audited</div>
+    </div>
+    <div class="score-box">
+      <div class="score-num teal">18</div>
+      <div class="score-lbl">Implemented in bit-exact Zig / WebGPU</div>
+    </div>
+    <div class="score-box">
+      <div class="score-num zero">0</div>
+      <div class="score-lbl">Generations of autonomous life achieved</div>
+    </div>
+    <div class="score-box">
+      <div class="score-num">1.26T</div>
+      <div class="score-lbl">Peak unseeded GPU site-sweeps explored</div>
+    </div>
+  </div>
+
+  <section aria-labelledby="essays-heading">
+    <h2 id="essays-heading">Start Here &mdash; Essays &amp; Retrospective</h2>
+
+    <a class="archive-card closing" href="../olive-postmortem/">
+      <span class="card-kicker">Closing Retrospective &middot; Start Here &middot; Dec 2026</span>
+      <span class="card-title">Zero Generations: Why Matter Wouldn&rsquo;t Keep Building Itself</span>
+      <p class="card-desc">
+        The standalone closing account of Project Olive. Covers our final two experiments (interfacial crowding &amp;
+        exchange and driven porous matter), the 27-design summary ledger, and why preferential constructive return
+        remained out of reach.
+      </p>
+      <span class="card-cta">Read the closing retrospective &rarr;</span>
+    </a>
+
+    <a class="archive-card teal" href="../why-gears-arent-life/">
+      <span class="card-kicker">Origin-of-Life Essay &middot; Dec 2026</span>
+      <span class="card-title">What a Dead Clockwork World Taught Us About the Origin of Life</span>
+      <p class="card-desc">
+        We threw away molecules and ran a 1.26-trillion-step universe of floating gears—only to collide head-first
+        with the Asphalt Paradox, kinetically trapped fuel (ATP), 1D templating, Spiegelman&rsquo;s Monster, and why
+        early life beat decay by copying rather than self-repair.
+      </p>
+      <span class="card-cta">Read the essay &rarr;</span>
+    </a>
+
+    <a class="archive-card" href="../olive-ledger/ten-rounds/">
+      <span class="card-kicker">Illustrated Capstone &middot; Rounds 1&ndash;10 &middot; Dec 2026</span>
+      <span class="card-title">The door that opened for an instant</span>
+      <p class="card-desc">
+        We set out to build a world where life could invent its own machinery. Ten biomimetic rounds later, we were
+        trying to keep a twenty-bead doorway open. Step through the moment it happened.
+      </p>
+      <span class="card-cta">Read the illustrated capstone &rarr;</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="reports-heading">
+    <h2 id="reports-heading">Experiment Reports &amp; Ledgers</h2>
+
+    <a class="archive-card" href="../olive-ledger/gear-weather/">
+      <span class="card-kicker">Non-Biomimetic Centerpiece &middot; Interactive 3D Replays</span>
+      <span class="card-title">The Gear Weather &mdash; Final Report</span>
+      <p class="card-desc">
+        Full exposition of our 3D sliding-mesh clockwork fluid: grain anatomy, live 3D Zig replays, 1.26-trillion-step
+        GPU scaling, six-environment isolation explorer, and the closed self-maintenance ceiling.
+      </p>
+      <span class="card-cta">Open the Gear Weather report &rarr;</span>
+    </a>
+
+    <a class="archive-card" href="../olive-ledger/">
+      <span class="card-kicker">Full Research Ledger &middot; Rounds 1&ndash;10</span>
+      <span class="card-title">The Olive Substrate Ledger</span>
+      <p class="card-desc">
+        Twenty quasi-molecular proposals for artificial worlds, plain-English field guide to recurring physics traps,
+        adversarial audits, and interactive Zig simulation reports.
+      </p>
+      <span class="card-cta">Open the substrate ledger &rarr;</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="companion-heading">
+    <h2 id="companion-heading">Companion Materials &amp; Source Code</h2>
+    <ul class="link-row">
+      <li>
+        <a href="../olive-book/">The Olive Student Guide: Computational &amp; Simulation Foundations (PoC)</a>
+        <p>
+          A code-first companion textbook proof-of-concept born out of Project Olive&rsquo;s engineering stack—including
+          the provisional 22-chapter Table of Contents and an interactive Chapter 1 draft on deterministic randomness (PRNGs).
+        </p>
+      </li>
+      <li>
+        <a href="../open-ended-evolution/">Companion Pamphlet: The Uncrossed Threshold</a>
+        <p>
+          Our broader state-of-the-field essay on why computational Artificial Life has not yet achieved open-ended
+          evolution—the manifesto that motivated Project Olive in the first place.
+        </p>
+      </li>
+      <li>
+        <a href="https://github.com/craftlinks/olive">Source Code, Frozen Specs &amp; Adversarial Audits (GitHub)</a>
+        <p>
+          Complete Zig 0.17.1 implementations, hard anti-cheating constraints (<code>CONSTRAINTS.md</code>),
+          <code>CLOSING_LEDGER.md</code>, and every independent Astra audit—including the final Interfacial Exchange
+          and Driven Porous Matter archives.
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Project Olive Archive &middot; CraftLinks / Artificial Life Lab</span>
+    <span><a href="../">&larr; Back to CraftLinks</a></span>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    function isDark() {
+      var attr = document.documentElement.getAttribute('data-theme');
+      if (attr) return attr === 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    function sync() { btn.textContent = isDark() ? 'Light' : 'Dark'; }
+    sync();
+    btn.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>
