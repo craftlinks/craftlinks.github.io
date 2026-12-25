@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Closing Project Olive, for now: what 27 bottom-up 3D artificial-life designs—ending with interfacial exchange and driven porous matter—taught us about why matter refuses to keep building itself." />
+  <link rel="icon" type="image/svg+xml" href="../alabs.svg" />
+  <title>Zero Generations: Why Matter Wouldn&rsquo;t Keep Building Itself | CraftLinks</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('craftlinks-theme');
+        if (t === 'dark' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --nav-bg: #f3efe6;
+      --surface: #ffffff;
+      --surface-alt: #f5f2eb;
+      --ink: #1d2228;
+      --ink-strong: #14181d;
+      --ink-muted: #525b66;
+      --border: #e3ded3;
+      --border-strong: #cfc8b8;
+      --accent: #1d5b8c;
+      --accent-soft: #f0f6fb;
+      --accent-underline: #b8d0e4;
+      --accent-hover: #b83227;
+      --teal: #0f7b72;
+      --teal-soft: #ebf7f5;
+      --crimson: #b83227;
+      --crimson-soft: #fdf2f1;
+      --emerald: #1f7a4c;
+      --emerald-soft: #eef8f2;
+      --amber: #b36b00;
+      --amber-soft: #fef8eb;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --nav-bg: #1a1d21;
+        --surface: #1d2025;
+        --surface-alt: #24282f;
+        --ink: #e6e2d8;
+        --ink-strong: #f3efe6;
+        --ink-muted: #9aa2ad;
+        --border: #2c313a;
+        --border-strong: #3d4450;
+        --accent: #6db3e8;
+        --accent-soft: #1b2836;
+        --accent-underline: #355876;
+        --accent-hover: #e2786f;
+        --teal: #4fd1c5;
+        --teal-soft: #142a2a;
+        --crimson: #e2786f;
+        --crimson-soft: #2e1d1d;
+        --emerald: #52c184;
+        --emerald-soft: #182b22;
+        --amber: #e2a447;
+        --amber-soft: #2d2416;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --nav-bg: #1a1d21;
+      --surface: #1d2025;
+      --surface-alt: #24282f;
+      --ink: #e6e2d8;
+      --ink-strong: #f3efe6;
+      --ink-muted: #9aa2ad;
+      --border: #2c313a;
+      --border-strong: #3d4450;
+      --accent: #6db3e8;
+      --accent-soft: #1b2836;
+      --accent-underline: #355876;
+      --accent-hover: #e2786f;
+      --teal: #4fd1c5;
+      --teal-soft: #142a2a;
+      --crimson: #e2786f;
+      --crimson-soft: #2e1d1d;
+      --emerald: #52c184;
+      --emerald-soft: #182b22;
+      --amber: #e2a447;
+      --amber-soft: #2d2416;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16.5px; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.74;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .site-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .site-nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.84rem;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--ink-muted);
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .breadcrumbs a {
+      color: var(--ink-strong);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: none;
+    }
+    .breadcrumbs a:hover { color: var(--accent); }
+    .theme-toggle {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-strong);
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 3rem 1.4rem 5rem;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.4vw, 2.75rem);
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+      color: var(--ink-strong);
+      margin: 0 0 1rem;
+    }
+
+    .deck {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      line-height: 1.56;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem;
+    }
+
+    .byline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.1rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.2rem;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.56rem;
+      line-height: 1.25;
+      color: var(--ink-strong);
+      margin: 3rem 0 0.9rem;
+      padding-top: 0.4rem;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--ink-strong);
+      margin: 2rem 0 0.55rem;
+    }
+
+    p { margin: 0 0 1.15rem; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-underline);
+    }
+    a:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+
+    blockquote.thesis {
+      margin: 1.8rem 0;
+      padding: 1.15rem 1.35rem;
+      background: var(--surface);
+      border-left: 4px solid var(--crimson);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 10px 10px 0;
+      font-family: var(--serif);
+      font-size: 1.14rem;
+      line-height: 1.52;
+      color: var(--ink-strong);
+    }
+    blockquote.thesis strong { color: var(--crimson); }
+
+    .score-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.8rem 0 2.2rem;
+    }
+    @media (max-width: 640px) { .score-strip { grid-template-columns: repeat(2, 1fr); } }
+    .score-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.9rem 0.95rem;
+    }
+    .score-num {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-strong);
+    }
+    .score-num.zero { color: var(--crimson); }
+    .score-num.teal { color: var(--teal); }
+    .score-lbl {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+      line-height: 1.35;
+    }
+
+    .exp-card {
+      margin: 2rem 0;
+      padding: 1.25rem 1.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+    }
+    .exp-head {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+    }
+    .exp-title {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0.2rem 0 0;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin-top: 0.85rem;
+    }
+    @media (max-width: 640px) { .exp-grid { grid-template-columns: 1fr; } }
+    .exp-col {
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.62;
+    }
+    .exp-col.idea { background: var(--teal-soft); border: 1px solid var(--border); }
+    .exp-col.kill { background: var(--crimson-soft); border: 1px solid var(--border); }
+    .exp-col-lbl {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+    .exp-col.idea .exp-col-lbl { color: var(--teal); }
+    .exp-col.kill .exp-col-lbl { color: var(--crimson); }
+
+    figure.diagram {
+      margin: 2rem 0;
+      padding: 1.15rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+    }
+    .fig-kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.25rem;
+    }
+    .fig-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin: 0 0 0.8rem;
+    }
+    figure.diagram svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .fig-caption {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.56;
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .svg-bg { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1; }
+    .svg-card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.2; }
+    .svg-soft-red { fill: var(--crimson-soft); stroke: var(--crimson); stroke-width: 1.3; }
+    .svg-soft-green { fill: var(--emerald-soft); stroke: var(--emerald); stroke-width: 1.3; }
+    .svg-soft-teal { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.3; }
+    .svg-soft-amber { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1.3; }
+    .svg-ink { fill: var(--ink-strong); font-family: var(--sans); }
+    .svg-body { fill: var(--ink); font-family: var(--sans); }
+    .svg-muted { fill: var(--ink-muted); font-family: var(--sans); }
+    .svg-mono { fill: var(--ink-strong); font-family: var(--mono); }
+    .svg-mono-muted { fill: var(--ink-muted); font-family: var(--mono); }
+
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.8rem 0;
+      font-size: 0.88rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    table.ledger th, table.ledger td {
+      padding: 0.7rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ledger th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    table.ledger tr:last-child td { border-bottom: none; }
+
+    .callout {
+      margin: 2.2rem 0;
+      padding: 1.25rem 1.4rem;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal);
+      border-radius: 12px;
+    }
+    .callout.amber {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+    }
+    .callout-title {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin-bottom: 0.5rem;
+    }
+    .callout ul, .callout ol { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+    .callout li { margin-bottom: 0.5rem; }
+    .callout li:last-child { margin-bottom: 0; }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+  </style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Breadcrumb">
+  <div class="site-nav-inner">
+    <div class="breadcrumbs">
+      <a href="../">
+        <img src="../alabs.svg" alt="" width="20" height="20" />
+        <span>CraftLinks</span>
+      </a>
+      <span>/</span>
+      <span>Pamphlet No. 03</span>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle">Theme</button>
+  </div>
+</nav>
+
+<main>
+  <div class="kicker">Closing Retrospective &middot; Pamphlet No. 03 &middot; December 2026</div>
+  <h1>Zero Generations: Why Matter Wouldn&rsquo;t Keep Building Itself</h1>
+  <p class="deck">
+    We set out to build a 3D artificial universe where simple physical laws—without any hand-coded biology—could give
+    rise to self-maintaining, evolving organization. Twenty-seven designs later, we are pausing the search and
+    declaring defeat, for now. Here is what actually happened, including our final two experiments, and the single hard
+    wall that stopped every one of them.
+  </p>
+  <div class="byline">
+    <span><strong>CraftLinks / CraftLife</strong> &mdash; Project Olive Closing Ledger</span>
+    <span>&middot;</span>
+    <span>25 December 2026</span>
+    <span>&middot;</span>
+    <span>Follows <a href="../why-gears-arent-life/">Pamphlet No. 02</a> &amp; <a href="../olive-ledger/">The Olive Ledger</a></span>
+  </div>
+
+  <p>
+    In Artificial Life, it is remarkably easy to make something that <em>looks</em> alive on screen. Drop a handful of
+    hand-tuned attraction rules into a graphics shader and you can get glowing creatures that glide, pulse, and split in
+    two before lunch. As we argued in <a href="../open-ended-evolution/">The Uncrossed Threshold</a>, however, most of
+    those simulations behave much closer to candle flames than to living cells: they have no internal, variable
+    organization that can rebuild itself, copy itself, and invent new machinery over generations.
+  </p>
+
+  <p>
+    <strong>Project Olive</strong> was our attempt to do it the hard way—no global fitness score, no hard-coded
+    &ldquo;reproduce&rdquo; verb, no magical bond erasure, and no secret shortcuts. Every simulated universe had to obey
+    strict 3D physical exclusion (two pieces of matter cannot occupy the same space), strictly local interactions, exact
+    heat and energy conservation, and a brutal anti-cheating rule: any complex structure had to genuinely outperform
+    stripped-down scraps and dumb loops under the exact same physics.
+  </p>
+
+  <div class="score-strip" aria-label="Project Olive final scoreboard">
+    <div class="score-box">
+      <div class="score-num">27</div>
+      <div class="score-lbl">Distinct 3D physical worlds designed &amp; audited</div>
+    </div>
+    <div class="score-box">
+      <div class="score-num teal">18</div>
+      <div class="score-lbl">Implemented &amp; tested in bit-exact Zig / GPU runs</div>
+    </div>
+    <div class="score-box">
+      <div class="score-num zero">0</div>
+      <div class="score-lbl">Generations of autonomous self-rebuilding life</div>
+    </div>
+    <div class="score-box">
+      <div class="score-num">100%</div>
+      <div class="score-lbl">Dead ends audited &amp; archived honestly</div>
+    </div>
+  </div>
+
+  <blockquote class="thesis">
+    <strong>The honest verdict:</strong> Across twenty biomimetic proposals and seven completely non-biomimetic worlds,
+    we achieved mobility, heat accounting, signaling, fluid boundaries, differential drift, and complete recycling—each
+    one separately. We never once got an extended physical pattern to steer energy and incoming matter into rebuilding
+    <strong>itself</strong> faster than erosion and faster than simpler background clumps.
+  </blockquote>
+
+  <h2>How we got to the final chapter</h2>
+
+  <p>
+    Our first ten rounds tested twenty quasi-molecular designs—beads, chiral rings, folding lattices, cooperative
+    readers, and transmembrane channels—documented in <a href="../olive-ledger/">The Olive Substrate Ledger</a> and
+    summarized visually in <a href="../olive-ledger/ten-rounds/">The door that opened for an instant</a>. Those rounds
+    repeatedly slammed into classic molecular-physics walls: 3D orientation dilution (pieces almost never collide at the
+    right angle), sticky templates that could not let go of their copies, pores that pinched shut in fractions of a
+    sweep, and tiny 3-to-5-part shortcuts that stole energy more cheaply than larger machines.
+  </p>
+
+  <p>
+    So we threw away molecular analogies altogether and opened a <strong>non-biomimetic track</strong>. Our centerpiece
+    experiment, <a href="../olive-ledger/gear-weather/">The Gear Weather</a>, imagined a 3D fluid of floating mechanical
+    gears driven by a steady trickle of twist and cooling. It ran bit-exact on a GPU for <strong>1.26 trillion
+    site-sweeps</strong>, moved twenty-part machines freely without freezing into crystals, and even showed spontaneous
+    hydrothermal-vent condensation. Yet as we documented in <a href="../why-gears-arent-life/">Pamphlet No. 02</a>, its
+    gears were merely switchboards: routing a twist welded stray twigs nearby rather than rebuilding the gear arch
+    itself, and five-grain shortcuts outlived the larger machine across every environment we tried.
+  </p>
+
+  <p>
+    After retiring the gears, we tested three quick intermediate mechanisms—a mechanical twin press, a reversible
+    induction kiln (whose bonds either refused to recycle or lost their shape as soon as they moved), and a world of
+    fluid &ldquo;breathing&rdquo; granular shells (which could split in two, but felt increasingly like hand-authored
+    vesicle physics rather than a general substrate for open-ended invention). That left two final, cleanly designed
+    experiments to test before calling time.
+  </p>
+
+  <h2>The two final experiments</h2>
+
+  <div class="exp-card">
+    <div class="exp-head">
+      <div class="exp-tag">Final Test A &middot; Interfacial Crowding &amp; Energy Delivery</div>
+      <div class="exp-title">1. Can a 2D surface and fast energy bursts unlock piece-by-piece swapping?</div>
+    </div>
+    <p>
+      Inspired by origin-of-life work on mineral interfaces and steep local energy gradients, we asked whether our
+      earlier failures came from letting parts wander aimlessly in empty 3D space. What if a gentle physical surface
+      concentrated grains into a crowded 2D layer while rapid local energy delivery powered <em>associative
+      exchange</em>—a bond-swapping move where a new grain attaches before an old bond lets go, so a structure never has
+      to fall apart to remodel itself?
+    </p>
+    <div class="exp-grid">
+      <div class="exp-col idea">
+        <div class="exp-col-lbl">What worked</div>
+        <p style="margin:0;">
+          We ran a clean 2&times;2 factorial experiment toggling the concentrating surface and fast heat delivery
+          independently, with full silent, heat-only, and closed-box controls. The surface reliably crowded mobile parts
+          into a dense 2D reaction layer with exact local energy conservation.
+        </p>
+      </div>
+      <div class="exp-col kill">
+        <div class="exp-col-lbl">What killed it</div>
+        <p style="margin:0;">
+          <strong>A 7.4&times; shortage of productive swaps—caused by hard 3D geometry.</strong> Even in the best
+          surface + fast-heat arm, contact opportunities stayed at <code>0.16&ndash;0.72</code> against a minimum bar of
+          <code>3.25</code>. Independent geometric analysis proved why: in our non-crossing geometry, an incoming
+          partner trying to associate with an existing resting port had to clear a <strong>42.65&deg;</strong> minimum
+          steric angle inside a <strong>40.73&deg;</strong> window—making resting-port associative swapping
+          geometrically impossible without first distorting or breaking the structure.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-head">
+      <div class="exp-tag">Final Test B &middot; Driven Porous Matter</div>
+      <div class="exp-title">2. Can a steady &ldquo;wind&rdquo; blowing through a porous scaffold guide its own repair?</div>
+    </div>
+    <p>
+      For our last shot, we redesigned the physics from scratch around a strikingly simple idea: <strong>a steady
+      one-way driving force blowing loose grains through a flexible, non-crossing 3D ladder</strong>. Every grain in the
+      30&times;15&times;10 box was identical—no chemical species, no fluid solver, no global pressure field. Links
+      between nearby grains could stretch slightly at an elastic cost (controlled by a stiffness parameter) and could
+      never cross one another.
+    </p>
+    <p>
+      Across the middle two-thirds of the box, a steady wind pushed grains forward. When a pushed grain collided with
+      another grain, it could turn the wind&rsquo;s work directly into a new bond (mechanical impact capture); meanwhile,
+      every existing link had a tiny passive probability (1 in 2,048 per sweep) of breaking thermally so dead debris
+      would always recycle over long timescales. The test object was a 44-grain ladder carrying six two-grain side
+      &ldquo;braces&rdquo; sticking out to the left or right. On paper, exact 3D transport equations predicted that a
+      brace on one side would deflect the wind of loose grains to the <em>opposite</em> side with 75%&ndash;81% bias—an
+      all-mechanical geometric shadow that could selectively deliver replacement grains to a damaged brace.
+    </p>
+    <div class="exp-grid">
+      <div class="exp-col idea">
+        <div class="exp-col-lbl">What worked</div>
+        <p style="margin:0;">
+          We ran <strong>3,392 trajectories</strong> across four frozen stiffness-and-drive settings (each verified
+          bit-for-bit against an independent reversed-memory build with zero observer code, plus 256 spatially matched
+          heating-tape replays totaling 18.5 million recorded work packets). The strictly local wind produced clean,
+          massive differential drift (loose grains drifted 50&times;&ndash;500&times; faster than connected structures),
+          and passive disposal cleared 100% of original bonds over 65,536 sweeps.
+        </p>
+      </div>
+      <div class="exp-col kill">
+        <div class="exp-col-lbl">What killed it (all 4 rows, Gate 0)</div>
+        <p style="margin:0;">
+          <strong>Zero out of 768</strong> powered ladders translated with their shape intact, and <strong>zero out of
+          1,536</strong> original braces survived to the end. Three separate mechanisms struck at once: immediate
+          mechanical shearing of the exposed braces on the very first sweep, a 91% collapse of free grains into clumped
+          blobs by sweep 64, and 39.4% passive bond decay even with the wind turned completely off.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <figure class="diagram">
+    <div class="fig-kicker">Figure 1 &middot; The Anatomy of Our Final Failure</div>
+    <div class="fig-title">Why the wind erased the signposts and fed the wrong clumps</div>
+    <svg viewBox="0 0 760 285" role="img" aria-label="Two-panel diagram showing why Driven Porous Matter failed: on the left, outer brace grains stretch only 2 links (cost 2k) and shear immediately on sweep 1 while the main rail requires stretching 3 links including a length-2 rail bond (cost 5k); on the right, 73.4 percent of all 20,155 durable new attachments landed in unrelated background clumps while only 6.8 percent reached a majority-founder component">
+      <rect x="4" y="4" width="752" height="277" rx="10" class="svg-bg" />
+
+      <!-- Left panel: Brace shear 2k vs 5k -->
+      <rect x="18" y="18" width="352" height="249" rx="9" class="svg-card" />
+      <text x="194" y="41" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">1. Exposed Information Shears First</text>
+      <text x="194" y="58" text-anchor="middle" font-size="10.5" class="svg-mono-muted">Sweep 1, Layer 1: 131 outer hops while rails stay still</text>
+
+      <!-- Before / After schematic -->
+      <rect x="34" y="72" width="145" height="96" rx="7" class="svg-soft-teal" />
+      <text x="106" y="89" text-anchor="middle" font-size="10" font-weight="700" class="svg-mono">Intact Brace (t=0)</text>
+      <line x1="66" y1="146" x2="146" y2="146" stroke="var(--ink-strong)" stroke-width="3" />
+      <line x1="86" y1="146" x2="86" y2="108" stroke="var(--teal)" stroke-width="2.6" />
+      <line x1="126" y1="146" x2="126" y2="108" stroke="var(--teal)" stroke-width="2.6" />
+      <line x1="86" y1="108" x2="126" y2="108" stroke="var(--teal)" stroke-width="2.6" />
+      <circle cx="86" cy="146" r="5" fill="var(--ink-strong)" />
+      <circle cx="126" cy="146" r="5" fill="var(--ink-strong)" />
+      <circle cx="86" cy="108" r="5.5" fill="var(--teal)" />
+      <circle cx="126" cy="108" r="5.5" fill="var(--teal)" />
+      <text x="106" y="162" text-anchor="middle" font-size="9.5" class="svg-muted">Wind +x &rarr;</text>
+
+      <text x="194" y="124" text-anchor="middle" font-size="16" font-weight="700" class="svg-muted">&rarr;</text>
+
+      <rect x="209" y="72" width="145" height="96" rx="7" class="svg-soft-red" />
+      <text x="281" y="89" text-anchor="middle" font-size="10" font-weight="700" fill="var(--crimson)">Sheared (Sweep 1)</text>
+      <line x1="235" y1="146" x2="315" y2="146" stroke="var(--ink-strong)" stroke-width="3" />
+      <line x1="255" y1="146" x2="285" y2="108" stroke="var(--crimson)" stroke-width="2.6" stroke-dasharray="4 2" />
+      <line x1="295" y1="146" x2="325" y2="108" stroke="var(--crimson)" stroke-width="2.6" stroke-dasharray="4 2" />
+      <line x1="285" y1="108" x2="325" y2="108" stroke="var(--crimson)" stroke-width="2.6" />
+      <circle cx="255" cy="146" r="5" fill="var(--ink-strong)" />
+      <circle cx="295" cy="146" r="5" fill="var(--ink-strong)" />
+      <circle cx="285" cy="108" r="5.5" fill="var(--crimson)" />
+      <circle cx="325" cy="108" r="5.5" fill="var(--crimson)" />
+      <text x="281" y="162" text-anchor="middle" font-size="9.5" fill="var(--crimson)">99.8% signs lost by sw 64</text>
+
+      <text x="34" y="192" font-size="11" class="svg-body">&bull; Outer brace hop stretches 2 links: cost <tspan font-weight="700" fill="var(--crimson)">2k</tspan> (free or easy)</text>
+      <text x="34" y="211" font-size="11" class="svg-body">&bull; Main rail initiation stretches 3 links: cost <tspan font-weight="700" class="svg-ink">5k</tspan> (500&times;&ndash;40,000&times; rarer)</text>
+      <text x="34" y="230" font-size="11" class="svg-body">&bull; At high stiffness, 97.7% of mass stayed linked at sweep 64,</text>
+      <text x="44" y="247" font-size="11" font-weight="700" fill="var(--crimson)">yet almost every directional brace was already erased.</text>
+
+      <!-- Right panel: Where the 20,155 durable attachments actually went -->
+      <rect x="390" y="18" width="352" height="249" rx="9" class="svg-card" />
+      <text x="566" y="41" text-anchor="middle" font-size="13" font-weight="700" class="svg-ink">2. Where Durable Construction Landed</text>
+      <text x="566" y="58" text-anchor="middle" font-size="10.5" class="svg-mono-muted">20,155 durable feed attachments across 256 powered runs</text>
+
+      <!-- Horizontal bars -->
+      <text x="408" y="92" font-size="11" font-weight="700" class="svg-ink">Unrelated background clumps (no founder)</text>
+      <rect x="408" y="99" width="232" height="24" rx="5" fill="var(--crimson)" opacity="0.88" />
+      <text x="648" y="116" font-size="12" font-weight="700" fill="var(--crimson)">73.4%</text>
+
+      <text x="408" y="144" font-size="11" font-weight="600" class="svg-ink">Broken minority fragments</text>
+      <rect x="408" y="151" width="63" height="24" rx="5" fill="var(--amber)" opacity="0.85" />
+      <text x="480" y="168" font-size="12" font-weight="700" fill="var(--amber)">19.8%</text>
+
+      <text x="408" y="196" font-size="11" font-weight="600" class="svg-ink">Intact majority-founder scaffold</text>
+      <rect x="408" y="203" width="22" height="24" rx="5" fill="var(--emerald)" />
+      <text x="438" y="220" font-size="12" font-weight="700" fill="var(--emerald)">6.8%</text>
+
+      <text x="408" y="248" font-size="10.8" class="svg-muted">Free monomers fell 135 &rarr; 1.53; 2nd-half turnover fell 94.2%.</text>
+    </svg>
+    <div class="fig-caption">
+      Even when the vessel was bursting with work-driven bond formation (101,216 mechanical bonds forged), the same
+      energy law that enabled construction tore apart the exposed information-bearing features and poured 73.4% of
+      durable construction into random background clumps.
+    </div>
+  </figure>
+
+  <h2>The deeper pattern across all 27 designs</h2>
+
+  <p>
+    Looking across the entire Project Olive ledger, what stands out is not a series of unlucky bugs or bad parameter
+    choices. It is the <strong>exact same structural barrier appearing in disguise</strong> every time we invented a new
+    physics:
+  </p>
+
+  <table class="ledger" aria-label="Summary of Project Olive physical substrates">
+    <thead>
+      <tr>
+        <th>Campaign / Substrate</th>
+        <th>What It Genuinely Achieved</th>
+        <th>How It Broke Down</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Rounds 1&ndash;10</strong><br />20 quasi-molecular worlds (<a href="../olive-ledger/">Ledger</a>)</td>
+        <td>Exact thermal conservation, isothermal ring release, fleeting 20-bead openings</td>
+        <td>3D orientation dilution, sticky release traps, pore pinch-off, 3&ndash;5 block bypasses</td>
+      </tr>
+      <tr>
+        <td><strong>The Gear Weather</strong><br />3D sliding-mesh clockwork (<a href="../olive-ledger/gear-weather/">Report</a>)</td>
+        <td>Fluid non-crystalline turnover across 1.26T GPU sweeps, mobile switches, +85% relay release</td>
+        <td>Work welded stray twigs instead of rebuilding the router; 5-grain shortcuts outlived large arches 1.83&times;</td>
+      </tr>
+      <tr>
+        <td><strong>Twin Press &amp; Induction Kiln</strong><br />Mechanical presses &amp; elastic loops</td>
+        <td>Reversible induction; mobile 20-grain elastic loops (37/40 moved freely)</td>
+        <td>Either refused to recycle (frozen debris) or suffered total shape amnesia when mobile (0/40 kept shape)</td>
+      </tr>
+      <tr>
+        <td><strong>Breathing Granular Shells</strong><br />Fluid 3D granular vesicles</td>
+        <td>Selective permeability, self-healing shell, prepared division into two</td>
+        <td>Bespoke scission physics without autonomous reconstruction of internal heritable structure</td>
+      </tr>
+      <tr>
+        <td><strong>Interfacial Exchange Pilot</strong><br />2D surface + fast local heat</td>
+        <td>Dense surface crowding with reversible local energy accounting</td>
+        <td>7.4&times; exchange deficit; hard 3D steric geometry (42.65&deg; &gt; 40.73&deg;) blocked resting-port swapping</td>
+      </tr>
+      <tr>
+        <td><strong>Driven Porous Matter</strong><br />3D wind + non-crossing flexible links</td>
+        <td>Strong strictly local drift without fluid solvers; 100% passive recycling; 101k work-driven bonds</td>
+        <td>Exposed braces sheared on Sweep 1; monomers collapsed 135 &rarr; 1.5; 73.4% of durable links went to random clumps</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Every single ingredient people usually assume is the &ldquo;hard part&rdquo; of Artificial Life turned out to be
+    achievable on its own. We can build fluid 3D motion without crystals. We can conserve energy to the last integer
+    tick. We can route mechanical signals, crowd parts onto surfaces, blow free grains past structures without a fluid
+    solver, and guarantee that dead structures dissolve cleanly back into raw material.
+  </p>
+
+  <p>
+    What defeated us—every single time—is <strong>preferential constructive return</strong>: making an extended,
+    variable physical pattern direct incoming energy and matter into <em>rebuilding and propagating that very
+    pattern</em> faster than the environment erodes it and faster than simpler clumps can hijack the same physics.
+  </p>
+
+  <p>
+    Notice the cruel catch-22 revealed by our final experiment:
+  </p>
+
+  <ul>
+    <li><strong>Exposure vs. survival:</strong> For an organization to steer incoming matter, its distinguishing features have to stick out into the world and interact with the flow. Because they stick out, they have fewer supporting neighbors—so the very driving force that powers construction deforms or shears those exposed features first.</li>
+    <li><strong>Bonding vs. supply:</strong> Any local physical rule generous enough to forge durable bonds without hand-coded recognition also lets loose monomers glue themselves into random clumps, starving the supply of free building blocks and pouring most of the work into unrelated debris.</li>
+    <li><strong>Recycling vs. persistence:</strong> Making bonds easy to erase guarantees the world won&rsquo;t choke on dead glass—but an unconditional passive decay clock dismantles complex multi-bond structures far faster than it dismantles single dimers.</li>
+  </ul>
+
+  <div class="callout amber">
+    <div class="callout-title">A Note on Methodological &amp; Engineering Honesty</div>
+    <p style="margin:0;">
+      In both of our final two runs, independent adversarial audits by <strong>Astra</strong> confirmed that the
+      physical kernels and the negative physical outcomes were genuine, while still ruling the formal certification
+      paperwork <code>INVALID</code> because parts of our automated test loops and archival diagnostics fell short of
+      the literal frozen specifications (for example, omitting reaction-conditioned lag histograms and skipping exact
+      uphill probability checks inside a verification loop). Even when an experiment fails physically, strict audit
+      separation matters: if a verification suite can report &ldquo;pass&rdquo; while skipping edge cases, you would not
+      trust it if an experiment ever claimed a breakthrough.
+    </p>
+  </div>
+
+  <h2>What we keep—and why we stop here, for now</h2>
+
+  <p>
+    Declaring defeat does not mean nothing was learned. Quite the opposite: we now have a far sharper map of the
+    territory than when we began, along with reusable open-source simulation tools (exact integer 3D non-crossing
+    predicates, hardware-AES counter-addressed reversible schedulers, spatially matched heating tapes, and four-build
+    reversed-memory twin checks) and a clear sense of what any future attempt would have to change.
+  </p>
+
+  <div class="callout">
+    <div class="callout-title">If We (or Someone Else) Ever Pick This Up Again</div>
+    <ol>
+      <li><strong>Stop trying to keep a preassembled static shape intact while it moves.</strong> Asking a delicate static scaffold to preserve exact coordinates while harvesting and rebuilding itself lost to mechanical exposure every time. A more promising question is whether a <em>continuously reconstructed driven interface</em> can keep an accessible, variable pattern alive at its growing front while older matter dissolves behind it.</li>
+      <li><strong>Investigate reversible, environment-dependent activation barriers.</strong> Instead of an unconditional decay clock and an unconditional bonding subsidy, explore whether local mechanical confinement or deformation can modulate <em>kinetic rates symmetrically</em> (preserving exact thermodynamic ratios) so cooperatively supported boundaries outlast isolated clumps—and test that barrier against the dumbest possible short-loop competitor first.</li>
+      <li><strong>Prove the destructive paths on paper before writing a single line of simulator code.</strong> Computing the 2<em>k</em> brace-shear cost against the 5<em>k</em> rail-initiation cost on paper would have killed our final ladder witness in five minutes instead of an afternoon. Every future substrate should first clear five paper checks: lowest-cost destruction vs. construction, overlapping kinetic timescales, sustained free-material availability, explicit preferential return against fragments, and a strictly separate archive-only verifier.</li>
+    </ol>
+  </div>
+
+  <p>
+    For now, though, we are out of genuinely new ideas that look ready to clear that bar—and running endless parameter
+    tweaks on broken mechanisms is how Artificial Life projects fool themselves. So we close the notebook cleanly at
+    <strong>zero generations</strong>, put every failure on the public shelf, and step back to think.
+  </p>
+
+  <footer>
+    <span>Project Olive &middot; Pamphlet No. 03 &middot; CraftLinks / Artificial Life Lab</span>
+    <span>
+      <a href="../why-gears-arent-life/">&larr; Pamphlet No. 02</a> &middot;
+      <a href="../open-ended-evolution/">Pamphlet No. 01</a> &middot;
+      <a href="../olive-ledger/">Olive Ledger</a> &middot;
+      <a href="../">Home</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    function isDark() {
+      var attr = document.documentElement.getAttribute('data-theme');
+      if (attr) return attr === 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    function sync() { btn.textContent = isDark() ? 'Light' : 'Dark'; }
+    sync();
+    btn.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('craftlinks-theme', next); } catch (e) {}
+      sync();
+    });
+  })();
+</script>
+</body>
+</html>
